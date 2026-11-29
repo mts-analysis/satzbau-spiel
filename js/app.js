@@ -175,6 +175,7 @@
     return "audio/" + keys[0] + ".mp3";
   }
   function playAudio(id, rate) {
+    if (game) game.lastAudio = id;
     const src = audioUrl(id, rate || audio.rate);
     if (audio.el) { try { audio.el.pause(); } catch (e) {} }
     audio.el = new Audio(src);
@@ -903,9 +904,220 @@
     game.assigned = {}; // targetId -> word
     game.selected = null;
     game.result = null;
+    game.solved = [];
+    game.wheelId = null;
+    game.feedback = null;
     renderVocab();
   }
+  function isVocabWheel() {
+    return !!(window.matchMedia && window.matchMedia("(max-width: 600px)").matches);
+  }
+  function currentVocabTarget() {
+    if (!game || !game.targets) return null;
+    const done = game.solved || [];
+    for (let i = 0; i < game.targets.length; i++) {
+      if (done.indexOf(game.targets[i].id) < 0) return game.targets[i];
+    }
+    return null;
+  }
+  function wheelMotionInstant() {
+    return motionOff() || document.documentElement.dataset.noanim === "1";
+  }
+  function remainingWheelWords() {
+    const done = game.solved || [];
+    return (game.pool || []).filter((w) => done.indexOf(w.id) < 0);
+  }
+
+  function renderVocabWheel() {
+    cleanupDragNodes();
+    const root = $("#screen-game");
+    const targets = game.targets || [];
+    const solved = game.solved || [];
+    const n = targets.length;
+    const done = solved.length;
+    const showRes = !!game.result;
+    const target = currentVocabTarget();
+    const title = showRes ? (game.result.perfect ? "Geschafft!" : "Schau nochmal hin") : "Vokabeln zuordnen";
+    const wordLabel = showRes ? (n + " / " + n) : (Math.min(done + 1, n) + " / " + n);
+    const fb = game.feedback;
+    const remaining = remainingWheelWords();
+    const items = remaining.map((w) => {
+      const on = game.wheelId === w.id ? " on" : "";
+      const dist = w.id && String(w.id).indexOf("wd-") === 0 ? " dist" : "";
+      return `<button type="button" class="wheel-item${on}${dist}" data-id="${esc(w.id)}">${esc(w.t)}</button>`;
+    }).join("");
+    root.innerHTML = `
+      <div class="game-top">
+        <button class="icon-btn" id="g-back" aria-label="Zurück">${iconBack()}</button>
+        <div class="game-meta"><div class="where">${esc(topicTitle())} · ${levelLabel()}</div><h2>${title}</h2></div>
+        <div class="stats">
+          <div class="stat"><small>Punkte</small><b id="wheel-points">${stats.points}</b></div>
+          <div class="stat streak"><small>Serie</small><b>🔥 ${stats.streak}</b></div>
+          <div class="progress-wrap"><small>Wort</small><b id="wheel-progress">${wordLabel}</b>
+            <div class="bar"><i id="wheel-bar" style="width:${(showRes ? 1 : (n ? done / n : 0)) * 100}%"></i></div>
+          </div>
+        </div>
+        <div class="flags">${flagSVGs()}</div>
+        <button class="icon-btn btn-settings" id="g-settings" aria-label="Einstellungen" title="Einstellungen">${iconGear()}</button>
+      </div>
+      ${showRes ? `
+        <div class="result-strip ok" id="result-strip">Alle ${n} Wörter richtig · +${esc(game.result.gained)} Punkte</div>
+      ` : `
+        <div class="wheel-stage${fb && fb.type === "ok" ? " ok" : ""}${fb && fb.type === "bad" ? " bad" : ""}" id="wheel-stage">
+          <div class="wheel-prompt">
+            <p class="wheel-kicker">Deutsche Bedeutung</p>
+            <p class="wheel-de${fb && fb.type === "ok" ? " ok" : ""}" id="wheel-de">${target ? esc(target.d) : ""}</p>
+          </div>
+          <div class="wheel-box">
+            <button type="button" class="wheel-arrow wheel-up" id="wheel-up" aria-label="Vorheriges Wort">▲</button>
+            <div class="wheel-drum">
+              <div class="wheel-frame" aria-hidden="true"></div>
+              <div class="wheel" id="vocab-wheel">${remaining.length ? `<div class="wheel-pad"></div>${items}<div class="wheel-pad"></div>` : ""}</div>
+            </div>
+            <button type="button" class="wheel-arrow wheel-down" id="wheel-down" aria-label="Nächstes Wort">▼</button>
+            <button type="button" class="wheel-listen" id="wheel-listen" aria-label="Anhören" title="Anhören">🔊</button>
+          </div>
+          <div class="result-strip${fb ? " " + fb.type : ""}" id="result-strip"${fb ? "" : " hidden"}>${fb ? esc(fb.text) : ""}</div>
+        </div>
+      `}
+      <div class="actions" id="actions"></div>`;
+    $("#g-back").addEventListener("click", () => { renderStart(); });
+    { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", renderSettings); }
+    const box = $("#actions");
+    if (showRes) {
+      const last = game.index >= game.queue.length - 1;
+      box.innerHTML = `<button class="btn btn-primary" id="a-next">${last ? "Fertig" : "Weiter"}</button>
+        ${resetBtn("a-retry", "Noch einmal")}`;
+      $("#a-next").addEventListener("click", nextVocab);
+      $("#a-retry").addEventListener("click", () => { game.result = null; game.assigned = {}; game.solved = []; game.feedback = null; loadVocabRound(); });
+    } else {
+      box.innerHTML = `<button class="btn btn-primary" id="a-check">Passt</button>`;
+      $("#a-check").addEventListener("click", confirmVocabWheel);
+      bindVocabWheel();
+    }
+    show("game");
+  }
+  function bindVocabWheel() {
+    const wheel = $("#vocab-wheel");
+    if (!wheel) return;
+    const instant = () => wheelMotionInstant();
+    const row = () => {
+      const it = wheel.querySelector(".wheel-item");
+      return (it && it.offsetHeight) || Math.round(wheel.clientHeight / 3);
+    };
+    const goTo = (el, forceInstant) => {
+      if (!el) return;
+      const top = el.offsetTop - (wheel.clientHeight - el.offsetHeight) / 2;
+      wheel.scrollTo({ top: Math.max(0, top), behavior: (forceInstant || instant()) ? "auto" : "smooth" });
+    };
+    const sync = () => {
+      const mid = wheel.getBoundingClientRect().top + wheel.clientHeight / 2;
+      let best = null, dist = Infinity;
+      $$("#vocab-wheel .wheel-item").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const d = Math.abs((r.top + r.height / 2) - mid);
+        if (d < dist) { dist = d; best = el; }
+      });
+      $$("#vocab-wheel .wheel-item").forEach((el) => el.classList.toggle("on", el === best));
+      if (best) game.wheelId = best.dataset.id;
+    };
+    let st;
+    wheel.addEventListener("scroll", () => {
+      sync();
+      clearTimeout(st);
+      st = setTimeout(sync, 80);
+    }, { passive: true });
+    $$("#vocab-wheel .wheel-item").forEach((el) => {
+      el.addEventListener("click", () => goTo(el));
+    });
+    const up = $("#wheel-up"), down = $("#wheel-down");
+    if (up) up.addEventListener("click", () => wheel.scrollBy({ top: -row(), behavior: instant() ? "auto" : "smooth" }));
+    if (down) down.addEventListener("click", () => wheel.scrollBy({ top: row(), behavior: instant() ? "auto" : "smooth" }));
+    const listen = $("#wheel-listen");
+    if (listen) listen.addEventListener("click", () => { if (game.wheelId) playAudio(game.wheelId, "normal"); });
+    const pref = game.wheelId && wheel.querySelector('.wheel-item[data-id="' + game.wheelId + '"]');
+    const first = pref || wheel.querySelector(".wheel-item");
+    if (first) {
+      game.wheelId = first.dataset.id;
+      requestAnimationFrame(() => { goTo(first, true); sync(); });
+    }
+    game._wheelGoTo = goTo;
+    game._wheelSync = sync;
+  }
+  function selectWheel(id) {
+    const el = document.querySelector('#vocab-wheel .wheel-item[data-id="' + id + '"]');
+    game.wheelId = id;
+    if (el && game._wheelGoTo) game._wheelGoTo(el, true);
+    if (game._wheelSync) game._wheelSync();
+    else if (el) {
+      $$("#vocab-wheel .wheel-item").forEach((n) => n.classList.toggle("on", n === el));
+    }
+  }
+  function nudgeWheel(dir) {
+    const items = $$("#vocab-wheel .wheel-item");
+    if (!items.length) return;
+    let i = 0;
+    for (let k = 0; k < items.length; k++) if (items[k].dataset.id === game.wheelId) i = k;
+    const next = items[Math.max(0, Math.min(items.length - 1, i + dir))];
+    if (next) selectWheel(next.dataset.id);
+  }
+  function confirmVocabWheel() {
+    if (!game || game.result) return;
+    const t = currentVocabTarget();
+    if (!t) return;
+    const w = (game.pool || []).find((x) => x.id === game.wheelId);
+    if (!w) return toast("Dreh das Rad auf ein Wort.");
+    const stage = $("#wheel-stage");
+    const strip = $("#result-strip");
+    if (w.id === t.id) {
+      if (!game.solved) game.solved = [];
+      game.solved.push(t.id);
+      const gained = 5;
+      stats.points += gained;
+      stats.streak += 1;
+      if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+      save();
+      game.feedback = { type: "ok", gained, text: "Richtig! +" + gained };
+      const de = $("#wheel-de");
+      if (de) de.classList.add("ok");
+      if (stage) { stage.classList.remove("bad", "shake"); stage.classList.add("ok"); }
+      if (strip) { strip.hidden = false; strip.className = "result-strip ok"; strip.textContent = game.feedback.text; }
+      const pts = $("#wheel-points");
+      if (pts) pts.textContent = String(stats.points);
+      const streakEl = document.querySelector(".stat.streak b");
+      if (streakEl) streakEl.textContent = "🔥 " + stats.streak;
+      const prog = $("#wheel-progress");
+      const bar = $("#wheel-bar");
+      if (prog && game.targets) prog.textContent = (game.solved.length) + " / " + game.targets.length;
+      if (bar && game.targets) bar.style.width = ((game.solved.length / game.targets.length) * 100) + "%";
+      if (game.solved.length >= game.targets.length) {
+        game.result = { perfect: true, gained: 5 * game.targets.length, tip: "Alle Zuordnungen stimmen. Hör die Wörter noch einmal, dann bleiben sie besser haften." };
+      }
+      const delay = wheelMotionInstant() ? 140 : 550;
+      setTimeout(() => {
+        if (!game || game.mode !== "vokabel") return;
+        if (!game.result) game.feedback = null;
+        renderVocab();
+      }, delay);
+    } else {
+      stats.streak = 0;
+      save();
+      game.feedback = { type: "bad", text: "Noch nicht — nochmal versuchen" };
+      if (strip) { strip.hidden = false; strip.className = "result-strip bad"; strip.textContent = game.feedback.text; }
+      if (stage) {
+        stage.classList.remove("ok");
+        stage.classList.add("bad");
+        if (!wheelMotionInstant()) {
+          stage.classList.remove("shake");
+          void stage.offsetWidth;
+          stage.classList.add("shake");
+        }
+      }
+    }
+  }
+
   function renderVocab() {
+    if (isVocabWheel()) return renderVocabWheel();
     cleanupDragNodes();
     const root = $("#screen-game");
     const n = game.queue.length, i = game.index + 1;
@@ -1159,6 +1371,7 @@
         <div class="flags">${flagSVGs()}</div>
         <button class="icon-btn btn-settings" id="g-settings" aria-label="Einstellungen" title="Einstellungen">${iconGear()}</button>
       </div>
+      <div class="play-scroll" id="gap-play">
       <div class="gap-wrap">
         <p class="gap-cue">${easy ? esc(g.de) : esc(g.cue)}</p>
         <div class="gap-line">
@@ -1170,6 +1383,7 @@
       <div class="gap-options" id="gap-opts"></div>
       ${showRes ? `<div class="result-row"><div class="tip"><div class="lbl">💡 Erklärung</div><p>${esc(g.tip)}</p>${game.result.perfect ? "" : `<p>Richtig ist „${esc(g.answer)}“.</p>`}</div>
         <div class="solution"><div class="lbl">Richtige Lösung</div><p class="vn-sol">${esc(g.vi)}</p><p class="de-sol">${esc(g.de)}</p></div></div>` : ""}
+      </div>
       <div class="actions" id="actions"></div>`;
     $("#g-back").addEventListener("click", () => renderStart());
     { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", renderSettings); }
@@ -1322,6 +1536,7 @@
         layoutPond(game.level === "leicht");
         bindPondDrag();
       }
+      if (game.mode === "vokabel") renderVocab();
     }, 200);
   });
 
@@ -1523,6 +1738,7 @@
   // Expose a tiny test hook for Playwright (no gameplay shortcuts besides this)
   window.__satzbau = {
     startGame, startVocab, startGap, startMemory, startFromPick, memoryFlip,
+    isVocabWheel, selectWheel, nudgeWheel, confirmVocabWheel,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
