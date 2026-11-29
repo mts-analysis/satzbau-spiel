@@ -643,6 +643,155 @@
 
   function uniqueKey(t) { return t.replace(/\s+/g, " ").trim(); }
 
+  const UNITS_VI = [
+    "cà phê","bao nhiêu","cho tôi","thực đơn","bánh mì","xe máy","hiệu thuốc",
+    "xin chào","xin lỗi","cảm ơn","tạm biệt","không sao","làm ơn","ở đâu",
+    "thế nào","như thế nào","bao giờ","bao lâu","cái này","được không",
+    "năm mới","chúc mừng","nhà vệ sinh","sữa chua","dưa hấu","tính tiền",
+    "bây giờ","vừa rồi","người đức","đặt phòng","cửa hàng","siêu thị",
+    "bưu điện","sân bay","nhà ga","bến xe","nước mía","nước lọc","nước ngọt",
+    "bánh cuốn","bánh xèo","bánh bao","bia hơi","mấy giờ","xin mời"
+  ];
+  const UNITS_ES = [
+    "por favor","qué tal","hasta luego","hasta pronto","buenos días",
+    "buenas tardes","buenas noches","de nada","lo siento","mucho gusto",
+    "año nuevo","patatas bravas","jamón serrano","con leche","un poco",
+    "nada más","cien gramos","medio kilo","la cuenta","a cuánto",
+    "feliz navidad","con hielo","sin azúcar","la carta"
+  ];
+  function wordKey(t) {
+    return String(t || "").replace(/[¿¡?!.…,;:«»“”"]+/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase();
+  }
+  function unitSet() {
+    const s = new Set();
+    (isEs() ? UNITS_ES : UNITS_VI).forEach((u) => s.add(wordKey(u)));
+    return s;
+  }
+  function tokenizePhrase(text) {
+    const raw = String(text || "").replace(/\s+/g, " ").trim();
+    if (!raw) return [];
+    const units = unitSet();
+    const words = raw.split(" ");
+    const out = [];
+    let i = 0;
+    while (i < words.length) {
+      let hit = 0, piece = words[i];
+      for (let n = Math.min(4, words.length - i); n >= 2; n--) {
+        const slice = words.slice(i, i + n).join(" ");
+        if (units.has(wordKey(slice))) { hit = n; piece = slice; break; }
+      }
+      if (hit) { out.push(piece); i += hit; }
+      else { out.push(words[i]); i += 1; }
+    }
+    return out;
+  }
+  function glossMap() {
+    const map = {};
+    const add = (tok, d) => {
+      if (!tok || !d) return;
+      const k = wordKey(tok);
+      if (k && !map[k]) map[k] = d;
+    };
+    const bag = DATA.vocab || {};
+    Object.keys(bag).forEach((id) => { (bag[id] || []).forEach((w) => add(w.t, w.d)); });
+    const vd = DATA.vocabDistractors || {};
+    Object.keys(vd).forEach((id) => { (vd[id] || []).forEach((w) => add(w.t, w.d)); });
+    const dd = DATA.distractors || {};
+    Object.keys(dd).forEach((id) => { (dd[id] || []).forEach((w) => add(w.t, w.d)); });
+    return map;
+  }
+  function glossFor(tok, map) {
+    return (map || glossMap())[wordKey(tok)] || "";
+  }
+  function tokenizeToParts(raw, fallbackD, map) {
+    map = map || glossMap();
+    const text = (raw && typeof raw === "object") ? raw.t : String(raw || "");
+    const phraseD = fallbackD || ((raw && typeof raw === "object") ? (raw.d || "") : "");
+    const parts = tokenizePhrase(text);
+    return parts.map((p) => ({ t: p, d: glossFor(p, map) || (parts.length === 1 ? phraseD : "") }));
+  }
+  function prepareSentence(sent) {
+    if (!sent) return sent;
+    const map = glossMap();
+    const raw = (sent.tokens && sent.tokens.length) ? sent.tokens : [sent.vi || sent.es || ""];
+    const tokens = [];
+    raw.forEach((x) => {
+      const d = (x && typeof x === "object") ? (x.d || "") : "";
+      const text = (x && typeof x === "object") ? x.t : String(x || "");
+      tokenizeToParts(text, d, map).forEach((p) => tokens.push(p));
+    });
+    if (!tokens.length) {
+      tokenizeToParts(sent.vi || sent.es || "", "", map).forEach((p) => tokens.push(p));
+    }
+    return Object.assign({}, sent, { tokens });
+  }
+  function distQuota(level, solN) {
+    const minD = level === "schwer" ? 5 : level === "mittel" ? 3 : 2;
+    return Math.max(minD, 4 - (solN || 0));
+  }
+  function distCap(level, need) {
+    if (level === "schwer") return Math.max(6, need);
+    if (level === "mittel") return Math.max(4, need);
+    return need;
+  }
+  function distractorPool(sent, solKeys) {
+    const map = glossMap();
+    const prefer = [], rest = [];
+    const seen = new Set(solKeys);
+    const add = (text, d, preferred) => {
+      tokenizePhrase(text).forEach((p) => {
+        const item = { t: p, d: glossFor(p, map) || d || "" };
+        const k = wordKey(item.t);
+        if (!k || seen.has(k)) return;
+        seen.add(k);
+        (preferred ? prefer : rest).push(item);
+      });
+    };
+    (sent.dist || []).forEach((d) => {
+      const text = typeof d === "string" ? d : d.t;
+      add(text, typeof d === "string" ? "" : (d.d || ""), true);
+    });
+    const topic = sent.topic || sent.set;
+    (DATA.distractors[topic] || []).forEach((w) => add(w.t, w.d, true));
+    ((DATA.vocabDistractors && DATA.vocabDistractors[topic]) || []).forEach((w) => add(w.t, w.d, true));
+    vocabForTopic(topic).forEach((w) => add(w.t, w.d, true));
+    const parent = parentVocabGroup(topic) || parentVocabGroup(sent.set);
+    if (parent) vocabForTopic(parent.id).forEach((w) => add(w.t, w.d, false));
+    (DATA.soundAlikes || []).forEach((pair) => {
+      const a = pair[0], b = pair[1];
+      const hasA = [...solKeys].some((k) => k === a || wordKey(k) === wordKey(a));
+      const hasB = [...solKeys].some((k) => k === b || wordKey(k) === wordKey(b));
+      if (hasA && !hasB) add(b, glossFor(b, map), true);
+      if (hasB && !hasA) add(a, glossFor(a, map), true);
+    });
+    const neighbors = [].concat(DATA.sentences || [], DATA.buildSentences || [], DATA.photoSentences || [], DATA.sprintSentences || []);
+    neighbors.forEach((other) => {
+      if (!other || other === sent || other.id === sent.id) return;
+      const same = (other.topic && other.topic === topic) || (other.set && other.set === (sent.set || topic));
+      (other.tokens || []).forEach((tok) => {
+        const text = typeof tok === "string" ? tok : tok.t;
+        const d = typeof tok === "string" ? "" : (tok.d || "");
+        add(text, d, !!same);
+      });
+    });
+    Object.keys(DATA.vocab || {}).forEach((id) => {
+      (DATA.vocab[id] || []).forEach((w) => add(w.t, w.d, false));
+    });
+    return prefer.concat(rest);
+  }
+  function fillDistractors(cards, sent, level) {
+    const solKeys = new Set(cards.filter((c) => c.kind !== "dist").map((c) => wordKey(c.t)));
+    const need = distQuota(level, solKeys.size);
+    const cap = distCap(level, need);
+    const pool = distractorPool(sent, solKeys);
+    const takeN = Math.min(pool.length, Math.max(need, Math.min(cap, pool.length)));
+    pool.slice(0, takeN).forEach((w, i) => {
+      cards.push({ id: "d-" + i, t: w.t, d: w.d, kind: "dist" });
+    });
+    return cards;
+  }
+
+
   function targetCardCount() {
     const w = window.innerWidth || 1024;
     const h = window.innerHeight || 768;
@@ -656,36 +805,14 @@
   }
 
   function buildDeck(sent) {
-    const solKeys = new Set(sent.tokens.map((x) => uniqueKey(x.t)));
+    sent = prepareSentence(sent);
     const cards = sent.tokens.map((x, i) => ({
-      id: "sol-" + i, t: x.t, d: x.d, kind: "sol",
+      id: "sol-" + i, t: x.t, d: x.d || "", kind: "sol",
     }));
-    const pool = (DATA.distractors[sent.topic] || []).filter((w) => !solKeys.has(uniqueKey(w.t)));
-    // Prefer sound-alikes on mittel/schwer
-    const prefer = [];
-    if (sent.level !== "leicht") {
-      DATA.soundAlikes.forEach(([a, b]) => {
-        const hasA = solKeys.has(a) || [...solKeys].some((k) => k.replace(/[?,.!]/g, "") === a);
-        const hasB = solKeys.has(b);
-        if (hasA && !hasB) {
-          const hit = pool.find((p) => p.t === b);
-          if (hit) prefer.push(hit);
-        }
-        if ((solKeys.has(b) || [...solKeys].some((k) => k.replace(/[?,.!]/g, "") === b)) && !solKeys.has(a)) {
-          const hit = pool.find((p) => p.t === a);
-          if (hit) prefer.push(hit);
-        }
-      });
-    }
-    const rest = pool.filter((p) => !prefer.some((x) => x.t === p.t));
-    shuffle(rest);
-    const need = Math.max(0, targetCardCount() - cards.length);
-    const chosen = prefer.concat(rest).slice(0, need);
-    chosen.forEach((w, i) => cards.push({ id: "d-" + i, t: w.t, d: w.d, kind: "dist" }));
+    fillDistractors(cards, sent, (game && game.level) || sent.level || "leicht");
     shuffle(cards);
     return cards;
   }
-
   function shuffle(a) {
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -695,8 +822,7 @@
   }
 
   function asTokens(item) {
-    const raw = (item && item.tokens) || [];
-    return raw.map((x) => (x && typeof x === "object") ? { t: x.t, d: x.d || "" } : { t: String(x), d: "" });
+    return prepareSentence(item).tokens;
   }
   function filterByStaffelTopic(list, topic, level) {
     let out = list.slice();
@@ -727,34 +853,7 @@
     });
   }
   function buildPhraseDeck(sent) {
-    const tokens = asTokens(sent);
-    const cards = tokens.map((x, i) => ({ id: "sol-" + i, t: x.t, d: x.d || "", kind: "sol" }));
-    const have = new Set(tokens.map((x) => uniqueKey(x.t)));
-    const extra = [];
-    (sent.dist || []).forEach((d) => {
-      const t = typeof d === "string" ? d : d.t;
-      if (t && !have.has(uniqueKey(t))) extra.push({ t, d: typeof d === "string" ? "" : (d.d || "") });
-    });
-    const need = (game.level === "leicht") ? Math.min(1, extra.length) : (game.level === "mittel" ? Math.min(2, extra.length) : extra.length);
-    extra.slice(0, Math.max(need, game.level === "schwer" ? extra.length : need)).forEach((w, i) => {
-      cards.push({ id: "d-" + i, t: w.t, d: w.d, kind: "dist" });
-    });
-    // on schwer, add a leftover token from another sentence
-    if (game.level === "schwer" && game.queue) {
-      game.queue.forEach((other) => {
-        if (other === sent) return;
-        asTokens(other).forEach((tok) => {
-          if (!have.has(uniqueKey(tok.t)) && !cards.some((c) => uniqueKey(c.t) === uniqueKey(tok.t))) {
-            if (cards.length < tokens.length + 3) {
-              have.add(uniqueKey(tok.t));
-              cards.push({ id: "d-x-" + cards.length, t: tok.t, d: "", kind: "dist" });
-            }
-          }
-        });
-      });
-    }
-    shuffle(cards);
-    return cards;
+    return buildDeck(sent);
   }
   function startBilde(topic, level) {
     let list = filterByStaffelTopic(DATA.buildSentences || [], topic, level).map(normalizeBuild);
@@ -810,9 +909,9 @@
 
   function loadSentence() {
     clearTimer();
-    const sent = game.queue[game.index];
+    const sent = game.queue[game.index] = prepareSentence(game.queue[game.index]);
     game.zone = [];
-    game.pond = (game.kind === "bilde" || game.kind === "foto") ? buildPhraseDeck(sent) : buildDeck(sent);
+    game.pond = buildDeck(sent);
     game.result = null;
     game.timedOut = false;
     if (game.level === "schwer") {
@@ -2625,11 +2724,10 @@
   }
   function startSprintItem() {
     clearTimer();
-    const sent = game.queue[game.index];
+    const sent = game.queue[game.index] = prepareSentence(game.queue[game.index]);
     game.phase = "think";
     game.zone = [];
-    game.pond = (sent.tokens || []).map((t, i) => ({ id: "sp-" + i, t: t.t, d: t.d || "" }));
-    shuffle(game.pond);
+    game.pond = buildDeck(sent);
     game.result = null;
     game.timedOut = false;
     game.thinkFor = sprintThinkTime(sent);
@@ -2926,6 +3024,7 @@
   window.__satzbau = {
     startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, enterSprintAnswer, finishSprintItem, nextSprint, memoryFlip,
     isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel,
+    prepareSentence, tokenizePhrase, distQuota, wordKey, loadSentence, buildDeck,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },

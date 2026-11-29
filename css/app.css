@@ -553,15 +553,19 @@ html[data-theme="dark"] .staffel-row button.on{color:#061416}
   #screen-game .prompt .tag,#screen-game .hintbox .tag{display:none}
   #screen-game .prompt .de{font-size:18px}
   #screen-game .hintbox .hint-ico{width:40px;height:40px;flex-basis:40px;font-size:22px}
-  #game-play.play-scroll .zone-wrap{margin:2px 0 0;padding:4px 10px}
-  #game-play.play-scroll .zone-label{margin-bottom:4px}
+  #game-play.play-scroll .zone-wrap{
+    margin:2px 0 0;padding:4px 10px;
+    flex:1 1 auto;display:flex;flex-direction:column;min-height:0;
+  }
+  #game-play.play-scroll .zone-label{margin-bottom:4px;flex:0 0 auto}
   #game-play.play-scroll .zone-label em{display:none}
-  #screen-game .zone{min-height:52px;padding:6px;box-sizing:border-box}
+  #screen-game .zone,#screen-game #sprint-zone{min-height:52px;padding:6px;box-sizing:border-box;flex:1 1 auto}
+  #game-play.play-scroll #sprint-zone{flex:1 1 auto}
   #screen-game .zone .slot,#screen-game .zone .placed{min-height:48px;padding:4px 8px}
   #screen-game .actions{padding-top:4px}
 
   #screen-game #game-play.play-scroll .pond.pond-rail{
-    flex:0 0 auto;
+    flex:1 1 auto;
     min-height:0;
     max-height:none;
     height:auto;
@@ -569,6 +573,7 @@ html[data-theme="dark"] .staffel-row button.on{color:#061416}
     touch-action:pan-x;
     display:flex;
     flex-direction:column;
+    justify-content:center;
     margin-top:2px;
     position:relative;
   }
@@ -638,7 +643,8 @@ html[data-theme="dark"] .staffel-row button.on{color:#061416}
   .foto-prompt .prompt{margin:0;padding:6px 8px}
 
   .sprint-pond.pond-rail{
-    display:flex;flex-direction:column;margin-top:8px;min-width:0;
+    display:flex;flex-direction:column;justify-content:center;
+    margin-top:8px;min-width:0;flex:1 1 auto;
   }
   .sprint-pond.pond-rail .pond-track{
     display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;
