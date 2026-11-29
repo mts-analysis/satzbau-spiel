@@ -15,7 +15,7 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
-  let settings = { theme: "light", accent: "terra" };
+  let settings = { theme: "light", accent: "terra", motion: "auto" };
   let stats = { points: 0, streak: 0, bestStreak: 0, done: {} };
   let game = null;
   let audio = { el: null, rate: "slow" };
@@ -28,19 +28,30 @@
       const o = JSON.parse(raw);
       if (o.settings) settings = Object.assign(settings, o.settings);
       if (o.stats) stats = Object.assign(stats, o.stats);
+      if (!settings.motion) settings.motion = "auto";
     } catch (e) { /* ignore */ }
   }
   function save() {
     try { localStorage.setItem(STORE, JSON.stringify({ settings, stats })); }
     catch (e) { /* ignore */ }
   }
+  function motionOff() {
+    if (settings.motion === "off") return true;
+    if (settings.motion === "on") return false;
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
   function applyTheme() {
     document.documentElement.dataset.theme = settings.theme;
     document.documentElement.dataset.accent = settings.accent;
+    document.documentElement.dataset.motion = motionOff() ? "off" : "on";
   }
 
   function show(name) {
     $$(".screen").forEach((s) => s.classList.toggle("on", s.id === "screen-" + name));
+    const sc = $("#screen-" + name);
+    if (sc) sc.scrollTop = 0;
+    if (document.scrollingElement) document.scrollingElement.scrollLeft = 0;
+    window.scrollTo(0, 0);
   }
 
   function flagSVGs() {
@@ -138,7 +149,7 @@
         <div class="levels" id="level-grid"></div>
       </div>
       <div class="cta-wrap"><button class="btn btn-cta" id="btn-start">Spiel starten</button></div>
-      <div class="foot-note">easy Talk · Vietnamesisch (Hanoi) für Deutschsprachige · Stand bleibt auf diesem Gerät</div>`;
+      <div class="foot-note">easy Talk · V1.1 · Vietnamesisch (Hanoi) für Deutschsprachige · Stand bleibt auf diesem Gerät</div>`;
 
     const tg = $("#topic-grid");
     topics.forEach((t) => {
@@ -206,6 +217,13 @@
         </div>
       </div>
       <div class="panel">
+        <div class="section-label">Bewegung der Karten</div>
+        <div class="theme-switch" id="motion-switch">
+          <button type="button" data-motion="on" class="${settings.motion === "on" || (settings.motion === "auto" && !motionOff()) ? "on" : ""}">An</button>
+          <button type="button" data-motion="off" class="${motionOff() ? "on" : ""}">Aus</button>
+        </div>
+      </div>
+      <div class="panel">
         <div class="section-label">Vorschau</div>
         <div class="preview-row">
           <div class="pcard"><span class="vn">cà phê</span><span class="de">Kaffee</span></div>
@@ -214,7 +232,7 @@
         </div>
         <div class="cta-wrap" style="padding-top:8px"><button class="btn btn-cta" id="set-ok">Passt so</button></div>
       </div>
-      <div class="foot-note">Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät</div>`;
+      <div class="foot-note">V1.1 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät</div>`;
     $("#swatches").innerHTML = ACCENTS.map((a) =>
       `<button type="button" class="swatch${settings.accent === a.id ? " on" : ""}" data-accent="${a.id}" title="${a.name}" style="background:${a.color}"></button>`
     ).join("");
@@ -230,6 +248,12 @@
       settings.accent = b.dataset.accent;
       applyTheme(); save(); renderSettings();
     });
+    $("#motion-switch").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-motion]");
+      if (!b) return;
+      settings.motion = b.dataset.motion;
+      applyTheme(); save(); renderSettings();
+    });
     $("#set-back").addEventListener("click", renderStart);
     $("#set-ok").addEventListener("click", renderStart);
     show("settings");
@@ -241,6 +265,18 @@
   }
 
   function uniqueKey(t) { return t.replace(/\s+/g, " ").trim(); }
+
+  function targetCardCount() {
+    const w = window.innerWidth || 1024;
+    const h = window.innerHeight || 768;
+    if (w < 500 || h < 620) return 12;
+    if (w < 900 || h < 800) return 14;
+    return 16;
+  }
+  function rectsOverlap(a, b, pad) {
+    pad = pad || 0;
+    return a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
+  }
 
   function buildDeck(sent) {
     const solKeys = new Set(sent.tokens.map((x) => uniqueKey(x.t)));
@@ -266,7 +302,7 @@
     }
     const rest = pool.filter((p) => !prefer.some((x) => x.t === p.t));
     shuffle(rest);
-    const need = Math.max(0, 20 - cards.length);
+    const need = Math.max(0, targetCardCount() - cards.length);
     const chosen = prefer.concat(rest).slice(0, need);
     chosen.forEach((w, i) => cards.push({ id: "d-" + i, t: w.t, d: w.d, kind: "dist" }));
     shuffle(cards);
@@ -338,7 +374,8 @@
   }
 
   function cleanupDragNodes() {
-    $$("body > .card, body > .placed").forEach((n) => n.remove());
+    $$("body > .card, body > .placed, body > .drag-ghost, body > .vn-card, body > .opt-card").forEach((n) => n.remove());
+    document.documentElement.classList.remove("is-dragging");
   }
 
   function renderGame() {
@@ -489,9 +526,9 @@
     const els = [];
     cards.forEach((c, i) => {
       const el = document.createElement("div");
-      const rot = (i % 7) * 3 - 9;
+      const rot = (i % 5) * 2 - 4;
       const cls = "float" + "ABC"[i % 3];
-      const spd = game.level === "schwer" ? 6 + (i % 4) : game.level === "mittel" ? 10 + (i % 5) : 13 + (i % 6);
+      const spd = game.level === "schwer" ? 10 + (i % 4) : game.level === "mittel" ? 13 + (i % 5) : 16 + (i % 6);
       el.className = "card " + cls + (c.t.length > 6 ? " wide" : "");
       el.dataset.id = c.id;
       el.style.setProperty("--rot", rot + "deg");
@@ -502,96 +539,128 @@
       els.push(el);
     });
     const W = pond.clientWidth, H = pond.clientHeight;
-    const labelH = 26;
-    const maxW = Math.max.apply(null, els.map((e) => e.offsetWidth).concat([80]));
-    const maxH = Math.max.apply(null, els.map((e) => e.offsetHeight).concat([44]));
+    const labelH = 28;
+    const pad = 8;
+    const amp = 6; // float amplitude stays inside the cell
+    const maxW = Math.max.apply(null, els.map((e) => e.offsetWidth).concat([100]));
+    const maxH = Math.max.apply(null, els.map((e) => e.offsetHeight).concat([52]));
     const n = els.length;
-    const maxCols = Math.max(2, Math.floor((W - 16) / (maxW + 8)));
-    let cols = Math.min(n, maxCols);
-    if (H >= 280) {
-      const wantCols = Math.max(2, Math.ceil(n / Math.min(4, n)));
-      cols = Math.min(maxCols, wantCols);
+    const cellMinW = maxW + amp * 2 + 10;
+    const cellMinH = maxH + amp * 2 + 10;
+    let cols = Math.max(1, Math.floor((W - pad * 2) / cellMinW));
+    let rows = Math.ceil(n / cols);
+    // If it would overflow the pond, add a column only when there is width; otherwise keep and don't overflow cells
+    if (rows * cellMinH + labelH + pad > H && cols < n) {
+      const extra = Math.max(1, Math.floor((W - pad * 2) / cellMinW));
+      cols = Math.min(n, extra);
+      rows = Math.ceil(n / cols);
     }
-    const rows = Math.ceil(n / cols);
-    const cellW = (W - 16) / cols;
-    const cellH = maxH + 10;
-    const blockH = rows * cellH;
-    const innerH = Math.max(H - labelH - 8, blockH);
-    const top0 = labelH + Math.max(0, (innerH - blockH) / 2);
+    const cellW = (W - pad * 2) / cols;
+    const cellH = cellMinH;
+    const blockH = labelH + rows * cellH + pad;
     let spacer = pond.querySelector(".pond-spacer");
     if (!spacer) {
       spacer = document.createElement("div");
       spacer.className = "pond-spacer";
-      spacer.style.pointerEvents = "none";
       pond.appendChild(spacer);
     }
-    spacer.style.height = (top0 + blockH + 8) + "px";
-    pond.style.overflowY = (top0 + blockH + 8 > H) ? "auto" : "hidden";
+    spacer.style.height = blockH + "px";
+    pond.style.overflowY = (blockH > H + 1) ? "auto" : "hidden";
+    pond.style.overflowX = "hidden";
     els.forEach((el, i) => {
       const col = i % cols, row = Math.floor(i / cols);
-      const jx = ((i * 37) % 11) - 5;
-      const jy = ((i * 19) % 9) - 4;
-      let left = 8 + col * cellW + (cellW - el.offsetWidth) / 2 + jx;
-      let top = top0 + row * cellH + Math.max(0, (cellH - el.offsetHeight) / 2) + jy;
-      left = Math.max(6, Math.min(W - el.offsetWidth - 6, left));
-      el.style.left = left + "px";
-      el.style.top = top + "px";
+      const jx = ((i * 37) % 7) - 3;
+      const jy = ((i * 19) % 7) - 3;
+      let x = pad + col * cellW + (cellW - el.offsetWidth) / 2 + jx;
+      let y = labelH + row * cellH + (cellH - el.offsetHeight) / 2 + jy;
+      const minX = pad + amp;
+      const maxX = Math.max(minX, W - el.offsetWidth - pad - amp);
+      x = Math.max(minX, Math.min(maxX, x));
+      // Keep each card inside its cell (and inside the scrollable field), never stacked
+      const cellTop = labelH + row * cellH + amp;
+      const cellBot = labelH + (row + 1) * cellH - el.offsetHeight - amp;
+      y = Math.max(cellTop, Math.min(Math.max(cellTop, cellBot), y));
+      el.style.setProperty("--x", x + "px");
+      el.style.setProperty("--y", y + "px");
+      el.style.setProperty("--dx", amp + "px");
+      el.style.setProperty("--dy", amp + "px");
+      el.style.transform = "translate3d(" + x + "px," + y + "px,0) rotate(" + ((i % 5) * 2 - 4) + "deg)";
       el.style.visibility = "visible";
     });
   }
 
   function bindPondDrag() {
     $$("#pond .card").forEach((el) => {
-      el.addEventListener("pointerdown", (e) => beginDrag(e, el, "pond"));
+      el.addEventListener("pointerdown", (e) => beginDrag(e, el, "pond"), { passive: false });
     });
   }
   function bindZoneCard(el, idx) {
-    el.addEventListener("pointerdown", (e) => beginDrag(e, el, "zone", idx));
+    el.addEventListener("pointerdown", (e) => beginDrag(e, el, "zone", idx), { passive: false });
   }
   function bindZoneDrop(zone) {
     zone.addEventListener("pointerup", () => {});
   }
 
+  const TAP_PX = 12;
+
   function beginDrag(e, el, from, fromIdx) {
     if (game.result) return;
     if (e.button != null && e.button !== 0) return;
     e.preventDefault();
-    el.setPointerCapture(e.pointerId);
+    e.stopPropagation();
+    const pointerId = e.pointerId;
+    try { el.setPointerCapture(pointerId); } catch (err) {}
     const rect = el.getBoundingClientRect();
+    const ghost = el.cloneNode(true);
+    ghost.classList.add("dragging", "drag-ghost");
+    ghost.style.position = "fixed";
+    ghost.style.left = "0";
+    ghost.style.top = "0";
+    ghost.style.width = rect.width + "px";
+    ghost.style.height = rect.height + "px";
+    ghost.style.margin = "0";
+    ghost.style.zIndex = "70";
+    ghost.style.pointerEvents = "none";
+    ghost.style.animation = "none";
+    ghost.style.willChange = "transform";
+    ghost.style.transform = "translate3d(" + rect.left + "px," + rect.top + "px,0)";
+    document.body.appendChild(ghost);
+    el.style.opacity = "0";
+    document.documentElement.classList.add("is-dragging");
     drag = {
-      el, from, fromIdx,
-      id: el.dataset.id,
-      ox: e.clientX - rect.left,
-      oy: e.clientY - rect.top,
-      w: rect.width, h: rect.height,
+      el, ghost, from, fromIdx, id: el.dataset.id, pointerId,
+      ox: e.clientX - rect.left, oy: e.clientY - rect.top,
+      startX: e.clientX, startY: e.clientY,
+      lastX: e.clientX, lastY: e.clientY,
+      w: rect.width, h: rect.height, moved: false,
     };
-    el.classList.add("dragging");
-    el.style.position = "fixed";
-    el.style.left = rect.left + "px";
-    el.style.top = rect.top + "px";
-    el.style.width = rect.width + "px";
-    el.style.margin = "0";
-    el.style.zIndex = "60";
-    el.style.animation = "none";
-    document.body.appendChild(el);
     const move = (ev) => {
-      if (!drag) return;
+      if (!drag || ev.pointerId !== pointerId) return;
       ev.preventDefault();
-      el.style.left = ev.clientX - drag.ox + "px";
-      el.style.top = ev.clientY - drag.oy + "px";
+      drag.lastX = ev.clientX;
+      drag.lastY = ev.clientY;
+      if (Math.abs(ev.clientX - drag.startX) + Math.abs(ev.clientY - drag.startY) > TAP_PX) drag.moved = true;
+      const x = ev.clientX - drag.ox;
+      const y = ev.clientY - drag.oy;
+      ghost.style.transform = "translate3d(" + x + "px," + y + "px,0)";
       const z = $("#zone");
-      if (z) z.classList.toggle("over", hit(ev, z));
+      if (z) {
+        const gr = { left: x, top: y, right: x + drag.w, bottom: y + drag.h };
+        z.classList.toggle("over", rectsOverlap(gr, z.getBoundingClientRect(), 16));
+      }
     };
     const up = (ev) => {
-      el.releasePointerCapture(ev.pointerId);
-      el.removeEventListener("pointermove", move);
-      el.removeEventListener("pointerup", up);
-      el.removeEventListener("pointercancel", up);
+      if (drag && ev.pointerId !== pointerId) return;
+      ev.preventDefault();
+      try { el.releasePointerCapture(pointerId); } catch (err) {}
+      window.removeEventListener("pointermove", move, true);
+      window.removeEventListener("pointerup", up, true);
+      window.removeEventListener("pointercancel", up, true);
       finishDrag(ev);
     };
-    el.addEventListener("pointermove", move);
-    el.addEventListener("pointerup", up);
-    el.addEventListener("pointercancel", up);
+    window.addEventListener("pointermove", move, { capture: true, passive: false });
+    window.addEventListener("pointerup", up, { capture: true, passive: false });
+    window.addEventListener("pointercancel", up, { capture: true, passive: false });
   }
 
   function hit(ev, node) {
@@ -609,15 +678,25 @@
 
   function finishDrag(ev) {
     const d = drag; drag = null;
+    document.documentElement.classList.remove("is-dragging");
     const zone = $("#zone");
-    const pond = $("#pond");
     if (zone) zone.classList.remove("over");
-    if (d && d.el && d.el.parentNode) d.el.remove();
     if (!d) return;
+    const x = (ev && ev.clientX != null) ? ev.clientX : d.lastX;
+    const y = (ev && ev.clientY != null) ? ev.clientY : d.lastY;
+    if (d.ghost && d.ghost.parentNode) d.ghost.remove();
+    if (d.el) d.el.style.opacity = "";
+    const cardRect = { left: x - d.ox, top: y - d.oy, right: x - d.ox + d.w, bottom: y - d.oy + d.h };
     const card = takeCard(d.id);
     if (!card) { renderGame(); return; }
-    if (zone && hit(ev, zone)) {
-      const idx = insertIndex(zone, ev.clientX, d.el);
+    if (!d.moved) {
+      if (d.from === "pond") game.zone.push(card);
+      else game.pond.push(card);
+      renderGame();
+      return;
+    }
+    if (zone && rectsOverlap(cardRect, zone.getBoundingClientRect(), 16)) {
+      const idx = insertIndex(zone, x, null);
       game.zone.splice(Math.min(idx, game.zone.length), 0, card);
     } else {
       game.pond.push(card);
@@ -867,48 +946,54 @@
       if (e.target.closest("[data-listen]")) return;
       if (e.button != null && e.button !== 0) return;
       e.preventDefault();
-      el.setPointerCapture(e.pointerId);
+      e.stopPropagation();
+      const pointerId = e.pointerId;
+      try { el.setPointerCapture(pointerId); } catch (err) {}
       const rect = el.getBoundingClientRect();
       const start = { x: e.clientX, y: e.clientY };
       let moved = false;
       const ghost = el.cloneNode(true);
       const listenBtn = ghost.querySelector(".listen");
       if (listenBtn) listenBtn.remove();
+      ghost.classList.add("drag-ghost");
       ghost.style.position = "fixed";
-      ghost.style.left = rect.left + "px";
-      ghost.style.top = rect.top + "px";
+      ghost.style.left = "0";
+      ghost.style.top = "0";
       ghost.style.width = rect.width + "px";
       ghost.style.zIndex = "70";
       ghost.style.opacity = "0";
-      ghost.classList.add("dragging");
+      ghost.style.pointerEvents = "none";
+      ghost.style.willChange = "transform";
+      ghost.style.transform = "translate3d(" + rect.left + "px," + rect.top + "px,0)";
       document.body.appendChild(ghost);
-      window.__dragWord = null;
+      const ox = e.clientX - rect.left, oy = e.clientY - rect.top;
       const move = (ev) => {
+        if (ev.pointerId !== pointerId) return;
         ev.preventDefault();
         const dx = ev.clientX - start.x, dy = ev.clientY - start.y;
-        if (!moved && Math.abs(dx) + Math.abs(dy) < 8) return;
+        if (!moved && Math.abs(dx) + Math.abs(dy) < TAP_PX) return;
         moved = true;
         ghost.style.opacity = "1";
-        ghost.style.left = ev.clientX - 30 + "px";
-        ghost.style.top = ev.clientY - 20 + "px";
-        $$(".de-slot").forEach((s) => {
-          const r = s.getBoundingClientRect();
-          const hit = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
-          s.classList.toggle("over", hit);
-        });
+        const x = ev.clientX - ox, y = ev.clientY - oy;
+        ghost.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+        const gr = { left: x, top: y, right: x + rect.width, bottom: y + rect.height };
+        $$(".de-slot").forEach((s) => s.classList.toggle("over", rectsOverlap(gr, s.getBoundingClientRect(), 12)));
       };
       const up = (ev) => {
-        el.releasePointerCapture(ev.pointerId);
-        el.removeEventListener("pointermove", move);
-        el.removeEventListener("pointerup", up);
-        el.removeEventListener("pointercancel", up);
+        if (ev.pointerId !== pointerId) return;
+        ev.preventDefault();
+        try { el.releasePointerCapture(pointerId); } catch (err) {}
+        window.removeEventListener("pointermove", move, true);
+        window.removeEventListener("pointerup", up, true);
+        window.removeEventListener("pointercancel", up, true);
+        const x = ev.clientX, y = ev.clientY;
         ghost.remove();
         $$(".de-slot").forEach((s) => s.classList.remove("over"));
-        if (!moved) return; // click handler will select
+        if (!moved) return;
+        const gr = { left: x - ox, top: y - oy, right: x - ox + rect.width, bottom: y - oy + rect.height };
         let hit = null;
         $$(".de-slot").forEach((s) => {
-          const r = s.getBoundingClientRect();
-          if (ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) hit = s;
+          if (rectsOverlap(gr, s.getBoundingClientRect(), 12)) hit = s;
         });
         if (hit) {
           game.assigned[hit.dataset.tid] = word;
@@ -916,10 +1001,10 @@
           renderVocab();
         }
       };
-      el.addEventListener("pointermove", move);
-      el.addEventListener("pointerup", up);
-      el.addEventListener("pointercancel", up);
-    });
+      window.addEventListener("pointermove", move, { capture: true, passive: false });
+      window.addEventListener("pointerup", up, { capture: true, passive: false });
+      window.addEventListener("pointercancel", up, { capture: true, passive: false });
+    }, { passive: false });
   }
   function checkVocab() {
     if (!Object.keys(game.assigned).length) return toast("Ordne zuerst die Wörter zu.");
@@ -1054,53 +1139,62 @@
     el.addEventListener("pointerdown", (e) => {
       if (e.button != null && e.button !== 0) return;
       e.preventDefault();
-      el.setPointerCapture(e.pointerId);
+      e.stopPropagation();
+      const pointerId = e.pointerId;
+      try { el.setPointerCapture(pointerId); } catch (err) {}
       const rect = el.getBoundingClientRect();
       const start = { x: e.clientX, y: e.clientY };
       let moved = false;
       const ghost = el.cloneNode(true);
+      ghost.classList.add("drag-ghost");
       ghost.style.position = "fixed";
-      ghost.style.left = rect.left + "px";
-      ghost.style.top = rect.top + "px";
+      ghost.style.left = "0";
+      ghost.style.top = "0";
       ghost.style.zIndex = "70";
       ghost.style.opacity = "0";
+      ghost.style.pointerEvents = "none";
+      ghost.style.willChange = "transform";
+      ghost.style.transform = "translate3d(" + rect.left + "px," + rect.top + "px,0)";
       document.body.appendChild(ghost);
+      const ox = e.clientX - rect.left, oy = e.clientY - rect.top;
       const move = (ev) => {
+        if (ev.pointerId !== pointerId) return;
         ev.preventDefault();
         const dx = ev.clientX - start.x, dy = ev.clientY - start.y;
-        if (!moved && Math.abs(dx) + Math.abs(dy) < 8) return;
+        if (!moved && Math.abs(dx) + Math.abs(dy) < TAP_PX) return;
         moved = true;
         ghost.style.opacity = "1";
-        ghost.style.left = ev.clientX - 20 + "px";
-        ghost.style.top = ev.clientY - 16 + "px";
+        const x = ev.clientX - ox, y = ev.clientY - oy;
+        ghost.style.transform = "translate3d(" + x + "px," + y + "px,0)";
         const slot = $("#gap-slot");
         if (slot) {
-          const r = slot.getBoundingClientRect();
-          const hit = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
-          slot.classList.toggle("over", hit);
+          const gr = { left: x, top: y, right: x + rect.width, bottom: y + rect.height };
+          slot.classList.toggle("over", rectsOverlap(gr, slot.getBoundingClientRect(), 16));
         }
       };
       const up = (ev) => {
-        el.releasePointerCapture(ev.pointerId);
-        el.removeEventListener("pointermove", move);
-        el.removeEventListener("pointerup", up);
-        el.removeEventListener("pointercancel", up);
+        if (ev.pointerId !== pointerId) return;
+        ev.preventDefault();
+        try { el.releasePointerCapture(pointerId); } catch (err) {}
+        window.removeEventListener("pointermove", move, true);
+        window.removeEventListener("pointerup", up, true);
+        window.removeEventListener("pointercancel", up, true);
         ghost.remove();
         const slot = $("#gap-slot");
         if (slot) slot.classList.remove("over");
         if (!moved) return;
         if (slot) {
-          const r = slot.getBoundingClientRect();
-          if (ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) {
+          const gr = { left: ev.clientX - ox, top: ev.clientY - oy, right: ev.clientX - ox + rect.width, bottom: ev.clientY - oy + rect.height };
+          if (rectsOverlap(gr, slot.getBoundingClientRect(), 16)) {
             game.placed = opt;
             renderGap();
           }
         }
       };
-      el.addEventListener("pointermove", move);
-      el.addEventListener("pointerup", up);
-      el.addEventListener("pointercancel", up);
-    });
+      window.addEventListener("pointermove", move, { capture: true, passive: false });
+      window.addEventListener("pointerup", up, { capture: true, passive: false });
+      window.addEventListener("pointercancel", up, { capture: true, passive: false });
+    }, { passive: false });
   }
   function checkGap() {
     if (!game.placed) return toast("Zieh oder tippe zuerst ein Wort in die Lücke.");
@@ -1136,6 +1230,19 @@
   load();
   applyTheme();
   renderStart();
+  let resizeT;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(() => {
+      if (!game || game.result) return;
+      if ($("#pond")) {
+        $$("#pond .card").forEach((c) => c.remove());
+        layoutPond(game.level === "leicht");
+        bindPondDrag();
+      }
+    }, 200);
+  });
+
 
   // Expose a tiny test hook for Playwright (no gameplay shortcuts besides this)
   window.__satzbau = {
@@ -1143,7 +1250,9 @@
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
+    setMotion(m) { settings.motion = m; applyTheme(); save(); },
     setNoAnim(on) { document.documentElement.dataset.noanim = on ? "1" : ""; },
+    version: "1.1",
     renderSettings, renderStart, renderGame, renderVocab, renderGap,
   };
 })();
