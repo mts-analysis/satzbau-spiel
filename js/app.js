@@ -79,7 +79,7 @@
   }
 
   /* ---------- Start ---------- */
-  let pick = { mode: "satz", topic: "cafe", level: "leicht" };
+  let pick = { mode: "satz", topic: "cafe", level: "leicht", vocabGame: "zuordnen" };
 
   const MODE_META = {
     satz: {
@@ -111,7 +111,14 @@
     },
   };
 
+  const MEMORY_LEVELS = [
+    { id: "leicht", name: "Leicht", items: ["4 Wortpaare", "Karten umdrehen", "Deutsch und Vietnamesisch"] },
+    { id: "mittel", name: "Mittel", items: ["6 Wortpaare", "Karten umdrehen", "Aufmerksam zuordnen"] },
+    { id: "schwer", name: "Schwer", items: ["8 Wortpaare", "Auf dem Handy scrollbar", "Genau hinhören"] },
+  ];
+
   function startFromPick() {
+    if (pick.mode === "vokabel" && pick.vocabGame === "memory") return startMemory(pick.topic, pick.level);
     if (pick.mode === "vokabel") return startVocab(pick.topic, pick.level);
     if (pick.mode === "luecke") return startGap(pick.topic, pick.level);
     startGame(pick.topic, pick.level);
@@ -138,6 +145,11 @@
   function renderStart() {
     const root = $("#screen-start");
     const topics = DATA.topics.concat(DATA.lockedTopics);
+    const isMem = pick.mode === "vokabel" && pick.vocabGame === "memory";
+    const heroTitle = isMem ? "Memory" : MODE_META[pick.mode].title;
+    const heroBlurb = isMem
+      ? "Dreh zwei Karten um und finde die Paare: vietnamesisches Wort und deutsche Bedeutung. Die Lehrerin spricht die vietnamesischen Wörter vor."
+      : MODE_META[pick.mode].blurb;
     root.innerHTML = `
       <div class="topbar">
         <img class="logo" src="${window.SATZBAU_LOGO || "assets/logo.png"}" alt="easy Talk">
@@ -146,13 +158,17 @@
         <button class="icon-btn btn-settings" id="btn-settings" aria-label="Einstellungen" title="Einstellungen">${iconGear()}</button>
       </div>
       <div class="hero">
-        <h1>${esc(MODE_META[pick.mode].title)}</h1>
-        <p>${esc(MODE_META[pick.mode].blurb)}</p>
+        <h1>${esc(heroTitle)}</h1>
+        <p>${esc(heroBlurb)}</p>
       </div>
       <div class="panel">
         <div class="section-label">Spielmodus</div>
         <div class="modes" id="mode-grid"></div>
       </div>
+      ${pick.mode === "vokabel" ? `<div class="panel">
+        <div class="section-label">Spielart</div>
+        <div class="variants" id="variant-grid"></div>
+      </div>` : ""}
       <div class="panel">
         <div class="section-label">Thema wählen</div>
         <div class="topics" id="topic-grid"></div>
@@ -162,7 +178,7 @@
         <div class="levels" id="level-grid"></div>
       </div>
       <div class="cta-wrap"><button class="btn btn-cta" id="btn-start">Spiel starten</button></div>
-      <div class="foot-note">easy Talk · V1.2 · Vietnamesisch (Hanoi) für Deutschsprachige · Stand bleibt auf diesem Gerät</div>`;
+      <div class="foot-note">easy Talk · V1.3 · Vietnamesisch (Hanoi) für Deutschsprachige · Stand bleibt auf diesem Gerät</div>`;
 
     const tg = $("#topic-grid");
     topics.forEach((t) => {
@@ -179,7 +195,7 @@
 
     const modes = [
       { id: "satz", title: "Sätze bauen", ico: "🧩", sub: "Wörter in die Satzzone ziehen" },
-      { id: "vokabel", title: "Vokabeln zuordnen", ico: "🔗", sub: "Wort und Bedeutung verbinden" },
+      { id: "vokabel", title: "Vokabeln zuordnen", ico: "🔗", sub: "Zuordnen oder Memory" },
       { id: "luecke", title: "Lücke füllen", ico: "✍️", sub: "Das passende Wort einsetzen" },
     ];
     const mg = $("#mode-grid");
@@ -192,7 +208,23 @@
       mg.appendChild(b);
     });
 
-    const levels = MODE_META[pick.mode].levels;
+    if (pick.mode === "vokabel") {
+      const variants = [
+        { id: "zuordnen", title: "Zuordnen", ico: "🔗", sub: "Wort auf die Bedeutung ziehen" },
+        { id: "memory", title: "Memory", ico: "🃏", sub: "Karten umdrehen, Paare finden" },
+      ];
+      const vg = $("#variant-grid");
+      variants.forEach((v) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "variant" + (pick.vocabGame === v.id ? " on" : "");
+        b.innerHTML = `<span class="ico">${v.ico}</span><h3>${v.title}</h3><small>${v.sub}</small>`;
+        b.addEventListener("click", () => { pick.vocabGame = v.id; renderStart(); });
+        vg.appendChild(b);
+      });
+    }
+
+    const levels = isMem ? MEMORY_LEVELS : MODE_META[pick.mode].levels;
     const lg = $("#level-grid");
     levels.forEach((lv) => {
       const b = document.createElement("button");
@@ -205,6 +237,7 @@
 
     $("#btn-settings").addEventListener("click", renderSettings);
     $("#btn-start").addEventListener("click", () => startFromPick());
+    clearTimer();
     show("start");
   }
 
@@ -213,7 +246,7 @@
     root.innerHTML = `
       <div class="topbar settings-head">
         <button class="icon-btn" id="set-back" aria-label="Schließen">×</button>
-        <div class="game-meta"><div class="where">easy Talk · V1.2</div><h2>Einstellungen</h2></div>
+        <div class="game-meta"><div class="where">easy Talk · V1.3</div><h2>Einstellungen</h2></div>
         <button type="button" class="btn btn-ghost btn-close" id="set-close">Schließen</button>
       </div>
       <div class="settings-grid">
@@ -245,7 +278,7 @@
         </div>
         <div class="cta-wrap" style="padding-top:8px"><button class="btn btn-cta" id="set-ok">Passt so</button></div>
       </div>
-      <div class="foot-note">V1.2 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät</div>`;
+      <div class="foot-note">V1.3 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät</div>`;
     $("#swatches").innerHTML = ACCENTS.map((a) =>
       `<button type="button" class="swatch${settings.accent === a.id ? " on" : ""}" data-accent="${a.id}" title="${a.name}" style="background:${a.color}"></button>`
     ).join("");
@@ -1253,20 +1286,214 @@
   });
 
 
+
+  /* ---------- Memory ---------- */
+  function memoryPairCount(level) {
+    return level === "leicht" ? 4 : level === "mittel" ? 6 : 8;
+  }
+  function fmtMemTime(sec) {
+    const s = Math.max(0, Math.floor(sec + 0.0001));
+    const m = Math.floor(s / 60);
+    return m + ":" + String(s % 60).padStart(2, "0");
+  }
+  function memoryFlipDelay() {
+    if (motionOff() || document.documentElement.dataset.noanim === "1") return 280;
+    return 850;
+  }
+  function startMemClock() {
+    if (!game || game.timerId || game.result) return;
+    if (!game.startedAt) game.startedAt = Date.now() - (game.elapsed * 1000 || 0);
+    game.timerId = setInterval(() => {
+      if (!game || game.mode !== "memory" || game.result) return;
+      game.elapsed = (Date.now() - game.startedAt) / 1000;
+      const el = $("#mem-time");
+      if (el) el.textContent = fmtMemTime(game.elapsed);
+    }, 250);
+  }
+  function startMemory(topic, level) {
+    clearTimer();
+    const all = (DATA.vocab[topic] || []).slice();
+    if (!all.length) return toast("Keine Vokabeln für dieses Thema.");
+    shuffle(all);
+    const n = Math.min(memoryPairCount(level), all.length);
+    const pairs = all.slice(0, n);
+    const cards = [];
+    pairs.forEach((w) => {
+      cards.push({ key: w.id + "-vn", pairId: w.id, lang: "vn", text: w.t, audioId: w.id });
+      cards.push({ key: w.id + "-de", pairId: w.id, lang: "de", text: w.d, audioId: null });
+    });
+    shuffle(cards);
+    game = {
+      mode: "memory",
+      topic, level,
+      cards,
+      open: [],
+      matched: {},
+      moves: 0,
+      startedAt: null,
+      elapsed: 0,
+      timerId: null,
+      busy: false,
+      result: null,
+      lastAudio: null,
+      lastMatch: null,
+    };
+    renderMemory();
+  }
+  function renderMemory() {
+    cleanupDragNodes();
+    const root = $("#screen-game");
+    const n = game.cards.length / 2;
+    const found = Object.keys(game.matched).length;
+    const showRes = !!game.result;
+    const title = showRes ? "Geschafft!" : "Memory";
+    root.innerHTML = `
+      <div class="game-top">
+        <button class="icon-btn" id="g-back" aria-label="Zurück">${iconBack()}</button>
+        <div class="game-meta"><div class="where">${esc(topicTitle())} · ${levelLabel()}</div><h2>${title}</h2></div>
+        <div class="stats">
+          <div class="stat"><small>Züge</small><b id="mem-moves">${game.moves}</b></div>
+          <div class="stat"><small>Zeit</small><b id="mem-time">${fmtMemTime(game.elapsed)}</b></div>
+          <div class="progress-wrap"><small>Paare</small><b id="mem-pairs">${found} / ${n}</b>
+            <div class="bar"><i id="mem-bar" style="width:${(found / n) * 100}%"></i></div>
+          </div>
+        </div>
+        <div class="flags">${flagSVGs()}</div>
+        <button class="icon-btn btn-settings" id="g-settings" aria-label="Einstellungen" title="Einstellungen">${iconGear()}</button>
+      </div>
+      <div class="mem-board pairs-${n}" id="mem-board"></div>
+      ${showRes ? `<div class="result-row" style="margin-top:10px">
+        <div class="solution"><div class="lbl">Ergebnis</div>
+          <p class="vn-sol">Alle ${n} Paare gefunden</p>
+          <p class="de-sol">${game.moves} Züge · ${fmtMemTime(game.elapsed)} · +${game.result.gained} Punkte</p>
+        </div></div>` : ""}
+      <div class="actions" id="actions"></div>`;
+    $("#g-back").addEventListener("click", () => { clearTimer(); renderStart(); });
+    { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", () => { clearTimer(); renderSettings(); }); }
+    drawMemoryBoard();
+    const box = $("#actions");
+    if (showRes) {
+      box.innerHTML = `<button class="btn btn-primary" id="a-next">Fertig</button>
+        ${resetBtn("a-retry", "Noch einmal")}`;
+      $("#a-next").addEventListener("click", () => { clearTimer(); renderStart(); });
+      $("#a-retry").addEventListener("click", () => startMemory(game.topic, game.level));
+    } else {
+      box.innerHTML = `${resetBtn("a-reset", "Neu mischen")}`;
+      $("#a-reset").addEventListener("click", () => startMemory(game.topic, game.level));
+    }
+    show("game");
+  }
+  function drawMemoryBoard() {
+    const board = $("#mem-board");
+    board.innerHTML = "";
+    game.cards.forEach((c, i) => {
+      const matched = !!game.matched[c.pairId];
+      const open = matched || game.open.indexOf(i) >= 0;
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "mem-card" + (open ? " open" : "") + (matched ? " matched" : "") + (game.lastMatch === c.pairId ? " just-matched" : "");
+      el.dataset.idx = String(i);
+      el.dataset.pair = c.pairId;
+      el.dataset.lang = c.lang;
+      el.setAttribute("aria-label", open ? c.text : "Verdeckte Karte");
+      el.innerHTML = `<span class="mem-inner"><span class="mem-face mem-back" aria-hidden="true"></span><span class="mem-face mem-front ${c.lang}">${esc(c.text)}</span></span>`;
+      if (!matched && !game.result) el.addEventListener("click", () => memoryFlip(i));
+      board.appendChild(el);
+    });
+  }
+  function memoryFlip(i) {
+    if (!game || game.mode !== "memory" || game.busy || game.result) return;
+    const c = game.cards[i];
+    if (!c || game.matched[c.pairId]) return;
+    if (game.open.indexOf(i) >= 0) return;
+    if (game.open.length >= 2) return;
+    startMemClock();
+    game.open.push(i);
+    const el = document.querySelector('.mem-card[data-idx="' + i + '"]');
+    if (el) {
+      el.classList.add("open");
+      el.setAttribute("aria-label", c.text);
+    } else {
+      renderMemory();
+    }
+    if (c.lang === "vn" && c.audioId) {
+      game.lastAudio = c.audioId;
+      playAudio(c.audioId, "normal");
+    }
+    if (game.open.length < 2) return;
+    game.moves += 1;
+    const mb = $("#mem-moves");
+    if (mb) mb.textContent = String(game.moves);
+    const a = game.cards[game.open[0]];
+    const b = game.cards[game.open[1]];
+    if (a.pairId === b.pairId && a.lang !== b.lang) {
+      game.matched[a.pairId] = true;
+      game.lastMatch = a.pairId;
+      game.open = [];
+      toast("Paar gefunden!");
+      $$(".mem-card").forEach((node) => {
+        const card = game.cards[+node.dataset.idx];
+        if (card.pairId === a.pairId) {
+          node.classList.add("open", "matched", "just-matched");
+        } else {
+          node.classList.remove("just-matched");
+        }
+      });
+      const found = Object.keys(game.matched).length;
+      const n = game.cards.length / 2;
+      const pw = $("#mem-pairs");
+      if (pw) pw.textContent = found + " / " + n;
+      const bar = $("#mem-bar");
+      if (bar) bar.style.width = ((found / n) * 100) + "%";
+      if (found >= n) finishMemory();
+    } else {
+      game.busy = true;
+      const idxs = game.open.slice();
+      setTimeout(() => {
+        if (!game || game.mode !== "memory") return;
+        game.open = [];
+        game.busy = false;
+        idxs.forEach((idx) => {
+          const node = document.querySelector('.mem-card[data-idx="' + idx + '"]');
+          if (node && !game.matched[game.cards[idx].pairId]) {
+            node.classList.remove("open");
+            node.setAttribute("aria-label", "Verdeckte Karte");
+          }
+        });
+      }, memoryFlipDelay());
+    }
+  }
+  function finishMemory() {
+    clearTimer();
+    if (game.startedAt) game.elapsed = (Date.now() - game.startedAt) / 1000;
+    const n = game.cards.length / 2;
+    const par = n + 2;
+    let gained = n * 8;
+    if (game.moves <= par) gained += 16;
+    else if (game.moves <= par + n) gained += 8;
+    stats.points += gained;
+    stats.streak += 1;
+    if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+    save();
+    game.result = { gained, perfect: true };
+    const delay = (motionOff() || document.documentElement.dataset.noanim === "1") ? 180 : 650;
+    setTimeout(() => { if (game && game.mode === "memory") renderMemory(); }, delay);
+  }
+
   // Expose a tiny test hook for Playwright (no gameplay shortcuts besides this)
   window.__satzbau = {
-    startGame, startVocab, startGap, startFromPick,
+    startGame, startVocab, startGap, startMemory, startFromPick, memoryFlip,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
     setMotion(m) { settings.motion = m; applyTheme(); save(); },
-    setNoAnim(on) { document.documentElement.dataset.noanim = on ? "1" : ""; },
+    setNoAnim(on) { if (on) document.documentElement.dataset.noanim = "1"; else delete document.documentElement.dataset.noanim; },
     setChromeInsets(top, bottom) {
       const r = document.documentElement.style;
       if (top != null) r.setProperty("--sim-chrome-top", top + "px");
       if (bottom != null) r.setProperty("--sim-chrome-bottom", bottom + "px");
     },
-    version: "1.2",
-    renderSettings, renderStart, renderGame, renderVocab, renderGap,
+    version: "1.3",
+    renderSettings, renderStart, renderGame, renderVocab, renderGap, renderMemory,
   };
 })();
