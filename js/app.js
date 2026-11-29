@@ -46,6 +46,45 @@
     document.documentElement.dataset.motion = motionOff() ? "off" : "on";
   }
 
+  let viewportLock = null;
+  function syncVisualViewport() {
+    if (viewportLock) return;
+    const vv = window.visualViewport;
+    const top = vv ? Math.max(0, vv.offsetTop) : 0;
+    const height = vv ? vv.height : (window.innerHeight || 0);
+    const r = document.documentElement.style;
+    r.setProperty("--vv-top", Math.round(top) + "px");
+    r.setProperty("--vv-height", Math.max(1, Math.round(height)) + "px");
+  }
+  function bindViewport() {
+    syncVisualViewport();
+    const vv = window.visualViewport;
+    if (vv) {
+      vv.addEventListener("resize", syncVisualViewport);
+      vv.addEventListener("scroll", syncVisualViewport);
+    }
+    window.addEventListener("resize", syncVisualViewport);
+    window.addEventListener("orientationchange", () => setTimeout(syncVisualViewport, 250));
+  }
+  function setChromeInsets(top, bottom) {
+    const r = document.documentElement.style;
+    if (top == null && bottom == null) {
+      viewportLock = null;
+      r.setProperty("--sim-chrome-top", "0px");
+      r.setProperty("--sim-chrome-bottom", "0px");
+      syncVisualViewport();
+      return;
+    }
+    const t = Math.max(0, top || 0);
+    const b = Math.max(0, bottom || 0);
+    viewportLock = { t, b };
+    /* Overlay chrome sits outside #app — do not also pad --safe-t/--safe-b. */
+    r.setProperty("--sim-chrome-top", "0px");
+    r.setProperty("--sim-chrome-bottom", "0px");
+    r.setProperty("--vv-top", t + "px");
+    r.setProperty("--vv-height", Math.max(1, Math.round((window.innerHeight || 0) - t - b)) + "px");
+  }
+
   function show(name) {
     $$(".screen").forEach((s) => s.classList.toggle("on", s.id === "screen-" + name));
     const sc = $("#screen-" + name);
@@ -1271,6 +1310,7 @@
   /* ---------- boot ---------- */
   load();
   applyTheme();
+  bindViewport();
   renderStart();
   let resizeT;
   window.addEventListener("resize", () => {
@@ -1488,11 +1528,7 @@
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
     setMotion(m) { settings.motion = m; applyTheme(); save(); },
     setNoAnim(on) { if (on) document.documentElement.dataset.noanim = "1"; else delete document.documentElement.dataset.noanim; },
-    setChromeInsets(top, bottom) {
-      const r = document.documentElement.style;
-      if (top != null) r.setProperty("--sim-chrome-top", top + "px");
-      if (bottom != null) r.setProperty("--sim-chrome-bottom", bottom + "px");
-    },
+    setChromeInsets,
     version: "1.3",
     renderSettings, renderStart, renderGame, renderVocab, renderGap, renderMemory,
   };
