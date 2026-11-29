@@ -64,6 +64,19 @@
     return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`;
   }
   function iconBack() { return "←"; }
+  function iconReset() {
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+  function listenBtn(label) {
+    return `<button class="btn btn-jade" id="a-listen" aria-label="${label}">🔊 <span class="listen-label">${label}</span></button>
+          <div class="seg">
+            <button type="button" data-rate="slow" class="${audio.rate === "slow" ? "on" : ""}">Langsam</button>
+            <button type="button" data-rate="normal" class="${audio.rate === "normal" ? "on" : ""}">Normal</button>
+          </div>`;
+  }
+  function resetBtn(id, label) {
+    return `<button class="btn btn-ghost btn-reset" id="${id}" aria-label="${label}" title="${label}">${iconReset()}<span class="reset-label">${label}</span></button>`;
+  }
 
   /* ---------- Start ---------- */
   let pick = { mode: "satz", topic: "cafe", level: "leicht" };
@@ -130,7 +143,7 @@
         <img class="logo" src="${window.SATZBAU_LOGO || "assets/logo.png"}" alt="easy Talk">
         <div class="brand-spacer"></div>
         <div class="flags">${flagSVGs()}</div>
-        <button class="icon-btn" id="btn-settings" aria-label="Einstellungen">${iconGear()}</button>
+        <button class="icon-btn btn-settings" id="btn-settings" aria-label="Einstellungen" title="Einstellungen">${iconGear()}</button>
       </div>
       <div class="hero">
         <h1>${esc(MODE_META[pick.mode].title)}</h1>
@@ -149,7 +162,7 @@
         <div class="levels" id="level-grid"></div>
       </div>
       <div class="cta-wrap"><button class="btn btn-cta" id="btn-start">Spiel starten</button></div>
-      <div class="foot-note">easy Talk · V1.1 · Vietnamesisch (Hanoi) für Deutschsprachige · Stand bleibt auf diesem Gerät</div>`;
+      <div class="foot-note">easy Talk · V1.2 · Vietnamesisch (Hanoi) für Deutschsprachige · Stand bleibt auf diesem Gerät</div>`;
 
     const tg = $("#topic-grid");
     topics.forEach((t) => {
@@ -198,10 +211,10 @@
   function renderSettings() {
     const root = $("#screen-settings");
     root.innerHTML = `
-      <div class="topbar">
-        <button class="icon-btn" id="set-back" aria-label="Zurück">${iconBack()}</button>
-        <div class="game-meta"><div class="where">easy Talk</div><h2>Einstellungen</h2></div>
-        <div class="flags">${flagSVGs()}</div>
+      <div class="topbar settings-head">
+        <button class="icon-btn" id="set-back" aria-label="Schließen">×</button>
+        <div class="game-meta"><div class="where">easy Talk · V1.2</div><h2>Einstellungen</h2></div>
+        <button type="button" class="btn btn-ghost btn-close" id="set-close">Schließen</button>
       </div>
       <div class="settings-grid">
         <div class="panel" style="margin:0">
@@ -232,7 +245,7 @@
         </div>
         <div class="cta-wrap" style="padding-top:8px"><button class="btn btn-cta" id="set-ok">Passt so</button></div>
       </div>
-      <div class="foot-note">V1.1 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät</div>`;
+      <div class="foot-note">V1.2 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät</div>`;
     $("#swatches").innerHTML = ACCENTS.map((a) =>
       `<button type="button" class="swatch${settings.accent === a.id ? " on" : ""}" data-accent="${a.id}" title="${a.name}" style="background:${a.color}"></button>`
     ).join("");
@@ -255,6 +268,7 @@
       applyTheme(); save(); renderSettings();
     });
     $("#set-back").addEventListener("click", renderStart);
+    $("#set-close").addEventListener("click", renderStart);
     $("#set-ok").addEventListener("click", renderStart);
     show("settings");
   }
@@ -269,8 +283,8 @@
   function targetCardCount() {
     const w = window.innerWidth || 1024;
     const h = window.innerHeight || 768;
-    if (w < 500 || h < 620) return 12;
-    if (w < 900 || h < 800) return 14;
+    if (w < 500) return 12;
+    if (w < 900 || h < 800) return 12;
     return 16;
   }
   function rectsOverlap(a, b, pad) {
@@ -410,6 +424,7 @@
           </div>
         </div>
         <div class="flags">${flagSVGs()}</div>
+        <button class="icon-btn btn-settings" id="g-settings" aria-label="Einstellungen" title="Einstellungen">${iconGear()}</button>
       </div>
       ${promptHtml}
       <div class="pond" id="pond" style="${showResult ? "display:none" : ""}">
@@ -426,6 +441,8 @@
       <div class="actions" id="actions"></div>`;
 
     $("#g-back").addEventListener("click", () => { clearTimer(); renderStart(); });
+    const gset = $("#g-settings");
+    if (gset) gset.addEventListener("click", renderSettings);
 
     renderZone(zoneCards, showResult, easy);
     renderActions(showResult);
@@ -477,28 +494,20 @@
     if (showResult) {
       const last = game.index >= game.queue.length - 1;
       box.innerHTML = `
-        <button class="btn btn-primary" id="a-next">${last ? "Fertig" : "Nächster Satz"}</button>
+        <button class="btn btn-primary" id="a-next">${last ? "Fertig" : "Weiter"}</button>
         <div class="listen-group">
-          <button class="btn btn-jade" id="a-listen">🔊 Lösung anhören</button>
-          <div class="seg">
-            <button type="button" data-rate="slow" class="${audio.rate === "slow" ? "on" : ""}">Langsam</button>
-            <button type="button" data-rate="normal" class="${audio.rate === "normal" ? "on" : ""}">Normal</button>
-          </div>
+          ${listenBtn("Lösung anhören")}
         </div>
-        <button class="btn btn-ghost" id="a-retry">Nochmal versuchen</button>`;
+        ${resetBtn("a-retry", "Nochmal versuchen")}`;
       $("#a-next").addEventListener("click", nextSentence);
       $("#a-retry").addEventListener("click", () => { game.result = null; game.timedOut = false; if (game.level === "schwer") { game.remaining = timeFor(game.queue[game.index]); } loadSentence(); });
     } else {
       box.innerHTML = `
         <button class="btn btn-primary" id="a-check">Prüfen</button>
         <div class="listen-group">
-          <button class="btn btn-jade" id="a-listen">🔊 Anhören</button>
-          <div class="seg">
-            <button type="button" data-rate="slow" class="${audio.rate === "slow" ? "on" : ""}">Langsam</button>
-            <button type="button" data-rate="normal" class="${audio.rate === "normal" ? "on" : ""}">Normal</button>
-          </div>
+          ${listenBtn("Anhören")}
         </div>
-        <button class="btn btn-ghost" id="a-reset">Zurücksetzen</button>`;
+        ${resetBtn("a-reset", "Zurücksetzen")}`;
       $("#a-check").addEventListener("click", () => doCheck(false));
       $("#a-reset").addEventListener("click", resetZone);
     }
@@ -842,6 +851,7 @@
           </div>
         </div>
         <div class="flags">${flagSVGs()}</div>
+        <button class="icon-btn btn-settings" id="g-settings" aria-label="Einstellungen" title="Einstellungen">${iconGear()}</button>
       </div>
       <div class="vocab-board">
         <div class="vocab-col">
@@ -858,18 +868,19 @@
         <p class="de-sol">+${game.result.gained} Punkte</p></div></div>` : ""}
       <div class="actions" id="actions"></div>`;
     $("#g-back").addEventListener("click", () => { renderStart(); });
+    { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", renderSettings); }
     drawVocabPool(showRes);
     drawVocabTargets(showRes);
     const box = $("#actions");
     if (showRes) {
       const last = game.index >= game.queue.length - 1;
-      box.innerHTML = `<button class="btn btn-primary" id="a-next">${last ? "Fertig" : "Nächste Runde"}</button>
-        <button class="btn btn-ghost" id="a-retry">Nochmal versuchen</button>`;
+      box.innerHTML = `<button class="btn btn-primary" id="a-next">${last ? "Fertig" : "Weiter"}</button>
+        ${resetBtn("a-retry", "Nochmal versuchen")}`;
       $("#a-next").addEventListener("click", nextVocab);
       $("#a-retry").addEventListener("click", () => { game.result = null; game.assigned = {}; loadVocabRound(); });
     } else {
       box.innerHTML = `<button class="btn btn-primary" id="a-check">Prüfen</button>
-        <button class="btn btn-ghost" id="a-reset">Zurücksetzen</button>`;
+        ${resetBtn("a-reset", "Zurücksetzen")}`;
       $("#a-check").addEventListener("click", checkVocab);
       $("#a-reset").addEventListener("click", () => { game.assigned = {}; game.selected = null; renderVocab(); });
     }
@@ -1074,6 +1085,7 @@
           </div>
         </div>
         <div class="flags">${flagSVGs()}</div>
+        <button class="icon-btn btn-settings" id="g-settings" aria-label="Einstellungen" title="Einstellungen">${iconGear()}</button>
       </div>
       <div class="gap-wrap">
         <p class="gap-cue">${easy ? esc(g.de) : esc(g.cue)}</p>
@@ -1088,6 +1100,7 @@
         <div class="solution"><div class="lbl">Richtige Lösung</div><p class="vn-sol">${esc(g.vi)}</p><p class="de-sol">${esc(g.de)}</p></div></div>` : ""}
       <div class="actions" id="actions"></div>`;
     $("#g-back").addEventListener("click", () => renderStart());
+    { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", renderSettings); }
     const opts = $("#gap-opts");
     g.options.forEach((opt) => {
       const used = game.placed === opt;
@@ -1114,22 +1127,18 @@
     const box = $("#actions");
     if (showRes) {
       const last = game.index >= game.queue.length - 1;
-      box.innerHTML = `<button class="btn btn-primary" id="a-next">${last ? "Fertig" : "Nächster Satz"}</button>
+      box.innerHTML = `<button class="btn btn-primary" id="a-next">${last ? "Fertig" : "Weiter"}</button>
         <div class="listen-group">
-          <button class="btn btn-jade" id="a-listen">🔊 Lösung anhören</button>
-          <div class="seg">
-            <button type="button" data-rate="slow" class="${audio.rate === "slow" ? "on" : ""}">Langsam</button>
-            <button type="button" data-rate="normal" class="${audio.rate === "normal" ? "on" : ""}">Normal</button>
-          </div>
+          ${listenBtn("Lösung anhören")}
         </div>
-        <button class="btn btn-ghost" id="a-retry">Nochmal versuchen</button>`;
+        ${resetBtn("a-retry", "Nochmal versuchen")}`;
       $("#a-next").addEventListener("click", nextGap);
       $("#a-listen").addEventListener("click", () => playAudio(g.id, audio.rate));
       box.querySelectorAll("[data-rate]").forEach((b) => b.addEventListener("click", () => { audio.rate = b.dataset.rate; renderGap(); }));
       $("#a-retry").addEventListener("click", () => { game.placed = null; game.result = null; renderGap(); });
     } else {
       box.innerHTML = `<button class="btn btn-primary" id="a-check">Prüfen</button>
-        <button class="btn btn-ghost" id="a-reset">Zurücksetzen</button>`;
+        ${resetBtn("a-reset", "Zurücksetzen")}`;
       $("#a-check").addEventListener("click", checkGap);
       $("#a-reset").addEventListener("click", () => { game.placed = null; game.selected = null; renderGap(); });
     }
@@ -1252,7 +1261,12 @@
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
     setMotion(m) { settings.motion = m; applyTheme(); save(); },
     setNoAnim(on) { document.documentElement.dataset.noanim = on ? "1" : ""; },
-    version: "1.1",
+    setChromeInsets(top, bottom) {
+      const r = document.documentElement.style;
+      if (top != null) r.setProperty("--sim-chrome-top", top + "px");
+      if (bottom != null) r.setProperty("--sim-chrome-bottom", bottom + "px");
+    },
+    version: "1.2",
     renderSettings, renderStart, renderGame, renderVocab, renderGap,
   };
 })();
