@@ -564,6 +564,57 @@ html[data-theme="dark"] .staffel-row button.on{color:#061416}
   #screen-game .zone .slot,#screen-game .zone .placed{min-height:48px;padding:4px 8px}
   #screen-game .actions{padding-top:4px}
 
+
+  /* Result view: compact wrapping chips instead of stretched columns */
+  #game-play.has-result .zone-wrap{
+    flex:0 0 auto;
+    min-height:auto;
+    overflow:visible;
+  }
+  #game-play.has-result .zone,
+  #game-play.has-result #sprint-zone{
+    flex:0 0 auto;
+    flex-wrap:wrap;
+    align-items:flex-start;
+    align-content:flex-start;
+    overflow:visible;
+    touch-action:auto;
+    min-height:auto;
+    height:auto;
+    gap:6px;
+  }
+  #game-play.has-result .result-row{flex:0 0 auto}
+  #game-play.has-result .placed{
+    flex:0 0 auto;
+    width:auto;
+    min-width:0;
+    max-width:100%;
+    min-height:0;
+    height:auto;
+    padding:6px 10px;
+    touch-action:auto;
+    cursor:default;
+  }
+  #game-play.has-result .placed .vn{font-size:18px;line-height:1.15;white-space:nowrap}
+  #game-play.has-result .placed .de-mini{font-size:12px}
+
+  /* During play: cards keep normal height; the row stays swipeable */
+  #screen-game .zone:not(.zone-result){
+    align-items:flex-start;
+    overflow-x:auto;
+    overflow-y:hidden;
+    flex-wrap:nowrap;
+    touch-action:pan-x;
+    -webkit-overflow-scrolling:touch;
+  }
+  #screen-game .zone:not(.zone-result) .placed,
+  #screen-game .zone:not(.zone-result) .slot{
+    flex:0 0 auto;
+    align-self:flex-start;
+    height:auto;
+    touch-action:pan-x;
+  }
+
   #screen-game #game-play.play-scroll .pond.pond-rail{
     flex:1 1 auto;
     min-height:0;

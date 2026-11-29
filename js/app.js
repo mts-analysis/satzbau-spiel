@@ -1048,6 +1048,7 @@
   function renderZone(cards, locked, easy) {
     const zone = $("#zone");
     zone.innerHTML = "";
+    zone.classList.toggle("zone-result", !!locked);
     const expected = game.queue[game.index].tokens.length;
     const nSlots = Math.max(expected, cards.length, 1);
     cards.forEach((c, idx) => {
@@ -1299,9 +1300,10 @@
       el.addEventListener("pointerdown", (e) => beginRailCard(e, el), { passive: true });
     });
   }
-  function beginRailCard(e, el) {
+  function beginRailCard(e, el, from, fromIdx) {
     if (game.result) return;
     if (e.button != null && e.button !== 0) return;
+    from = from || "pond";
     const pointerId = e.pointerId;
     const startX = e.clientX, startY = e.clientY;
     let mode = null;
@@ -1316,7 +1318,7 @@
           window.removeEventListener("pointermove", move, true);
           window.removeEventListener("pointerup", up, true);
           window.removeEventListener("pointercancel", up, true);
-          beginDrag(ev, el, "pond");
+          beginDrag(ev, el, from, fromIdx);
         }
       }
     };
@@ -1328,7 +1330,8 @@
       if (!mode) {
         const card = takeCard(el.dataset.id);
         if (card) {
-          game.zone.push(card);
+          if (from === "pond") game.zone.push(card);
+          else game.pond.push(card);
           renderGame();
         }
       }
@@ -1338,6 +1341,10 @@
     window.addEventListener("pointercancel", up, { capture: true, passive: true });
   }
   function bindZoneCard(el, idx) {
+    if (isCardRail()) {
+      el.addEventListener("pointerdown", (e) => beginRailCard(e, el, "zone", idx), { passive: true });
+      return;
+    }
     el.addEventListener("pointerdown", (e) => beginDrag(e, el, "zone", idx), { passive: false });
   }
   function bindZoneDrop(zone) {
