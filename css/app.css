@@ -409,8 +409,31 @@ html[data-noanim="1"] .wheel{scroll-behavior:auto}
 .result-strip.bad{background:var(--bad-bg);color:var(--bad)}
 .result-strip[hidden]{display:none}
 @media (max-width:600px){
-  #screen-game .actions{justify-content:center}
-  #screen-game #a-check{flex:1 1 auto;min-width:min(240px,100%)}
+  #screen-game .actions{justify-content:flex-start;gap:6px;min-width:0}
+  #screen-game #a-check,
+  #screen-game #a-next{
+    flex:0 0 auto;
+    min-width:0;
+    width:auto;
+    padding:10px 12px;
+    font-size:15px;
+  }
+  #screen-game .listen-group{
+    flex:1 1 auto;
+    min-width:148px;
+    max-width:none;
+  }
+  #screen-game .listen-group .btn-jade{padding:8px 8px;flex:0 0 auto}
+  #screen-game .seg{flex:1 1 auto;min-width:0;justify-content:center;gap:0;padding:0 2px}
+  #screen-game .seg button{
+    font-size:11px;
+    padding:6px 5px;
+    min-height:32px;
+    flex:1 1 auto;
+    white-space:nowrap;
+    overflow:visible;
+    text-overflow:clip;
+  }
   .result-row{margin-top:6px;gap:8px}
   .tip,.solution{padding:8px 12px 10px;border-radius:14px}
   .tip p{font-size:15px}
@@ -496,6 +519,8 @@ html[data-theme="dark"] .staffel-row button.on{color:#061416}
 .sprint-pond,.sprint-zone{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .sprint-zone{min-height:80px;background:linear-gradient(180deg,var(--bg),var(--bg2));border:2px dashed color-mix(in srgb,var(--jade) 30%,transparent);border-radius:16px;padding:8px}
 .sprint-placeholder{color:var(--muted);font-style:italic;font-size:14px;padding:8px}
+.zone-placeholder{color:var(--muted);font-style:italic;font-size:15px;font-weight:600;padding:8px 10px;text-align:center;display:block;width:100%;pointer-events:none;user-select:none}
+.zone.zone-empty{justify-content:center;align-items:center}
 .sprint-chip{appearance:none;border:0;background:var(--surface);color:var(--jade);font:inherit;font-weight:800;font-size:18px;padding:10px 14px;border-radius:14px;box-shadow:var(--shadow);cursor:pointer}
 .sprint-chip.on{background:color-mix(in srgb,var(--jade) 12%,var(--surface));border:2px solid var(--jade)}
 .sprint-speak{margin-top:14px;background:var(--surface);border-radius:18px;padding:16px;box-shadow:var(--shadow);text-align:center}

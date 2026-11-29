@@ -650,7 +650,7 @@
     "năm mới","chúc mừng","nhà vệ sinh","sữa chua","dưa hấu","tính tiền",
     "bây giờ","vừa rồi","người đức","đặt phòng","cửa hàng","siêu thị",
     "bưu điện","sân bay","nhà ga","bến xe","nước mía","nước lọc","nước ngọt",
-    "bánh cuốn","bánh xèo","bánh bao","bia hơi","mấy giờ","xin mời"
+    "bánh cuốn","bánh xèo","bánh bao","bia hơi","mấy giờ","xin mời","việt nam"
   ];
   const UNITS_ES = [
     "por favor","qué tal","hasta luego","hasta pronto","buenos días",
@@ -660,7 +660,86 @@
     "feliz navidad","con hielo","sin azúcar","la carta"
   ];
   function wordKey(t) {
-    return String(t || "").replace(/[¿¡?!.…,;:«»“”"]+/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase();
+    return String(t || "").normalize("NFC").replace(/[¿¡?!.…,;:«»“”"]+/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase().normalize("NFC");
+  }
+  const PROPER_VI = {
+    "huế": "Huế", "hà nội": "Hà Nội", "sài gòn": "Sài Gòn", "đà nẵng": "Đà Nẵng",
+    "hội an": "Hội An", "nha trang": "Nha Trang", "việt nam": "Việt Nam", "việt": "Việt",
+    "đức": "Đức"
+  };
+  const PROPER_ES = {
+    "alemania": "Alemania", "españa": "España", "madrid": "Madrid", "barcelona": "Barcelona",
+    "valencia": "Valencia", "sevilla": "Sevilla", "méxico": "México", "mexico": "México",
+    "anna": "Anna", "schmidt": "Schmidt"
+  };
+  const CATS_VI = [
+    ["đắt","rẻ","tiền","giá","bớt"],
+    ["quá","lắm","rất","hơi","thật","thôi"],
+    ["không","chưa","chẳng"],
+    ["cay","mặn","ngọt","chua","ngon","nhạt"],
+    ["cà phê","trà","sữa","đá","đường","nước"],
+    ["phở","bánh mì","cơm","bát","bánh","bún"],
+    ["cho tôi","làm ơn","cảm ơn","xin lỗi","xin chào"],
+    ["đi","thẳng","trái","phải","về","lại"],
+    ["đây","đó","này","kia","ấy"],
+    ["tôi","bạn","anh","chị","em","ông","bà"],
+    ["một","hai","ba","bốn","năm"],
+    ["cái này","cái đó","bao nhiêu"],
+    ["nóng","lạnh","ấm","mát"],
+    ["nhanh","chậm","muộn","sớm"],
+    ["có","muốn","cần"],
+    ["xin","mời","vâng","dạ"],
+    ["đẹp","xấu","to","nhỏ"]
+  ];
+  const CATS_ES = [
+    ["caro","barato","precio","cuesta"],
+    ["muy","demasiado","poco","bastante"],
+    ["no","sí","nunca"],
+    ["café","leche","agua","té","hielo","azúcar"],
+    ["por favor","gracias","hola","adiós","lo siento"],
+    ["izquierda","derecha","recto","allí"],
+    ["yo","tú","usted","él","ella"],
+    ["uno","una","dos","tres"],
+    ["caliente","frío","fresco"],
+    ["quiero","quisiera","necesito","hay"]
+  ];
+  const FALLBACK_GLOSS = {
+    "rẻ": "billig", "lắm": "sehr", "hơi": "etwas", "rất": "sehr", "thật": "wirklich",
+    "thôi": "nur", "không": "nicht", "chưa": "noch nicht", "tiền": "Geld", "giá": "Preis",
+    "bớt": "weniger", "ngon": "lecker", "nhạt": "fade", "mặn": "salzig", "chua": "sauer",
+    "ngọt": "süß", "cay": "scharf", "đắt": "teuer", "quá": "zu", "caro": "teuer",
+    "barato": "billig", "muy": "sehr", "demasiado": "zu", "poco": "wenig"
+  };
+  function properMap() { return isEs() ? PROPER_ES : PROPER_VI; }
+  function catList() { return isEs() ? CATS_ES : CATS_VI; }
+  function locLang() { return isEs() ? "es" : "vi"; }
+  function stripCardPunct(t) {
+    return String(t || "").normalize("NFC")
+      .replace(/^[¿¡«»“”"'\s]+/, "")
+      .replace(/[?!.…,;:«»“”"']+\s*$/, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function displayWord(w) {
+    const k = wordKey(w);
+    const canon = properMap()[k];
+    if (canon) return canon;
+    return String(w || "").normalize("NFC").toLocaleLowerCase(locLang()).normalize("NFC");
+  }
+  function displayToken(t) {
+    const cleaned = stripCardPunct(String(t || "").normalize("NFC"));
+    if (!cleaned) return "";
+    const whole = properMap()[wordKey(cleaned)];
+    if (whole) return whole;
+    return cleaned.split(/(\s+)/).map((part) => /^\s+$/.test(part) ? part : displayWord(part)).join("");
+  }
+  function sharedCatScore(solKeys, candKey) {
+    let s = 0;
+    catList().forEach((cat) => {
+      const keys = cat.map(wordKey);
+      if (keys.indexOf(candKey) >= 0 && keys.some((k) => solKeys.has(k))) s += 10;
+    });
+    return s;
   }
   function unitSet() {
     const s = new Set();
@@ -736,33 +815,38 @@
   }
   function distractorPool(sent, solKeys) {
     const map = glossMap();
-    const prefer = [], rest = [];
+    const items = [];
     const seen = new Set(solKeys);
-    const add = (text, d, preferred) => {
+    const add = (text, d, bonus) => {
       tokenizePhrase(text).forEach((p) => {
-        const item = { t: p, d: glossFor(p, map) || d || "" };
+        const item = { t: p, d: glossFor(p, map) || d || FALLBACK_GLOSS[wordKey(p)] || "" };
         const k = wordKey(item.t);
         if (!k || seen.has(k)) return;
         seen.add(k);
-        (preferred ? prefer : rest).push(item);
+        const score = (bonus || 0) + sharedCatScore(solKeys, k);
+        items.push({ t: item.t, d: item.d, score });
       });
     };
+    catList().forEach((cat) => {
+      if (!cat.some((w) => solKeys.has(wordKey(w)))) return;
+      cat.forEach((w) => add(w, glossFor(w, map) || FALLBACK_GLOSS[wordKey(w)] || "", 12));
+    });
     (sent.dist || []).forEach((d) => {
       const text = typeof d === "string" ? d : d.t;
-      add(text, typeof d === "string" ? "" : (d.d || ""), true);
+      add(text, typeof d === "string" ? "" : (d.d || ""), 6);
     });
     const topic = sent.topic || sent.set;
-    (DATA.distractors[topic] || []).forEach((w) => add(w.t, w.d, true));
-    ((DATA.vocabDistractors && DATA.vocabDistractors[topic]) || []).forEach((w) => add(w.t, w.d, true));
-    vocabForTopic(topic).forEach((w) => add(w.t, w.d, true));
+    (DATA.distractors[topic] || []).forEach((w) => add(w.t, w.d, 4));
+    ((DATA.vocabDistractors && DATA.vocabDistractors[topic]) || []).forEach((w) => add(w.t, w.d, 4));
+    vocabForTopic(topic).forEach((w) => add(w.t, w.d, 4));
     const parent = parentVocabGroup(topic) || parentVocabGroup(sent.set);
-    if (parent) vocabForTopic(parent.id).forEach((w) => add(w.t, w.d, false));
+    if (parent) vocabForTopic(parent.id).forEach((w) => add(w.t, w.d, 1));
     (DATA.soundAlikes || []).forEach((pair) => {
       const a = pair[0], b = pair[1];
       const hasA = [...solKeys].some((k) => k === a || wordKey(k) === wordKey(a));
       const hasB = [...solKeys].some((k) => k === b || wordKey(k) === wordKey(b));
-      if (hasA && !hasB) add(b, glossFor(b, map), true);
-      if (hasB && !hasA) add(a, glossFor(a, map), true);
+      if (hasA && !hasB) add(b, glossFor(b, map), 8);
+      if (hasB && !hasA) add(a, glossFor(a, map), 8);
     });
     const neighbors = [].concat(DATA.sentences || [], DATA.buildSentences || [], DATA.photoSentences || [], DATA.sprintSentences || []);
     neighbors.forEach((other) => {
@@ -771,13 +855,14 @@
       (other.tokens || []).forEach((tok) => {
         const text = typeof tok === "string" ? tok : tok.t;
         const d = typeof tok === "string" ? "" : (tok.d || "");
-        add(text, d, !!same);
+        add(text, d, same ? 3 : 0);
       });
     });
     Object.keys(DATA.vocab || {}).forEach((id) => {
-      (DATA.vocab[id] || []).forEach((w) => add(w.t, w.d, false));
+      (DATA.vocab[id] || []).forEach((w) => add(w.t, w.d, 0));
     });
-    return prefer.concat(rest);
+    items.sort((a, b) => b.score - a.score);
+    return items;
   }
   function fillDistractors(cards, sent, level) {
     const solKeys = new Set(cards.filter((c) => c.kind !== "dist").map((c) => wordKey(c.t)));
@@ -1049,20 +1134,20 @@
     const zone = $("#zone");
     zone.innerHTML = "";
     zone.classList.toggle("zone-result", !!locked);
-    const expected = game.queue[game.index].tokens.length;
-    const nSlots = Math.max(expected, cards.length, 1);
+    zone.classList.toggle("zone-empty", !cards.length && !locked);
     cards.forEach((c, idx) => {
       const el = document.createElement("div");
       el.className = "placed" + (c.mark ? " " + c.mark : "");
       el.dataset.id = c.id;
-      el.innerHTML = `<span class="vn">${esc(c.t)}</span>${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}`;
+      el.innerHTML = `<span class="vn">${esc(displayToken(c.t))}</span>${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}`;
       if (!locked) bindZoneCard(el, idx);
       zone.appendChild(el);
     });
-    for (let i = cards.length; i < expected; i++) {
-      const sl = document.createElement("div");
-      sl.className = "slot";
-      zone.appendChild(sl);
+    if (!cards.length && !locked) {
+      const hint = document.createElement("em");
+      hint.className = "zone-placeholder";
+      hint.textContent = "Tippe die Wörter in der richtigen Reihenfolge";
+      zone.appendChild(hint);
     }
     if (!locked) bindZoneDrop(zone);
   }
@@ -1120,12 +1205,12 @@
       const rot = (i % 5) * 2 - 4;
       const cls = "float" + "ABC"[i % 3];
       const spd = game.level === "schwer" ? 10 + (i % 4) : game.level === "mittel" ? 13 + (i % 5) : 16 + (i % 6);
-      el.className = "card " + cls + (c.t.length > 6 ? " wide" : "");
+      el.className = "card " + cls + (displayToken(c.t).length > 6 ? " wide" : "");
       el.dataset.id = c.id;
       el.style.setProperty("--rot", rot + "deg");
       el.style.setProperty("--spd", spd + "s");
       el.style.visibility = "hidden";
-      el.innerHTML = `<span class="vn">${esc(c.t)}</span>${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}`;
+      el.innerHTML = `<span class="vn">${esc(displayToken(c.t))}</span>${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}`;
       pond.appendChild(el);
       els.push(el);
     });
@@ -1229,9 +1314,9 @@
     }
     const els = cards.map((c) => {
       const el = document.createElement("div");
-      el.className = "card" + (c.t.length > 6 ? " wide" : "");
+      el.className = "card" + (displayToken(c.t).length > 6 ? " wide" : "");
       el.dataset.id = c.id;
-      el.innerHTML = `<span class="vn">${esc(c.t)}</span>${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}`;
+      el.innerHTML = `<span class="vn">${esc(displayToken(c.t))}</span>${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}`;
       return el;
     });
     const probe = document.createElement("div");
@@ -1473,10 +1558,10 @@
   /* ---------- Check / audio / next ---------- */
   function doCheck(fromTimer) {
     const sent = game.queue[game.index];
-    const sol = sent.tokens.map((t) => uniqueKey(t.t));
+    const sol = sent.tokens.map((t) => wordKey(t.t));
     const used = new Array(sol.length).fill(false);
     const zoneView = game.zone.map((c, i) => {
-      const key = uniqueKey(c.t);
+      const key = wordKey(c.t);
       let mark = "bad";
       if (sol[i] && sol[i] === key) { mark = "ok"; used[i] = true; }
       return Object.assign({}, c, { mark, key });
@@ -1487,8 +1572,8 @@
       const j = sol.findIndex((s, k) => !used[k] && s === c.key);
       if (j >= 0) { c.mark = "warn"; used[j] = true; }
     });
-    const missing = sol.filter((s, k) => !used[k]);
-    const extras = zoneView.filter((c) => c.mark === "bad").map((c) => c.t);
+    const missing = sent.tokens.filter((t, k) => !used[k]).map((t) => displayToken(t.t));
+    const extras = zoneView.filter((c) => c.mark === "bad").map((c) => displayToken(c.t));
     const perfect = zoneView.length === sol.length && zoneView.every((c) => c.mark === "ok") && !missing.length;
     const almost = !extras.length && missing.length === 0 && zoneView.every((c) => c.mark === "ok" || c.mark === "warn");
 
@@ -2123,7 +2208,7 @@
     const slotCls = "gap-slot pos-" + pos + (showRes ? (game.result.perfect ? " ok" : " bad") : "");
     const hintHtml = g.hint ? `<div class="hint-chip">${esc(g.hint)}</div>` : "";
     const ruleText = g.rule || g.tip || "";
-    const fill = game.placed ? `<span class="fill">${esc(game.placed)}</span>` : "";
+    const fill = game.placed ? `<span class="fill">${esc(displayToken(game.placed))}</span>` : "";
     root.innerHTML = `
       <div class="game-top">
         <button class="icon-btn" id="g-back" aria-label="Zurück">${iconBack()}</button>
@@ -2160,7 +2245,7 @@
       const used = game.placed === opt;
       const b = document.createElement("div");
       b.className = "opt-card" + (game.selected === opt ? " selected" : "") + (used ? " used" : "");
-      b.textContent = opt;
+      b.textContent = displayToken(opt);
       b.dataset.opt = opt;
       if (!showRes && !used) {
         b.addEventListener("click", () => {
@@ -2262,7 +2347,7 @@
   function checkGap() {
     if (!game.placed) return toast("Zieh oder tippe zuerst ein Wort in die Lücke.");
     const g = currentGap();
-    const perfect = game.placed === g.answer;
+    const perfect = wordKey(game.placed) === wordKey(g.answer);
     let gained = 0;
     if (perfect) {
       gained = 15;
@@ -2936,7 +3021,7 @@
     renderSprint();
   }
   function sprintTokKey(t) {
-    return String(t || "").replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
+    return wordKey(t);
   }
   function sprintBuildOk() {
     const sent = game.queue[game.index];
@@ -3034,7 +3119,7 @@
         </div>
       </div>`;
     } else if (phase === "answer") {
-      const zone = game.zone.map((c) => `<button type="button" class="sprint-chip on" data-zone="${c.id}"><span>${esc(c.t)}</span></button>`).join("")
+      const zone = game.zone.map((c) => `<button type="button" class="sprint-chip on" data-zone="${c.id}"><span>${esc(displayToken(c.t))}</span></button>`).join("")
         || `<em class="sprint-placeholder">Tippe die Bausteine in der richtigen Reihenfolge an</em>`;
       body = `<div class="play-scroll" id="game-play">
         <div class="prompt sprint-prompt">
@@ -3130,13 +3215,13 @@
   function sprintPondHtml() {
     const chips = game.pond || [];
     if (!isCardRail()) {
-      const pond = chips.map((c) => `<button type="button" class="sprint-chip" data-pond="${c.id}"><span>${esc(c.t)}</span></button>`).join("");
+      const pond = chips.map((c) => `<button type="button" class="sprint-chip" data-pond="${c.id}"><span>${esc(displayToken(c.t))}</span></button>`).join("");
       return `<div class="sprint-pond" id="sprint-pond">${pond}</div>`;
     }
     const cols = railPageCols(null, 96);
     const pages = splitRailPages(chips, cols);
     const pagesHtml = pages.map((pg) => {
-      const inner = pg.map((c) => `<button type="button" class="sprint-chip" data-pond="${c.id}"><span>${esc(c.t)}</span></button>`).join("");
+      const inner = pg.map((c) => `<button type="button" class="sprint-chip" data-pond="${c.id}"><span>${esc(displayToken(c.t))}</span></button>`).join("");
       return `<div class="pond-page" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${inner}</div>`;
     }).join("");
     const multi = pages.length > 1;
@@ -3186,7 +3271,7 @@
   window.__satzbau = {
     startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, enterSprintAnswer, finishSprintItem, nextSprint, memoryFlip,
     isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel,
-    prepareSentence, tokenizePhrase, distQuota, wordKey, loadSentence, buildDeck,
+    prepareSentence, tokenizePhrase, distQuota, wordKey, displayToken, stripCardPunct, loadSentence, buildDeck,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
