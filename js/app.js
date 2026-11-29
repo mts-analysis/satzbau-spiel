@@ -868,9 +868,9 @@
     const fotoHtml = sent.file ? `<div class="foto-frame"><img src="photos/${esc(sent.file)}" alt="${esc(sent.alt || sent.de || "")}"></div>` : "";
     let promptHtml;
     if (kind === "foto") {
-      promptHtml = fotoHtml + (showResult
+      promptHtml = `<div class="foto-prompt">${fotoHtml}` + (showResult
         ? `<div class="prompt"><span class="tag">Zielsatz auf Deutsch</span><p class="de">${esc(sent.de)}</p></div>`
-        : `<div class="prompt"><span class="tag">Satz zum Foto</span><p class="de">Bilde den passenden Satz aus den Bausteinen.</p></div>`);
+        : `<div class="prompt"><span class="tag">Satz zum Foto</span><p class="de">Bilde den passenden Satz aus den Bausteinen.</p></div>`) + `</div>`;
     } else if (kind === "bilde") {
       promptHtml = `<div class="prompt"><span class="tag">Zielsatz auf Deutsch</span><p class="de">${esc(sent.de)}</p></div>`;
     } else {
@@ -900,10 +900,12 @@
         <div class="flags">${flagSVGs()}</div>
         <button class="icon-btn btn-settings" id="g-settings" aria-label="Einstellungen" title="Einstellungen">${iconGear()}</button>
       </div>
-      <div class="play-scroll" id="game-play">
+      <div class="play-scroll${showResult ? " has-result" : ""}" id="game-play">
       ${promptHtml}
-      <div class="pond" id="pond" style="${showResult ? "display:none" : ""}">
-        <div class="pond-label">${kind === "foto" || kind === "bilde" ? "Bausteine in die richtige Reihenfolge legen" : (easy ? "Wortkarten schweben · Richtige + Ablenker" : "Karten ohne Bedeutung · " + (game.level === "schwer" ? "schnellere Bewegung" : "ähnliche Ablenker"))}</div>
+      <div class="pond${isCardRail() && !showResult ? " pond-rail" : ""}" id="pond" style="${showResult ? "display:none" : ""}">
+        <div class="pond-label">${isCardRail()
+          ? ((kind === "foto" || kind === "bilde") ? "Bausteine · nach links oder rechts wischen" : (easy ? "Wortkarten · nach links oder rechts wischen" : "Karten · nach links oder rechts wischen"))
+          : (kind === "foto" || kind === "bilde" ? "Bausteine in die richtige Reihenfolge legen" : (easy ? "Wortkarten schweben · Richtige + Ablenker" : "Karten ohne Bedeutung · " + (game.level === "schwer" ? "schnellere Bewegung" : "ähnliche Ablenker")))}</div>
       </div>
       <div class="zone-wrap">
         <div class="zone-label"><span>${showResult ? "Dein Satz" : "Satzzone"}</span>
@@ -1006,6 +1008,10 @@
 
   /* ---------- Pond layout + drag ---------- */
   function layoutPond(easy) {
+    if (isCardRail()) {
+      layoutPondRail(easy);
+      return;
+    }
     const pond = $("#pond");
     const cards = game.pond;
     const els = [];
@@ -1074,10 +1080,163 @@
     });
   }
 
+  function pondRailLabel(easy) {
+    const kind = (game && game.kind) || "satz";
+    if (kind === "foto" || kind === "bilde") return "Bausteine · nach links oder rechts wischen";
+    if (easy) return "Wortkarten · nach links oder rechts wischen";
+    return "Karten · nach links oder rechts wischen";
+  }
+  function layoutPondRail(easy) {
+    const pond = $("#pond");
+    if (!pond) return;
+    pond.classList.add("pond-rail");
+    const cards = game.pond || [];
+    pond.innerHTML = "";
+    const head = document.createElement("div");
+    head.className = "pond-rail-head";
+    const cap = document.createElement("span");
+    cap.className = "pond-rail-cap";
+    cap.textContent = pondRailLabel(easy);
+    const prev = document.createElement("button");
+    prev.type = "button";
+    prev.className = "pond-arrow pond-prev";
+    prev.setAttribute("aria-label", "Vorherige Karten");
+    prev.textContent = "‹";
+    const dots = document.createElement("div");
+    dots.className = "pond-dots";
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "pond-arrow pond-next";
+    next.setAttribute("aria-label", "Nächste Karten");
+    next.textContent = "›";
+    head.appendChild(cap);
+    head.appendChild(dots);
+    pond.appendChild(head);
+    const track = document.createElement("div");
+    track.className = "pond-track";
+    track.id = "pond-track";
+    pond.appendChild(track);
+    pond.appendChild(prev);
+    pond.appendChild(next);
+    if (!cards.length) {
+      const empty = document.createElement("div");
+      empty.className = "pond-empty";
+      empty.textContent = "Alle Karten liegen in der Satzzone";
+      track.appendChild(empty);
+      prev.disabled = true;
+      next.disabled = true;
+      return;
+    }
+    const els = cards.map((c) => {
+      const el = document.createElement("div");
+      el.className = "card" + (c.t.length > 6 ? " wide" : "");
+      el.dataset.id = c.id;
+      el.innerHTML = `<span class="vn">${esc(c.t)}</span>${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}`;
+      return el;
+    });
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:absolute;left:-9999px;visibility:hidden;display:flex;gap:8px;";
+    els.forEach((el) => probe.appendChild(el));
+    pond.appendChild(probe);
+    const maxW = Math.max.apply(null, els.map((e) => e.offsetWidth).concat([108]));
+    probe.remove();
+    const cols = railPageCols(pond, Math.max(108, maxW));
+    const pages = splitRailPages(els, cols);
+    pages.forEach((pageEls) => {
+      const page = document.createElement("div");
+      page.className = "pond-page";
+      page.style.gridTemplateColumns = "repeat(" + cols + ", minmax(108px, 1fr))";
+      pageEls.forEach((el) => page.appendChild(el));
+      track.appendChild(page);
+    });
+    function pageWidth() { return track.clientWidth || pond.clientWidth; }
+    function currentPage() {
+      const w = pageWidth();
+      return w ? Math.round(track.scrollLeft / w) : 0;
+    }
+    function updateChrome() {
+      const n = pages.length;
+      const i = currentPage();
+      prev.disabled = i <= 0;
+      next.disabled = i >= n - 1;
+      $$(".pond-dot", dots).forEach((d, k) => d.classList.toggle("on", k === i));
+    }
+    if (pages.length > 1) {
+      pages.forEach((_, k) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pond-dot" + (k === 0 ? " on" : "");
+        b.setAttribute("aria-label", "Kartenfeld " + (k + 1));
+        b.addEventListener("click", () => {
+          track.scrollTo({ left: k * pageWidth(), behavior: wheelMotionInstant() ? "auto" : "smooth" });
+        });
+        dots.appendChild(b);
+      });
+    } else {
+      prev.style.visibility = "hidden";
+      next.style.visibility = "hidden";
+    }
+    prev.addEventListener("click", () => {
+      track.scrollTo({ left: Math.max(0, (currentPage() - 1) * pageWidth()), behavior: wheelMotionInstant() ? "auto" : "smooth" });
+    });
+    next.addEventListener("click", () => {
+      track.scrollTo({ left: Math.min((pages.length - 1) * pageWidth(), (currentPage() + 1) * pageWidth()), behavior: wheelMotionInstant() ? "auto" : "smooth" });
+    });
+    track.addEventListener("scroll", updateChrome, { passive: true });
+    updateChrome();
+  }
+
   function bindPondDrag() {
+    if (isCardRail()) {
+      bindPondRailPointers();
+      return;
+    }
     $$("#pond .card").forEach((el) => {
       el.addEventListener("pointerdown", (e) => beginDrag(e, el, "pond"), { passive: false });
     });
+  }
+  function bindPondRailPointers() {
+    $$("#pond .card").forEach((el) => {
+      el.addEventListener("pointerdown", (e) => beginRailCard(e, el), { passive: true });
+    });
+  }
+  function beginRailCard(e, el) {
+    if (game.result) return;
+    if (e.button != null && e.button !== 0) return;
+    const pointerId = e.pointerId;
+    const startX = e.clientX, startY = e.clientY;
+    let mode = null;
+    const move = (ev) => {
+      if (ev.pointerId !== pointerId) return;
+      const dx = ev.clientX - startX, dy = ev.clientY - startY;
+      if (!mode && (Math.abs(dx) + Math.abs(dy) > TAP_PX)) {
+        if (Math.abs(dx) >= Math.abs(dy)) {
+          mode = "scroll";
+        } else {
+          mode = "drag";
+          window.removeEventListener("pointermove", move, true);
+          window.removeEventListener("pointerup", up, true);
+          window.removeEventListener("pointercancel", up, true);
+          beginDrag(ev, el, "pond");
+        }
+      }
+    };
+    const up = (ev) => {
+      if (ev.pointerId !== pointerId) return;
+      window.removeEventListener("pointermove", move, true);
+      window.removeEventListener("pointerup", up, true);
+      window.removeEventListener("pointercancel", up, true);
+      if (!mode) {
+        const card = takeCard(el.dataset.id);
+        if (card) {
+          game.zone.push(card);
+          renderGame();
+        }
+      }
+    };
+    window.addEventListener("pointermove", move, { capture: true, passive: true });
+    window.addEventListener("pointerup", up, { capture: true, passive: true });
+    window.addEventListener("pointercancel", up, { capture: true, passive: true });
   }
   function bindZoneCard(el, idx) {
     el.addEventListener("pointerdown", (e) => beginDrag(e, el, "zone", idx), { passive: false });
@@ -1385,6 +1544,23 @@
   }
   function isVocabWheel() {
     return !!(window.matchMedia && window.matchMedia("(max-width: 600px)").matches);
+  }
+  function isCardRail() {
+    return isVocabWheel();
+  }
+  function railPageCols(container, minW) {
+    const el = container || document.getElementById("game-play");
+    const w = (el && el.clientWidth) || Math.max(280, (window.innerWidth || 360) - 32);
+    const pad = 16, gap = 8;
+    minW = minW || 108;
+    return Math.max(2, Math.min(3, Math.floor((w - pad + gap) / (minW + gap))));
+  }
+  function splitRailPages(items, cols) {
+    const per = Math.max(2, (cols || 2) * 2);
+    const pages = [];
+    for (let i = 0; i < items.length; i += per) pages.push(items.slice(i, i + per));
+    if (!pages.length) pages.push([]);
+    return pages;
   }
   function currentVocabTarget() {
     if (!game || !game.targets) return null;
@@ -2017,11 +2193,12 @@
     clearTimeout(resizeT);
     resizeT = setTimeout(() => {
       if (!game || game.result) return;
-      if ($("#pond")) {
+      if ($("#pond") && game.mode !== "sprint") {
         $$("#pond .card").forEach((c) => c.remove());
         layoutPond(game.level === "leicht");
         bindPondDrag();
       }
+      if (game.mode === "sprint" && game.phase === "answer" && game.level !== "leicht") renderSprint();
       if (game.mode === "vokabel") renderVocab();
     }, 200);
   });
@@ -2597,7 +2774,6 @@
         </div>
       </div>`;
     } else if (phase === "answer") {
-      const pond = game.pond.map((c) => `<button type="button" class="sprint-chip" data-pond="${c.id}"><span>${esc(c.t)}</span></button>`).join("");
       const zone = game.zone.map((c) => `<button type="button" class="sprint-chip on" data-zone="${c.id}"><span>${esc(c.t)}</span></button>`).join("")
         || `<em class="sprint-placeholder">Tippe die Bausteine in der richtigen Reihenfolge an</em>`;
       body = `<div class="play-scroll" id="game-play">
@@ -2609,7 +2785,7 @@
           <div class="zone-label"><span>Dein Satz</span><em>Antippen nimmt den Baustein zurück</em></div>
           <div class="sprint-zone" id="sprint-zone">${zone}</div>
         </div>
-        <div class="sprint-pond" id="sprint-pond">${pond}</div>
+        ${sprintPondHtml()}
       </div>`;
     } else {
       const fb = game.result || {};
@@ -2682,6 +2858,7 @@
           renderSprint();
         });
       });
+      bindSprintRail();
     } else if (showSpeak) {
       box.innerHTML = `<button class="btn btn-ghost" id="a-listen">Anhören</button><button class="btn btn-primary" id="a-next">Weiter</button>`;
       $("#a-listen").addEventListener("click", () => playAudio(sent.audioId || sent.id, "normal"));
@@ -2690,10 +2867,65 @@
     show("game");
   }
 
+  function sprintPondHtml() {
+    const chips = game.pond || [];
+    if (!isCardRail()) {
+      const pond = chips.map((c) => `<button type="button" class="sprint-chip" data-pond="${c.id}"><span>${esc(c.t)}</span></button>`).join("");
+      return `<div class="sprint-pond" id="sprint-pond">${pond}</div>`;
+    }
+    const cols = railPageCols(null, 96);
+    const pages = splitRailPages(chips, cols);
+    const pagesHtml = pages.map((pg) => {
+      const inner = pg.map((c) => `<button type="button" class="sprint-chip" data-pond="${c.id}"><span>${esc(c.t)}</span></button>`).join("");
+      return `<div class="pond-page" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${inner}</div>`;
+    }).join("");
+    const multi = pages.length > 1;
+    const head = multi ? `<div class="pond-rail-head">
+      <button type="button" class="pond-arrow pond-prev" id="sp-prev" aria-label="Vorherige Bausteine">‹</button>
+      <div class="pond-dots" id="sp-dots">${pages.map((_, k) => `<button type="button" class="pond-dot${k === 0 ? " on" : ""}" data-page="${k}" aria-label="Bausteine ${k + 1}"></button>`).join("")}</div>
+      <button type="button" class="pond-arrow pond-next" id="sp-next" aria-label="Nächste Bausteine">›</button>
+    </div>` : "";
+    return `<div class="sprint-pond pond-rail" id="sprint-pond">${head}<div class="pond-track" id="sprint-track">${pagesHtml}</div></div>`;
+  }
+  function bindSprintRail() {
+    const track = $("#sprint-track");
+    if (!track) return;
+    function pageWidth() { return track.clientWidth; }
+    function currentPage() {
+      const w = pageWidth();
+      return w ? Math.round(track.scrollLeft / w) : 0;
+    }
+    function nPages() { return $$("#sprint-track .pond-page").length; }
+    function updateChrome() {
+      const i = currentPage();
+      const n = nPages();
+      const prev = $("#sp-prev");
+      const next = $("#sp-next");
+      if (prev) prev.disabled = i <= 0;
+      if (next) next.disabled = i >= n - 1;
+      $$("#sp-dots .pond-dot").forEach((d, k) => d.classList.toggle("on", k === i));
+    }
+    const prev = $("#sp-prev");
+    const next = $("#sp-next");
+    if (prev) prev.addEventListener("click", () => {
+      track.scrollTo({ left: Math.max(0, (currentPage() - 1) * pageWidth()), behavior: wheelMotionInstant() ? "auto" : "smooth" });
+    });
+    if (next) next.addEventListener("click", () => {
+      track.scrollTo({ left: Math.min((nPages() - 1) * pageWidth(), (currentPage() + 1) * pageWidth()), behavior: wheelMotionInstant() ? "auto" : "smooth" });
+    });
+    $$("#sp-dots .pond-dot").forEach((d) => {
+      d.addEventListener("click", () => {
+        track.scrollTo({ left: Number(d.dataset.page) * pageWidth(), behavior: wheelMotionInstant() ? "auto" : "smooth" });
+      });
+    });
+    track.addEventListener("scroll", updateChrome, { passive: true });
+    updateChrome();
+  }
+
   // Expose a tiny test hook for Playwright (no gameplay shortcuts besides this)
   window.__satzbau = {
     startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, enterSprintAnswer, finishSprintItem, nextSprint, memoryFlip,
-    isVocabWheel, selectWheel, nudgeWheel, confirmVocabWheel,
+    isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },

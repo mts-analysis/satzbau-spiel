@@ -524,3 +524,131 @@ html[data-theme="dark"] .staffel-row button.on{color:#061416}
   flex-shrink:0;
   pointer-events:none;
 }
+
+
+/* V1.6 phone: two-row horizontal card rail (satz / bilde / foto / sprint) */
+@media (max-width: 600px) {
+  #screen-game #game-play.play-scroll{
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    min-height:0;
+  }
+  #screen-game #game-play.play-scroll.has-result{overflow:auto;touch-action:pan-y}
+  #screen-game.screen.on{padding-bottom:0}
+  #screen-game .game-top{
+    gap:6px;
+    padding-top:6px;
+    padding-bottom:4px;
+  }
+  html[data-standalone="1"] #screen-game .game-top{padding-top:var(--safe-t)}
+  #screen-game .game-meta h2{font-size:18px}
+  #screen-game .game-top .stats{flex-wrap:nowrap;align-items:stretch;gap:6px}
+  #screen-game .game-top .stat{min-width:0;flex:1 1 0;padding:4px 8px;justify-content:center}
+  #screen-game .game-top .stat b{font-size:16px}
+  #screen-game .game-top .progress-wrap{width:auto;flex:1.4 1 0;min-width:0;padding:4px 8px}
+  #screen-game .game-top .progress-wrap small{display:none}
+  #screen-game .game-top .progress-wrap .bar{margin-top:3px;height:6px}
+  #screen-game .prompt,#screen-game .hintbox{padding:6px 10px;margin-top:2px;gap:8px}
+  #screen-game .prompt .tag,#screen-game .hintbox .tag{display:none}
+  #screen-game .prompt .de{font-size:18px}
+  #screen-game .hintbox .hint-ico{width:40px;height:40px;flex-basis:40px;font-size:22px}
+  #game-play.play-scroll .zone-wrap{margin:2px 0 0;padding:4px 10px}
+  #game-play.play-scroll .zone-label{margin-bottom:4px}
+  #game-play.play-scroll .zone-label em{display:none}
+  #screen-game .zone{min-height:52px;padding:6px;box-sizing:border-box}
+  #screen-game .zone .slot,#screen-game .zone .placed{min-height:48px;padding:4px 8px}
+  #screen-game .actions{padding-top:4px}
+
+  #screen-game #game-play.play-scroll .pond.pond-rail{
+    flex:0 0 auto;
+    min-height:0;
+    max-height:none;
+    height:auto;
+    overflow:hidden;
+    touch-action:pan-x;
+    display:flex;
+    flex-direction:column;
+    margin-top:2px;
+    position:relative;
+  }
+  #pond.pond-rail .pond-label{position:static;padding:2px 8px 0;opacity:.8}
+  .pond-rail .pond-rail-head{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:0 4px;flex-shrink:0;min-height:14px;height:14px;
+  }
+  .pond-rail .pond-rail-cap{display:none}
+  .pond-rail .pond-arrow{
+    width:32px;height:32px;border-radius:12px;border:none;
+    background:var(--surface);color:var(--jade);box-shadow:var(--shadow);
+    display:grid;place-items:center;font-size:18px;font-weight:800;cursor:pointer;flex:0 0 auto;
+  }
+  #pond.pond-rail>.pond-arrow{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  }
+  #pond.pond-rail>.pond-prev{left:2px}
+  #pond.pond-rail>.pond-next{right:2px}
+  .pond-rail .pond-arrow:disabled{opacity:.35}
+  .pond-rail .pond-dots{display:flex;gap:6px;align-items:center;justify-content:center;flex:0 1 auto;min-width:0}
+  .pond-rail .pond-dot{
+    width:7px;height:7px;border-radius:50%;border:0;padding:0;
+    background:color-mix(in srgb,var(--jade) 28%,transparent);cursor:pointer;
+  }
+  .pond-rail .pond-dot.on{background:var(--jade);width:8px;height:8px}
+  #pond.pond-rail .pond-track{
+    display:flex;flex-direction:row;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    touch-action:pan-x;scrollbar-width:none;overscroll-behavior:contain;
+    padding:2px 0;
+  }
+  #pond.pond-rail .pond-track::-webkit-scrollbar{display:none;height:0;width:0}
+  #pond.pond-rail .pond-page{
+    flex:0 0 100%;
+    scroll-snap-align:start;scroll-snap-stop:always;
+    display:grid;
+    grid-template-rows:auto auto;
+    gap:6px;
+    padding:0 8px;
+    box-sizing:border-box;
+    align-items:stretch;
+    min-width:0;
+  }
+  #pond.pond-rail .card{
+    position:relative;left:auto;top:auto;
+    transform:none!important;animation:none!important;
+    width:auto;max-width:100%;min-width:108px;
+    will-change:auto;
+  }
+  #pond.pond-rail .pond-empty{
+    margin:8px;color:var(--muted);font-size:14px;font-weight:600;text-align:center;
+  }
+
+  #screen-game #game-play.play-scroll .foto-frame{margin:0}
+  #screen-game #game-play.play-scroll .foto-frame img{height:64px}
+  .foto-prompt{
+    display:grid;
+    grid-template-columns:88px minmax(0,1fr);
+    gap:8px;
+    align-items:center;
+    flex:0 0 auto;
+    margin:0 0 2px;
+  }
+  .foto-prompt .foto-frame{margin:0}
+  .foto-prompt .prompt{margin:0;padding:6px 8px}
+
+  .sprint-pond.pond-rail{
+    display:flex;flex-direction:column;margin-top:8px;min-width:0;
+  }
+  .sprint-pond.pond-rail .pond-track{
+    display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    touch-action:pan-x;scrollbar-width:none;padding:4px 0;
+  }
+  .sprint-pond.pond-rail .pond-track::-webkit-scrollbar{display:none}
+  .sprint-pond.pond-rail .pond-page{
+    flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;
+    display:grid;grid-template-rows:auto auto;gap:8px;padding:2px 4px;box-sizing:border-box;
+  }
+  .sprint-pond.pond-rail .pond-rail-head{display:flex;align-items:center;justify-content:center;gap:8px;min-height:14px;height:14px}
+}
