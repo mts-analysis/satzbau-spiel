@@ -31,10 +31,9 @@
     settings.lang = lang === "es" ? "es" : "vi";
     applyLang();
     pick.staffel = "klassiker";
-    pick.topic = (DATA.topics && DATA.topics[0] && DATA.topics[0].id) || (isEs() ? "bar" : "cafe");
     pick.group = pick.group || "vokabel";
-    if (pick.mode === "satz" && isEs() && pick.topic === "cafe") pick.topic = "bar";
-    if (pick.mode === "satz" && !isEs() && pick.topic === "bar") pick.topic = "cafe";
+    if (pick.group === "vokabel" || pick.mode === "vokabel") pick.topic = "g-klassiker";
+    else pick.topic = isEs() ? "bar" : "cafe";
     save();
     renderStart();
   }
@@ -137,7 +136,7 @@
   }
 
   /* ---------- Start ---------- */
-  let pick = { group: "vokabel", mode: "vokabel", topic: "cafe", level: "leicht", vocabGame: "zuordnen", staffel: "klassiker" };
+  let pick = { group: "vokabel", mode: "vokabel", topic: "g-klassiker", level: "leicht", vocabGame: "zuordnen", staffel: "klassiker" };
 
   const MODE_META = {
     satz: {
@@ -153,9 +152,9 @@
       title: "Vokabeln zuordnen",
       blurb: "Zieh das vietnamesische Wort auf die deutsche Bedeutung. Antippen geht auch. Die Lehrerin spricht jedes Wort vor.",
       levels: [
-        { id: "leicht", name: "Leicht", items: ["Wenige Wortpaare (je 4)", "Alle Bedeutungen sichtbar", "Ohne Ablenker"] },
-        { id: "mittel", name: "Mittel", items: ["Mehr Paare (je 6)", "Zuordnen ohne Extra-Hilfe", "Ohne Ablenker"] },
-        { id: "schwer", name: "Schwer", items: ["Noch mehr Paare (je 7–8)", "Ähnlich klingende Ablenker", "Genau hinhören"] },
+        { id: "leicht", name: "Leicht", items: ["Kleine Runden (je 4 Wörter)", "Aussprache-Button", "Hinweis: Anfangsbuchstabe"] },
+        { id: "mittel", name: "Mittel", items: ["Größere Runden (je 6)", "Keine Hilfen", "Ähnliche Ablenker"] },
+        { id: "schwer", name: "Schwer", items: ["Gemischt aus der ganzen Gruppe", "Zeitlimit", "Mehr Ablenker"] },
       ],
     },
     luecke: {
@@ -197,9 +196,9 @@
   };
 
   const MEMORY_LEVELS = [
-    { id: "leicht", name: "Leicht", items: ["4 Wortpaare", "Karten umdrehen", "Deutsch und Vietnamesisch"] },
-    { id: "mittel", name: "Mittel", items: ["6 Wortpaare", "Karten umdrehen", "Aufmerksam zuordnen"] },
-    { id: "schwer", name: "Schwer", items: ["8 Wortpaare", "Auf dem Handy scrollbar", "Genau hinhören"] },
+    { id: "leicht", name: "Leicht", items: ["4 Wortpaare", "Anfangsbuchstabe als Hinweis", "Aussprache beim Aufdecken"] },
+    { id: "mittel", name: "Mittel", items: ["6 Wortpaare", "Keine Hilfen", "Ähnliche Wörter dabei"] },
+    { id: "schwer", name: "Schwer", items: ["8 Paare aus der ganzen Gruppe", "Zeitlimit", "Ohne Hinweise"] },
   ];
 
   function startFromPick() {
@@ -237,7 +236,7 @@
       pick.mode = "vokabel";
       if (!pick.vocabGame) pick.vocabGame = "zuordnen";
       if (pick.staffel !== "klassiker") ensureStaffelTopic();
-      else if (!["cafe", "markt"].includes(pick.topic)) pick.topic = "cafe";
+      else if (!vocabForTopic(pick.topic).length) pick.topic = "g-klassiker";
     } else {
       if (["vokabel"].includes(pick.mode)) pick.mode = "satz";
       if (pick.mode === "satz" && !["cafe", "markt"].includes(pick.topic)) pick.topic = "cafe";
@@ -249,17 +248,55 @@
       name: "Staffel " + st.id,
     })));
   }
+  function vocabGroupById(id) {
+    return (DATA.vocabGroups || []).find((g) => g.id === id) || null;
+  }
+  function parentVocabGroup(topic) {
+    const direct = vocabGroupById(topic);
+    if (direct) return direct;
+    return (DATA.vocabGroups || []).find((g) => (g.setIds || []).indexOf(topic) >= 0) || null;
+  }
+  function vocabForTopic(topic) {
+    if (topic && DATA.vocab && DATA.vocab[topic] && DATA.vocab[topic].length) return DATA.vocab[topic].slice();
+    const g = vocabGroupById(topic);
+    if (!g) return [];
+    const out = [], seen = {};
+    (g.setIds || []).forEach((id) => {
+      (DATA.vocab[id] || []).forEach((w) => {
+        if (!seen[w.id]) { seen[w.id] = true; out.push(w); }
+      });
+    });
+    return out;
+  }
+  function groupWordCount(g) {
+    return vocabForTopic(g.id).length;
+  }
   function vocabTiles() {
-    if (pick.staffel === "klassiker") {
-      return (DATA.topics || []).map((t) => ({ id: t.id, title: t.title, emoji: t.emoji, subtitle: t.subtitle }));
-    }
-    const sid = Number(String(pick.staffel).replace(/^s/, ""));
-    return (DATA.vocabSets || []).filter((x) => x.staffel === sid).map((x) => ({
-      id: x.id,
-      title: x.title,
-      emoji: x.emoji || "📘",
-      subtitle: "Lektion " + x.lesson + " · " + x.n + " Wörter",
+    const groups = (DATA.vocabGroups || []).filter((g) => {
+      if (pick.staffel === "klassiker") return g.staffel === "klassiker";
+      const sid = Number(String(pick.staffel).replace(/^s/, ""));
+      return g.staffel === sid;
+    }).map((g) => ({
+      id: g.id,
+      title: g.title,
+      emoji: g.emoji || "📚",
+      subtitle: (g.subtitle ? g.subtitle + " · " : "") + groupWordCount(g) + " Wörter",
+      kind: "group",
     }));
+    let lessons = [];
+    if (pick.staffel === "klassiker") {
+      lessons = (DATA.topics || []).map((t) => ({ id: t.id, title: t.title, emoji: t.emoji, subtitle: t.subtitle, kind: "lesson" }));
+    } else {
+      const sid = Number(String(pick.staffel).replace(/^s/, ""));
+      lessons = (DATA.vocabSets || []).filter((x) => x.staffel === sid).map((x) => ({
+        id: x.id,
+        title: x.title,
+        emoji: x.emoji || "📘",
+        subtitle: "Lektion · " + x.n + " Wörter",
+        kind: "lesson",
+      }));
+    }
+    return groups.concat(lessons);
   }
   function ensureStaffelTopic() {
     const tiles = vocabTiles();
@@ -329,7 +366,7 @@
         <div class="levels" id="level-grid"></div>
       </div>
       <div class="cta-wrap"><button class="btn btn-cta" id="btn-start">Spiel starten</button></div>
-      <div class="foot-note">easy Talk · V1.4 · ${isEs() ? "Spanisch (Spanien, es-ES)" : "Vietnamesisch (Hanoi)"} für Deutschsprachige · Stand bleibt auf diesem Gerät · <button type="button" class="linkish" id="btn-credits">Bildnachweis</button></div>`;
+      <div class="foot-note">easy Talk · V1.5 · ${isEs() ? "Spanisch (Spanien, es-ES)" : "Vietnamesisch (Hanoi)"} für Deutschsprachige · Stand bleibt auf diesem Gerät · <button type="button" class="linkish" id="btn-credits">Bildnachweis</button></div>`;
 
     $("#lang-switch").addEventListener("click", (e) => {
       const b = e.target.closest("[data-lang]");
@@ -401,7 +438,7 @@
         b.addEventListener("click", () => {
           pick.staffel = st.id;
           if (st.id === "alle") pick.topic = "alle";
-          else if (st.id === "klassiker") pick.topic = "cafe";
+          else if (st.id === "klassiker") pick.topic = "g-klassiker";
           else ensureStaffelTopic();
           renderStart();
         });
@@ -428,7 +465,7 @@
       }
       tiles.forEach((t) => {
         const b = document.createElement("button");
-        b.className = "topic" + (t.id === pick.topic ? " on" : "");
+        b.className = "topic" + (t.kind === "group" ? " group-tile" : "") + (t.id === pick.topic ? " on" : "");
         b.type = "button";
         b.dataset.id = t.id;
         b.innerHTML = `<div class="ico">${t.emoji || "📘"}</div><h3>${t.title}</h3><small>${t.subtitle || ""}</small>`;
@@ -461,7 +498,7 @@
     root.innerHTML = `
       <div class="topbar settings-head">
         <button class="icon-btn" id="set-back" aria-label="Schließen">×</button>
-        <div class="game-meta"><div class="where">easy Talk · V1.4</div><h2>Einstellungen</h2></div>
+        <div class="game-meta"><div class="where">easy Talk · V1.5</div><h2>Einstellungen</h2></div>
         <button type="button" class="btn btn-ghost btn-close" id="set-close">Schließen</button>
       </div>
       <div class="settings-grid">
@@ -493,7 +530,7 @@
         </div>
         <div class="cta-wrap" style="padding-top:8px"><button class="btn btn-cta" id="set-ok">Passt so</button></div>
       </div>
-      <div class="foot-note">V1.4 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät · <button type="button" class="linkish" id="set-credits">Bildnachweis</button></div>`;
+      <div class="foot-note">V1.5 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät · <button type="button" class="linkish" id="set-credits">Bildnachweis</button></div>`;
     $("#swatches").innerHTML = ACCENTS.map((a) =>
       `<button type="button" class="swatch${settings.accent === a.id ? " on" : ""}" data-accent="${a.id}" title="${a.name}" style="background:${a.color}"></button>`
     ).join("");
@@ -542,7 +579,7 @@
     root.innerHTML = `
       <div class="topbar settings-head">
         <button class="icon-btn" id="cr-back" aria-label="Zurück">${iconBack()}</button>
-        <div class="game-meta"><div class="where">easy Talk · V1.4</div><h2>Bildnachweis</h2></div>
+        <div class="game-meta"><div class="where">easy Talk · V1.5</div><h2>Bildnachweis</h2></div>
         <button type="button" class="btn btn-ghost btn-close" id="cr-close">Schließen</button>
       </div>
       <p style="margin:8px 0 12px;color:var(--muted);font-size:15px">Alle Fotos stammen von Pexels und stehen unter der Pexels License (kostenlos nutzbar). Danke an die Fotografinnen und Fotografen.</p>
@@ -753,6 +790,8 @@
     if (game.kind === "foto" || game.mode === "foto") return "Satz zum Foto";
     if (game.kind === "bilde" || game.mode === "bilde") return "Bilde diesen Satz";
     if (game.mode === "regel") return "Was kommt hier rein?";
+    const grp = (DATA.vocabGroups || []).find((x) => x.id === game.topic);
+    if (grp) return (grp.emoji ? grp.emoji + " " : "") + grp.title;
     const t = (DATA.topics || []).find((x) => x.id === game.topic);
     if (t) return t.title;
     const s = (DATA.vocabSets || []).find((x) => x.id === game.topic);
@@ -1194,37 +1233,107 @@
   function chunkSize(level) {
     return level === "leicht" ? 4 : level === "mittel" ? 6 : 8;
   }
+  function firstLetter(text) {
+    const s = String(text || "").replace(/^[¡¿«»"'\s]+/, "");
+    return s ? s.charAt(0).toUpperCase() : "";
+  }
+  function letterHintFor(w) {
+    const ch = firstLetter(w && w.t);
+    return ch ? ("Beginnt mit " + ch) : "";
+  }
+  function showVocabHelps() {
+    return !!(game && game.level === "leicht");
+  }
+  function vocabTimeFor(n) {
+    return Math.min(55, Math.max(22, 8 + n * 5));
+  }
+  function similarDistractors(pairs, n) {
+    if (n <= 0) return [];
+    const haveId = {}, haveT = {};
+    (pairs || []).forEach((p) => { haveId[p.id] = true; haveT[uniqueKey(p.t)] = true; });
+    const parent = parentVocabGroup(game.topic);
+    const raw = (parent ? vocabForTopic(parent.id) : []).concat(DATA.vocabDistractors && DATA.vocabDistractors[game.topic] || []);
+    const pool = [];
+    raw.forEach((w) => {
+      if (!w || haveId[w.id] || haveT[uniqueKey(w.t)]) return;
+      haveId[w.id] = true;
+      pool.push(w);
+    });
+    const prefer = pool.filter((w) => (pairs || []).some((p) => firstLetter(p.t) === firstLetter(w.t) || Math.abs((p.t || "").length - (w.t || "").length) <= 2));
+    shuffle(prefer);
+    shuffle(pool);
+    const out = [];
+    const add = (src) => {
+      src.forEach((w) => {
+        if (out.length >= n) return;
+        if (!out.some((x) => x.id === w.id)) out.push(Object.assign({}, w));
+      });
+    };
+    add(prefer);
+    add(pool);
+    return out;
+  }
+  function startVocabTimer(n) {
+    clearTimer();
+    game.timedOut = false;
+    if (game.level !== "schwer") return;
+    game.remaining = vocabTimeFor(n);
+    game.timerId = setInterval(() => {
+      if (!game || game.mode !== "vokabel" || game.result) { clearTimer(); return; }
+      game.remaining -= 0.1;
+      updateTimer();
+      if (game.remaining <= 0) {
+        game.remaining = 0;
+        game.timedOut = true;
+        clearTimer();
+        onVocabTimeout();
+      }
+    }, 100);
+  }
+  function onVocabTimeout() {
+    if (!game || game.result) return;
+    if (isVocabWheel()) {
+      const ok = (game.solved || []).length;
+      game.result = { perfect: false, gained: 5 * ok, tip: "Die Zeit war um. Du hattest " + ok + " von " + (game.targets || []).length + " Wörtern." };
+      stats.streak = 0;
+      stats.points += game.result.gained;
+      save();
+      renderVocab();
+      return;
+    }
+    checkVocab(true);
+  }
   function startVocab(topic, level) {
-    const all = (DATA.vocab[topic] || []).slice();
+    clearTimer();
+    let all = (level === "schwer" && parentVocabGroup(topic))
+      ? vocabForTopic(parentVocabGroup(topic).id)
+      : vocabForTopic(topic);
     shuffle(all);
+    if (!all.length) return toast("Keine Vokabeln für dieses Thema.");
     const size = chunkSize(level);
     const queue = [];
-    if (all.length && all.length <= 8) queue.push(all.slice());
-    else for (let i = 0; i < all.length; i += size) queue.push(all.slice(i, i + size));
-    if (!queue.length) return toast("Keine Vokabeln für dieses Thema.");
-    game = { mode: "vokabel", topic, level, queue, index: 0, assigned: {}, selected: null, result: null };
+    for (let i = 0; i < all.length; i += size) queue.push(all.slice(i, i + size));
+    game = { mode: "vokabel", topic, level, queue, index: 0, assigned: {}, selected: null, result: null, remaining: 0, timedOut: false };
     loadVocabRound();
   }
   function loadVocabRound() {
     const pairs = game.queue[game.index].slice();
-    let extras = [];
-    if (game.level === "schwer") {
-      extras = (DATA.vocabDistractors[game.topic] || []).slice();
-      shuffle(extras);
-      extras = extras.slice(0, 3);
-    }
+    const nDist = game.level === "leicht" ? 0 : (game.level === "mittel" ? 2 : 4);
+    const extras = similarDistractors(pairs, nDist);
     const pool = pairs.concat(extras).map((w) => Object.assign({}, w));
     shuffle(pool);
     const targets = pairs.slice();
     shuffle(targets);
     game.pool = pool;
     game.targets = targets;
-    game.assigned = {}; // targetId -> word
+    game.assigned = {};
     game.selected = null;
     game.result = null;
     game.solved = [];
     game.wheelId = null;
     game.feedback = null;
+    game.timedOut = false;
+    startVocabTimer(targets.length);
     renderVocab();
   }
   function isVocabWheel() {
@@ -1271,6 +1380,7 @@
         <div class="stats">
           <div class="stat"><small>Punkte</small><b id="wheel-points">${stats.points}</b></div>
           <div class="stat streak"><small>Serie</small><b>🔥 ${stats.streak}</b></div>
+          ${game.level === "schwer" && !showRes ? `<div class="stat timer${game.remaining <= 8 ? " low" : ""}" id="stat-timer"><small>Zeit</small><b>${fmtTime(game.remaining)}</b></div>` : ""}
           <div class="progress-wrap"><small>Wort</small><b id="wheel-progress">${wordLabel}</b>
             <div class="bar"><i id="wheel-bar" style="width:${(showRes ? 1 : (n ? done / n : 0)) * 100}%"></i></div>
           </div>
@@ -1285,6 +1395,7 @@
           <div class="wheel-prompt">
             <p class="wheel-kicker">Deutsche Bedeutung</p>
             <p class="wheel-de${fb && fb.type === "ok" ? " ok" : ""}" id="wheel-de">${target ? esc(target.d) : ""}</p>
+            ${target && showVocabHelps() && letterHintFor(target) ? `<p class="letter-hint" id="letter-hint">${esc(letterHintFor(target))}</p>` : ""}
           </div>
           <div class="wheel-box">
             <button type="button" class="wheel-arrow wheel-up" id="wheel-up" aria-label="Vorheriges Wort">▲</button>
@@ -1293,14 +1404,14 @@
               <div class="wheel" id="vocab-wheel">${remaining.length ? `<div class="wheel-pad"></div>${items}<div class="wheel-pad"></div>` : ""}</div>
             </div>
             <button type="button" class="wheel-arrow wheel-down" id="wheel-down" aria-label="Nächstes Wort">▼</button>
-            <button type="button" class="wheel-listen" id="wheel-listen" aria-label="Anhören" title="Anhören">🔊</button>
+            ${showVocabHelps() ? `<button type="button" class="wheel-listen" id="wheel-listen" aria-label="Anhören" title="Anhören">🔊</button>` : ""}
           </div>
           <div class="result-strip${fb ? " " + fb.type : ""}" id="result-strip"${fb ? "" : " hidden"}>${fb ? esc(fb.text) : ""}</div>
         </div>
       `}
       <div class="actions" id="actions"></div>`;
-    $("#g-back").addEventListener("click", () => { renderStart(); });
-    { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", renderSettings); }
+    $("#g-back").addEventListener("click", () => { clearTimer(); renderStart(); });
+    { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", () => { clearTimer(); renderSettings(); }); }
     const box = $("#actions");
     if (showRes) {
       const last = game.index >= game.queue.length - 1;
@@ -1448,6 +1559,7 @@
         <div class="stats">
           <div class="stat"><small>Punkte</small><b>${stats.points}</b></div>
           <div class="stat streak"><small>Serie</small><b>🔥 ${stats.streak}</b></div>
+          ${game.level === "schwer" && !showRes ? `<div class="stat timer${game.remaining <= 8 ? " low" : ""}" id="stat-timer"><small>Zeit</small><b>${fmtTime(game.remaining)}</b></div>` : ""}
           <div class="progress-wrap"><small>Runde</small><b>${i} / ${n}</b>
             <div class="bar"><i style="width:${(i / n) * 100}%"></i></div>
           </div>
@@ -1457,7 +1569,7 @@
       </div>
       <div class="vocab-board">
         <div class="vocab-col">
-          <h3>Vietnamesisch · ziehen oder antippen</h3>
+          <h3>${isEs() ? "Spanisch" : "Vietnamesisch"} · ziehen oder antippen</h3>
           <div class="vn-pool" id="vn-pool"></div>
         </div>
         <div class="vocab-col">
@@ -1469,8 +1581,8 @@
         <div class="solution"><div class="lbl">Punkte</div><p class="vn-sol">${game.result.perfect ? "Alle Paare richtig" : "Nicht alle Paare stimmen"}</p>
         <p class="de-sol">+${game.result.gained} Punkte</p></div></div>` : ""}
       <div class="actions" id="actions"></div>`;
-    $("#g-back").addEventListener("click", () => { renderStart(); });
-    { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", renderSettings); }
+    $("#g-back").addEventListener("click", () => { clearTimer(); renderStart(); });
+    { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", () => { clearTimer(); renderSettings(); }); }
     drawVocabPool(showRes);
     drawVocabTargets(showRes);
     const box = $("#actions");
@@ -1499,7 +1611,8 @@
       const el = document.createElement("div");
       el.className = "vn-card" + (w.id && String(w.id).indexOf("wd-") === 0 ? " dist" : "") + (game.selected === w.id ? " selected" : "") + (used ? " used" : "");
       el.dataset.id = w.id;
-      el.innerHTML = `<span>${esc(w.t)}</span><button type="button" class="listen" data-listen="${w.id}" title="Anhören">🔊</button>`;
+      const canListen = showVocabHelps() || locked;
+      el.innerHTML = `<span>${esc(w.t)}</span>${canListen ? `<button type="button" class="listen" data-listen="${w.id}" title="Anhören">🔊</button>` : ""}`;
       if (!used && !locked) {
         el.addEventListener("click", (e) => {
           if (e.target.closest("[data-listen]")) return;
@@ -1527,8 +1640,10 @@
       }
       slot.className = "de-slot" + mark;
       slot.dataset.tid = t.id;
-      const fill = got ? `<div class="filled"><span>${esc(got.t)}</span><button type="button" class="listen" data-listen="${got.id}" title="Anhören">🔊</button></div>` : "";
-      slot.innerHTML = `<div class="de-lab">${esc(t.d)}</div>${fill}`;
+      const canListen = showVocabHelps() || locked;
+      const fill = got ? `<div class="filled"><span>${esc(got.t)}</span>${canListen ? `<button type="button" class="listen" data-listen="${got.id}" title="Anhören">🔊</button>` : ""}</div>` : "";
+      const hint = (!got && showVocabHelps() && letterHintFor(t)) ? `<div class="letter-hint">${esc(letterHintFor(t))}</div>` : "";
+      slot.innerHTML = `<div class="de-lab">${esc(t.d)}</div>${hint}${fill}`;
       if (!locked) {
         slot.addEventListener("click", () => {
           if (got) { delete game.assigned[t.id]; game.selected = got.id; renderVocab(); return; }
@@ -1619,8 +1734,8 @@
       window.addEventListener("pointercancel", up, { capture: true, passive: false });
     }, { passive: false });
   }
-  function checkVocab() {
-    if (!Object.keys(game.assigned).length) return toast("Ordne zuerst die Wörter zu.");
+  function checkVocab(fromTimer) {
+    if (!fromTimer && !Object.keys(game.assigned).length) return toast("Ordne zuerst die Wörter zu.");
     let ok = 0;
     const missing = [];
     game.targets.forEach((t) => {
@@ -1641,9 +1756,11 @@
     }
     stats.points += gained;
     save();
-    const tip = perfect
-      ? "Alle Zuordnungen stimmen. Hör die Wörter noch einmal, dann bleiben sie besser haften."
-      : ("Noch offen oder falsch: " + missing.join(", ") + ".");
+    const tip = game.timedOut
+      ? ("Die Zeit war um. " + (missing.length ? ("Noch offen oder falsch: " + missing.join(", ") + ".") : ""))
+      : (perfect
+        ? "Alle Zuordnungen stimmen. Hör die Wörter noch einmal, dann bleiben sie besser haften."
+        : ("Noch offen oder falsch: " + missing.join(", ") + "."));
     game.result = { perfect, gained, tip };
     renderVocab();
   }
@@ -1877,27 +1994,61 @@
     if (motionOff() || document.documentElement.dataset.noanim === "1") return 280;
     return 850;
   }
+  function memoryTimeFor(n) {
+    return Math.min(75, Math.max(28, 10 + n * 7));
+  }
   function startMemClock() {
     if (!game || game.timerId || game.result) return;
     if (!game.startedAt) game.startedAt = Date.now() - (game.elapsed * 1000 || 0);
     game.timerId = setInterval(() => {
       if (!game || game.mode !== "memory" || game.result) return;
       game.elapsed = (Date.now() - game.startedAt) / 1000;
+      if (game.level === "schwer") {
+        game.remaining -= 0.25;
+        const el = $("#mem-time");
+        if (el) {
+          el.textContent = fmtMemTime(Math.max(0, game.remaining));
+          el.parentElement && el.parentElement.classList.toggle("low", game.remaining <= 8);
+        }
+        if (game.remaining <= 0) {
+          game.remaining = 0;
+          game.timedOut = true;
+          clearTimer();
+          finishMemory(true);
+        }
+        return;
+      }
       const el = $("#mem-time");
       if (el) el.textContent = fmtMemTime(game.elapsed);
     }, 250);
   }
   function startMemory(topic, level) {
     clearTimer();
-    const all = (DATA.vocab[topic] || []).slice();
+    let all = (level === "schwer" && parentVocabGroup(topic))
+      ? vocabForTopic(parentVocabGroup(topic).id)
+      : vocabForTopic(topic);
+    if (level === "mittel" && all.length < memoryPairCount(level) && parentVocabGroup(topic)) {
+      all = vocabForTopic(parentVocabGroup(topic).id);
+    }
     if (!all.length) return toast("Keine Vokabeln für dieses Thema.");
     shuffle(all);
     const n = Math.min(memoryPairCount(level), all.length);
-    const pairs = all.slice(0, n);
+    // mittel: prefer a mix that includes similar first letters when possible
+    let picked = all.slice();
+    if (level === "mittel" && picked.length > n) {
+      const used = [];
+      const rest = picked.slice();
+      while (used.length < n && rest.length) {
+        const next = rest.shift();
+        used.push(next);
+      }
+      picked = used;
+    }
+    const pairs = picked.slice(0, n);
     const cards = [];
     pairs.forEach((w) => {
       cards.push({ key: w.id + "-vn", pairId: w.id, lang: "vn", text: w.t, audioId: w.id });
-      cards.push({ key: w.id + "-de", pairId: w.id, lang: "de", text: w.d, audioId: null });
+      cards.push({ key: w.id + "-de", pairId: w.id, lang: "de", text: w.d, audioId: null, hint: letterHintFor(w) });
     });
     shuffle(cards);
     game = {
@@ -1909,12 +2060,18 @@
       moves: 0,
       startedAt: null,
       elapsed: 0,
+      remaining: level === "schwer" ? memoryTimeFor(n) : 0,
+      timedOut: false,
       timerId: null,
       busy: false,
       result: null,
       lastAudio: null,
       lastMatch: null,
     };
+    if (level === "schwer") {
+      game.startedAt = Date.now();
+      startMemClock();
+    }
     renderMemory();
   }
   function renderMemory() {
@@ -1930,7 +2087,7 @@
         <div class="game-meta"><div class="where">${esc(topicTitle())} · ${levelLabel()}</div><h2>${title}</h2></div>
         <div class="stats">
           <div class="stat"><small>Züge</small><b id="mem-moves">${game.moves}</b></div>
-          <div class="stat"><small>Zeit</small><b id="mem-time">${fmtMemTime(game.elapsed)}</b></div>
+          <div class="stat${game.level === "schwer" && !showRes ? " timer" + (game.remaining <= 8 ? " low" : "") : ""}"><small>${game.level === "schwer" && !showRes ? "Zeit" : "Zeit"}</small><b id="mem-time">${game.level === "schwer" && !showRes ? fmtMemTime(Math.max(0, game.remaining || 0)) : fmtMemTime(game.elapsed)}</b></div>
           <div class="progress-wrap"><small>Paare</small><b id="mem-pairs">${found} / ${n}</b>
             <div class="bar"><i id="mem-bar" style="width:${(found / n) * 100}%"></i></div>
           </div>
@@ -1941,7 +2098,7 @@
       <div class="mem-board pairs-${n}" id="mem-board"></div>
       ${showRes ? `<div class="result-row" style="margin-top:10px">
         <div class="solution"><div class="lbl">Ergebnis</div>
-          <p class="vn-sol">Alle ${n} Paare gefunden</p>
+          <p class="vn-sol">${game.timedOut ? "Die Zeit war um · " + found + " von " + n + " Paaren" : "Alle " + n + " Paare gefunden"}</p>
           <p class="de-sol">${game.moves} Züge · ${fmtMemTime(game.elapsed)} · +${game.result.gained} Punkte</p>
         </div></div>` : ""}
       <div class="actions" id="actions"></div>`;
@@ -1973,7 +2130,8 @@
       el.dataset.pair = c.pairId;
       el.dataset.lang = c.lang;
       el.setAttribute("aria-label", open ? c.text : "Verdeckte Karte");
-      el.innerHTML = `<span class="mem-inner"><span class="mem-face mem-back" aria-hidden="true"></span><span class="mem-face mem-front ${c.lang}">${esc(c.text)}</span></span>`;
+      const hint = (game.level === "leicht" && c.lang === "de" && c.hint) ? `<span class="letter-hint">${esc(c.hint)}</span>` : "";
+      el.innerHTML = `<span class="mem-inner"><span class="mem-face mem-back" aria-hidden="true"></span><span class="mem-face mem-front ${c.lang}">${esc(c.text)}${hint}</span></span>`;
       if (!matched && !game.result) el.addEventListener("click", () => memoryFlip(i));
       board.appendChild(el);
     });
@@ -1993,7 +2151,7 @@
     } else {
       renderMemory();
     }
-    if (c.lang === "vn" && c.audioId) {
+    if (c.lang === "vn" && c.audioId && game.level === "leicht") {
       game.lastAudio = c.audioId;
       playAudio(c.audioId, "normal");
     }
@@ -2008,6 +2166,11 @@
       game.lastMatch = a.pairId;
       game.open = [];
       toast("Paar gefunden!");
+      const spoken = a.audioId || b.audioId;
+      if (spoken && game.level !== "leicht") {
+        game.lastAudio = spoken;
+        playAudio(spoken, "normal");
+      }
       $$(".mem-card").forEach((node) => {
         const card = game.cards[+node.dataset.idx];
         if (card.pairId === a.pairId) {
@@ -2040,19 +2203,27 @@
       }, memoryFlipDelay());
     }
   }
-  function finishMemory() {
+  function finishMemory(fromTimer) {
+    if (game.result) return;
     clearTimer();
     if (game.startedAt) game.elapsed = (Date.now() - game.startedAt) / 1000;
     const n = game.cards.length / 2;
+    const found = Object.keys(game.matched).length;
     const par = n + 2;
-    let gained = n * 8;
-    if (game.moves <= par) gained += 16;
-    else if (game.moves <= par + n) gained += 8;
+    const perfect = !fromTimer && found >= n;
+    let gained = found * 8;
+    if (perfect && game.moves <= par) gained += 16;
+    else if (perfect && game.moves <= par + n) gained += 8;
+    if (fromTimer) game.timedOut = true;
     stats.points += gained;
-    stats.streak += 1;
-    if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+    if (perfect) {
+      stats.streak += 1;
+      if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+    } else {
+      stats.streak = 0;
+    }
     save();
-    game.result = { gained, perfect: true };
+    game.result = { gained, perfect };
     const delay = (motionOff() || document.documentElement.dataset.noanim === "1") ? 180 : 650;
     setTimeout(() => { if (game && game.mode === "memory") renderMemory(); }, delay);
   }
@@ -2066,8 +2237,8 @@
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
     setMotion(m) { settings.motion = m; applyTheme(); save(); },
     setNoAnim(on) { if (on) document.documentElement.dataset.noanim = "1"; else delete document.documentElement.dataset.noanim; },
-    setChromeInsets, setLang, isEs,
-    version: "1.4",
+    setChromeInsets, setLang, isEs, vocabForTopic, parentVocabGroup, letterHintFor, showVocabHelps,
+    version: "1.5",
     renderSettings, renderStart, renderGame, renderVocab, renderGap, renderMemory, renderCredits,
   };
 })();

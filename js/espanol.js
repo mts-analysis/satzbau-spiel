@@ -4641,3 +4641,14 @@ window.SATZBAU_ES = {
     }
   ]
 };
+
+window.SATZBAU_ES.vocabGroups = [
+  { id: "g-klassiker", title: "Bar und Markt", emoji: "☕", staffel: "klassiker", setIds: ["bar", "markt"], subtitle: "Beide Klassiker-Themen" },
+  { id: "g-es-lang-a", title: "Langvideos 1–4", emoji: "🎬", staffel: 1, setIds: ["es01","es02","es03","es04"], subtitle: "Erste Schritte bis Heimflug" },
+  { id: "g-es-lang-b", title: "Langvideos 5–8", emoji: "🏨", staffel: 1, setIds: ["es05","es06","es07","es08"], subtitle: "Hotel, Markt, Familie, Gesundheit" },
+  { id: "g-es-modal", title: "Bitten und Modalverben", emoji: "🙏", staffel: 2, setIds: ["es-bitte","es-hay","es-habe","es-koennen","es-nicht","es-muss"], subtitle: "Höflich fragen und sagen, was geht" },
+  { id: "g-es-alltag", title: "Fragen und Alltag", emoji: "❓", staffel: 2, setIds: ["es-wer","es-wo","es-gehe","es-mag","es-hunger","es-gestern"], subtitle: "Wer, wo, Hunger, Zeit" },
+  { id: "g-es-gram-a", title: "Satzbau-Grammatik", emoji: "⚖️", staffel: 3, setIds: ["es-ser","es-por","es-pret","es-vos"], subtitle: "Ser/Estar, Por/Para, Zeiten, Anrede" },
+  { id: "g-es-gram-b", title: "Zahlen, Farben, Zeit", emoji: "🔢", staffel: 3, setIds: ["es-zahlen","es-farben","es-tage"], subtitle: "Wörter für den Alltag" },
+  { id: "g-es-gram-c", title: "Aussprache und Bezahlen", emoji: "💶", staffel: 3, setIds: ["es-abc","es-laut","es-pay"], subtitle: "Laute, Alphabet, die Rechnung" }
+];

@@ -4931,4 +4931,17 @@
     "alt": "Neujahrsblumen"
   }
 ];
+
+  D.vocabGroups = [
+    { id: "g-klassiker", title: "Café und Markt", emoji: "☕", staffel: "klassiker", setIds: ["cafe", "markt"], subtitle: "Beide Klassiker-Themen" },
+    { id: "g-s1", title: "Staffel 1 · Ankommen", emoji: "🧳", staffel: 1, setIds: ["l01","l02","l03","l04","l05"], subtitle: "Lektionen 1–5" },
+    { id: "g-s2", title: "Staffel 2 · Unterwegs", emoji: "🛵", staffel: 2, setIds: ["l06","l07","l08","l09","l10"], subtitle: "Lektionen 6–10" },
+    { id: "g-s3", title: "Staffel 3 · In der Stadt", emoji: "🏙️", staffel: 3, setIds: ["l11","l12","l13","l14","l15"], subtitle: "Lektionen 11–15" },
+    { id: "g-s4", title: "Staffel 4 · Länger bleiben", emoji: "🏠", staffel: 4, setIds: ["l16","l17","l18","l19","l20"], subtitle: "Lektionen 16–20" },
+    { id: "g-s5", title: "Staffel 5 · Verstehen", emoji: "👂", staffel: 5, setIds: ["l21","l22","l23","l24","l25"], subtitle: "Lektionen 21–25" },
+    { id: "g-s6", title: "Staffel 6 · Alltag", emoji: "🗓️", staffel: 6, setIds: ["l26","l27","l28","l29","l30"], subtitle: "Lektionen 26–30" },
+    { id: "g-s7", title: "Staffel 7 · Ich bleibe", emoji: "🌱", staffel: 7, setIds: ["l31","l32","l33","l34","l35"], subtitle: "Lektionen 31–35" },
+    { id: "g-s8", title: "Staffel 8 · Organisieren", emoji: "📋", staffel: 8, setIds: ["l36","l37","l38","l39","l40"], subtitle: "Lektionen 36–40" },
+    { id: "g-s9", title: "Staffel 9 · Kennenlernen", emoji: "💬", staffel: 9, setIds: ["l41","l42","l43","l44","l45","l46"], subtitle: "Lektionen 41–46" }
+  ];
 })();

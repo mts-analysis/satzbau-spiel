@@ -475,3 +475,11 @@ html[data-theme="dark"] .staffel-row button.on{color:#061416}
   #game-play.play-scroll .pond{min-height:110px}
   .foto-frame img{height:120px}
 }
+
+/* V1.5: vocab groups + level hints */
+.topic.group-tile{border-style:solid;border-width:2px;background:color-mix(in srgb,var(--jade-soft) 70%,var(--surface))}
+.topic.group-tile h3{font-size:17px}
+.letter-hint{margin:4px 0 0;font-size:13px;font-weight:700;color:var(--muted)}
+.wheel-prompt .letter-hint{font-size:15px;text-align:center}
+.mem-front .letter-hint{display:block;margin-top:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.de-slot .letter-hint{margin:2px 0 6px}
