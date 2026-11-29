@@ -75,7 +75,17 @@
     r.setProperty("--vv-top", Math.round(top) + "px");
     r.setProperty("--vv-height", Math.max(1, Math.round(height)) + "px");
   }
+  function isStandalone() {
+    if (window.navigator && window.navigator.standalone) return true;
+    try { return !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches); }
+    catch (e) { return false; }
+  }
+  function applyStandalone() {
+    document.documentElement.dataset.standalone = isStandalone() ? "1" : "0";
+    if (isStandalone()) syncVisualViewport();
+  }
   function bindViewport() {
+    applyStandalone();
     syncVisualViewport();
     const vv = window.visualViewport;
     if (vv) {
@@ -83,7 +93,14 @@
       vv.addEventListener("scroll", syncVisualViewport);
     }
     window.addEventListener("resize", syncVisualViewport);
-    window.addEventListener("orientationchange", () => setTimeout(syncVisualViewport, 250));
+    window.addEventListener("orientationchange", () => setTimeout(() => { applyStandalone(); syncVisualViewport(); }, 250));
+    if (window.matchMedia) {
+      try {
+        const mq = window.matchMedia("(display-mode: standalone)");
+        if (mq.addEventListener) mq.addEventListener("change", applyStandalone);
+        else if (mq.addListener) mq.addListener(applyStandalone);
+      } catch (e) {}
+    }
   }
   function setChromeInsets(top, bottom) {
     const r = document.documentElement.style;
@@ -2682,7 +2699,7 @@
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
     setMotion(m) { settings.motion = m; applyTheme(); save(); },
     setNoAnim(on) { if (on) document.documentElement.dataset.noanim = "1"; else delete document.documentElement.dataset.noanim; },
-    setChromeInsets, setLang, isEs, vocabForTopic, parentVocabGroup, letterHintFor, showVocabHelps,
+    setChromeInsets, setLang, isEs, isStandalone, applyStandalone, vocabForTopic, parentVocabGroup, letterHintFor, showVocabHelps,
     sprintPool, sprintThinkTime, sprintTiles, sprintDayStreak,
     version: "1.6",
     renderSettings, renderStart, renderGame, renderVocab, renderGap, renderMemory, renderCredits,

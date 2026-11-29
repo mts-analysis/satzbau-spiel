@@ -508,3 +508,19 @@ html[data-theme="dark"] .staffel-row button.on{color:#061416}
   .sprint-chip{font-size:16px;padding:9px 12px}
   .sprint-choice{grid-template-columns:1fr}
 }
+
+/* Standalone (Home-Bildschirm): same Safe-Area via env(), no Safari chrome.
+   WebKit often ignores padding-bottom on a scrolling flex screen, so the
+   last start/settings content would sit under the home indicator. A trailing
+   spacer carries --safe-b into the scroll range. Game screens already pad
+   .actions with --safe-b and do not scroll that bar. */
+#screen-start.screen,
+#screen-settings.screen{padding-bottom:0}
+#screen-start::after,
+#screen-settings::after{
+  content:"";
+  display:block;
+  height:var(--safe-b);
+  flex-shrink:0;
+  pointer-events:none;
+}
