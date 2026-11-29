@@ -1,7 +1,7 @@
 /* easy Talk – Sätze bauen V1 */
 (function () {
   "use strict";
-  const DATA = window.SATZBAU_DATA;
+  let DATA = window.SATZBAU_DATA;
   const STORE = "easytalk_satzbau_v1";
   const ACCENTS = [
     { id: "terra", name: "Terracotta", color: "#E86A58" },
@@ -15,21 +15,40 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
-  let settings = { theme: "light", accent: "terra", motion: "auto" };
+  let settings = { theme: "light", accent: "terra", motion: "auto", lang: "vi" };
   let stats = { points: 0, streak: 0, bestStreak: 0, done: {} };
   let game = null;
   let audio = { el: null, rate: "slow" };
   let drag = null;
 
+
+  function isEs() { return settings.lang === "es"; }
+  function applyLang() {
+    if (settings.lang !== "es") settings.lang = "vi";
+    DATA = isEs() ? (window.SATZBAU_ES || window.SATZBAU_DATA) : window.SATZBAU_DATA;
+  }
+  function setLang(lang) {
+    settings.lang = lang === "es" ? "es" : "vi";
+    applyLang();
+    pick.staffel = "klassiker";
+    pick.topic = (DATA.topics && DATA.topics[0] && DATA.topics[0].id) || (isEs() ? "bar" : "cafe");
+    pick.group = pick.group || "vokabel";
+    if (pick.mode === "satz" && isEs() && pick.topic === "cafe") pick.topic = "bar";
+    if (pick.mode === "satz" && !isEs() && pick.topic === "bar") pick.topic = "cafe";
+    save();
+    renderStart();
+  }
   function load() {
     try {
       const raw = localStorage.getItem(STORE);
-      if (!raw) return;
-      const o = JSON.parse(raw);
-      if (o.settings) settings = Object.assign(settings, o.settings);
-      if (o.stats) stats = Object.assign(stats, o.stats);
-      if (!settings.motion) settings.motion = "auto";
+      if (raw) {
+        const o = JSON.parse(raw);
+        if (o.settings) settings = Object.assign(settings, o.settings);
+        if (o.stats) stats = Object.assign(stats, o.stats);
+        if (!settings.motion) settings.motion = "auto";
+      }
     } catch (e) { /* ignore */ }
+    applyLang();
   }
   function save() {
     try { localStorage.setItem(STORE, JSON.stringify({ settings, stats })); }
@@ -118,7 +137,7 @@
   }
 
   /* ---------- Start ---------- */
-  let pick = { mode: "satz", topic: "cafe", level: "leicht", vocabGame: "zuordnen" };
+  let pick = { group: "vokabel", mode: "vokabel", topic: "cafe", level: "leicht", vocabGame: "zuordnen", staffel: "klassiker" };
 
   const MODE_META = {
     satz: {
@@ -140,12 +159,39 @@
       ],
     },
     luecke: {
-      title: "Lücke füllen",
-      blurb: "Was passt in die Lücke? Zieh oder tippe das passende Wort – zum Beispiel muốn, đang, sẽ oder ein Verb zum Objekt.",
+      title: "Was kommt hier rein?",
+      blurb: "Ein Satz hat eine farbig markierte Lücke. Ein Hinweis sagt, wo das Wort steht – die Regel lernst du nebenbei.",
       levels: [
         { id: "leicht", name: "Leicht", items: ["Kurze Sätze, 3 Optionen", "Deutscher Hinweis sichtbar", "Klare Auswahl"] },
         { id: "mittel", name: "Mittel", items: ["4 Optionen", "Kurzer deutscher Hinweis", "Ähnliche Fallen möglich"] },
         { id: "schwer", name: "Schwer", items: ["5 Optionen", "Zeitmarker und Modalverben", "Ähnlich klingende Alternativen"] },
+      ],
+    },
+    bilde: {
+      title: "Bilde diesen Satz",
+      blurb: "Der deutsche Satz steht fest. Lege die vietnamesischen Bausteine in die richtige Reihenfolge.",
+      levels: [
+        { id: "leicht", name: "Leicht", items: ["Kurze Sätze, wenige Bausteine", "Deutscher Satz immer sichtbar", "Kaum Ablenker"] },
+        { id: "mittel", name: "Mittel", items: ["Längere Alltagssätze", "Bausteine plus Ablenker", "Reihenfolge zählt"] },
+        { id: "schwer", name: "Schwer", items: ["Längere Sätze, Zeitlimit", "Mehr Ablenker", "Genau sortieren"] },
+      ],
+    },
+    regel: {
+      title: "Was kommt hier rein?",
+      blurb: "Ein Satz hat eine farbig markierte Lücke vorne, in der Mitte oder hinten. Nach dem Prüfen kommt die Regel auf Deutsch.",
+      levels: [
+        { id: "leicht", name: "Leicht", items: ["Klare Position (Ende oder vor dem Verb)", "Hinweis sichtbar", "Grundregeln"] },
+        { id: "mittel", name: "Mittel", items: ["Zeitwörter, Klassifikatoren, höfliche Fragen", "Ähnliche Fallen", "Kurz die Regel danach"] },
+        { id: "schwer", name: "Schwer", items: ["Feinere Unterschiede", "đang / đã / sẽ", "Klassifikator vor dem Nomen"] },
+      ],
+    },
+    foto: {
+      title: "Satz zum Foto",
+      blurb: "Schau das Foto an und baue den passenden Satz aus Bausteinen. Nach dem Prüfen hörst du die Lehrerin.",
+      levels: [
+        { id: "leicht", name: "Leicht", items: ["Klare Alltagsszenen", "Wenige Bausteine", "Kaum Ablenker"] },
+        { id: "mittel", name: "Mittel", items: ["Etwas längere Sätze", "Ein paar Ablenker", "Genau hinsehen"] },
+        { id: "schwer", name: "Schwer", items: ["Längere Sätze", "Mehr Ablenker", "Zeitlimit"] },
       ],
     },
   };
@@ -159,7 +205,9 @@
   function startFromPick() {
     if (pick.mode === "vokabel" && pick.vocabGame === "memory") return startMemory(pick.topic, pick.level);
     if (pick.mode === "vokabel") return startVocab(pick.topic, pick.level);
-    if (pick.mode === "luecke") return startGap(pick.topic, pick.level);
+    if (pick.mode === "regel" || pick.mode === "luecke") return startRegel(pick.topic, pick.level);
+    if (pick.mode === "bilde") return startBilde(pick.topic, pick.level);
+    if (pick.mode === "foto") return startFoto(pick.topic, pick.level);
     startGame(pick.topic, pick.level);
   }
 
@@ -172,7 +220,8 @@
         if (window.SATZBAU_AUDIO[keys[i]]) return window.SATZBAU_AUDIO[keys[i]];
       }
     }
-    return "audio/" + keys[0] + ".mp3";
+    const dir = isEs() ? "audio/es/" : "audio/";
+    return dir + keys[0] + ".mp3";
   }
   function playAudio(id, rate) {
     if (game) game.lastAudio = id;
@@ -182,14 +231,59 @@
     audio.el.play().catch(() => toast("Tippe noch einmal auf Anhören."));
   }
 
+  function setGroup(g) {
+    pick.group = g;
+    if (g === "vokabel") {
+      pick.mode = "vokabel";
+      if (!pick.vocabGame) pick.vocabGame = "zuordnen";
+      if (pick.staffel !== "klassiker") ensureStaffelTopic();
+      else if (!["cafe", "markt"].includes(pick.topic)) pick.topic = "cafe";
+    } else {
+      if (["vokabel"].includes(pick.mode)) pick.mode = "satz";
+      if (pick.mode === "satz" && !["cafe", "markt"].includes(pick.topic)) pick.topic = "cafe";
+    }
+  }
+  function staffelMeta() {
+    return [{ id: "klassiker", name: "Klassiker" }].concat((DATA.staffeln || []).map((st) => ({
+      id: "s" + st.id,
+      name: "Staffel " + st.id,
+    })));
+  }
+  function vocabTiles() {
+    if (pick.staffel === "klassiker") {
+      return (DATA.topics || []).map((t) => ({ id: t.id, title: t.title, emoji: t.emoji, subtitle: t.subtitle }));
+    }
+    const sid = Number(String(pick.staffel).replace(/^s/, ""));
+    return (DATA.vocabSets || []).filter((x) => x.staffel === sid).map((x) => ({
+      id: x.id,
+      title: x.title,
+      emoji: x.emoji || "📘",
+      subtitle: "Lektion " + x.lesson + " · " + x.n + " Wörter",
+    }));
+  }
+  function ensureStaffelTopic() {
+    const tiles = vocabTiles();
+    if (!tiles.length) return;
+    if (!tiles.some((t) => t.id === pick.topic)) pick.topic = tiles[0].id;
+  }
   function renderStart() {
     const root = $("#screen-start");
-    const topics = DATA.topics.concat(DATA.lockedTopics);
     const isMem = pick.mode === "vokabel" && pick.vocabGame === "memory";
-    const heroTitle = isMem ? "Memory" : MODE_META[pick.mode].title;
-    const heroBlurb = isMem
+    const meta = MODE_META[pick.mode] || MODE_META.satz;
+    const heroTitle = isMem ? "Memory" : meta.title;
+    let heroBlurb = isMem
       ? "Dreh zwei Karten um und finde die Paare: vietnamesisches Wort und deutsche Bedeutung. Die Lehrerin spricht die vietnamesischen Wörter vor."
-      : MODE_META[pick.mode].blurb;
+      : meta.blurb;
+    if (isEs()) {
+      heroBlurb = heroBlurb
+        .replace(/vietnamesischen/g, "spanischen")
+        .replace(/vietnamesisches/g, "spanisches")
+        .replace(/vietnamesische/g, "spanische")
+        .replace(/Vietnamesisch/g, "Spanisch");
+    }
+    const inVocab = pick.group === "vokabel";
+    const showStaffel = inVocab || pick.mode === "bilde" || pick.mode === "regel";
+    const showTopics = inVocab || pick.mode === "satz" || pick.mode === "bilde" || pick.mode === "regel";
     root.innerHTML = `
       <div class="topbar">
         <img class="logo" src="${window.SATZBAU_LOGO || "assets/logo.png"}" alt="easy Talk">
@@ -202,55 +296,56 @@
         <p>${esc(heroBlurb)}</p>
       </div>
       <div class="panel">
-        <div class="section-label">Spielmodus</div>
-        <div class="modes" id="mode-grid"></div>
+        <div class="section-label">Sprache</div>
+        <div class="group-switch lang-switch" id="lang-switch">
+          <button type="button" data-lang="vi" class="${isEs() ? "" : "on"}">🇻🇳 Vietnamesisch</button>
+          <button type="button" data-lang="es" class="${isEs() ? "on" : ""}">🇪🇸 Spanisch</button>
+        </div>
       </div>
-      ${pick.mode === "vokabel" ? `<div class="panel">
+      <div class="panel">
+        <div class="section-label">Bereich</div>
+        <div class="group-switch" id="group-switch">
+          <button type="button" data-group="vokabel" class="${inVocab ? "on" : ""}">Vokabeln</button>
+          <button type="button" data-group="satzbau" class="${!inVocab ? "on" : ""}">Satzbau</button>
+        </div>
+      </div>
+      ${inVocab ? `<div class="panel">
         <div class="section-label">Spielart</div>
         <div class="variants" id="variant-grid"></div>
+      </div>` : `<div class="panel">
+        <div class="section-label">Spielmodus</div>
+        <div class="modes modes-satz" id="mode-grid"></div>
+      </div>`}
+      ${showStaffel ? `<div class="panel">
+        <div class="section-label">${inVocab ? "Staffel oder Thema" : "Staffel"}</div>
+        <div class="staffel-row" id="staffel-row"></div>
       </div>` : ""}
-      <div class="panel">
-        <div class="section-label">Thema wählen</div>
-        <div class="topics" id="topic-grid"></div>
-      </div>
+      ${showTopics ? `<div class="panel">
+        <div class="section-label">${pick.mode === "foto" ? "Fotos" : "Thema wählen"}</div>
+        <div class="topics${inVocab && pick.staffel !== "klassiker" ? " lessons" : ""}" id="topic-grid"></div>
+      </div>` : pick.mode === "foto" ? `<div class="panel"><p class="foto-caption">12 Alltagsszenen — lizenzfreie Fotos, Nachweis unter Bildnachweis.</p></div>` : ""}
       <div class="panel">
         <div class="section-label">Schwierigkeit</div>
         <div class="levels" id="level-grid"></div>
       </div>
       <div class="cta-wrap"><button class="btn btn-cta" id="btn-start">Spiel starten</button></div>
-      <div class="foot-note">easy Talk · V1.3 · Vietnamesisch (Hanoi) für Deutschsprachige · Stand bleibt auf diesem Gerät</div>`;
+      <div class="foot-note">easy Talk · V1.4 · ${isEs() ? "Spanisch (Spanien, es-ES)" : "Vietnamesisch (Hanoi)"} für Deutschsprachige · Stand bleibt auf diesem Gerät · <button type="button" class="linkish" id="btn-credits">Bildnachweis</button></div>`;
 
-    const tg = $("#topic-grid");
-    topics.forEach((t) => {
-      const locked = !!t.subtitle && t.subtitle.indexOf("demnächst") >= 0;
-      const b = document.createElement("button");
-      b.className = "topic" + (t.id === pick.topic ? " on" : "") + (locked ? " locked" : "");
-      b.type = "button";
-      b.dataset.id = t.id;
-      b.disabled = locked;
-      b.innerHTML = `<div class="ico">${t.emoji}</div><h3>${t.title}</h3><small>${t.subtitle}</small>`;
-      if (!locked) b.addEventListener("click", () => { pick.topic = t.id; renderStart(); });
-      tg.appendChild(b);
+    $("#lang-switch").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-lang]");
+      if (!b || b.dataset.lang === settings.lang) return;
+      setLang(b.dataset.lang);
+    });
+    $("#group-switch").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-group]");
+      if (!b) return;
+      setGroup(b.dataset.group);
+      renderStart();
     });
 
-    const modes = [
-      { id: "satz", title: "Sätze bauen", ico: "🧩", sub: "Wörter in die Satzzone ziehen" },
-      { id: "vokabel", title: "Vokabeln zuordnen", ico: "🔗", sub: "Zuordnen oder Memory" },
-      { id: "luecke", title: "Lücke füllen", ico: "✍️", sub: "Das passende Wort einsetzen" },
-    ];
-    const mg = $("#mode-grid");
-    modes.forEach((m) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "mode" + (m.id === pick.mode ? " on" : "");
-      b.innerHTML = `<span class="ico">${m.ico}</span><h3>${m.title}</h3><small>${m.sub}</small>`;
-      b.addEventListener("click", () => { pick.mode = m.id; renderStart(); });
-      mg.appendChild(b);
-    });
-
-    if (pick.mode === "vokabel") {
+    if (inVocab) {
       const variants = [
-        { id: "zuordnen", title: "Zuordnen", ico: "🔗", sub: "Wort auf die Bedeutung ziehen" },
+        { id: "zuordnen", title: "Zuordnen", ico: "🔗", sub: "Wortrad am Handy, Ziehen am iPad" },
         { id: "memory", title: "Memory", ico: "🃏", sub: "Karten umdrehen, Paare finden" },
       ];
       const vg = $("#variant-grid");
@@ -262,9 +357,87 @@
         b.addEventListener("click", () => { pick.vocabGame = v.id; renderStart(); });
         vg.appendChild(b);
       });
+    } else {
+      const modes = [
+        { id: "satz", title: "Sätze bauen", ico: "🧩", sub: "Wörter in die Satzzone ziehen" },
+        { id: "bilde", title: "Bilde diesen Satz", ico: "↔️", sub: "Deutsche Vorgabe, Bausteine ordnen" },
+        { id: "regel", title: "Was kommt hier rein?", ico: "✍️", sub: "Lücke + Regel nach dem Prüfen" },
+        { id: "foto", title: "Satz zum Foto", ico: "📷", sub: "Satz zum Bild bauen" },
+      ];
+      const mg = $("#mode-grid");
+      modes.forEach((m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mode" + (m.id === pick.mode ? " on" : "");
+        b.innerHTML = `<span class="ico">${m.ico}</span><h3>${m.title}</h3><small>${m.sub}</small>`;
+        b.addEventListener("click", () => {
+          pick.mode = m.id;
+          if (m.id === "satz" && !["cafe", "markt"].includes(pick.topic)) {
+            pick.staffel = "klassiker";
+            pick.topic = "cafe";
+          }
+          if ((m.id === "bilde" || m.id === "regel") && pick.staffel === "klassiker") {
+            pick.topic = "alle";
+          }
+          renderStart();
+        });
+        mg.appendChild(b);
+      });
     }
 
-    const levels = isMem ? MEMORY_LEVELS : MODE_META[pick.mode].levels;
+    if (showStaffel) {
+      const row = $("#staffel-row");
+      const chips = inVocab
+        ? staffelMeta()
+        : [{ id: "alle", name: "Alle" }].concat(staffelMeta().filter((x) => x.id !== "klassiker"));
+      if (inVocab && !pick.staffel) pick.staffel = "klassiker";
+      if (!inVocab && (pick.staffel === "klassiker" || !pick.staffel)) pick.staffel = "alle";
+      chips.forEach((st) => {
+        const on = (inVocab ? pick.staffel : (pick.staffel || "alle")) === st.id;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = on ? "on" : "";
+        b.textContent = st.name;
+        b.addEventListener("click", () => {
+          pick.staffel = st.id;
+          if (st.id === "alle") pick.topic = "alle";
+          else if (st.id === "klassiker") pick.topic = "cafe";
+          else ensureStaffelTopic();
+          renderStart();
+        });
+        row.appendChild(b);
+      });
+    }
+
+    const tg = $("#topic-grid");
+    if (tg) {
+      let tiles = [];
+      if (inVocab) {
+        ensureStaffelTopic();
+        tiles = vocabTiles();
+      } else if (pick.mode === "satz") {
+        tiles = (DATA.topics || []).map((t) => ({ id: t.id, title: t.title, emoji: t.emoji, subtitle: t.subtitle }));
+      } else if (pick.mode === "bilde" || pick.mode === "regel") {
+        if (pick.staffel && pick.staffel !== "alle" && pick.staffel !== "klassiker") {
+          ensureStaffelTopic();
+          tiles = [{ id: "alle", title: "Ganze Staffel", emoji: "📚", subtitle: "Alle passenden Sätze" }].concat(vocabTiles());
+        } else {
+          tiles = [{ id: "alle", title: "Alle Themen", emoji: "📚", subtitle: "Mischung aus den Staffeln" }];
+          pick.topic = "alle";
+        }
+      }
+      tiles.forEach((t) => {
+        const b = document.createElement("button");
+        b.className = "topic" + (t.id === pick.topic ? " on" : "");
+        b.type = "button";
+        b.dataset.id = t.id;
+        b.innerHTML = `<div class="ico">${t.emoji || "📘"}</div><h3>${t.title}</h3><small>${t.subtitle || ""}</small>`;
+        b.addEventListener("click", () => { pick.topic = t.id; renderStart(); });
+        tg.appendChild(b);
+      });
+    }
+
+    const levels = isMem ? MEMORY_LEVELS : (meta.levels || MODE_META.satz.levels);
     const lg = $("#level-grid");
     levels.forEach((lv) => {
       const b = document.createElement("button");
@@ -277,6 +450,8 @@
 
     $("#btn-settings").addEventListener("click", renderSettings);
     $("#btn-start").addEventListener("click", () => startFromPick());
+    const cr = $("#btn-credits");
+    if (cr) cr.addEventListener("click", renderCredits);
     clearTimer();
     show("start");
   }
@@ -286,7 +461,7 @@
     root.innerHTML = `
       <div class="topbar settings-head">
         <button class="icon-btn" id="set-back" aria-label="Schließen">×</button>
-        <div class="game-meta"><div class="where">easy Talk · V1.3</div><h2>Einstellungen</h2></div>
+        <div class="game-meta"><div class="where">easy Talk · V1.4</div><h2>Einstellungen</h2></div>
         <button type="button" class="btn btn-ghost btn-close" id="set-close">Schließen</button>
       </div>
       <div class="settings-grid">
@@ -318,7 +493,7 @@
         </div>
         <div class="cta-wrap" style="padding-top:8px"><button class="btn btn-cta" id="set-ok">Passt so</button></div>
       </div>
-      <div class="foot-note">V1.3 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät</div>`;
+      <div class="foot-note">V1.4 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät · <button type="button" class="linkish" id="set-credits">Bildnachweis</button></div>`;
     $("#swatches").innerHTML = ACCENTS.map((a) =>
       `<button type="button" class="swatch${settings.accent === a.id ? " on" : ""}" data-accent="${a.id}" title="${a.name}" style="background:${a.color}"></button>`
     ).join("");
@@ -343,6 +518,38 @@
     $("#set-back").addEventListener("click", renderStart);
     $("#set-close").addEventListener("click", renderStart);
     $("#set-ok").addEventListener("click", renderStart);
+    const sc = $("#set-credits");
+    if (sc) sc.addEventListener("click", renderCredits);
+    show("settings");
+  }
+
+
+  function renderCredits() {
+    const root = $("#screen-settings");
+    const photos = DATA.photoSentences || [];
+    const rows = photos.map((ph) => {
+      const src = "photos/" + ph.file;
+      const who = ph.photographer || "";
+      const href = ph.page || "https://www.pexels.com/";
+      return `<div class="credit-row">
+        <img src="${esc(src)}" alt="${esc(ph.alt || ph.de || "")}">
+        <div>
+          <h3>${esc(ph.alt || ph.de || ph.file)}</h3>
+          <p>Foto: ${esc(who || "siehe Pexels")}${href ? ` · <a href="${esc(href)}" target="_blank" rel="noopener">Pexels</a>` : ""}</p>
+        </div>
+      </div>`;
+    }).join("");
+    root.innerHTML = `
+      <div class="topbar settings-head">
+        <button class="icon-btn" id="cr-back" aria-label="Zurück">${iconBack()}</button>
+        <div class="game-meta"><div class="where">easy Talk · V1.4</div><h2>Bildnachweis</h2></div>
+        <button type="button" class="btn btn-ghost btn-close" id="cr-close">Schließen</button>
+      </div>
+      <p style="margin:8px 0 12px;color:var(--muted);font-size:15px">Alle Fotos stammen von Pexels und stehen unter der Pexels License (kostenlos nutzbar). Danke an die Fotografinnen und Fotografen.</p>
+      <div class="credits-list">${rows}</div>
+      <div class="foot-note">Pexels License · Namensnennung erbeten</div>`;
+    $("#cr-back").addEventListener("click", renderStart);
+    $("#cr-close").addEventListener("click", renderStart);
     show("settings");
   }
 
@@ -404,6 +611,95 @@
     return a;
   }
 
+  function asTokens(item) {
+    const raw = (item && item.tokens) || [];
+    return raw.map((x) => (x && typeof x === "object") ? { t: x.t, d: x.d || "" } : { t: String(x), d: "" });
+  }
+  function filterByStaffelTopic(list, topic, level) {
+    let out = list.slice();
+    if (level) {
+      const byLv = out.filter((s) => s.level === level);
+      if (byLv.length) out = byLv;
+    }
+    if (topic && topic !== "alle") {
+      if (String(topic).charAt(0) === "s" && /^\d+$/.test(String(topic).slice(1))) {
+        const st = Number(String(topic).slice(1));
+        const ids = (DATA.vocabSets || []).filter((x) => x.staffel === st).map((x) => x.id);
+        const hit = out.filter((s) => ids.indexOf(s.set) >= 0);
+        if (hit.length) out = hit;
+      } else {
+        const hit = out.filter((s) => s.set === topic || s.topic === topic);
+        if (hit.length) out = hit;
+      }
+    }
+    return out;
+  }
+  function normalizeBuild(s) {
+    const tokens = asTokens(s);
+    return Object.assign({}, s, {
+      tokens,
+      tip: s.tip || "Lege die Bausteine in die richtige Reihenfolge.",
+      hint: s.hint || "Satz auf Deutsch",
+      icon: s.icon || "🧩",
+    });
+  }
+  function buildPhraseDeck(sent) {
+    const tokens = asTokens(sent);
+    const cards = tokens.map((x, i) => ({ id: "sol-" + i, t: x.t, d: x.d || "", kind: "sol" }));
+    const have = new Set(tokens.map((x) => uniqueKey(x.t)));
+    const extra = [];
+    (sent.dist || []).forEach((d) => {
+      const t = typeof d === "string" ? d : d.t;
+      if (t && !have.has(uniqueKey(t))) extra.push({ t, d: typeof d === "string" ? "" : (d.d || "") });
+    });
+    const need = (game.level === "leicht") ? Math.min(1, extra.length) : (game.level === "mittel" ? Math.min(2, extra.length) : extra.length);
+    extra.slice(0, Math.max(need, game.level === "schwer" ? extra.length : need)).forEach((w, i) => {
+      cards.push({ id: "d-" + i, t: w.t, d: w.d, kind: "dist" });
+    });
+    // on schwer, add a leftover token from another sentence
+    if (game.level === "schwer" && game.queue) {
+      game.queue.forEach((other) => {
+        if (other === sent) return;
+        asTokens(other).forEach((tok) => {
+          if (!have.has(uniqueKey(tok.t)) && !cards.some((c) => uniqueKey(c.t) === uniqueKey(tok.t))) {
+            if (cards.length < tokens.length + 3) {
+              have.add(uniqueKey(tok.t));
+              cards.push({ id: "d-x-" + cards.length, t: tok.t, d: "", kind: "dist" });
+            }
+          }
+        });
+      });
+    }
+    shuffle(cards);
+    return cards;
+  }
+  function startBilde(topic, level) {
+    let list = filterByStaffelTopic(DATA.buildSentences || [], topic, level).map(normalizeBuild);
+    if (!list.length) list = (DATA.buildSentences || []).map(normalizeBuild);
+    if (!list.length) return toast("Keine Sätze für diese Auswahl.");
+    shuffle(list);
+    game = { topic, level, kind: "bilde", mode: "bilde", queue: list, index: 0, zone: [], pond: [], result: null, remaining: 0, timerId: null, timedOut: false };
+    loadSentence();
+  }
+  function startFoto(topic, level) {
+    let list = (DATA.photoSentences || []).map((s) => normalizeBuild(Object.assign({ tip: "Schau genau hin und baue den Satz zum Foto.", hint: "Zum Foto", icon: "📷", level: level }, s)));
+    if (!list.length) return toast("Keine Fotosätze vorhanden.");
+    shuffle(list);
+    game = { topic: "foto", level, kind: "foto", mode: "foto", queue: list, index: 0, zone: [], pond: [], result: null, remaining: 0, timerId: null, timedOut: false };
+    loadSentence();
+  }
+  function startRegel(topic, level) {
+    let list = filterByStaffelTopic(DATA.ruleGaps || [], topic, level);
+    if (!list.length) list = (DATA.ruleGaps || []).slice();
+    if (!list.length) {
+      // fallback to classic café/markt gaps
+      return startGap(topic === "alle" ? "cafe" : topic, level);
+    }
+    list = list.map((g) => Object.assign({ tip: g.rule, cue: g.cue || g.de, topic: g.set }, g));
+    shuffle(list);
+    game = { mode: "regel", topic, level, queue: list, index: 0, placed: null, selected: null, result: null };
+    renderGap();
+  }
   function startGame(topic, level) {
     const list = sentencesFor(topic, level);
     if (!list.length) return toast("Keine Sätze für diese Auswahl.");
@@ -433,7 +729,7 @@
     clearTimer();
     const sent = game.queue[game.index];
     game.zone = [];
-    game.pond = buildDeck(sent);
+    game.pond = (game.kind === "bilde" || game.kind === "foto") ? buildPhraseDeck(sent) : buildDeck(sent);
     game.result = null;
     game.timedOut = false;
     if (game.level === "schwer") {
@@ -453,8 +749,16 @@
   }
 
   function topicTitle() {
-    const t = DATA.topics.find((x) => x.id === game.topic);
-    return t ? t.title : game.topic;
+    if (!game) return "";
+    if (game.kind === "foto" || game.mode === "foto") return "Satz zum Foto";
+    if (game.kind === "bilde" || game.mode === "bilde") return "Bilde diesen Satz";
+    if (game.mode === "regel") return "Was kommt hier rein?";
+    const t = (DATA.topics || []).find((x) => x.id === game.topic);
+    if (t) return t.title;
+    const s = (DATA.vocabSets || []).find((x) => x.id === game.topic);
+    if (s) return ((s.emoji ? s.emoji + " " : "") + s.title);
+    if (game.topic === "alle") return "Alle Themen";
+    return game.topic || "";
   }
   function levelLabel() {
     return game.level === "leicht" ? "Leicht" : game.level === "mittel" ? "Mittel" : "Schwer";
@@ -474,11 +778,22 @@
     const root = $("#screen-game");
     const showResult = !!game.result;
 
-    const promptHtml = easy
-      ? `<div class="prompt"><span class="tag">Zielsatz auf Deutsch</span><p class="de">${esc(sent.de)}</p></div>`
-      : `<div class="hintbox"><div class="hint-ico">${sent.icon || "💡"}</div>
-           <div class="hint-text"><h3>${esc(topicTitle())} · ${esc(sent.hint)}</h3>
-           <p>Kein deutscher Satz auf dieser Stufe — nur der Themenhinweis.</p></div></div>`;
+    const kind = game.kind || "satz";
+    const fotoHtml = sent.file ? `<div class="foto-frame"><img src="photos/${esc(sent.file)}" alt="${esc(sent.alt || sent.de || "")}"></div>` : "";
+    let promptHtml;
+    if (kind === "foto") {
+      promptHtml = fotoHtml + (showResult
+        ? `<div class="prompt"><span class="tag">Zielsatz auf Deutsch</span><p class="de">${esc(sent.de)}</p></div>`
+        : `<div class="prompt"><span class="tag">Satz zum Foto</span><p class="de">Bilde den passenden Satz aus den Bausteinen.</p></div>`);
+    } else if (kind === "bilde") {
+      promptHtml = `<div class="prompt"><span class="tag">Zielsatz auf Deutsch</span><p class="de">${esc(sent.de)}</p></div>`;
+    } else {
+      promptHtml = easy
+        ? `<div class="prompt"><span class="tag">Zielsatz auf Deutsch</span><p class="de">${esc(sent.de)}</p></div>`
+        : `<div class="hintbox"><div class="hint-ico">${sent.icon || "💡"}</div>
+             <div class="hint-text"><h3>${esc(topicTitle())} · ${esc(sent.hint)}</h3>
+             <p>Kein deutscher Satz auf dieser Stufe — nur der Themenhinweis.</p></div></div>`;
+    }
 
     const resultHtml = showResult ? renderResultBlock(sent) : "";
     const zoneCards = showResult ? game.result.zoneView : game.zone;
@@ -487,7 +802,7 @@
       <div class="game-top">
         <button class="icon-btn" id="g-back" aria-label="Zurück">${iconBack()}</button>
         <div class="game-meta"><div class="where">${esc(topicTitle())} · ${levelLabel()}${showResult ? " · Nach dem Prüfen" : ""}</div>
-          <h2>${showResult ? (game.result.perfect ? "Geschafft!" : "Fast geschafft!") : "Sätze bauen"}</h2></div>
+          <h2>${showResult ? (game.result.perfect ? "Geschafft!" : "Fast geschafft!") : (kind === "foto" ? "Satz zum Foto" : kind === "bilde" ? "Bilde diesen Satz" : "Sätze bauen")}</h2></div>
         <div class="stats">
           <div class="stat"><small>Punkte</small><b id="stat-points">${stats.points}</b></div>
           <div class="stat streak"><small>Serie</small><b>🔥 ${stats.streak}</b></div>
@@ -499,9 +814,10 @@
         <div class="flags">${flagSVGs()}</div>
         <button class="icon-btn btn-settings" id="g-settings" aria-label="Einstellungen" title="Einstellungen">${iconGear()}</button>
       </div>
+      <div class="play-scroll" id="game-play">
       ${promptHtml}
       <div class="pond" id="pond" style="${showResult ? "display:none" : ""}">
-        <div class="pond-label">${easy ? "Wortkarten schweben · Richtige + Ablenker" : "Karten ohne Bedeutung · " + (game.level === "schwer" ? "schnellere Bewegung" : "ähnliche Ablenker")}</div>
+        <div class="pond-label">${kind === "foto" || kind === "bilde" ? "Bausteine in die richtige Reihenfolge legen" : (easy ? "Wortkarten schweben · Richtige + Ablenker" : "Karten ohne Bedeutung · " + (game.level === "schwer" ? "schnellere Bewegung" : "ähnliche Ablenker"))}</div>
       </div>
       <div class="zone-wrap">
         <div class="zone-label"><span>${showResult ? "Dein Satz" : "Satzzone"}</span>
@@ -511,6 +827,7 @@
         <div class="zone" id="zone"></div>
       </div>
       ${resultHtml}
+      </div>
       <div class="actions" id="actions"></div>`;
 
     $("#g-back").addEventListener("click", () => { clearTimer(); renderStart(); });
@@ -882,7 +1199,8 @@
     shuffle(all);
     const size = chunkSize(level);
     const queue = [];
-    for (let i = 0; i < all.length; i += size) queue.push(all.slice(i, i + size));
+    if (all.length && all.length <= 8) queue.push(all.slice());
+    else for (let i = 0; i < all.length; i += size) queue.push(all.slice(i, i + size));
     if (!queue.length) return toast("Keine Vokabeln für dieses Thema.");
     game = { mode: "vokabel", topic, level, queue, index: 0, assigned: {}, selected: null, result: null };
     loadVocabRound();
@@ -1354,8 +1672,11 @@
     const n = game.queue.length, i = game.index + 1;
     const showRes = !!game.result;
     const easy = game.level === "leicht";
-    const title = showRes ? (game.result.perfect ? "Richtig!" : "Leider nicht") : "Lücke füllen";
-    const slotCls = "gap-slot" + (showRes ? (game.result.perfect ? " ok" : " bad") : "");
+    const title = showRes ? (game.result.perfect ? "Richtig!" : "Leider nicht") : (game.mode === "regel" ? "Was kommt hier rein?" : "Lücke füllen");
+    const pos = g.position || "mid";
+    const slotCls = "gap-slot pos-" + pos + (showRes ? (game.result.perfect ? " ok" : " bad") : "");
+    const hintHtml = g.hint ? `<div class="hint-chip">${esc(g.hint)}</div>` : "";
+    const ruleText = g.rule || g.tip || "";
     const fill = game.placed ? `<span class="fill">${esc(game.placed)}</span>` : "";
     root.innerHTML = `
       <div class="game-top">
@@ -1373,15 +1694,16 @@
       </div>
       <div class="play-scroll" id="gap-play">
       <div class="gap-wrap">
-        <p class="gap-cue">${easy ? esc(g.de) : esc(g.cue)}</p>
+        <p class="gap-cue">${easy ? esc(g.de) : esc(g.cue || g.de)}</p>
+        ${hintHtml}
         <div class="gap-line">
-          <span>${esc(g.left)}</span>
+          ${g.left ? `<span>${esc(g.left)}</span>` : ""}
           <span class="${slotCls}" id="gap-slot">${fill || "&nbsp;"}</span>
-          <span>${esc(g.right)}</span>
+          ${g.right ? `<span>${esc(g.right)}</span>` : ""}
         </div>
       </div>
       <div class="gap-options" id="gap-opts"></div>
-      ${showRes ? `<div class="result-row"><div class="tip"><div class="lbl">💡 Erklärung</div><p>${esc(g.tip)}</p>${game.result.perfect ? "" : `<p>Richtig ist „${esc(g.answer)}“.</p>`}</div>
+      ${showRes ? `<div class="result-row">${(game.mode === "regel" ? (ruleText ? `<div class="rule-strip"><div class="lbl">Regel</div><p>${esc(ruleText)}</p></div>` : "") : `<div class="tip"><div class="lbl">💡 Erklärung</div><p>${esc(g.tip || "")}</p></div>`)}${game.result.perfect ? "" : `<div class="tip"><p>Richtig ist „${esc(g.answer)}“.</p></div>`}
         <div class="solution"><div class="lbl">Richtige Lösung</div><p class="vn-sol">${esc(g.vi)}</p><p class="de-sol">${esc(g.de)}</p></div></div>` : ""}
       </div>
       <div class="actions" id="actions"></div>`;
@@ -1737,15 +2059,15 @@
 
   // Expose a tiny test hook for Playwright (no gameplay shortcuts besides this)
   window.__satzbau = {
-    startGame, startVocab, startGap, startMemory, startFromPick, memoryFlip,
+    startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, memoryFlip,
     isVocabWheel, selectWheel, nudgeWheel, confirmVocabWheel,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
     setMotion(m) { settings.motion = m; applyTheme(); save(); },
     setNoAnim(on) { if (on) document.documentElement.dataset.noanim = "1"; else delete document.documentElement.dataset.noanim; },
-    setChromeInsets,
-    version: "1.3",
-    renderSettings, renderStart, renderGame, renderVocab, renderGap, renderMemory,
+    setChromeInsets, setLang, isEs,
+    version: "1.4",
+    renderSettings, renderStart, renderGame, renderVocab, renderGap, renderMemory, renderCredits,
   };
 })();
