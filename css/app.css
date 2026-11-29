@@ -483,3 +483,28 @@ html[data-theme="dark"] .staffel-row button.on{color:#061416}
 .wheel-prompt .letter-hint{font-size:15px;text-align:center}
 .mem-front .letter-hint{display:block;margin-top:4px;font-size:12px;font-weight:700;color:var(--muted)}
 .de-slot .letter-hint{margin:2px 0 6px}
+
+/* V1.6 Kopf-Sprint */
+.sprint-streak{margin:8px 0 0;font-weight:800;color:var(--jade);font-size:15px}
+.sprint-prompt{flex-direction:column;align-items:flex-start;gap:8px}
+.sprint-prompt .de{width:100%}
+.sprint-hint{margin:10px 12px 0;text-align:center;color:var(--muted);font-weight:600;font-size:15px}
+.sprint-count{margin:18px auto 8px;width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;color:var(--jade);background:var(--surface);box-shadow:var(--shadow);border:4px solid color-mix(in srgb,var(--amber) 70%,transparent)}
+.sprint-count.low{color:var(--bad);border-color:var(--bad)}
+.sprint-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 8px}
+.sprint-choice .btn{min-height:52px;font-size:16px}
+.sprint-pond,.sprint-zone{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sprint-zone{min-height:80px;background:linear-gradient(180deg,var(--bg),var(--bg2));border:2px dashed color-mix(in srgb,var(--jade) 30%,transparent);border-radius:16px;padding:8px}
+.sprint-placeholder{color:var(--muted);font-style:italic;font-size:14px;padding:8px}
+.sprint-chip{appearance:none;border:0;background:var(--surface);color:var(--jade);font:inherit;font-weight:800;font-size:18px;padding:10px 14px;border-radius:14px;box-shadow:var(--shadow);cursor:pointer}
+.sprint-chip.on{background:color-mix(in srgb,var(--jade) 12%,var(--surface));border:2px solid var(--jade)}
+.sprint-speak{margin-top:14px;background:var(--surface);border-radius:18px;padding:16px;box-shadow:var(--shadow);text-align:center}
+.sprint-speak .vn-sol{font-size:clamp(22px,4vw,32px);font-weight:800;color:var(--jade);margin:0 0 8px}
+.sprint-done{margin:20px 8px;background:var(--surface);border-radius:20px;padding:22px 18px;box-shadow:var(--shadow);text-align:center}
+.sprint-done-kicker{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+.sprint-done h3{margin:8px 0 6px;font-size:28px;color:var(--jade)}
+@media (max-width:600px){
+  .sprint-count{width:100px;height:100px;font-size:48px}
+  .sprint-chip{font-size:16px;padding:9px 12px}
+  .sprint-choice{grid-template-columns:1fr}
+}

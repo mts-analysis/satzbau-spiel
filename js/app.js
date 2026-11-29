@@ -33,6 +33,7 @@
     pick.staffel = "klassiker";
     pick.group = pick.group || "vokabel";
     if (pick.group === "vokabel" || pick.mode === "vokabel") pick.topic = "g-klassiker";
+    else if (pick.mode === "sprint") pick.topic = pick.staffel || "alle";
     else pick.topic = isEs() ? "bar" : "cafe";
     save();
     renderStart();
@@ -193,6 +194,15 @@
         { id: "schwer", name: "Schwer", items: ["Längere Sätze", "Mehr Ablenker", "Zeitlimit"] },
       ],
     },
+    sprint: {
+      title: "Kopf-Sprint",
+      blurb: "Der deutsche Satz steht da – bilde ihn in der Denkzeit im Kopf. Danach prüfst du dich oder legst die Bausteine. Die Lehrerin spricht vor, du sprichst laut nach.",
+      levels: [
+        { id: "leicht", name: "Leicht", items: ["Denkzeit, dann Wusste ich / Wusste ich nicht", "Danach anhören und laut nachsprechen", "Keine Bausteine"] },
+        { id: "mittel", name: "Mittel", items: ["Denkzeit ohne Bausteine", "Danach schnell in Reihenfolge legen", "Anhören und nachsprechen"] },
+        { id: "schwer", name: "Schwer", items: ["Kürzere Denkzeit", "Bausteine mit Zeitlimit", "Gemischt aus der Gruppe"] },
+      ],
+    },
   };
 
   const MEMORY_LEVELS = [
@@ -207,6 +217,7 @@
     if (pick.mode === "regel" || pick.mode === "luecke") return startRegel(pick.topic, pick.level);
     if (pick.mode === "bilde") return startBilde(pick.topic, pick.level);
     if (pick.mode === "foto") return startFoto(pick.topic, pick.level);
+    if (pick.mode === "sprint") return startSprint(pick.topic, pick.level);
     startGame(pick.topic, pick.level);
   }
 
@@ -319,8 +330,9 @@
         .replace(/Vietnamesisch/g, "Spanisch");
     }
     const inVocab = pick.group === "vokabel";
-    const showStaffel = inVocab || pick.mode === "bilde" || pick.mode === "regel";
-    const showTopics = inVocab || pick.mode === "satz" || pick.mode === "bilde" || pick.mode === "regel";
+    const isSprint = pick.mode === "sprint";
+    const showStaffel = inVocab || pick.mode === "bilde" || pick.mode === "regel" || isSprint;
+    const showTopics = inVocab || pick.mode === "satz" || pick.mode === "bilde" || pick.mode === "regel" || isSprint;
     root.innerHTML = `
       <div class="topbar">
         <img class="logo" src="${window.SATZBAU_LOGO || "assets/logo.png"}" alt="easy Talk">
@@ -331,6 +343,7 @@
       <div class="hero">
         <h1>${esc(heroTitle)}</h1>
         <p>${esc(heroBlurb)}</p>
+        ${isSprint && sprintDayStreak() ? `<p class="sprint-streak">Tagesserie: 🔥 ${sprintDayStreak()} ${sprintDayStreak() === 1 ? "Tag" : "Tage"}</p>` : ""}
       </div>
       <div class="panel">
         <div class="section-label">Sprache</div>
@@ -366,7 +379,7 @@
         <div class="levels" id="level-grid"></div>
       </div>
       <div class="cta-wrap"><button class="btn btn-cta" id="btn-start">Spiel starten</button></div>
-      <div class="foot-note">easy Talk · V1.5 · ${isEs() ? "Spanisch (Spanien, es-ES)" : "Vietnamesisch (Hanoi)"} für Deutschsprachige · Stand bleibt auf diesem Gerät · <button type="button" class="linkish" id="btn-credits">Bildnachweis</button></div>`;
+      <div class="foot-note">easy Talk · V1.6 · ${isEs() ? "Spanisch (Spanien, es-ES)" : "Vietnamesisch (Hanoi)"} für Deutschsprachige · Stand bleibt auf diesem Gerät · <button type="button" class="linkish" id="btn-credits">Bildnachweis</button></div>`;
 
     $("#lang-switch").addEventListener("click", (e) => {
       const b = e.target.closest("[data-lang]");
@@ -400,6 +413,7 @@
         { id: "bilde", title: "Bilde diesen Satz", ico: "↔️", sub: "Deutsche Vorgabe, Bausteine ordnen" },
         { id: "regel", title: "Was kommt hier rein?", ico: "✍️", sub: "Lücke + Regel nach dem Prüfen" },
         { id: "foto", title: "Satz zum Foto", ico: "📷", sub: "Satz zum Bild bauen" },
+        { id: "sprint", title: "Kopf-Sprint", ico: "🧠", sub: "Im Kopf bilden, dann prüfen" },
       ];
       const mg = $("#mode-grid");
       modes.forEach((m) => {
@@ -416,6 +430,10 @@
           if ((m.id === "bilde" || m.id === "regel") && pick.staffel === "klassiker") {
             pick.topic = "alle";
           }
+          if (m.id === "sprint") {
+            if (!pick.staffel || pick.staffel === "klassiker") pick.staffel = "alle";
+            pick.topic = pick.staffel || "alle";
+          }
           renderStart();
         });
         mg.appendChild(b);
@@ -424,11 +442,18 @@
 
     if (showStaffel) {
       const row = $("#staffel-row");
-      const chips = inVocab
-        ? staffelMeta()
-        : [{ id: "alle", name: "Alle" }].concat(staffelMeta().filter((x) => x.id !== "klassiker"));
+      let chips;
+      if (inVocab) chips = staffelMeta();
+      else if (pick.mode === "sprint") {
+        chips = [{ id: "alle", name: "Alle" }, { id: "klassiker", name: "Klassiker" }]
+          .concat(staffelMeta().filter((x) => x.id !== "klassiker"));
+        if (!isEs()) chips.push({ id: "s10", name: "Grammatik" });
+      } else {
+        chips = [{ id: "alle", name: "Alle" }].concat(staffelMeta().filter((x) => x.id !== "klassiker"));
+      }
       if (inVocab && !pick.staffel) pick.staffel = "klassiker";
-      if (!inVocab && (pick.staffel === "klassiker" || !pick.staffel)) pick.staffel = "alle";
+      if (!inVocab && pick.mode !== "sprint" && (pick.staffel === "klassiker" || !pick.staffel)) pick.staffel = "alle";
+      if (pick.mode === "sprint" && !pick.staffel) pick.staffel = "alle";
       chips.forEach((st) => {
         const on = (inVocab ? pick.staffel : (pick.staffel || "alle")) === st.id;
         const b = document.createElement("button");
@@ -437,7 +462,8 @@
         b.textContent = st.name;
         b.addEventListener("click", () => {
           pick.staffel = st.id;
-          if (st.id === "alle") pick.topic = "alle";
+          if (pick.mode === "sprint") pick.topic = st.id;
+          else if (st.id === "alle") pick.topic = "alle";
           else if (st.id === "klassiker") pick.topic = "g-klassiker";
           else ensureStaffelTopic();
           renderStart();
@@ -454,6 +480,9 @@
         tiles = vocabTiles();
       } else if (pick.mode === "satz") {
         tiles = (DATA.topics || []).map((t) => ({ id: t.id, title: t.title, emoji: t.emoji, subtitle: t.subtitle }));
+      } else if (pick.mode === "sprint") {
+        tiles = sprintTiles();
+        if (!tiles.some((t) => t.id === pick.topic) && tiles.length) pick.topic = tiles[0].id;
       } else if (pick.mode === "bilde" || pick.mode === "regel") {
         if (pick.staffel && pick.staffel !== "alle" && pick.staffel !== "klassiker") {
           ensureStaffelTopic();
@@ -498,7 +527,7 @@
     root.innerHTML = `
       <div class="topbar settings-head">
         <button class="icon-btn" id="set-back" aria-label="Schließen">×</button>
-        <div class="game-meta"><div class="where">easy Talk · V1.5</div><h2>Einstellungen</h2></div>
+        <div class="game-meta"><div class="where">easy Talk · V1.6</div><h2>Einstellungen</h2></div>
         <button type="button" class="btn btn-ghost btn-close" id="set-close">Schließen</button>
       </div>
       <div class="settings-grid">
@@ -530,7 +559,7 @@
         </div>
         <div class="cta-wrap" style="padding-top:8px"><button class="btn btn-cta" id="set-ok">Passt so</button></div>
       </div>
-      <div class="foot-note">V1.5 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät · <button type="button" class="linkish" id="set-credits">Bildnachweis</button></div>`;
+      <div class="foot-note">V1.6 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät · <button type="button" class="linkish" id="set-credits">Bildnachweis</button></div>`;
     $("#swatches").innerHTML = ACCENTS.map((a) =>
       `<button type="button" class="swatch${settings.accent === a.id ? " on" : ""}" data-accent="${a.id}" title="${a.name}" style="background:${a.color}"></button>`
     ).join("");
@@ -579,7 +608,7 @@
     root.innerHTML = `
       <div class="topbar settings-head">
         <button class="icon-btn" id="cr-back" aria-label="Zurück">${iconBack()}</button>
-        <div class="game-meta"><div class="where">easy Talk · V1.5</div><h2>Bildnachweis</h2></div>
+        <div class="game-meta"><div class="where">easy Talk · V1.6</div><h2>Bildnachweis</h2></div>
         <button type="button" class="btn btn-ghost btn-close" id="cr-close">Schließen</button>
       </div>
       <p style="margin:8px 0 12px;color:var(--muted);font-size:15px">Alle Fotos stammen von Pexels und stehen unter der Pexels License (kostenlos nutzbar). Danke an die Fotografinnen und Fotografen.</p>
@@ -789,6 +818,7 @@
     if (!game) return "";
     if (game.kind === "foto" || game.mode === "foto") return "Satz zum Foto";
     if (game.kind === "bilde" || game.mode === "bilde") return "Bilde diesen Satz";
+    if (game.mode === "sprint") return sprintTopicTitle(game.topic);
     if (game.mode === "regel") return "Was kommt hier rein?";
     const grp = (DATA.vocabGroups || []).find((x) => x.id === game.topic);
     if (grp) return (grp.emoji ? grp.emoji + " " : "") + grp.title;
@@ -2228,9 +2258,424 @@
     setTimeout(() => { if (game && game.mode === "memory") renderMemory(); }, delay);
   }
 
+
+  function sprintEnsureStats() {
+    if (!stats.sprint) stats.sprint = { cards: { vi: {}, es: {} }, lastDay: "", dayStreak: 0, todaySeries: 0 };
+    if (!stats.sprint.cards) stats.sprint.cards = { vi: {}, es: {} };
+    if (!stats.sprint.cards.vi) stats.sprint.cards.vi = {};
+    if (!stats.sprint.cards.es) stats.sprint.cards.es = {};
+    return stats.sprint;
+  }
+  function sprintToday() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+  function sprintDayStreak() {
+    const sp = sprintEnsureStats();
+    if (sp.lastDay === sprintToday() || sp.lastDay === sprintYesterday()) return sp.dayStreak || 0;
+    return 0;
+  }
+  function sprintYesterday() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
+  function markSprintSeriesDone() {
+    const sp = sprintEnsureStats();
+    const today = sprintToday();
+    if (sp.lastDay === today) {
+      sp.todaySeries = (sp.todaySeries || 0) + 1;
+    } else if (sp.lastDay === sprintYesterday()) {
+      sp.dayStreak = (sp.dayStreak || 0) + 1;
+      sp.lastDay = today;
+      sp.todaySeries = 1;
+    } else {
+      sp.dayStreak = 1;
+      sp.lastDay = today;
+      sp.todaySeries = 1;
+    }
+    save();
+  }
+  function sprintCard(id) {
+    const sp = sprintEnsureStats();
+    const bag = isEs() ? sp.cards.es : sp.cards.vi;
+    if (!bag[id]) bag[id] = { ok: 0, miss: 0, last: 0 };
+    return bag[id];
+  }
+  function sprintThinkTime(sent) {
+    const rec = sprintCard(sent.id);
+    const base = game.level === "schwer" ? 6 : 8;
+    return Math.max(3, base - Math.min(5, rec.ok || 0));
+  }
+  function sprintBuildTime(sent) {
+    const n = (sent.tokens || []).length;
+    return Math.min(22, Math.max(10, 6 + n * 3));
+  }
+  function sprintStaffelId(topic) {
+    if (!topic || topic === "alle") return "alle";
+    if (topic === "klassiker" || topic === "g-klassiker") return "klassiker";
+    const m = String(topic).match(/^s(\d+)$/);
+    if (m) return "s" + m[1];
+    return topic;
+  }
+  function sprintPool(topic) {
+    const all = (DATA.sprintSentences || []).slice();
+    const sid = sprintStaffelId(topic);
+    if (sid === "alle") return all;
+    if (sid === "klassiker") return all.filter((s) => s.staffel === 0 || s.set === "cafe" || s.set === "markt" || s.set === "bar");
+    const num = Number(String(sid).replace(/^s/, ""));
+    let hit = all.filter((s) => s.staffel === num);
+    if (game && game.level === "schwer" && hit.length) return hit;
+    return hit;
+  }
+  function sprintTopicTitle(topic) {
+    const sid = sprintStaffelId(topic);
+    if (sid === "alle") return "Alle Alltagssätze";
+    if (sid === "klassiker") return isEs() ? "Bar und Markt" : "Café und Markt";
+    const num = Number(String(sid).replace(/^s/, ""));
+    if (num === 10) return "Grammatik";
+    const st = (DATA.staffeln || []).find((x) => x.id === num);
+    if (st) return "Staffel " + st.id + " · " + st.name;
+    return "Kopf-Sprint";
+  }
+  function sprintTiles() {
+    const all = DATA.sprintSentences || [];
+    const count = (sid) => {
+      if (sid === "alle") return all.length;
+      if (sid === "klassiker") return all.filter((s) => s.staffel === 0).length;
+      const n = Number(String(sid).replace(/^s/, ""));
+      return all.filter((s) => s.staffel === n).length;
+    };
+    const tile = (id, title, emoji, sub, n) => ({
+      id, title, emoji, subtitle: (sub ? sub + " · " : "") + n + " Sätze", kind: "group",
+    });
+    if (pick.staffel && pick.staffel !== "alle") {
+      const sid = pick.staffel;
+      return [tile(sid, sprintTopicTitle(sid), sid === "klassiker" ? "☕" : (sid === "s10" ? "📘" : "📚"), "", count(sid))];
+    }
+    const out = [tile("alle", "Alle Alltagssätze", "🧠", "Gemischt aus den Gruppen", count("alle"))];
+    out.push(tile("klassiker", isEs() ? "Bar und Markt" : "Café und Markt", "☕", "Klassiker", count("klassiker")));
+    (DATA.staffeln || []).forEach((st) => {
+      const id = "s" + st.id;
+      out.push(tile(id, "Staffel " + st.id + " · " + st.name, "📚", "", count(id)));
+    });
+    if (!isEs()) out.push(tile("s10", "Grammatik", "📘", "Alltagssätze aus den Themen-Videos", count("s10")));
+    return out.filter((t) => !t.subtitle.startsWith("0 ") && !t.subtitle.includes("· 0 Sätze") && !/ 0 Sätze$/.test(t.subtitle));
+  }
+  function pickSprintQueue(pool, n) {
+    const list = pool.slice();
+    if (!list.length) return [];
+    const score = (s) => {
+      const rec = sprintCard(s.id);
+      const age = rec.last ? (Date.now() - rec.last) / 86400000 : 99;
+      if (rec.miss > rec.ok) return 300 + age + rec.miss;
+      if (!rec.ok && !rec.miss) return 200 + Math.random();
+      return 100 - rec.ok + age * 2;
+    };
+    list.sort((a, b) => score(b) - score(a));
+    const out = [];
+    const used = {};
+    list.forEach((s) => {
+      if (out.length >= n) return;
+      if (used[s.id]) return;
+      used[s.id] = true;
+      out.push(s);
+    });
+    // pad from shuffled full pool if a staffel is thin
+    if (out.length < n) {
+      const extra = shuffle((DATA.sprintSentences || []).filter((s) => !used[s.id]));
+      extra.forEach((s) => {
+        if (out.length >= n) return;
+        used[s.id] = true;
+        out.push(s);
+      });
+    }
+    // still short: allow reuse
+    while (out.length < n && list.length) {
+      out.push(list[out.length % list.length]);
+    }
+    return out.slice(0, n);
+  }
+  function startSprint(topic, level) {
+    clearTimer();
+    sprintEnsureStats();
+    const pool = sprintPool(topic);
+    if (!pool.length && !(DATA.sprintSentences || []).length) return toast("Keine Sätze für den Kopf-Sprint.");
+    const queue = pickSprintQueue(pool.length ? pool : (DATA.sprintSentences || []), 10);
+    if (!queue.length) return toast("Keine Sätze für diese Auswahl.");
+    game = {
+      mode: "sprint",
+      topic: topic || "alle",
+      level,
+      queue,
+      index: 0,
+      phase: "think",
+      zone: [],
+      pond: [],
+      result: null,
+      remaining: 0,
+      thinkFor: 0,
+      timerId: null,
+      timedOut: false,
+      requeued: {},
+      answers: [],
+      gainedTotal: 0,
+    };
+    startSprintItem();
+  }
+  function startSprintItem() {
+    clearTimer();
+    const sent = game.queue[game.index];
+    game.phase = "think";
+    game.zone = [];
+    game.pond = (sent.tokens || []).map((t, i) => ({ id: "sp-" + i, t: t.t, d: t.d || "" }));
+    shuffle(game.pond);
+    game.result = null;
+    game.timedOut = false;
+    game.thinkFor = sprintThinkTime(sent);
+    game.remaining = game.thinkFor;
+    game.timerId = setInterval(() => {
+      if (!game || game.mode !== "sprint" || game.phase !== "think") return;
+      game.remaining -= 0.1;
+      const big = $("#sprint-count");
+      const stat = $("#stat-timer b") || $("#stat-timer");
+      if (big) {
+        big.textContent = String(Math.max(0, Math.ceil(game.remaining)));
+        big.classList.toggle("low", game.remaining <= 3);
+      }
+      updateTimer();
+      if (game.remaining <= 0) {
+        game.remaining = 0;
+        clearTimer();
+        enterSprintAnswer();
+      }
+    }, 100);
+    renderSprint();
+  }
+  function enterSprintAnswer() {
+    clearTimer();
+    if (!game || game.phase !== "think") return;
+    game.phase = "answer";
+    game.timedOut = false;
+    if (game.level !== "leicht") {
+      game.remaining = sprintBuildTime(game.queue[game.index]);
+      if (game.level === "schwer") {
+        game.timerId = setInterval(() => {
+          if (!game || game.phase !== "answer") return;
+          game.remaining -= 0.1;
+          updateTimer();
+          if (game.remaining <= 0) {
+            game.remaining = 0;
+            game.timedOut = true;
+            clearTimer();
+            finishSprintItem(false, true);
+          }
+        }, 100);
+      }
+    }
+    renderSprint();
+  }
+  function sprintTokKey(t) {
+    return String(t || "").replace(/[¿¡]/g, "").replace(/\s+/g, " ").trim();
+  }
+  function sprintBuildOk() {
+    const sent = game.queue[game.index];
+    const need = (sent.tokens || []).map((x) => sprintTokKey(x.t));
+    const got = (game.zone || []).map((x) => sprintTokKey(x.t));
+    return need.length > 0 && need.join(" | ") === got.join(" | ");
+  }
+  function finishSprintItem(knew, fromTimer) {
+    if (!game || game.result) return;
+    clearTimer();
+    const sent = game.queue[game.index];
+    const rec = sprintCard(sent.id);
+    let perfect = !!knew;
+    if (game.level !== "leicht") {
+      perfect = !fromTimer && sprintBuildOk();
+    }
+    rec.last = Date.now();
+    if (perfect) rec.ok += 1;
+    else rec.miss += 1;
+    let gained = 0;
+    if (perfect) {
+      const leftover = Math.max(0, Math.floor(game.remaining || 0));
+      gained = (game.level === "leicht" ? 10 : 12) + leftover;
+      stats.points += gained;
+      stats.streak += 1;
+      if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+    } else {
+      stats.streak = 0;
+      if (!game.requeued[sent.id]) {
+        game.requeued[sent.id] = true;
+        const at = Math.min(game.queue.length, game.index + 3);
+        game.queue.splice(at, 0, sent);
+      }
+    }
+    game.gainedTotal += gained;
+    game.answers.push({ id: sent.id, perfect, gained });
+    game.result = { perfect, gained, timedOut: !!fromTimer };
+    game.phase = "speak";
+    save();
+    renderSprint();
+    playAudio(sent.audioId || sent.id, "normal");
+  }
+  function nextSprint() {
+    if (!game) return;
+    if (game.index >= game.queue.length - 1) {
+      markSprintSeriesDone();
+      game.phase = "done";
+      game.result = { done: true, gained: game.gainedTotal, perfect: game.answers.every((a) => a.perfect) };
+      renderSprint();
+      return;
+    }
+    game.index += 1;
+    startSprintItem();
+  }
+  function renderSprint() {
+    cleanupDragNodes();
+    const root = $("#screen-game");
+    const sent = game.queue[game.index];
+    const n = game.queue.length;
+    const i = game.index + 1;
+    const phase = game.phase;
+    const showSpeak = phase === "speak";
+    const showDone = phase === "done";
+    const showTimer = (phase === "think") || (phase === "answer" && game.level === "schwer");
+    const title = showDone ? "Serie geschafft!" : "Kopf-Sprint";
+    let body = "";
+    if (showDone) {
+      const ok = game.answers.filter((a) => a.perfect).length;
+      body = `<div class="play-scroll" id="game-play">
+        <div class="sprint-done">
+          <p class="sprint-done-kicker">Kopf-Sprint</p>
+          <h3>${ok} von ${game.answers.length} gewusst</h3>
+          <p>+${game.gainedTotal} Punkte · Tagesserie 🔥 ${sprintDayStreak()} ${sprintDayStreak() === 1 ? "Tag" : "Tage"}</p>
+        </div>
+      </div>`;
+    } else if (phase === "think") {
+      body = `<div class="play-scroll" id="game-play">
+        <div class="prompt sprint-prompt">
+          <span class="tag">Denkzeit</span>
+          <p class="de" id="sprint-de">${esc(sent.de)}</p>
+        </div>
+        <p class="sprint-hint">${game.level === "leicht" ? "Bilde den Satz im Kopf. Danach sagst du, ob du ihn wusstest." : "Bilde den Satz im Kopf. Die Bausteine kommen danach."}</p>
+        <div class="sprint-count${game.remaining <= 3 ? " low" : ""}" id="sprint-count">${Math.max(0, Math.ceil(game.remaining))}</div>
+      </div>`;
+    } else if (phase === "answer" && game.level === "leicht") {
+      body = `<div class="play-scroll" id="game-play">
+        <div class="prompt sprint-prompt">
+          <span class="tag">Gewusst?</span>
+          <p class="de" id="sprint-de">${esc(sent.de)}</p>
+        </div>
+        <p class="sprint-hint">Hattest du den Satz im Kopf?</p>
+        <div class="sprint-choice">
+          <button type="button" class="btn btn-primary" id="sp-yes">Wusste ich</button>
+          <button type="button" class="btn btn-ghost" id="sp-no">Wusste ich nicht</button>
+        </div>
+      </div>`;
+    } else if (phase === "answer") {
+      const pond = game.pond.map((c) => `<button type="button" class="sprint-chip" data-pond="${c.id}"><span>${esc(c.t)}</span></button>`).join("");
+      const zone = game.zone.map((c) => `<button type="button" class="sprint-chip on" data-zone="${c.id}"><span>${esc(c.t)}</span></button>`).join("")
+        || `<em class="sprint-placeholder">Tippe die Bausteine in der richtigen Reihenfolge an</em>`;
+      body = `<div class="play-scroll" id="game-play">
+        <div class="prompt sprint-prompt">
+          <span class="tag">Jetzt bauen</span>
+          <p class="de" id="sprint-de">${esc(sent.de)}</p>
+        </div>
+        <div class="zone-wrap">
+          <div class="zone-label"><span>Dein Satz</span><em>Antippen nimmt den Baustein zurück</em></div>
+          <div class="sprint-zone" id="sprint-zone">${zone}</div>
+        </div>
+        <div class="sprint-pond" id="sprint-pond">${pond}</div>
+      </div>`;
+    } else {
+      const fb = game.result || {};
+      body = `<div class="play-scroll" id="game-play">
+        <div class="prompt sprint-prompt">
+          <span class="tag">${fb.perfect ? "Gewusst" : "Nochmal merken"}</span>
+          <p class="de" id="sprint-de">${esc(sent.de)}</p>
+        </div>
+        <div class="sprint-speak">
+          <p class="vn-sol" id="sprint-vi">${esc(sent.vi)}</p>
+          <p class="sprint-hint">Die Lehrerin spricht. Sprich den Satz laut nach.</p>
+          <p class="de-sol">${fb.perfect ? "+" + fb.gained + " Punkte" : (fb.timedOut ? "Die Zeit war um." : "Kommt gleich noch einmal in der Serie.")}</p>
+        </div>
+      </div>`;
+    }
+    root.innerHTML = `
+      <div class="game-top">
+        <button class="icon-btn" id="g-back" aria-label="Zurück">${iconBack()}</button>
+        <div class="game-meta"><div class="where">${esc(topicTitle())} · ${levelLabel()}</div>
+          <h2>${title}</h2></div>
+        <div class="stats">
+          <div class="stat"><small>Punkte</small><b>${stats.points}</b></div>
+          <div class="stat streak"><small>Serie</small><b>🔥 ${stats.streak}</b></div>
+          ${showTimer ? `<div class="stat timer${game.remaining <= 3 ? " low" : ""}" id="stat-timer"><small>Zeit</small><b>${phase === "think" ? Math.max(0, Math.ceil(game.remaining)) : fmtTime(game.remaining)}</b></div>` : ""}
+          <div class="progress-wrap"><small>Satz</small><b>${showDone ? n + " / " + n : i + " / " + n}</b>
+            <div class="bar"><i style="width:${(showDone ? 1 : ((i - 1) / n)) * 100}%"></i></div>
+          </div>
+        </div>
+        <div class="flags">${flagSVGs()}</div>
+        <button class="icon-btn btn-settings" id="g-settings" aria-label="Einstellungen" title="Einstellungen">${iconGear()}</button>
+      </div>
+      ${body}
+      <div class="actions" id="actions"></div>`;
+    $("#g-back").addEventListener("click", () => { clearTimer(); renderStart(); });
+    const gset = $("#g-settings");
+    if (gset) gset.addEventListener("click", () => { clearTimer(); renderSettings(); });
+    const box = $("#actions");
+    if (showDone) {
+      box.innerHTML = `<button class="btn btn-primary" id="a-next">Fertig</button>${resetBtn("a-retry", "Noch einmal")}`;
+      $("#a-next").addEventListener("click", () => { clearTimer(); renderStart(); });
+      $("#a-retry").addEventListener("click", () => startSprint(game.topic, game.level));
+    } else if (phase === "think") {
+      box.innerHTML = `<button class="btn btn-primary" id="sp-ready">Ich hab's</button>`;
+      $("#sp-ready").addEventListener("click", () => enterSprintAnswer());
+    } else if (phase === "answer" && game.level === "leicht") {
+      box.innerHTML = "";
+      const yes = $("#sp-yes"); const no = $("#sp-no");
+      if (yes) yes.addEventListener("click", () => finishSprintItem(true, false));
+      if (no) no.addEventListener("click", () => finishSprintItem(false, false));
+    } else if (phase === "answer") {
+      box.innerHTML = `<button class="btn btn-primary" id="a-check">Prüfen</button>`;
+      $("#a-check").addEventListener("click", () => finishSprintItem(sprintBuildOk(), false));
+      $$("#sprint-pond [data-pond]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const id = el.getAttribute("data-pond");
+          const ix = game.pond.findIndex((c) => c.id === id);
+          if (ix < 0) return;
+          game.zone.push(game.pond[ix]);
+          game.pond.splice(ix, 1);
+          renderSprint();
+        });
+      });
+      $$("#sprint-zone [data-zone]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const id = el.getAttribute("data-zone");
+          const ix = game.zone.findIndex((c) => c.id === id);
+          if (ix < 0) return;
+          game.pond.push(game.zone[ix]);
+          game.zone.splice(ix, 1);
+          renderSprint();
+        });
+      });
+    } else if (showSpeak) {
+      box.innerHTML = `<button class="btn btn-ghost" id="a-listen">Anhören</button><button class="btn btn-primary" id="a-next">Weiter</button>`;
+      $("#a-listen").addEventListener("click", () => playAudio(sent.audioId || sent.id, "normal"));
+      $("#a-next").addEventListener("click", () => nextSprint());
+    }
+    show("game");
+  }
+
   // Expose a tiny test hook for Playwright (no gameplay shortcuts besides this)
   window.__satzbau = {
-    startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, memoryFlip,
+    startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, enterSprintAnswer, finishSprintItem, nextSprint, memoryFlip,
     isVocabWheel, selectWheel, nudgeWheel, confirmVocabWheel,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
@@ -2238,7 +2683,8 @@
     setMotion(m) { settings.motion = m; applyTheme(); save(); },
     setNoAnim(on) { if (on) document.documentElement.dataset.noanim = "1"; else delete document.documentElement.dataset.noanim; },
     setChromeInsets, setLang, isEs, vocabForTopic, parentVocabGroup, letterHintFor, showVocabHelps,
-    version: "1.5",
+    sprintPool, sprintThinkTime, sprintTiles, sprintDayStreak,
+    version: "1.6",
     renderSettings, renderStart, renderGame, renderVocab, renderGap, renderMemory, renderCredits,
   };
 })();
