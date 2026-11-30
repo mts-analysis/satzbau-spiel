@@ -161,9 +161,9 @@
       title: "Sätze bauen",
       blurb: "Wörter schweben über den Bildschirm. Zieh die richtigen in die Satzzone, prüfe und hör die Lehrerin.",
       levels: [
-        { id: "leicht", name: "Leicht", items: ["3–5 Wörter, langsames Schweben", "Deutscher Zielsatz oben", "Kleine Bedeutung unter jeder Karte"] },
-        { id: "mittel", name: "Mittel", items: ["Ohne deutschen Zielsatz", "Ohne Übersetzung auf den Karten", "Ablenker mit ähnlichem Klang"] },
-        { id: "schwer", name: "Schwer", items: ["Längere Sätze, Zeitlimit", "Nur Themenhinweis", "Karten bewegen sich schneller"] },
+        { id: "leicht", name: "Leicht", items: ["Alle Sätze des Themas", "Wenige Ablenker (bisherige Basis)", "Deutscher Zielsatz und Bedeutung"] },
+        { id: "mittel", name: "Mittel", items: ["Dieselben Sätze", "2 zusätzliche falsche Wörter", "Ohne Übersetzung auf den Karten"] },
+        { id: "schwer", name: "Schwer", items: ["Dieselben Sätze", "Noch 2 weitere Ablenker", "Zeitlimit, schnellere Karten"] },
       ],
     },
     vokabel: {
@@ -188,9 +188,9 @@
       title: "Bilde diesen Satz",
       blurb: "Der deutsche Satz steht fest. Lege die vietnamesischen Bausteine in die richtige Reihenfolge.",
       levels: [
-        { id: "leicht", name: "Leicht", items: ["Kurze Sätze, wenige Bausteine", "Deutscher Satz immer sichtbar", "Kaum Ablenker"] },
-        { id: "mittel", name: "Mittel", items: ["Längere Alltagssätze", "Bausteine plus Ablenker", "Reihenfolge zählt"] },
-        { id: "schwer", name: "Schwer", items: ["Längere Sätze, Zeitlimit", "Mehr Ablenker", "Genau sortieren"] },
+        { id: "leicht", name: "Leicht", items: ["Alle Sätze des Pools", "Wenige Ablenker (bisherige Basis)", "Deutscher Satz immer sichtbar"] },
+        { id: "mittel", name: "Mittel", items: ["Dieselben Sätze", "2 zusätzliche falsche Wörter", "Reihenfolge zählt"] },
+        { id: "schwer", name: "Schwer", items: ["Dieselben Sätze", "Noch 2 weitere Ablenker", "Zeitlimit"] },
       ],
     },
     regel: {
@@ -206,9 +206,9 @@
       title: "Satz zum Foto",
       blurb: "Schau das Foto an und baue den passenden Satz aus Bausteinen. Nach dem Prüfen hörst du die Lehrerin.",
       levels: [
-        { id: "leicht", name: "Leicht", items: ["Klare Alltagsszenen", "Wenige Bausteine", "Kaum Ablenker"] },
-        { id: "mittel", name: "Mittel", items: ["Etwas längere Sätze", "Ein paar Ablenker", "Genau hinsehen"] },
-        { id: "schwer", name: "Schwer", items: ["Längere Sätze", "Mehr Ablenker", "Zeitlimit"] },
+        { id: "leicht", name: "Leicht", items: ["Alle Fotosätze", "Wenige Ablenker (bisherige Basis)", "Genau hinsehen"] },
+        { id: "mittel", name: "Mittel", items: ["Dieselben Sätze", "2 zusätzliche falsche Wörter", "Genau hinsehen"] },
+        { id: "schwer", name: "Schwer", items: ["Dieselben Sätze", "Noch 2 weitere Ablenker", "Zeitlimit"] },
       ],
     },
     sprint: {
@@ -385,8 +385,8 @@
     }
     const inVocab = pick.group === "vokabel";
     const isSprint = pick.mode === "sprint";
-    const showStaffel = inVocab || pick.mode === "bilde" || pick.mode === "regel" || isSprint;
-    const showTopics = inVocab || pick.mode === "satz" || pick.mode === "bilde" || pick.mode === "regel" || isSprint;
+    const showStaffel = inVocab;
+    const showTopics = inVocab || pick.mode === "satz";
     root.innerHTML = `
       <div class="topbar">
         <img class="logo" src="${window.SATZBAU_LOGO || "assets/logo.png"}" alt="easy Talk">
@@ -477,16 +477,10 @@
         b.innerHTML = `<span class="ico">${m.ico}</span><h3>${m.title}</h3><small>${m.sub}</small>`;
         b.addEventListener("click", () => {
           pick.mode = m.id;
-          if (m.id === "satz" && !["cafe", "markt"].includes(pick.topic)) {
-            pick.staffel = "klassiker";
-            pick.topic = "cafe";
-          }
-          if ((m.id === "bilde" || m.id === "regel") && pick.staffel === "klassiker") {
+          if (m.id === "satz") {
+            if (!["alle", "cafe", "markt", "bar"].includes(pick.topic)) pick.topic = "alle";
+          } else if (m.id === "bilde" || m.id === "regel" || m.id === "sprint" || m.id === "foto") {
             pick.topic = "alle";
-          }
-          if (m.id === "sprint") {
-            if (!pick.staffel || pick.staffel === "klassiker") pick.staffel = "alle";
-            pick.topic = pick.staffel || "alle";
           }
           renderStart();
         });
@@ -534,13 +528,13 @@
         ensureStaffelTopic();
         tiles = vocabTiles();
       } else if (pick.mode === "satz") {
-        tiles = (DATA.topics || []).map((t) => ({ id: t.id, title: t.title, emoji: t.emoji, subtitle: t.subtitle }));
-      } else if (pick.mode === "sprint") {
-        tiles = sprintTiles();
-        if (!tiles.some((t) => t.id === pick.topic) && tiles.length) pick.topic = tiles[0].id;
-      } else if (pick.mode === "bilde" || pick.mode === "regel") {
-        tiles = sentenceTopicTiles();
-        if (!tiles.some((t) => t.id === pick.topic) && tiles.length) pick.topic = tiles[0].id;
+        const allN = (DATA.sentences || []).length;
+        tiles = [{ id: "alle", title: "Alle Sätze", emoji: "📚", subtitle: allN + " Sätze", kind: "all" }];
+        (DATA.topics || []).forEach((t) => {
+          const n = (DATA.sentences || []).filter((s) => s.topic === t.id || s.set === t.id).length;
+          if (n >= 5) tiles.push({ id: t.id, title: t.title, emoji: t.emoji, subtitle: n + " Sätze" });
+        });
+        if (!tiles.some((t) => t.id === pick.topic)) pick.topic = "alle";
       }
       tiles.forEach((t) => {
         const b = document.createElement("button");
@@ -671,7 +665,9 @@
 
   /* ---------- Game ---------- */
   function sentencesFor(topic, level) {
-    return DATA.sentences.filter((s) => s.topic === topic && s.level === level);
+    const all = DATA.sentences || [];
+    if (!topic || topic === "alle") return all.slice();
+    return all.filter((s) => s.topic === topic || s.set === topic);
   }
 
   function uniqueKey(t) { return t.replace(/\s+/g, " ").trim(); }
@@ -838,12 +834,11 @@
     return Object.assign({}, sent, { tokens });
   }
   function distQuota(level, solN) {
-    const minD = level === "schwer" ? 5 : level === "mittel" ? 3 : 2;
-    return Math.max(minD, 4 - (solN || 0));
+    const base = Math.max(2, 4 - (solN || 0));
+    const extra = level === "schwer" ? 4 : level === "mittel" ? 2 : 0;
+    return base + extra;
   }
   function distCap(level, need) {
-    if (level === "schwer") return Math.max(6, need);
-    if (level === "mittel") return Math.max(4, need);
     return need;
   }
   function distractorPool(sent, solKeys) {
@@ -966,26 +961,11 @@
     }
     return out;
   }
-  const MIN_ROUND = 5;
   function queueForLevel(scope, level) {
-    if (!scope.length) return [];
-    if (!level) return scope.slice();
-    const match = scope.filter((s) => s.level === level);
-    if (match.length >= MIN_ROUND || match.length === scope.length) return match.slice();
-    const used = new Set(match);
-    const out = match.slice();
-    const order = level === "leicht" ? ["mittel", "schwer", ""] : level === "schwer" ? ["mittel", "leicht", ""] : ["leicht", "schwer", ""];
-    order.forEach((lv) => {
-      scope.forEach((s) => {
-        if (out.length >= MIN_ROUND) return;
-        const sl = s.level || "";
-        if (sl === lv && !used.has(s)) { used.add(s); out.push(s); }
-      });
-    });
-    return out;
+    return (scope || []).slice();
   }
   function filterByStaffelTopic(list, topic, level) {
-    return queueForLevel(sentencesInScope(list, topic, pick.staffel), level);
+    return queueForLevel(sentencesInScope(list, topic || "alle", "alle"), level);
   }
   function normalizeBuild(s) {
     const tokens = asTokens(s);
@@ -999,11 +979,78 @@
   function buildPhraseDeck(sent) {
     return buildDeck(sent);
   }
+  const COMPLETE_PHRASES = new Set([
+    "xin chào","cảm ơn","tạm biệt","không sao","de nada","buenos días",
+    "buenas tardes","buenas noches","hasta luego","hasta pronto","lo siento","mucho gusto"
+  ]);
+  function glossLooksLikeSentence(d) {
+    const g = String(d || "").trim();
+    if (!g) return false;
+    if (/[?!.]$/.test(g)) return true;
+    const w = g.replace(/[?!.,]/g, "").split(/\s+/).filter(Boolean);
+    return w.length >= 3;
+  }
+  function isUtterance(t, d) {
+    const raw = String(t || "").replace(/\s+/g, " ").trim();
+    if (!raw) return false;
+    if (/…|\.\.\./.test(raw)) return false;
+    const words = raw.replace(/[¿¡?!.…,;:«»“”"]+/g, "").split(/\s+/).filter(Boolean);
+    if (!words.length) return false;
+    if (COMPLETE_PHRASES.has(wordKey(raw))) return true;
+    if (/[?¿!¡]/.test(raw) || /[.。]$/.test(raw)) return true;
+    if (words.length >= 4) return true;
+    if (words.length >= 2 && glossLooksLikeSentence(d)) return true;
+    return false;
+  }
+  function sentenceText(s) {
+    if (!s) return "";
+    if (s.vi || s.es) return s.vi || s.es;
+    if (Array.isArray(s.tokens)) return s.tokens.map((x) => (typeof x === "string" ? x : (x.t || ""))).join(" ");
+    return String(s.t || "");
+  }
+  function sentenceKey(s) {
+    return wordKey(sentenceText(s));
+  }
+  function buildPool() {
+    const seen = new Set();
+    const out = [];
+    const add = (s, src) => {
+      if (!s) return;
+      const vi = sentenceText(s);
+      const k = wordKey(vi);
+      if (!k || seen.has(k)) return;
+      seen.add(k);
+      out.push({
+        id: s.id || (src + "-" + k),
+        set: s.set || s.topic || "",
+        topic: s.topic || s.set || "",
+        vi: vi,
+        de: s.de || s.d || "",
+        tokens: s.tokens,
+        source: s.source || src,
+        audioId: s.audioId || s.id,
+        staffel: s.staffel,
+        tip: s.tip,
+        hint: s.hint,
+        icon: s.icon
+      });
+    };
+    (DATA.buildSentences || []).forEach((s) => add(s, "build"));
+    (DATA.sentences || []).forEach((s) => add(s, "classic"));
+    (DATA.sprintSentences || []).forEach((s) => add(s, "sprint"));
+    Object.keys(DATA.vocab || {}).forEach((id) => {
+      (DATA.vocab[id] || []).forEach((w) => {
+        if (!isUtterance(w.t, w.d)) return;
+        add({ id: w.id, set: id, topic: id, vi: w.t, de: w.d, source: w.source || "merkliste" }, "merk");
+      });
+    });
+    return out;
+  }
   function startBilde(topic, level) {
-    const list = filterByStaffelTopic(DATA.buildSentences || [], topic, level).map(normalizeBuild);
+    const list = buildPool().map(normalizeBuild);
     if (!list.length) { game = null; return toast("Keine Sätze für diese Auswahl."); }
     shuffle(list);
-    game = { topic, level, kind: "bilde", mode: "bilde", queue: list, index: 0, zone: [], pond: [], result: null, remaining: 0, timerId: null, timedOut: false };
+    game = { topic: "alle", level, kind: "bilde", mode: "bilde", queue: list, index: 0, zone: [], pond: [], result: null, remaining: 0, timerId: null, timedOut: false };
     loadSentence();
   }
   function startFoto(topic, level) {
@@ -1014,13 +1061,9 @@
     loadSentence();
   }
   function startRegel(topic, level) {
-    let list = filterByStaffelTopic(DATA.ruleGaps || [], topic, level);
+    let list = (DATA.ruleGaps || []).slice();
     if (!list.length) {
-      if (!topic || topic === "alle" || topic === "cafe" || topic === "markt" || topic === "bar") {
-        return startGap(topic === "alle" ? (isEs() ? "bar" : "cafe") : topic, level);
-      }
-      game = null;
-      return toast("Keine Sätze für diese Auswahl.");
+      return startGap(isEs() ? "bar" : "cafe", level);
     }
     list = list.map((g) => Object.assign({ tip: g.rule, cue: g.cue || g.de, topic: g.set }, g));
     shuffle(list);
@@ -2925,14 +2968,7 @@
     return topic;
   }
   function sprintPool(topic) {
-    const all = (DATA.sprintSentences || []).slice();
-    const sid = sprintStaffelId(topic);
-    if (sid === "alle") return all;
-    if (sid === "klassiker") return all.filter((s) => s.staffel === 0 || s.set === "cafe" || s.set === "markt" || s.set === "bar");
-    const num = Number(String(sid).replace(/^s/, ""));
-    let hit = all.filter((s) => s.staffel === num);
-    if (game && game.level === "schwer" && hit.length) return hit;
-    return hit;
+    return buildPool();
   }
   function sprintTopicTitle(topic) {
     const sid = sprintStaffelId(topic);
@@ -3331,7 +3367,7 @@
   window.__satzbau = {
     startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, enterSprintAnswer, finishSprintItem, nextSprint, memoryFlip,
     isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel,
-    prepareSentence, tokenizePhrase, distQuota, wordKey, displayToken, stripCardPunct, loadSentence, buildDeck, filterByStaffelTopic, sentenceTopicTiles, sentencesInScope, queueForLevel,
+    prepareSentence, tokenizePhrase, distQuota, wordKey, displayToken, stripCardPunct, loadSentence, buildDeck, filterByStaffelTopic, sentenceTopicTiles, sentencesInScope, queueForLevel, buildPool, isUtterance, sentenceKey,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
