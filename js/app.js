@@ -331,6 +331,38 @@
     if (!tiles.length) return;
     if (!tiles.some((t) => t.id === pick.topic)) pick.topic = tiles[0].id;
   }
+  function staffelSetIds(staffelId) {
+    const sid = Number(String(staffelId || "").replace(/^s/, ""));
+    if (!sid) return [];
+    return (DATA.vocabSets || []).filter((x) => x.staffel === sid).map((x) => x.id);
+  }
+  function isFullStaffelGroup(g, sid) {
+    const lessons = staffelSetIds(sid).slice().sort();
+    const ids = (g && g.setIds ? g.setIds.slice() : []).slice().sort();
+    return lessons.length > 0 && ids.length === lessons.length && ids.every((id, i) => id === lessons[i]);
+  }
+  function sentenceTopicTiles() {
+    if (pick.staffel && pick.staffel !== "alle" && pick.staffel !== "klassiker") {
+      const sid = Number(String(pick.staffel).replace(/^s/, ""));
+      const whole = { id: pick.staffel, title: "Ganze Staffel", emoji: "📚", subtitle: "Alle passenden Sätze", kind: "all" };
+      const groups = (DATA.vocabGroups || []).filter((g) => g.staffel === sid && !isFullStaffelGroup(g, sid)).map((g) => ({
+        id: g.id,
+        title: g.title,
+        emoji: g.emoji || "📚",
+        subtitle: (g.subtitle ? g.subtitle + " · " : "") + groupWordCount(g) + " Wörter",
+        kind: "group",
+      }));
+      const lessons = (DATA.vocabSets || []).filter((x) => x.staffel === sid).map((x) => ({
+        id: x.id,
+        title: x.title,
+        emoji: x.emoji || "📘",
+        subtitle: "Lektion · " + x.n + " Wörter",
+        kind: "lesson",
+      }));
+      return [whole].concat(groups).concat(lessons);
+    }
+    return [{ id: "alle", title: "Alle Themen", emoji: "📚", subtitle: "Mischung aus den Staffeln", kind: "all" }];
+  }
   function renderStart() {
     const root = $("#screen-start");
     const isMem = pick.mode === "vokabel" && pick.vocabGame === "memory";
@@ -482,6 +514,7 @@
           if (pick.mode === "sprint") pick.topic = st.id;
           else if (st.id === "alle") pick.topic = "alle";
           else if (st.id === "klassiker") pick.topic = "g-klassiker";
+          else if (pick.mode === "bilde" || pick.mode === "regel") pick.topic = st.id;
           else ensureStaffelTopic();
           renderStart();
         });
@@ -501,13 +534,8 @@
         tiles = sprintTiles();
         if (!tiles.some((t) => t.id === pick.topic) && tiles.length) pick.topic = tiles[0].id;
       } else if (pick.mode === "bilde" || pick.mode === "regel") {
-        if (pick.staffel && pick.staffel !== "alle" && pick.staffel !== "klassiker") {
-          ensureStaffelTopic();
-          tiles = [{ id: "alle", title: "Ganze Staffel", emoji: "📚", subtitle: "Alle passenden Sätze" }].concat(vocabTiles());
-        } else {
-          tiles = [{ id: "alle", title: "Alle Themen", emoji: "📚", subtitle: "Mischung aus den Staffeln" }];
-          pick.topic = "alle";
-        }
+        tiles = sentenceTopicTiles();
+        if (!tiles.some((t) => t.id === pick.topic) && tiles.length) pick.topic = tiles[0].id;
       }
       tiles.forEach((t) => {
         const b = document.createElement("button");
@@ -915,16 +943,22 @@
       const byLv = out.filter((s) => s.level === level);
       if (byLv.length) out = byLv;
     }
-    if (topic && topic !== "alle") {
-      if (String(topic).charAt(0) === "s" && /^\d+$/.test(String(topic).slice(1))) {
-        const st = Number(String(topic).slice(1));
-        const ids = (DATA.vocabSets || []).filter((x) => x.staffel === st).map((x) => x.id);
-        const hit = out.filter((s) => ids.indexOf(s.set) >= 0);
-        if (hit.length) out = hit;
-      } else {
-        const hit = out.filter((s) => s.set === topic || s.topic === topic);
-        if (hit.length) out = hit;
-      }
+    const t = topic || "";
+    let ids = null;
+    if (t && String(t).charAt(0) === "s" && /^\d+$/.test(String(t).slice(1))) {
+      ids = staffelSetIds(t);
+    } else if (t && t !== "alle") {
+      const g = vocabGroupById(t);
+      if (g && g.setIds && g.setIds.length) ids = g.setIds.slice();
+    } else if ((!t || t === "alle") && pick.staffel && pick.staffel !== "alle" && pick.staffel !== "klassiker") {
+      ids = staffelSetIds(pick.staffel);
+    }
+    if (ids && ids.length) {
+      const hit = out.filter((s) => ids.indexOf(s.set) >= 0 || ids.indexOf(s.topic) >= 0);
+      if (hit.length) out = hit;
+    } else if (t && t !== "alle") {
+      const hit = out.filter((s) => s.set === t || s.topic === t);
+      if (hit.length) out = hit;
     }
     return out;
   }
@@ -3271,7 +3305,7 @@
   window.__satzbau = {
     startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, enterSprintAnswer, finishSprintItem, nextSprint, memoryFlip,
     isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel,
-    prepareSentence, tokenizePhrase, distQuota, wordKey, displayToken, stripCardPunct, loadSentence, buildDeck,
+    prepareSentence, tokenizePhrase, distQuota, wordKey, displayToken, stripCardPunct, loadSentence, buildDeck, filterByStaffelTopic, sentenceTopicTiles,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
