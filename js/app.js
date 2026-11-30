@@ -664,8 +664,13 @@
   }
 
   /* ---------- Game ---------- */
+  function playableList(list) {
+    const F = window.SATZBAU_SENTENCE_FILTER;
+    if (!F) return (list || []).slice();
+    return (list || []).filter((s) => F.isPlayableSentence(s));
+  }
   function sentencesFor(topic, level) {
-    const all = DATA.sentences || [];
+    const all = playableList(DATA.sentences || []);
     if (!topic || topic === "alle") return all.slice();
     return all.filter((s) => s.topic === topic || s.set === topic);
   }
@@ -1212,6 +1217,9 @@
     const add = (s, src) => {
       if (!s) return;
       const vi = sentenceText(s);
+      const de = s.de || s.d || "";
+      const F = window.SATZBAU_SENTENCE_FILTER;
+      if (F && !F.isPlayableSentence({ vi: vi, de: de, tokens: s.tokens, id: s.id })) return;
       const k = wordKey(vi);
       if (!k || seen.has(k)) return;
       seen.add(k);
@@ -1235,7 +1243,8 @@
     (DATA.sprintSentences || []).forEach((s) => add(s, "sprint"));
     Object.keys(DATA.vocab || {}).forEach((id) => {
       (DATA.vocab[id] || []).forEach((w) => {
-        if (!isUtterance(w.t, w.d)) return;
+        const F = window.SATZBAU_SENTENCE_FILTER;
+        if (F && !F.isSpokenUtterance(w.t, w.d)) return;
         add({ id: w.id, set: id, topic: id, vi: w.t, de: w.d, source: w.source || "merkliste" }, "merk");
       });
     });
@@ -1249,7 +1258,7 @@
     loadSentence();
   }
   function startFoto(topic, level) {
-    let list = queueForLevel((DATA.photoSentences || []).map((s) => normalizeBuild(Object.assign({ tip: "Schau genau hin und baue den Satz zum Foto.", hint: "Zum Foto", icon: "📷", level: level }, s))), level);
+    let list = queueForLevel(playableList(DATA.photoSentences || []).map((s) => normalizeBuild(Object.assign({ tip: "Schau genau hin und baue den Satz zum Foto.", hint: "Zum Foto", icon: "📷", level: level }, s))), level);
     if (!list.length) return toast("Keine Fotosätze vorhanden.");
     shuffle(list);
     game = { topic: "foto", level, kind: "foto", mode: "foto", queue: list, index: 0, zone: [], pond: [], result: null, remaining: 0, timerId: null, timedOut: false };
@@ -2073,22 +2082,27 @@
   function railPlan(n, container, cardW) {
     const el = container || document.getElementById("game-play") || document.getElementById("pond");
     const w = (el && el.clientWidth) || Math.max(280, (window.innerWidth || 360) - 32);
-    const dense = !!(game && game.level === "schwer");
-    if (!dense) {
-      const cols = railPageCols(container, Math.max(108, cardW || 108));
-      const per = cols * 2;
-      return { cols: cols, rows: 2, minW: 108, pages: Math.max(1, Math.ceil((n || 0) / per)), dense: false };
-    }
+    const count = n || 0;
+    const hard = !!(game && game.level === "schwer");
+    const easy = !!(game && game.level === "leicht");
     const pad = 16, gap = 6;
-    const fits3 = (w - pad + gap) / 3 >= 88;
-    const cols = fits3 ? 3 : 3;
-    const minW = 88;
-    const maxPer = cols * 3;
-    if ((n || 0) <= maxPer) {
-      const rows = Math.max(2, Math.ceil((n || 1) / cols));
-      return { cols: cols, rows: rows, minW: minW, pages: 1, dense: true };
+    // Few cards (typical Easy rounds: 4–6) must share one page, never a leftover card on page 2.
+    const few = count <= 6 || (hard && count <= 9);
+    if (few || hard) {
+      const minNeed = easy ? 96 : 88;
+      const fits3 = (w - pad + gap) / 3 >= minNeed;
+      const cols = fits3 ? 3 : 2;
+      const minW = fits3 ? minNeed : 108;
+      const rowsCap = (easy && !hard && count <= 6) ? 2 : 3;
+      if (count <= cols * rowsCap) {
+        const rows = Math.max(2, Math.ceil((count || 1) / cols));
+        return { cols: cols, rows: rows, minW: minW, pages: 1, dense: true };
+      }
+      return { cols: cols, rows: rowsCap, minW: minW, pages: 2, dense: true };
     }
-    return { cols: cols, rows: 3, minW: minW, pages: 2, dense: true };
+    const cols = railPageCols(container, Math.max(108, cardW || 108));
+    const per = cols * 2;
+    return { cols: cols, rows: 2, minW: 108, pages: Math.max(1, Math.ceil(count / per)), dense: false };
   }
   function splitRailPages(items, cols) {
     const n = (items || []).length;
@@ -3617,7 +3631,7 @@
   window.__satzbau = {
     startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, enterSprintAnswer, finishSprintItem, nextSprint, memoryFlip,
     isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel,
-    prepareSentence, tokenizePhrase, distQuota, wordKey, bareKey, displayToken, stripCardPunct, loadSentence, buildDeck, filterByStaffelTopic, sentenceTopicTiles, sentencesInScope, queueForLevel, buildPool, isUtterance, sentenceKey, pickTwoConfusions, realLexicon, railPlan,
+    prepareSentence, tokenizePhrase, distQuota, wordKey, bareKey, displayToken, stripCardPunct, loadSentence, buildDeck, filterByStaffelTopic, sentenceTopicTiles, sentencesInScope, queueForLevel, buildPool, isUtterance, sentenceKey, pickTwoConfusions, realLexicon, railPlan, playableList,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
