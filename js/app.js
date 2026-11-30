@@ -163,7 +163,7 @@
       levels: [
         { id: "leicht", name: "Leicht", items: ["Alle Sätze des Themas", "Wenige Ablenker (bisherige Basis)", "Deutscher Zielsatz und Bedeutung"] },
         { id: "mittel", name: "Mittel", items: ["Dieselben Sätze", "2 zusätzliche falsche Wörter", "Ohne Übersetzung auf den Karten"] },
-        { id: "schwer", name: "Schwer", items: ["Dieselben Sätze", "Noch 2 weitere Ablenker", "Zeitlimit, schnellere Karten"] },
+        { id: "schwer", name: "Schwer", items: ["Dieselben Sätze", "2 Verwechsel-Karten statt extra Ablenker", "Zeitlimit, schnellere Karten"] },
       ],
     },
     vokabel: {
@@ -190,7 +190,7 @@
       levels: [
         { id: "leicht", name: "Leicht", items: ["Alle Sätze des Pools", "Wenige Ablenker (bisherige Basis)", "Deutscher Satz immer sichtbar"] },
         { id: "mittel", name: "Mittel", items: ["Dieselben Sätze", "2 zusätzliche falsche Wörter", "Reihenfolge zählt"] },
-        { id: "schwer", name: "Schwer", items: ["Dieselben Sätze", "Noch 2 weitere Ablenker", "Zeitlimit"] },
+        { id: "schwer", name: "Schwer", items: ["Dieselben Sätze", "2 Verwechsel-Karten, gleiche Kartenzahl wie Mittel", "Zeitlimit"] },
       ],
     },
     regel: {
@@ -208,7 +208,7 @@
       levels: [
         { id: "leicht", name: "Leicht", items: ["Alle Fotosätze", "Wenige Ablenker (bisherige Basis)", "Genau hinsehen"] },
         { id: "mittel", name: "Mittel", items: ["Dieselben Sätze", "2 zusätzliche falsche Wörter", "Genau hinsehen"] },
-        { id: "schwer", name: "Schwer", items: ["Dieselben Sätze", "Noch 2 weitere Ablenker", "Zeitlimit"] },
+        { id: "schwer", name: "Schwer", items: ["Dieselben Sätze", "2 Verwechsel-Karten, gleiche Kartenzahl wie Mittel", "Zeitlimit"] },
       ],
     },
     sprint: {
@@ -217,7 +217,7 @@
       levels: [
         { id: "leicht", name: "Leicht", items: ["Denkzeit, dann Wusste ich / Wusste ich nicht", "Danach anhören und laut nachsprechen", "Keine Bausteine"] },
         { id: "mittel", name: "Mittel", items: ["Denkzeit ohne Bausteine", "Danach schnell in Reihenfolge legen", "Anhören und nachsprechen"] },
-        { id: "schwer", name: "Schwer", items: ["Kürzere Denkzeit", "Bausteine mit Zeitlimit", "Gemischt aus der Gruppe"] },
+        { id: "schwer", name: "Schwer", items: ["Kürzere Denkzeit", "Bausteine mit 2 Verwechsel-Karten", "Gleiche Kartenzahl wie Mittel"] },
       ],
     },
   };
@@ -835,12 +835,185 @@
   }
   function distQuota(level, solN) {
     const base = Math.max(2, 4 - (solN || 0));
-    const extra = level === "schwer" ? 4 : level === "mittel" ? 2 : 0;
+    const extra = (level === "schwer" || level === "mittel") ? 2 : 0;
     return base + extra;
   }
   function distCap(level, need) {
     return need;
   }
+  const ES_KNOWN_PAIRS = [
+    ["el","la"],["los","las"],["un","una"],["uno","una"],
+    ["este","esta"],["estos","estas"],["ese","esa"],["esos","esas"],
+    ["es","está"],["son","están"],["soy","eres"],
+    ["quiero","quisiera"],["quiero","quiere"],["quieres","quiere"],
+    ["tengo","tiene"],["tienes","tiene"],["hay","había"],
+    ["voy","va"],["vas","va"],["vamos","van"],
+    ["puedo","puede"],["puedes","puede"],["necesito","necesita"],
+    ["caro","cara"],["barato","barata"],["bueno","buena"],["malo","mala"],
+    ["mucho","mucha"],["muchos","muchas"],["todo","toda"],["todos","todas"]
+  ];
+  function bareKey(t) {
+    const s = wordKey(t);
+    if (!s) return "";
+    if (isEs()) return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC");
+    return s.normalize("NFD").replace(/[\u0300\u0301\u0303\u0309\u0323]/g, "").normalize("NFC");
+  }
+  function editDist(a, b, cap) {
+    cap = cap == null ? 2 : cap;
+    if (Math.abs(a.length - b.length) > cap) return cap + 1;
+    const rows = [];
+    for (let i = 0; i <= a.length; i++) {
+      rows[i] = [i];
+      for (let j = 1; j <= b.length; j++) {
+        if (i === 0) rows[0][j] = j;
+        else {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + cost);
+        }
+      }
+      if (Math.min.apply(null, rows[i]) > cap) return cap + 1;
+    }
+    return rows[a.length][b.length];
+  }
+  let lexCache = { lang: "", lex: null };
+  function realLexicon() {
+    const lang = isEs() ? "es" : "vi";
+    if (lexCache.lang === lang && lexCache.lex) return lexCache.lex;
+    const map = glossMap();
+    const byKey = new Map();
+    const byBare = new Map();
+    const add = (text, d) => {
+      tokenizePhrase(text).forEach((p) => {
+        const t = stripCardPunct(p);
+        const k = wordKey(t);
+        if (!k) return;
+        if (!byKey.has(k)) {
+          byKey.set(k, { t: t, d: glossFor(t, map) || d || FALLBACK_GLOSS[k] || "", key: k, bare: bareKey(t) });
+        }
+        const item = byKey.get(k);
+        const bare = item.bare;
+        if (!byBare.has(bare)) byBare.set(bare, []);
+        const arr = byBare.get(bare);
+        if (!arr.some((x) => x.key === k)) arr.push(item);
+      });
+    };
+    const bags = [DATA.buildSentences, DATA.sentences, DATA.photoSentences, DATA.sprintSentences];
+    bags.forEach((list) => (list || []).forEach((s) => {
+      add(sentenceText(s), s.de || "");
+      (s.tokens || []).forEach((tok) => {
+        const t = typeof tok === "string" ? tok : (tok && tok.t) || "";
+        const d = typeof tok === "string" ? "" : ((tok && tok.d) || "");
+        add(t, d);
+      });
+    }));
+    Object.keys(DATA.vocab || {}).forEach((id) => {
+      (DATA.vocab[id] || []).forEach((w) => add(w.t, w.d));
+    });
+    Object.keys(DATA.distractors || {}).forEach((id) => {
+      (DATA.distractors[id] || []).forEach((w) => add(typeof w === "string" ? w : w.t, w.d || ""));
+    });
+    Object.keys(DATA.vocabDistractors || {}).forEach((id) => {
+      (DATA.vocabDistractors[id] || []).forEach((w) => add(w.t, w.d));
+    });
+    (DATA.soundAlikes || []).forEach((pair) => { add(pair[0], ""); add(pair[1], ""); });
+    catList().forEach((cat) => cat.forEach((w) => add(w, "")));
+    Object.keys(FALLBACK_GLOSS).forEach((k) => add(k, FALLBACK_GLOSS[k]));
+    (DATA.ruleGaps || []).forEach((g) => {
+      if (g.answer) add(g.answer, "");
+      (g.options || []).forEach((o) => add(typeof o === "string" ? o : (o.t || ""), ""));
+      if (g.vi) add(g.vi, "");
+    });
+    lexCache = { lang: lang, lex: { byKey: byKey, byBare: byBare } };
+    return lexCache.lex;
+  }
+  function esGenderForms(bare) {
+    const out = [];
+    const add = (x) => { if (x && x !== bare) out.push(x); };
+    if (bare.endsWith("os") && bare.length > 3) {
+      add(bare.slice(0, -2) + "o"); add(bare.slice(0, -2) + "a"); add(bare.slice(0, -2) + "as");
+    } else if (bare.endsWith("as") && bare.length > 3) {
+      add(bare.slice(0, -2) + "a"); add(bare.slice(0, -2) + "o"); add(bare.slice(0, -2) + "os");
+    } else if (bare.endsWith("es") && bare.length > 3) {
+      add(bare.slice(0, -2) + "e"); add(bare.slice(0, -1));
+    } else if (bare.endsWith("o") && bare.length > 2) {
+      add(bare.slice(0, -1) + "a"); add(bare + "s"); add(bare.slice(0, -1) + "as");
+    } else if (bare.endsWith("a") && bare.length > 2) {
+      add(bare.slice(0, -1) + "o"); add(bare + "s"); add(bare.slice(0, -1) + "os");
+    } else if (bare.endsWith("e") && bare.length > 2) {
+      add(bare + "s");
+    }
+    return out;
+  }
+  function lexHit(form, lex) {
+    const k = wordKey(form);
+    if (lex.byKey.has(k)) return lex.byKey.get(k);
+    const bare = bareKey(form);
+    const arr = lex.byBare.get(bare) || [];
+    return arr[0] || null;
+  }
+  function confusionCandidates(solTok, solKeys, lex) {
+    const k = wordKey(solTok.t);
+    if (!k) return [];
+    const bare = bareKey(solTok.t);
+    const scored = new Map();
+    const put = (item, score) => {
+      if (!item || !item.key || solKeys.has(item.key) || item.key === k) return;
+      const prev = scored.get(item.key);
+      if (!prev || score > prev.score) scored.set(item.key, { t: item.t, d: item.d || "", key: item.key, score: score });
+    };
+    (lex.byBare.get(bare) || []).forEach((item) => put(item, isEs() ? 26 : 32));
+    (DATA.soundAlikes || []).forEach((pair) => {
+      const a = wordKey(pair[0]), b = wordKey(pair[1]);
+      if (a === k) put(lex.byKey.get(b), 28);
+      if (b === k) put(lex.byKey.get(a), 28);
+    });
+    if (isEs()) {
+      esGenderForms(bare).forEach((form) => put(lexHit(form, lex), 27));
+      ES_KNOWN_PAIRS.forEach((pair) => {
+        const a = wordKey(pair[0]), b = wordKey(pair[1]);
+        if (a === k) put(lexHit(pair[1], lex), 29);
+        if (b === k) put(lexHit(pair[0], lex), 29);
+      });
+      if (bare.length >= 4) {
+        const pref = bare.slice(0, 3);
+        lex.byKey.forEach((item) => {
+          const ob = item.bare || bareKey(item.t);
+          if (ob.length < 4 || ob.slice(0, 3) !== pref) return;
+          const d = editDist(bare, ob, 1);
+          if (d === 1) put(item, 22);
+        });
+      }
+    }
+    return [...scored.values()].sort((a, b) => b.score - a.score || a.key.localeCompare(b.key));
+  }
+  function pickTwoConfusions(sent) {
+    sent = prepareSentence(sent);
+    const tokens = sent.tokens || [];
+    if (tokens.length < 2) return null;
+    const lex = realLexicon();
+    const solKeys = new Set(tokens.map((t) => wordKey(t.t)));
+    const slots = [];
+    const seen = new Set();
+    tokens.forEach((t, i) => {
+      const k = wordKey(t.t);
+      if (!k || seen.has(k)) return;
+      seen.add(k);
+      const cands = confusionCandidates(t, solKeys, lex);
+      if (cands.length) slots.push({ i: i, t: t, k: k, cands: cands });
+    });
+    slots.sort((a, b) => (b.cands[0].score - a.cands[0].score) || (b.k.length - a.k.length) || a.k.localeCompare(b.k));
+    const used = new Set();
+    const picks = [];
+    slots.forEach((slot) => {
+      if (picks.length >= 2) return;
+      const cand = slot.cands.find((c) => !used.has(c.key) && !solKeys.has(c.key));
+      if (!cand) return;
+      used.add(cand.key);
+      picks.push({ solIndex: slot.i, sol: slot.t, solKey: slot.k, conf: cand });
+    });
+    return picks.length === 2 ? picks : null;
+  }
+
   function distractorPool(sent, solKeys) {
     const map = glossMap();
     const items = [];
@@ -892,13 +1065,31 @@
     items.sort((a, b) => b.score - a.score);
     return items;
   }
-  function fillDistractors(cards, sent, level) {
-    const solKeys = new Set(cards.filter((c) => c.kind !== "dist").map((c) => wordKey(c.t)));
+  function fillDistractors(cards, sent, level, confuses) {
+    const solKeys = new Set(cards.filter((c) => c.kind === "sol").map((c) => wordKey(c.t)));
     const need = distQuota(level, solKeys.size);
     const cap = distCap(level, need);
-    const pool = distractorPool(sent, solKeys);
-    const takeN = Math.min(pool.length, Math.max(need, Math.min(cap, pool.length)));
-    pool.slice(0, takeN).forEach((w, i) => {
+    const pairs = (level === "schwer") ? (confuses || pickTwoConfusions(sent) || []) : [];
+    const seen = new Set(solKeys);
+    pairs.forEach((p, i) => {
+      const k = p.conf.key || wordKey(p.conf.t);
+      if (!k || seen.has(k)) return;
+      seen.add(k);
+      cards.push({
+        id: "c-" + i,
+        t: p.conf.t,
+        d: p.conf.d || "",
+        kind: "confuse",
+        confuseFor: (p.sol && p.sol.t) || "",
+        confuseForKey: p.solKey || ""
+      });
+    });
+    const remain = Math.max(0, Math.min(cap, need) - pairs.length);
+    const pool = distractorPool(sent, seen);
+    pool.slice(0, remain).forEach((w, i) => {
+      const k = wordKey(w.t);
+      if (!k || seen.has(k)) return;
+      seen.add(k);
       cards.push({ id: "d-" + i, t: w.t, d: w.d, kind: "dist" });
     });
     return cards;
@@ -922,7 +1113,9 @@
     const cards = sent.tokens.map((x, i) => ({
       id: "sol-" + i, t: x.t, d: x.d || "", kind: "sol",
     }));
-    fillDistractors(cards, sent, (game && game.level) || sent.level || "leicht");
+    const level = (game && game.level) || sent.level || "leicht";
+    const confuses = level === "schwer" ? pickTwoConfusions(sent) : null;
+    fillDistractors(cards, sent, level, confuses);
     shuffle(cards);
     return cards;
   }
@@ -962,7 +1155,9 @@
     return out;
   }
   function queueForLevel(scope, level) {
-    return (scope || []).slice();
+    const list = (scope || []).slice();
+    if (level !== "schwer") return list;
+    return list.filter((s) => !!pickTwoConfusions(s));
   }
   function filterByStaffelTopic(list, topic, level) {
     return queueForLevel(sentencesInScope(list, topic || "alle", "alle"), level);
@@ -1047,14 +1242,14 @@
     return out;
   }
   function startBilde(topic, level) {
-    const list = buildPool().map(normalizeBuild);
+    const list = queueForLevel(buildPool().map(normalizeBuild), level);
     if (!list.length) { game = null; return toast("Keine Sätze für diese Auswahl."); }
     shuffle(list);
     game = { topic: "alle", level, kind: "bilde", mode: "bilde", queue: list, index: 0, zone: [], pond: [], result: null, remaining: 0, timerId: null, timedOut: false };
     loadSentence();
   }
   function startFoto(topic, level) {
-    let list = (DATA.photoSentences || []).map((s) => normalizeBuild(Object.assign({ tip: "Schau genau hin und baue den Satz zum Foto.", hint: "Zum Foto", icon: "📷", level: level }, s)));
+    let list = queueForLevel((DATA.photoSentences || []).map((s) => normalizeBuild(Object.assign({ tip: "Schau genau hin und baue den Satz zum Foto.", hint: "Zum Foto", icon: "📷", level: level }, s))), level);
     if (!list.length) return toast("Keine Fotosätze vorhanden.");
     shuffle(list);
     game = { topic: "foto", level, kind: "foto", mode: "foto", queue: list, index: 0, zone: [], pond: [], result: null, remaining: 0, timerId: null, timedOut: false };
@@ -1071,7 +1266,7 @@
     renderGap();
   }
   function startGame(topic, level) {
-    const list = sentencesFor(topic, level);
+    const list = queueForLevel(sentencesFor(topic, level), level);
     if (!list.length) return toast("Keine Sätze für diese Auswahl.");
     game = {
       topic, level,
@@ -1196,7 +1391,7 @@
       </div>
       <div class="zone-wrap">
         <div class="zone-label"><span>${showResult ? "Dein Satz" : "Satzzone"}</span>
-          ${showResult ? `<ul class="legend"><li><i class="dot ok"></i><b>Grün</b> richtige Stelle</li><li><i class="dot warn"></i><b>Gelb</b> falsche Stelle</li><li><i class="dot bad"></i><b>Rot</b> gehört nicht rein</li></ul>`
+          ${showResult ? `<ul class="legend"><li><i class="dot ok"></i><b>Grün</b> richtige Stelle</li><li><i class="dot warn"></i><b>Gelb</b> falsche Stelle</li><li><i class="dot bad"></i><b>Rot</b> gehört nicht rein${(game.result.zoneView||[]).some((c)=>c.kind==="confuse"&&c.mark==="bad") ? " · Verwechslung" : ""}</li></ul>`
             : `<em>Karten hier ablegen und sortieren</em>`}
         </div>
         <div class="zone" id="zone"></div>
@@ -1215,17 +1410,35 @@
     if (!showResult) {
       layoutPond(easy);
       bindPondDrag();
+    } else {
+      const sc = $("#game-play");
+      const tip = sc && sc.querySelector(".confuse-tip, .result-row");
+      if (sc && tip) {
+        requestAnimationFrame(() => {
+          const a = sc.getBoundingClientRect();
+          const t = tip.getBoundingClientRect();
+          if (t.bottom > a.bottom - 8 || t.top < a.top) {
+            sc.scrollTop += t.top - a.top - 8;
+          }
+        });
+      }
     }
   }
 
   function renderResultBlock(sent) {
     const r = game.result;
     const extra = [];
+    const confused = (r.zoneView || []).filter((c) => c.kind === "confuse" && c.mark === "bad");
+    if (confused.length) {
+      extra.push("Verwechselt: " + confused.map((c) => "„" + displayToken(c.t) + "“ statt „" + displayToken(c.confuseFor) + "“").join(", ") + ".");
+    }
     if (r.missing.length) extra.push("Es fehlt: " + r.missing.map((t) => "„" + t + "“").join(", ") + ".");
-    if (r.extras.length) extra.push("Gehört nicht in den Satz: " + r.extras.map((t) => "„" + t + "“").join(", ") + ".");
+    const otherExtras = (r.extras || []).filter((t) => !confused.some((c) => displayToken(c.t) === t));
+    if (otherExtras.length) extra.push("Gehört nicht in den Satz: " + otherExtras.map((t) => "„" + t + "“").join(", ") + ".");
     if (game.timedOut) extra.unshift("Die Zeit war um.");
+    const tipBody = (extra.length ? `<p class="confuse-tip">${esc(extra.join(" "))}</p>` : "") + (sent.tip ? `<p>${esc(sent.tip)}</p>` : "");
     return `<div class="result-row">
-      <div class="tip"><div class="lbl">💡 Tipp</div><p>${esc(sent.tip)}</p>${extra.length ? `<p>${esc(extra.join(" "))}</p>` : ""}</div>
+      <div class="tip"><div class="lbl">💡 Tipp</div>${tipBody}
       <div class="solution"><div class="lbl">Richtige Lösung</div>
         <p class="vn-sol">${esc(sent.vi)}</p>
         <p class="de-sol">${esc(sent.de)}</p>
@@ -1240,9 +1453,10 @@
     zone.classList.toggle("zone-empty", !cards.length && !locked);
     cards.forEach((c, idx) => {
       const el = document.createElement("div");
-      el.className = "placed" + (c.mark ? " " + c.mark : "");
+      const confuseWrong = !!(locked && c.kind === "confuse" && c.mark === "bad");
+      el.className = "placed" + (c.mark ? " " + c.mark : "") + (confuseWrong ? " confuse" : "");
       el.dataset.id = c.id;
-      el.innerHTML = `<span class="vn">${esc(displayToken(c.t))}</span>${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}`;
+      el.innerHTML = `<span class="vn">${esc(displayToken(c.t))}</span>${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}${confuseWrong ? `<span class="confuse-note">ähnlich „${esc(displayToken(c.confuseFor))}“</span>` : ""}`;
       if (!locked) bindZoneCard(el, idx);
       zone.appendChild(el);
     });
@@ -1426,14 +1640,19 @@
     probe.style.cssText = "position:absolute;left:-9999px;visibility:hidden;display:flex;gap:8px;";
     els.forEach((el) => probe.appendChild(el));
     pond.appendChild(probe);
-    const maxW = Math.max.apply(null, els.map((e) => e.offsetWidth).concat([108]));
+    const maxW = Math.max.apply(null, els.map((e) => e.offsetWidth).concat([72]));
     probe.remove();
-    const cols = railPageCols(pond, Math.max(108, maxW));
+    const plan = railPlan(els.length, pond, maxW);
+    if (plan.dense) pond.classList.add("pond-dense");
+    else pond.classList.remove("pond-dense");
+    const cols = plan.cols;
     const pages = splitRailPages(els, cols);
     pages.forEach((pageEls) => {
       const page = document.createElement("div");
       page.className = "pond-page";
-      page.style.gridTemplateColumns = "repeat(" + cols + ", minmax(108px, 1fr))";
+      const rows = Math.max(plan.rows, Math.ceil(pageEls.length / cols) || 1);
+      page.style.gridTemplateColumns = "repeat(" + cols + ", minmax(" + plan.minW + "px, 1fr))";
+      page.style.gridTemplateRows = "repeat(" + rows + ", auto)";
       pageEls.forEach((el) => page.appendChild(el));
       track.appendChild(page);
     });
@@ -1846,13 +2065,42 @@
     const el = container || document.getElementById("game-play");
     const w = (el && el.clientWidth) || Math.max(280, (window.innerWidth || 360) - 32);
     const pad = 16, gap = 8;
-    minW = minW || 108;
+    const dense = !!(game && game.level === "schwer");
+    minW = minW || (dense ? 80 : 108);
+    if (dense) return Math.max(3, Math.min(4, Math.floor((w - pad + gap) / (minW + gap))));
     return Math.max(2, Math.min(3, Math.floor((w - pad + gap) / (minW + gap))));
   }
+  function railPlan(n, container, cardW) {
+    const el = container || document.getElementById("game-play") || document.getElementById("pond");
+    const w = (el && el.clientWidth) || Math.max(280, (window.innerWidth || 360) - 32);
+    const dense = !!(game && game.level === "schwer");
+    if (!dense) {
+      const cols = railPageCols(container, Math.max(108, cardW || 108));
+      const per = cols * 2;
+      return { cols: cols, rows: 2, minW: 108, pages: Math.max(1, Math.ceil((n || 0) / per)), dense: false };
+    }
+    const pad = 16, gap = 6;
+    const fits3 = (w - pad + gap) / 3 >= 88;
+    const cols = fits3 ? 3 : 3;
+    const minW = 88;
+    const maxPer = cols * 3;
+    if ((n || 0) <= maxPer) {
+      const rows = Math.max(2, Math.ceil((n || 1) / cols));
+      return { cols: cols, rows: rows, minW: minW, pages: 1, dense: true };
+    }
+    return { cols: cols, rows: 3, minW: minW, pages: 2, dense: true };
+  }
   function splitRailPages(items, cols) {
-    const per = Math.max(2, (cols || 2) * 2);
+    const n = (items || []).length;
+    const plan = railPlan(n, null, 0);
+    if (plan.dense) {
+      if (plan.pages <= 1) return [items.slice()];
+      const mid = Math.ceil(n / 2);
+      return [items.slice(0, mid), items.slice(mid)];
+    }
+    const per = Math.max(2, (cols || plan.cols || 2) * 2);
     const pages = [];
-    for (let i = 0; i < items.length; i += per) pages.push(items.slice(i, i + per));
+    for (let i = 0; i < n; i += per) pages.push(items.slice(i, i + per));
     if (!pages.length) pages.push([]);
     return pages;
   }
@@ -3041,9 +3289,9 @@
   function startSprint(topic, level) {
     clearTimer();
     sprintEnsureStats();
-    const pool = sprintPool(topic);
-    if (!pool.length && !(DATA.sprintSentences || []).length) return toast("Keine Sätze für den Kopf-Sprint.");
-    const queue = pickSprintQueue(pool.length ? pool : (DATA.sprintSentences || []), 10);
+    const pool = queueForLevel((sprintPool(topic) || []).map(normalizeBuild), level);
+    if (!pool.length) return toast("Keine Sätze für den Kopf-Sprint.");
+    const queue = pickSprintQueue(pool, 10);
     if (!queue.length) return toast("Keine Sätze für diese Auswahl.");
     game = {
       mode: "sprint",
@@ -3314,11 +3562,13 @@
       const pond = chips.map((c) => `<button type="button" class="sprint-chip" data-pond="${c.id}"><span>${esc(displayToken(c.t))}</span></button>`).join("");
       return `<div class="sprint-pond" id="sprint-pond">${pond}</div>`;
     }
-    const cols = railPageCols(null, 96);
+    const plan = railPlan(chips.length, null, 96);
+    const cols = plan.cols;
     const pages = splitRailPages(chips, cols);
     const pagesHtml = pages.map((pg) => {
       const inner = pg.map((c) => `<button type="button" class="sprint-chip" data-pond="${c.id}"><span>${esc(displayToken(c.t))}</span></button>`).join("");
-      return `<div class="pond-page" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${inner}</div>`;
+      const rows = Math.max(plan.rows, Math.ceil((pg.length || 1) / cols));
+      return `<div class="pond-page" style="grid-template-columns:repeat(${cols},minmax(${plan.minW}px,1fr));grid-template-rows:repeat(${rows},auto)">${inner}</div>`;
     }).join("");
     const multi = pages.length > 1;
     const head = multi ? `<div class="pond-rail-head">
@@ -3326,7 +3576,7 @@
       <div class="pond-dots" id="sp-dots">${pages.map((_, k) => `<button type="button" class="pond-dot${k === 0 ? " on" : ""}" data-page="${k}" aria-label="Bausteine ${k + 1}"></button>`).join("")}</div>
       <button type="button" class="pond-arrow pond-next" id="sp-next" aria-label="Nächste Bausteine">›</button>
     </div>` : "";
-    return `<div class="sprint-pond pond-rail" id="sprint-pond">${head}<div class="pond-track" id="sprint-track">${pagesHtml}</div></div>`;
+    return `<div class="sprint-pond pond-rail${plan.dense ? " pond-dense" : ""}" id="sprint-pond">${head}<div class="pond-track" id="sprint-track">${pagesHtml}</div></div>`;
   }
   function bindSprintRail() {
     const track = $("#sprint-track");
@@ -3367,7 +3617,7 @@
   window.__satzbau = {
     startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, enterSprintAnswer, finishSprintItem, nextSprint, memoryFlip,
     isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel,
-    prepareSentence, tokenizePhrase, distQuota, wordKey, displayToken, stripCardPunct, loadSentence, buildDeck, filterByStaffelTopic, sentenceTopicTiles, sentencesInScope, queueForLevel, buildPool, isUtterance, sentenceKey,
+    prepareSentence, tokenizePhrase, distQuota, wordKey, bareKey, displayToken, stripCardPunct, loadSentence, buildDeck, filterByStaffelTopic, sentenceTopicTiles, sentencesInScope, queueForLevel, buildPool, isUtterance, sentenceKey, pickTwoConfusions, realLexicon, railPlan,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
