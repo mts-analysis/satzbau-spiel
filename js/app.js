@@ -352,6 +352,11 @@
         subtitle: (g.subtitle ? g.subtitle + " · " : "") + groupWordCount(g) + " Wörter",
         kind: "group",
       }));
+      const list = currentModeSentences();
+      const hasItems = (id) => sentencesInScope(list, id, pick.staffel).length > 0;
+      const nAll = sentencesInScope(list, pick.staffel, pick.staffel).length;
+      if (nAll === 0) whole.subtitle = "Noch keine Sätze in diesem Modus";
+      else whole.subtitle = nAll === 1 ? "1 passender Satz" : (nAll + " passende Sätze");
       const lessons = (DATA.vocabSets || []).filter((x) => x.staffel === sid).map((x) => ({
         id: x.id,
         title: x.title,
@@ -359,7 +364,7 @@
         subtitle: "Lektion · " + x.n + " Wörter",
         kind: "lesson",
       }));
-      return [whole].concat(groups).concat(lessons);
+      return [whole].concat(groups.filter((g) => hasItems(g.id))).concat(lessons.filter((x) => hasItems(x.id)));
     }
     return [{ id: "alle", title: "Alle Themen", emoji: "📚", subtitle: "Mischung aus den Staffeln", kind: "all" }];
   }
@@ -937,12 +942,11 @@
   function asTokens(item) {
     return prepareSentence(item).tokens;
   }
-  function filterByStaffelTopic(list, topic, level) {
-    let out = list.slice();
-    if (level) {
-      const byLv = out.filter((s) => s.level === level);
-      if (byLv.length) out = byLv;
-    }
+  function currentModeSentences() {
+    if (pick.mode === "regel") return DATA.ruleGaps || [];
+    return DATA.buildSentences || [];
+  }
+  function sentencesInScope(list, topic, staffel) {
     const t = topic || "";
     let ids = null;
     if (t && String(t).charAt(0) === "s" && /^\d+$/.test(String(t).slice(1))) {
@@ -950,17 +954,38 @@
     } else if (t && t !== "alle") {
       const g = vocabGroupById(t);
       if (g && g.setIds && g.setIds.length) ids = g.setIds.slice();
-    } else if ((!t || t === "alle") && pick.staffel && pick.staffel !== "alle" && pick.staffel !== "klassiker") {
-      ids = staffelSetIds(pick.staffel);
+    } else if ((!t || t === "alle") && staffel && staffel !== "alle" && staffel !== "klassiker") {
+      ids = staffelSetIds(staffel);
     }
+    const out = (list || []).slice();
     if (ids && ids.length) {
-      const hit = out.filter((s) => ids.indexOf(s.set) >= 0 || ids.indexOf(s.topic) >= 0);
-      if (hit.length) out = hit;
-    } else if (t && t !== "alle") {
-      const hit = out.filter((s) => s.set === t || s.topic === t);
-      if (hit.length) out = hit;
+      return out.filter((s) => ids.indexOf(s.set) >= 0 || ids.indexOf(s.topic) >= 0);
+    }
+    if (t && t !== "alle") {
+      return out.filter((s) => s.set === t || s.topic === t);
     }
     return out;
+  }
+  const MIN_ROUND = 5;
+  function queueForLevel(scope, level) {
+    if (!scope.length) return [];
+    if (!level) return scope.slice();
+    const match = scope.filter((s) => s.level === level);
+    if (match.length >= MIN_ROUND || match.length === scope.length) return match.slice();
+    const used = new Set(match);
+    const out = match.slice();
+    const order = level === "leicht" ? ["mittel", "schwer", ""] : level === "schwer" ? ["mittel", "leicht", ""] : ["leicht", "schwer", ""];
+    order.forEach((lv) => {
+      scope.forEach((s) => {
+        if (out.length >= MIN_ROUND) return;
+        const sl = s.level || "";
+        if (sl === lv && !used.has(s)) { used.add(s); out.push(s); }
+      });
+    });
+    return out;
+  }
+  function filterByStaffelTopic(list, topic, level) {
+    return queueForLevel(sentencesInScope(list, topic, pick.staffel), level);
   }
   function normalizeBuild(s) {
     const tokens = asTokens(s);
@@ -975,9 +1000,8 @@
     return buildDeck(sent);
   }
   function startBilde(topic, level) {
-    let list = filterByStaffelTopic(DATA.buildSentences || [], topic, level).map(normalizeBuild);
-    if (!list.length) list = (DATA.buildSentences || []).map(normalizeBuild);
-    if (!list.length) return toast("Keine Sätze für diese Auswahl.");
+    const list = filterByStaffelTopic(DATA.buildSentences || [], topic, level).map(normalizeBuild);
+    if (!list.length) { game = null; return toast("Keine Sätze für diese Auswahl."); }
     shuffle(list);
     game = { topic, level, kind: "bilde", mode: "bilde", queue: list, index: 0, zone: [], pond: [], result: null, remaining: 0, timerId: null, timedOut: false };
     loadSentence();
@@ -991,10 +1015,12 @@
   }
   function startRegel(topic, level) {
     let list = filterByStaffelTopic(DATA.ruleGaps || [], topic, level);
-    if (!list.length) list = (DATA.ruleGaps || []).slice();
     if (!list.length) {
-      // fallback to classic café/markt gaps
-      return startGap(topic === "alle" ? "cafe" : topic, level);
+      if (!topic || topic === "alle" || topic === "cafe" || topic === "markt" || topic === "bar") {
+        return startGap(topic === "alle" ? (isEs() ? "bar" : "cafe") : topic, level);
+      }
+      game = null;
+      return toast("Keine Sätze für diese Auswahl.");
     }
     list = list.map((g) => Object.assign({ tip: g.rule, cue: g.cue || g.de, topic: g.set }, g));
     shuffle(list);
@@ -3305,7 +3331,7 @@
   window.__satzbau = {
     startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, enterSprintAnswer, finishSprintItem, nextSprint, memoryFlip,
     isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel,
-    prepareSentence, tokenizePhrase, distQuota, wordKey, displayToken, stripCardPunct, loadSentence, buildDeck, filterByStaffelTopic, sentenceTopicTiles,
+    prepareSentence, tokenizePhrase, distQuota, wordKey, displayToken, stripCardPunct, loadSentence, buildDeck, filterByStaffelTopic, sentenceTopicTiles, sentencesInScope, queueForLevel,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
