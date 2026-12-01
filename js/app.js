@@ -74,6 +74,7 @@
     const r = document.documentElement.style;
     r.setProperty("--vv-top", Math.round(top) + "px");
     r.setProperty("--vv-height", Math.max(1, Math.round(height)) + "px");
+    schedulePlayFit();
   }
   function isStandalone() {
     if (window.navigator && window.navigator.standalone) return true;
@@ -2083,10 +2084,54 @@
       return !(pairs || []).some((p) => p && (p.id === w.id || vocabMeaningKey(p) === vocabMeaningKey(w)));
     }).slice(0, n);
   }
+  function vocabEndPunct(t) {
+    const s = String(t || "").trim();
+    if (/[?？]\s*$/.test(s)) return "?";
+    if (/!\s*$/.test(s)) return "!";
+    if (/\.\s*$/.test(s)) return ".";
+    return "";
+  }
+  function vocabShape(t) {
+    const p = vocabEndPunct(t);
+    if (p === "?") return "question";
+    if (p === "!") return "exclaim";
+    if (p === ".") return "statement";
+    return "phrase";
+  }
+  function capVocabText(t) {
+    const s = String(t == null ? "" : t).trim();
+    if (!s) return s;
+    const m = s.match(/^([¡¿«»„“”"']+)([\s\S]*)$/);
+    const prefix = m ? m[1] : "";
+    const rest = m ? m[2] : s;
+    const i = rest.search(/\S/);
+    if (i < 0) return s;
+    return prefix + rest.slice(0, i) + rest.charAt(i).toLocaleUpperCase() + rest.slice(i + 1);
+  }
+  function stripVocabEndPunct(t) {
+    return String(t || "").replace(/[\s.?!…？！]+$/u, "").trim();
+  }
+  function vocabDisplayMode(options) {
+    const texts = (options || []).map((o) => (typeof o === "string" ? o : (o && o.t) || ""));
+    const marks = texts.map(vocabEndPunct);
+    const counts = {};
+    marks.forEach((m) => { counts[m] = (counts[m] || 0) + 1; });
+    const strip = marks.some((m) => m && counts[m] === 1);
+    return { strip: strip };
+  }
+  function displayVocabOption(t, optionsOrMode) {
+    let s = String(t == null ? "" : t).trim();
+    const mode = optionsOrMode && typeof optionsOrMode.strip === "boolean"
+      ? optionsOrMode
+      : vocabDisplayMode(optionsOrMode || []);
+    if (mode.strip) s = stripVocabEndPunct(s);
+    return capVocabText(s);
+  }
   function vocabOptionsFor(target, level, wantCount) {
     const nOpt = wantCount || vocabOptionCount(level);
     const nDist = Math.max(0, nOpt - 1);
     const wantLetter = firstLetter(target && target.t);
+    const wantShape = vocabShape(target && target.t);
     const tStats = vocabItemStats(target);
     const have = {};
     if (target) {
@@ -2101,17 +2146,19 @@
       pool.push(w);
     });
     const closeEnough = (w) => {
-      const s = vocabItemStats(w);
+      const st = vocabItemStats(w);
       const wordSlack = tStats.words <= 2 ? 1 : 2;
       const charSlack = tStats.words <= 2 ? 8 : 12;
-      return Math.abs(s.words - tStats.words) <= wordSlack && Math.abs(s.chars - tStats.chars) <= charSlack;
+      return Math.abs(st.words - tStats.words) <= wordSlack && Math.abs(st.chars - tStats.chars) <= charSlack;
     };
     const sameLetter = pool.filter((w) => wantLetter && firstLetter(w.t) === wantLetter);
     const similarLen = pool.filter((w) => Math.abs(vocabItemStats(w).chars - tStats.chars) <= 5);
     const sameBand = pool.filter((w) => vocabItemBand(w) === vocabItemBand(target));
+    const sameShape = pool.filter((w) => vocabShape(w.t) === wantShape);
     shuffle(sameLetter);
     shuffle(similarLen);
     shuffle(sameBand);
+    shuffle(sameShape);
     shuffle(pool);
     const out = [];
     const add = (src, cap) => {
@@ -2121,7 +2168,13 @@
         if (!out.some((x) => x.id === w.id || vocabMeaningKey(x) === vocabMeaningKey(w))) out.push(w);
       });
     };
-    // A few same-letter decoys so a paid tip is not unique, but not every option.
+    const shapeCount = () => out.filter((w) => vocabShape(w.t) === wantShape).length;
+    const wantShapeN = Math.min(3, sameShape.length);
+    // Prefer matching sentence type (question/statement/phrase) so punctuation cannot uniquely reveal the answer.
+    add(sameShape.filter((w) => closeEnough(w) && firstLetter(w.t) === wantLetter), 2);
+    add(sameShape.filter(closeEnough));
+    add(sameShape.filter((w) => similarLen.indexOf(w) >= 0 || sameBand.indexOf(w) >= 0));
+    if (shapeCount() < wantShapeN) add(sameShape, wantShapeN);
     add(sameLetter.filter(closeEnough), 2);
     add(similarLen.filter((w) => vocabItemBand(w) === vocabItemBand(target)));
     add(similarLen);
@@ -2133,6 +2186,91 @@
     const opts = [Object.assign({}, target)].concat(out.map((w) => Object.assign({}, w)));
     shuffle(opts);
     return opts;
+  }
+  function fitSharedFont(texts, width, height, padding, maxPx, minPx) {
+    const w = Math.max(8, Math.floor(width));
+    const h = Math.max(8, Math.floor(height));
+    if (!texts || !texts.length || w < 16 || h < 16) return minPx || 16;
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.15;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;hyphens:auto;box-sizing:border-box;font-family:inherit;";
+    probe.style.width = w + "px";
+    probe.style.height = h + "px";
+    probe.style.padding = padding || "8px 10px";
+    document.body.appendChild(probe);
+    let lo = minPx || 16, hi = maxPx || 32, best = lo;
+    const fits = (px) => {
+      probe.style.fontSize = px + "px";
+      for (let i = 0; i < texts.length; i++) {
+        probe.textContent = texts[i];
+        if (probe.scrollHeight > probe.clientHeight + 1 || probe.scrollWidth > probe.clientWidth + 1) return false;
+      }
+      return true;
+    };
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (fits(mid)) { best = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    probe.remove();
+    return best;
+  }
+  function applySharedFont(els, px) {
+    els.forEach((el) => { el.style.fontSize = px + "px"; });
+  }
+  function shrinkToFit(els, px, minPx) {
+    applySharedFont(els, px);
+    const overflows = () => els.some((el) => el.scrollHeight > el.clientHeight + 0.5 || el.scrollWidth > el.clientWidth + 0.5);
+    while (px > minPx && overflows()) {
+      px -= 1;
+      applySharedFont(els, px);
+    }
+    return px;
+  }
+  function fitVocabChoiceType() {
+    const box = document.getElementById("vocab-choice");
+    if (!box) return 0;
+    const els = Array.prototype.slice.call(box.querySelectorAll(".opt-choice"));
+    if (!els.length) return 0;
+    const el0 = els[0];
+    const cs = window.getComputedStyle(el0);
+    const pad = cs.paddingTop + " " + cs.paddingRight + " " + cs.paddingBottom + " " + cs.paddingLeft;
+    const texts = els.map((el) => el.textContent || "");
+    const maxPx = 32;
+    const minPx = 16;
+    let px = fitSharedFont(texts, el0.clientWidth, el0.clientHeight, pad, maxPx, minPx);
+    px = shrinkToFit(els, px, minPx);
+    box.style.setProperty("--opt-fs", px + "px");
+    box.dataset.optFs = String(px);
+    return px;
+  }
+  function fitMemoryType() {
+    const board = document.getElementById("mem-board");
+    if (!board || !game || !game.cards) return 0;
+    const card = board.querySelector(".mem-card");
+    if (!card) return 0;
+    const face = board.querySelector(".mem-front") || board.querySelector(".mem-face");
+    const cs = face ? window.getComputedStyle(face) : null;
+    const pad = cs ? (cs.paddingTop + " " + cs.paddingRight + " " + cs.paddingBottom + " " + cs.paddingLeft) : "8px 6px";
+    const texts = game.cards.map((c) => capVocabText(c.text));
+    const w = (face && face.clientWidth) || card.clientWidth;
+    const h = (face && face.clientHeight) || card.clientHeight;
+    let px = fitSharedFont(texts, w, h, pad, 28, 14);
+    const faces = Array.prototype.slice.call(board.querySelectorAll(".mem-face"));
+    // Face-down fronts are scaled to 0; do not shrinkToFit on them. Probe already used card size.
+    board.style.setProperty("--mem-fs", px + "px");
+    faces.forEach((el) => { el.style.fontSize = px + "px"; });
+    board.dataset.memFs = String(px);
+    return px;
+  }
+  let playFitTimer = null;
+  function schedulePlayFit() {
+    if (playFitTimer) clearTimeout(playFitTimer);
+    playFitTimer = setTimeout(() => {
+      playFitTimer = null;
+      if (!game) return;
+      if (game.mode === "vokabel") fitVocabChoiceType();
+      if (game.mode === "memory") fitMemoryType();
+    }, 40);
   }
   function vocabChoiceLong(options) {
     const list = options || [];
@@ -2310,10 +2448,11 @@
     const fb = game.feedback;
     const options = game.pool || [];
     const longCls = (vocabChoiceLong(options) ? " long" : "") + (options.length >= 8 ? " dense" : "");
+    const dispMode = vocabDisplayMode(options);
     const items = options.map((w) => {
       const on = game.wheelId === w.id ? " on" : "";
       const mark = (fb && fb.type === "ok" && w.id === (target && target.id)) ? " ok" : "";
-      return `<button type="button" class="opt-choice${on}${mark}" data-id="${esc(w.id)}">${esc(w.t)}</button>`;
+      return `<button type="button" class="opt-choice${on}${mark}" data-id="${esc(w.id)}">${esc(displayVocabOption(w.t, dispMode))}</button>`;
     }).join("");
     const hint = game.letterHint || "";
     const tipBtn = (!showRes && !game.tipUsed && letterHintFor(target))
@@ -2366,6 +2505,8 @@
       bindVocabChoice();
     }
     show("game");
+    schedulePlayFit();
+    requestAnimationFrame(() => { fitVocabChoiceType(); requestAnimationFrame(fitVocabChoiceType); });
   }
   function bindVocabChoice() {
     const box = $("#vocab-choice");
@@ -3204,6 +3345,8 @@
       $("#a-reset").addEventListener("click", () => startMemory(game.topic, game.level));
     }
     show("game");
+    schedulePlayFit();
+    requestAnimationFrame(() => { fitMemoryType(); requestAnimationFrame(fitMemoryType); });
   }
   function drawMemoryBoard() {
     const board = $("#mem-board");
@@ -3218,7 +3361,7 @@
       el.dataset.pair = c.pairId;
       el.dataset.lang = c.lang;
       el.setAttribute("aria-label", open ? c.text : "Verdeckte Karte");
-      el.innerHTML = `<span class="mem-inner"><span class="mem-face mem-back" aria-hidden="true"></span><span class="mem-face mem-front ${c.lang}">${esc(c.text)}</span></span>`;
+      el.innerHTML = `<span class="mem-inner"><span class="mem-face mem-back" aria-hidden="true"></span><span class="mem-face mem-front ${c.lang}">${esc(capVocabText(c.text))}</span></span>`;
       if (!matched && !game.result) el.addEventListener("click", () => memoryFlip(i));
       board.appendChild(el);
     });
@@ -3784,6 +3927,7 @@
     startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, enterSprintAnswer, finishSprintItem, nextSprint, memoryFlip,
     isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel, useVocabTip,
     allVocabItems, vocabPoolForLevel, vocabItemBand, vocabItemStats, vocabOptionCount, vocabOptionsFor,
+    vocabShape, vocabEndPunct, vocabDisplayMode, displayVocabOption, capVocabText, fitVocabChoiceType, fitMemoryType,
     prepareSentence, tokenizePhrase, distQuota, wordKey, bareKey, displayToken, stripCardPunct, loadSentence, buildDeck, filterByStaffelTopic, sentenceTopicTiles, sentencesInScope, queueForLevel, buildPool, isUtterance, sentenceKey, pickTwoConfusions, realLexicon, railPlan, playableList,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
