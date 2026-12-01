@@ -717,7 +717,7 @@ window.SATZBAU_DATA = {
       "topic": "cafe",
       "level": "schwer",
       "vi": "Cho tôi một cốc cà phê sữa đá.",
-      "de": "Eine Tasse Eiskaffee mit Milch, bitte.",
+      "de": "Ein Glas Eiskaffee mit Milch, bitte.",
       "tokens": [
         {
           "t": "Cho tôi",
@@ -725,11 +725,11 @@ window.SATZBAU_DATA = {
         },
         {
           "t": "một",
-          "d": "eine"
+          "d": "ein"
         },
         {
           "t": "cốc",
-          "d": "Tasse"
+          "d": "Glas"
         },
         {
           "t": "cà phê",

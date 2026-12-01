@@ -4202,7 +4202,7 @@
     "set": "l01",
     "level": "schwer",
     "vi": "Cho tôi một cốc cà phê sữa đá.",
-    "de": "Eine Tasse Eiskaffee mit Milch, bitte.",
+    "de": "Ein Glas Eiskaffee mit Milch, bitte.",
     "tokens": [
       "Cho tôi",
       "một cốc",
@@ -4764,13 +4764,13 @@
       "photographer": "Nguyễn Tiến Thịnh",
       "page": "https://www.pexels.com/photo/refreshing-vietnamese-iced-coffee-on-a-wooden-table-32528933/",
     "vi": "Cho tôi một cốc cà phê sữa đá.",
-    "de": "Eine Tasse Eiskaffee mit Milch, bitte.",
+    "de": "Ein Glas Eiskaffee mit Milch, bitte.",
     "tokens": [
       "Cho tôi",
       "một cốc",
       "cà phê sữa đá"
     ],
-    "alt": "Eine Tasse Eiskaffee mit Milch"
+    "alt": "Ein Glas Eiskaffee mit Milch"
   },
   {
     "id": "p02",

@@ -123,9 +123,10 @@ const leaks = []
   .concat(esBuilt.pool.filter((s) => F.rejectReason(s, "es")).map((s) => Object.assign({ lang: "es" }, s, { reason: F.rejectReason(s, "es") })));
 
 
+// For cốc/ly, both "Tasse" (hot coffee/tea) and "Glas" (cold drinks, beer) are valid.
 const MEASURE_DE = {
-  "cốc": [/tasse/, /gl(?:as|äser|äsern)?/, /becher/],
-  "ly": [/tasse/, /gl(?:as|äser|äsern)?/, /becher/],
+  "cốc": [/tasse/, /gl(?:ä?ser|as)/, /becher/],
+  "ly": [/tasse/, /gl(?:ä?ser|as)/, /becher/],
   "chai": [/flasche/],
   "bát": [/schale/, /schüssel/],
   "đĩa": [/teller/],
@@ -169,6 +170,20 @@ function measureWarnings(rows, lang) {
             lang: lang, mode: r.mode, id: r.id, src: r.src,
             phrase: m[0], de: r.de, vi: r.vi,
             warning: "VN-Zählwort „" + m[0] + "“ ohne passendes deutsches Mengenwort (Tasse, Glas, Flasche, Schale, …)"
+          });
+        }
+      }
+      // Tasse is for hot coffee/tea; cold drinks with cốc should use Glas.
+      const coldDe = /eiskaffee|eistee|\bbier\b|fassbier|\bsaft\b|\bwasser\b|limonade|\bcola\b|\bsoda\b/;
+      const coldVi = /sữa đá|trà đá|bia |nước cam|nước ép|nước lọc|nước ngọt|soda|coca/;
+      if (/tasse/.test(de) && (coldDe.test(de) || coldVi.test(vi))) {
+        const key = lang + "|cold-tasse|" + r.de + "|" + r.vi;
+        if (!seen.has(key)) {
+          seen.add(key);
+          out.push({
+            lang: lang, mode: r.mode, id: r.id, src: r.src,
+            phrase: "Tasse", de: r.de, vi: r.vi,
+            warning: "„Tasse“ bei einem Kaltgetränk — hier ist „Glas“ natürlicher (Tasse nur bei heißem Kaffee oder Tee)"
           });
         }
       }
