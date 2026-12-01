@@ -461,6 +461,83 @@ html[data-noanim="1"] .wheel{scroll-behavior:auto}
   .actions{padding-top:6px}
 }
 
+/* V25: visible vocab option grid that fills leftover height */
+.wheel-stage{flex:1 1 0;min-height:0}
+.vocab-choice{
+  flex:1 1 0;
+  min-height:0;
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  align-content:stretch;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:2px 0 4px;
+}
+.vocab-choice.long{grid-template-columns:1fr}
+.opt-choice{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-height:48px;
+  min-width:0;
+  padding:8px 10px;
+  border-radius:16px;
+  border:2px solid var(--jade);
+  background:var(--surface);
+  color:var(--jade);
+  font-weight:800;
+  font-size:17px;
+  line-height:1.2;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  box-shadow:var(--shadow-card);
+  cursor:pointer;
+  touch-action:manipulation;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.opt-choice.on{
+  border-width:3px;
+  background:color-mix(in srgb,var(--jade-soft) 85%,var(--surface));
+  box-shadow:var(--shadow);
+}
+.wheel-stage.ok .opt-choice.on,
+.opt-choice.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.wheel-stage.bad .opt-choice.on{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.wheel-tools{display:flex;justify-content:center;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;margin-top:8px}
+.btn-tip,.btn-listen-mini{
+  min-height:40px;
+  padding:6px 12px;
+  border-radius:14px;
+  border:none;
+  background:var(--surface);
+  color:var(--jade);
+  font-weight:800;
+  font-size:14px;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+}
+.letter-hint.paid{color:var(--jade);font-weight:800}
+.vocab-choice.dense .opt-choice{min-height:44px}
+@media (max-width:600px){
+  .opt-choice{font-size:16px}
+  .vocab-choice,.vocab-choice.long{grid-template-columns:1fr 1fr;gap:7px}
+  .vocab-choice.dense{gap:6px}
+  .vocab-choice.dense .opt-choice{min-height:0;padding:6px 7px;font-size:14px;line-height:1.15}
+}
+@media (max-width:600px) and (max-height:720px){
+  .opt-choice{min-height:44px;padding:6px 8px;font-size:15px;border-radius:14px}
+  .btn-tip,.btn-listen-mini{min-height:36px;font-size:13px}
+}
+@media (min-width:601px){
+  .vocab-choice{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .vocab-choice.long{grid-template-columns:1fr 1fr}
+  .opt-choice{font-size:18px;min-height:56px}
+}
+
 /* ---- V1.4: groups, staffeln, photo sentences, rule gaps, credits ---- */
 .group-switch{display:flex;gap:8px;margin:0}
 .group-switch button{flex:1;min-height:48px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--jade);font-weight:800;font-size:16px;padding:10px 12px}

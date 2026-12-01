@@ -154,7 +154,7 @@
   }
 
   /* ---------- Start ---------- */
-  let pick = { group: "vokabel", mode: "vokabel", topic: "g-klassiker", level: "leicht", vocabGame: "zuordnen", staffel: "klassiker" };
+  let pick = { group: "vokabel", mode: "vokabel", topic: "alle", level: "leicht", vocabGame: "zuordnen", staffel: "alle" };
 
   const MODE_META = {
     satz: {
@@ -168,11 +168,11 @@
     },
     vokabel: {
       title: "Vokabeln zuordnen",
-      blurb: "Zieh das vietnamesische Wort auf die deutsche Bedeutung. Antippen geht auch. Die Lehrerin spricht jedes Wort vor.",
+      blurb: "Lies die deutsche Bedeutung und tippe die passende Übersetzung an. Alle Themen sind im Pool. Die Lehrerin spricht die gewählte Antwort vor.",
       levels: [
-        { id: "leicht", name: "Leicht", items: ["Kleine Runden (je 4 Wörter)", "Aussprache-Button", "Hinweis: Anfangsbuchstabe"] },
-        { id: "mittel", name: "Mittel", items: ["Größere Runden (je 6)", "Keine Hilfen", "Ähnliche Ablenker"] },
-        { id: "schwer", name: "Schwer", items: ["Gemischt aus der ganzen Gruppe", "Zeitlimit", "Mehr Ablenker"] },
+        { id: "leicht", name: "Leicht", items: ["Wörter und kurze Phrasen aus allen Themen", "10 Aufgaben, 6 sichtbare Antworten", "Optionaler Tipp kostet Punkte"] },
+        { id: "mittel", name: "Mittel", items: ["Kurze Sätze aus allen Themen", "10 Aufgaben, 8 sichtbare Antworten", "Ähnliche Ablenker"] },
+        { id: "schwer", name: "Schwer", items: ["Längere Sätze, ähnliche Ablenker", "10 Aufgaben, 10 sichtbare Antworten", "Zeitlimit, optionaler Tipp kostet Punkte"] },
       ],
     },
     luecke: {
@@ -223,9 +223,9 @@
   };
 
   const MEMORY_LEVELS = [
-    { id: "leicht", name: "Leicht", items: ["4 Wortpaare", "Anfangsbuchstabe als Hinweis", "Aussprache beim Aufdecken"] },
-    { id: "mittel", name: "Mittel", items: ["6 Wortpaare", "Keine Hilfen", "Ähnliche Wörter dabei"] },
-    { id: "schwer", name: "Schwer", items: ["8 Paare aus der ganzen Gruppe", "Zeitlimit", "Ohne Hinweise"] },
+    { id: "leicht", name: "Leicht", items: ["4 Paare: Wörter und kurze Phrasen", "Aus allen Themen", "Aussprache beim Aufdecken"] },
+    { id: "mittel", name: "Mittel", items: ["6 Paare: kurze Sätze", "Aus allen Themen", "Keine Buchstaben-Hinweise"] },
+    { id: "schwer", name: "Schwer", items: ["8 Paare: längere Sätze", "Aus allen Themen, Zeitlimit", "Ohne Hinweise"] },
   ];
 
   function startFromPick() {
@@ -263,8 +263,8 @@
     if (g === "vokabel") {
       pick.mode = "vokabel";
       if (!pick.vocabGame) pick.vocabGame = "zuordnen";
-      if (pick.staffel !== "klassiker") ensureStaffelTopic();
-      else if (!vocabForTopic(pick.topic).length) pick.topic = "g-klassiker";
+      pick.topic = "alle";
+      pick.staffel = "alle";
     } else {
       if (["vokabel"].includes(pick.mode)) pick.mode = "satz";
       if (pick.mode === "satz" && !["cafe", "markt"].includes(pick.topic)) pick.topic = "cafe";
@@ -385,8 +385,8 @@
     }
     const inVocab = pick.group === "vokabel";
     const isSprint = pick.mode === "sprint";
-    const showStaffel = inVocab;
-    const showTopics = inVocab || pick.mode === "satz";
+    const showStaffel = false;
+    const showTopics = !inVocab && pick.mode === "satz";
     root.innerHTML = `
       <div class="topbar">
         <img class="logo" src="${window.SATZBAU_LOGO || "assets/logo.png"}" alt="easy Talk">
@@ -449,7 +449,7 @@
 
     if (inVocab) {
       const variants = [
-        { id: "zuordnen", title: "Zuordnen", ico: "🔗", sub: "Wortrad am Handy, Ziehen am iPad" },
+        { id: "zuordnen", title: "Zuordnen", ico: "🔗", sub: "Viele Antworten sichtbar" },
         { id: "memory", title: "Memory", ico: "🃏", sub: "Karten umdrehen, Paare finden" },
       ];
       const vg = $("#variant-grid");
@@ -1328,6 +1328,7 @@
     if (game.kind === "bilde" || game.mode === "bilde") return "Bilde diesen Satz";
     if (game.mode === "sprint") return sprintTopicTitle(game.topic);
     if (game.mode === "regel") return "Was kommt hier rein?";
+    if (game.mode === "vokabel" || game.mode === "memory") return "Vokabeln";
     const grp = (DATA.vocabGroups || []).find((x) => x.id === game.topic);
     if (grp) return (grp.emoji ? grp.emoji + " " : "") + grp.title;
     const t = (DATA.topics || []).find((x) => x.id === game.topic);
@@ -1994,8 +1995,13 @@
 
 
   /* ---------- Vokabeln zuordnen ---------- */
+  const VOCAB_ROUND = 10;
+  const VOCAB_TIP_COST = 2;
   function chunkSize(level) {
-    return level === "leicht" ? 4 : level === "mittel" ? 6 : 8;
+    return VOCAB_ROUND;
+  }
+  function vocabOptionCount(level) {
+    return level === "leicht" ? 6 : level === "mittel" ? 8 : 10;
   }
   function firstLetter(text) {
     const s = String(text || "").replace(/^[¡¿«»"'\s]+/, "");
@@ -2006,36 +2012,136 @@
     return ch ? ("Beginnt mit " + ch) : "";
   }
   function showVocabHelps() {
-    return !!(game && game.level === "leicht");
+    return false;
+  }
+  function vocabMeaningKey(w) {
+    return wordKey((w && w.t) || "") + "|" + uniqueKey(String((w && w.d) || "").toLowerCase());
+  }
+  function allVocabItems() {
+    const vocab = (DATA && DATA.vocab) || {};
+    const seen = {};
+    const out = [];
+    Object.keys(vocab).forEach((id) => {
+      (vocab[id] || []).forEach((w) => {
+        if (!w || !w.t || !w.d) return;
+        const k = vocabMeaningKey(w);
+        if (seen[k]) return;
+        seen[k] = true;
+        out.push(w);
+      });
+    });
+    return out;
+  }
+  function vocabItemStats(w) {
+    const t = String((w && w.t) || "").trim();
+    const bare = t.replace(/[¡¿«»„“”"'.,!?;:…]/g, " ").replace(/\s+/g, " ").trim();
+    const words = bare ? bare.split(" ").length : 0;
+    const chars = bare.replace(/\s+/g, "").length;
+    return { t, words, chars };
+  }
+  function vocabItemBand(w) {
+    const s = vocabItemStats(w);
+    if (s.words <= 2 && s.chars <= 20) return "leicht";
+    if (s.words <= 3 && s.chars <= 16) return "leicht";
+    if (s.words >= 6 || s.chars >= 26) return "schwer";
+    return "mittel";
+  }
+  function vocabComplexity(w) {
+    const st = vocabItemStats(w);
+    const punct = /[?¿!¡.]/.test(String((w && w.t) || ""));
+    return st.chars * 4 + st.words + (punct && st.chars >= 12 ? 2 : 0);
+  }
+  function vocabPoolBands() {
+    const all = allVocabItems();
+    const bands = { leicht: [], mittel: [], schwer: [] };
+    all.forEach((w) => bands[vocabItemBand(w)].push(w));
+    const MIN = 16;
+    if (bands.leicht.length >= MIN && bands.mittel.length >= MIN && bands.schwer.length >= MIN) return bands;
+    // Short-phrase languages (e.g. Spanish) cannot use the Vietnamese length cuts.
+    // Fall back to a relative mix: shortest third / middle / longest third.
+    const scored = all.slice().sort((a, b) => vocabComplexity(a) - vocabComplexity(b) || String(a.t).localeCompare(String(b.t)));
+    const n = scored.length;
+    const i1 = Math.max(MIN, Math.floor(n / 3));
+    const i2 = Math.max(i1 + MIN, Math.floor((2 * n) / 3));
+    return {
+      leicht: scored.slice(0, Math.min(i1, n)),
+      mittel: scored.slice(Math.min(i1, n), Math.min(i2, n)),
+      schwer: scored.slice(Math.min(i2, n)),
+    };
+  }
+  function vocabPoolForLevel(level) {
+    const bands = vocabPoolBands();
+    if (level === "leicht") return bands.leicht.length ? bands.leicht : allVocabItems();
+    if (level === "schwer") return bands.schwer.length ? bands.schwer : allVocabItems();
+    return bands.mittel.length ? bands.mittel : allVocabItems();
   }
   function vocabTimeFor(n) {
-    return Math.min(55, Math.max(22, 8 + n * 5));
+    return Math.min(100, Math.max(40, 15 + n * 8));
   }
   function similarDistractors(pairs, n) {
-    if (n <= 0) return [];
-    const haveId = {}, haveT = {};
-    (pairs || []).forEach((p) => { haveId[p.id] = true; haveT[uniqueKey(p.t)] = true; });
-    const parent = parentVocabGroup(game.topic);
-    const raw = (parent ? vocabForTopic(parent.id) : []).concat(DATA.vocabDistractors && DATA.vocabDistractors[game.topic] || []);
+    return vocabOptionsFor((pairs && pairs[0]) || {}, (game && game.level) || "mittel", n + 1).filter((w) => {
+      return !(pairs || []).some((p) => p && (p.id === w.id || vocabMeaningKey(p) === vocabMeaningKey(w)));
+    }).slice(0, n);
+  }
+  function vocabOptionsFor(target, level, wantCount) {
+    const nOpt = wantCount || vocabOptionCount(level);
+    const nDist = Math.max(0, nOpt - 1);
+    const wantLetter = firstLetter(target && target.t);
+    const tStats = vocabItemStats(target);
+    const have = {};
+    if (target) {
+      if (target.id) have["id:" + target.id] = true;
+      have[vocabMeaningKey(target)] = true;
+    }
     const pool = [];
-    raw.forEach((w) => {
-      if (!w || haveId[w.id] || haveT[uniqueKey(w.t)]) return;
-      haveId[w.id] = true;
+    allVocabItems().forEach((w) => {
+      if (!w || have["id:" + w.id] || have[vocabMeaningKey(w)]) return;
+      have["id:" + w.id] = true;
+      have[vocabMeaningKey(w)] = true;
       pool.push(w);
     });
-    const prefer = pool.filter((w) => (pairs || []).some((p) => firstLetter(p.t) === firstLetter(w.t) || Math.abs((p.t || "").length - (w.t || "").length) <= 2));
-    shuffle(prefer);
+    const closeEnough = (w) => {
+      const s = vocabItemStats(w);
+      const wordSlack = tStats.words <= 2 ? 1 : 2;
+      const charSlack = tStats.words <= 2 ? 8 : 12;
+      return Math.abs(s.words - tStats.words) <= wordSlack && Math.abs(s.chars - tStats.chars) <= charSlack;
+    };
+    const sameLetter = pool.filter((w) => wantLetter && firstLetter(w.t) === wantLetter);
+    const similarLen = pool.filter((w) => Math.abs(vocabItemStats(w).chars - tStats.chars) <= 5);
+    const sameBand = pool.filter((w) => vocabItemBand(w) === vocabItemBand(target));
+    shuffle(sameLetter);
+    shuffle(similarLen);
+    shuffle(sameBand);
     shuffle(pool);
     const out = [];
-    const add = (src) => {
+    const add = (src, cap) => {
       src.forEach((w) => {
-        if (out.length >= n) return;
-        if (!out.some((x) => x.id === w.id)) out.push(Object.assign({}, w));
+        if (out.length >= nDist) return;
+        if (cap && out.length >= cap) return;
+        if (!out.some((x) => x.id === w.id || vocabMeaningKey(x) === vocabMeaningKey(w))) out.push(w);
       });
     };
-    add(prefer);
+    // A few same-letter decoys so a paid tip is not unique, but not every option.
+    add(sameLetter.filter(closeEnough), 2);
+    add(similarLen.filter((w) => vocabItemBand(w) === vocabItemBand(target)));
+    add(similarLen);
+    add(sameBand.filter(closeEnough));
+    add(pool.filter(closeEnough));
+    if (out.filter((w) => firstLetter(w.t) === wantLetter).length < 2) add(sameLetter.filter(closeEnough), nDist);
+    if (out.filter((w) => firstLetter(w.t) === wantLetter).length < 2) add(sameLetter);
     add(pool);
-    return out;
+    const opts = [Object.assign({}, target)].concat(out.map((w) => Object.assign({}, w)));
+    shuffle(opts);
+    return opts;
+  }
+  function vocabChoiceLong(options) {
+    const list = options || [];
+    if (!list.length) return false;
+    const longN = list.filter((w) => {
+      const s = vocabItemStats(w);
+      return s.words >= 5 || s.chars >= 22;
+    }).length;
+    return longN >= Math.ceil(list.length / 2);
   }
   function startVocabTimer(n) {
     clearTimer();
@@ -2056,51 +2162,57 @@
   }
   function onVocabTimeout() {
     if (!game || game.result) return;
-    if (isVocabWheel()) {
-      const ok = (game.solved || []).length;
-      game.result = { perfect: false, gained: 5 * ok, tip: "Die Zeit war um. Du hattest " + ok + " von " + (game.targets || []).length + " Wörtern." };
-      stats.streak = 0;
-      stats.points += game.result.gained;
-      save();
-      renderVocab();
-      return;
-    }
-    checkVocab(true);
+    const ok = (game.solved || []).length;
+    const n = (game.queue || game.targets || []).length;
+    game.result = { perfect: false, gained: game.roundPoints || (5 * ok), tip: "Die Zeit war um. Du hattest " + ok + " von " + n + " Wörtern." };
+    stats.streak = 0;
+    save();
+    renderVocab();
   }
   function startVocab(topic, level) {
     clearTimer();
-    let all = (level === "schwer" && parentVocabGroup(topic))
-      ? vocabForTopic(parentVocabGroup(topic).id)
-      : vocabForTopic(topic);
+    const all = vocabPoolForLevel(level);
     shuffle(all);
-    if (!all.length) return toast("Keine Vokabeln für dieses Thema.");
-    const size = chunkSize(level);
-    const queue = [];
-    for (let i = 0; i < all.length; i += size) queue.push(all.slice(i, i + size));
-    game = { mode: "vokabel", topic, level, queue, index: 0, assigned: {}, selected: null, result: null, remaining: 0, timedOut: false };
+    if (!all.length) return toast("Keine Vokabeln für diese Stufe.");
+    const size = Math.min(VOCAB_ROUND, all.length);
+    const queue = all.slice(0, size);
+    game = {
+      mode: "vokabel",
+      topic: "alle",
+      level,
+      queue,
+      index: 0,
+      assigned: {},
+      selected: null,
+      result: null,
+      remaining: 0,
+      timedOut: false,
+      solved: [],
+      roundPoints: 0,
+      tipUsed: false,
+      letterHint: "",
+      wheelId: null,
+      feedback: null,
+      pool: [],
+      targets: queue,
+    };
+    startVocabTimer(queue.length);
     loadVocabRound();
   }
   function loadVocabRound() {
-    const pairs = game.queue[game.index].slice();
-    const nDist = game.level === "leicht" ? 0 : (game.level === "mittel" ? 2 : 4);
-    const extras = similarDistractors(pairs, nDist);
-    const pool = pairs.concat(extras).map((w) => Object.assign({}, w));
-    shuffle(pool);
-    const targets = pairs.slice();
-    shuffle(targets);
-    game.pool = pool;
-    game.targets = targets;
+    const target = game.queue[game.index];
+    if (!target) return;
+    game.pool = vocabOptionsFor(target, game.level);
+    game.targets = game.queue.slice();
     game.assigned = {};
     game.selected = null;
-    game.result = null;
-    game.solved = [];
     game.wheelId = null;
     game.feedback = null;
-    game.timedOut = false;
-    startVocabTimer(targets.length);
+    game.tipUsed = false;
+    game.letterHint = "";
     renderVocab();
   }
-  function isVocabWheel() {
+    function isVocabWheel() {
     return !!(window.matchMedia && window.matchMedia("(max-width: 600px)").matches);
   }
   function isCardRail() {
@@ -2173,39 +2285,43 @@
     return pages;
   }
   function currentVocabTarget() {
-    if (!game || !game.targets) return null;
-    const done = game.solved || [];
-    for (let i = 0; i < game.targets.length; i++) {
-      if (done.indexOf(game.targets[i].id) < 0) return game.targets[i];
-    }
-    return null;
+    if (!game || !game.queue) return null;
+    return game.queue[game.index] || null;
   }
   function wheelMotionInstant() {
     return motionOff() || document.documentElement.dataset.noanim === "1";
   }
   function remainingWheelWords() {
-    const done = game.solved || [];
-    return (game.pool || []).filter((w) => done.indexOf(w.id) < 0);
+    return (game && game.pool) ? game.pool.slice() : [];
   }
 
   function renderVocabWheel() {
+    return renderVocabChoice();
+  }
+  function renderVocabChoice() {
     cleanupDragNodes();
     const root = $("#screen-game");
-    const targets = game.targets || [];
-    const solved = game.solved || [];
-    const n = targets.length;
-    const done = solved.length;
+    const n = (game.queue || game.targets || []).length;
+    const done = (game.solved || []).length;
     const showRes = !!game.result;
     const target = currentVocabTarget();
     const title = showRes ? (game.result.perfect ? "Geschafft!" : "Schau nochmal hin") : "Vokabeln zuordnen";
-    const wordLabel = showRes ? (n + " / " + n) : (Math.min(done + 1, n) + " / " + n);
+    const wordLabel = showRes ? (n + " / " + n) : (Math.min((showRes ? n : game.index + 1), n) + " / " + n);
     const fb = game.feedback;
-    const remaining = remainingWheelWords();
-    const items = remaining.map((w) => {
+    const options = game.pool || [];
+    const longCls = (vocabChoiceLong(options) ? " long" : "") + (options.length >= 8 ? " dense" : "");
+    const items = options.map((w) => {
       const on = game.wheelId === w.id ? " on" : "";
-      const dist = w.id && String(w.id).indexOf("wd-") === 0 ? " dist" : "";
-      return `<button type="button" class="wheel-item${on}${dist}" data-id="${esc(w.id)}">${esc(w.t)}</button>`;
+      const mark = (fb && fb.type === "ok" && w.id === (target && target.id)) ? " ok" : "";
+      return `<button type="button" class="opt-choice${on}${mark}" data-id="${esc(w.id)}">${esc(w.t)}</button>`;
     }).join("");
+    const hint = game.letterHint || "";
+    const tipBtn = (!showRes && !game.tipUsed && letterHintFor(target))
+      ? `<button type="button" class="btn-tip" id="btn-tip">Tipp (−${VOCAB_TIP_COST} Punkte)</button>`
+      : "";
+    const listenBtn = !showRes
+      ? `<button type="button" class="btn-listen-mini" id="wheel-listen" aria-label="Anhören" title="Anhören">🔊 Anhören</button>`
+      : "";
     root.innerHTML = `
       <div class="game-top">
         <button class="icon-btn" id="g-back" aria-label="Zurück">${iconBack()}</button>
@@ -2222,23 +2338,16 @@
         <button class="icon-btn btn-settings" id="g-settings" aria-label="Einstellungen" title="Einstellungen">${iconGear()}</button>
       </div>
       ${showRes ? `
-        <div class="result-strip ok" id="result-strip">Alle ${n} Wörter richtig · +${esc(game.result.gained)} Punkte</div>
+        <div class="result-strip ok" id="result-strip">${game.timedOut ? esc(game.result.tip) : ("Alle " + n + " Wörter richtig")} · +${esc(game.result.gained)} Punkte</div>
       ` : `
         <div class="wheel-stage${fb && fb.type === "ok" ? " ok" : ""}${fb && fb.type === "bad" ? " bad" : ""}" id="wheel-stage">
           <div class="wheel-prompt">
             <p class="wheel-kicker">Deutsche Bedeutung</p>
             <p class="wheel-de${fb && fb.type === "ok" ? " ok" : ""}" id="wheel-de">${target ? esc(target.d) : ""}</p>
-            ${target && showVocabHelps() && letterHintFor(target) ? `<p class="letter-hint" id="letter-hint">${esc(letterHintFor(target))}</p>` : ""}
+            <p class="letter-hint paid" id="letter-hint"${hint ? "" : " hidden"}>${hint ? esc(hint) : ""}</p>
+            <div class="wheel-tools">${tipBtn}${listenBtn}</div>
           </div>
-          <div class="wheel-box">
-            <button type="button" class="wheel-arrow wheel-up" id="wheel-up" aria-label="Vorheriges Wort">▲</button>
-            <div class="wheel-drum">
-              <div class="wheel-frame" aria-hidden="true"></div>
-              <div class="wheel" id="vocab-wheel">${remaining.length ? `<div class="wheel-pad"></div>${items}<div class="wheel-pad"></div>` : ""}</div>
-            </div>
-            <button type="button" class="wheel-arrow wheel-down" id="wheel-down" aria-label="Nächstes Wort">▼</button>
-            ${showVocabHelps() ? `<button type="button" class="wheel-listen" id="wheel-listen" aria-label="Anhören" title="Anhören">🔊</button>` : ""}
-          </div>
+          <div class="vocab-choice${longCls}" id="vocab-choice" role="listbox" aria-label="Antworten">${items}</div>
           <div class="result-strip${fb ? " " + fb.type : ""}" id="result-strip"${fb ? "" : " hidden"}>${fb ? esc(fb.text) : ""}</div>
         </div>
       `}
@@ -2247,76 +2356,57 @@
     { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", () => { clearTimer(); renderSettings(); }); }
     const box = $("#actions");
     if (showRes) {
-      const last = game.index >= game.queue.length - 1;
-      box.innerHTML = `<button class="btn btn-primary" id="a-next">${last ? "Fertig" : "Weiter"}</button>
+      box.innerHTML = `<button class="btn btn-primary" id="a-next">Fertig</button>
         ${resetBtn("a-retry", "Noch einmal")}`;
       $("#a-next").addEventListener("click", nextVocab);
-      $("#a-retry").addEventListener("click", () => { game.result = null; game.assigned = {}; game.solved = []; game.feedback = null; loadVocabRound(); });
+      $("#a-retry").addEventListener("click", () => startVocab(game.topic, game.level));
     } else {
       box.innerHTML = `<button class="btn btn-primary" id="a-check">Passt</button>`;
       $("#a-check").addEventListener("click", confirmVocabWheel);
-      bindVocabWheel();
+      bindVocabChoice();
     }
     show("game");
   }
-  function bindVocabWheel() {
-    const wheel = $("#vocab-wheel");
-    if (!wheel) return;
-    const instant = () => wheelMotionInstant();
-    const row = () => {
-      const it = wheel.querySelector(".wheel-item");
-      return (it && it.offsetHeight) || Math.round(wheel.clientHeight / 3);
-    };
-    const goTo = (el, forceInstant) => {
-      if (!el) return;
-      const top = el.offsetTop - (wheel.clientHeight - el.offsetHeight) / 2;
-      wheel.scrollTo({ top: Math.max(0, top), behavior: (forceInstant || instant()) ? "auto" : "smooth" });
-    };
-    const sync = () => {
-      const mid = wheel.getBoundingClientRect().top + wheel.clientHeight / 2;
-      let best = null, dist = Infinity;
-      $$("#vocab-wheel .wheel-item").forEach((el) => {
-        const r = el.getBoundingClientRect();
-        const d = Math.abs((r.top + r.height / 2) - mid);
-        if (d < dist) { dist = d; best = el; }
-      });
-      $$("#vocab-wheel .wheel-item").forEach((el) => el.classList.toggle("on", el === best));
-      if (best) game.wheelId = best.dataset.id;
-    };
-    let st;
-    wheel.addEventListener("scroll", () => {
-      sync();
-      clearTimeout(st);
-      st = setTimeout(sync, 80);
-    }, { passive: true });
-    $$("#vocab-wheel .wheel-item").forEach((el) => {
-      el.addEventListener("click", () => goTo(el));
+  function bindVocabChoice() {
+    const box = $("#vocab-choice");
+    if (!box) return;
+    box.querySelectorAll(".opt-choice").forEach((el) => {
+      el.addEventListener("click", () => selectWheel(el.dataset.id));
     });
-    const up = $("#wheel-up"), down = $("#wheel-down");
-    if (up) up.addEventListener("click", () => wheel.scrollBy({ top: -row(), behavior: instant() ? "auto" : "smooth" }));
-    if (down) down.addEventListener("click", () => wheel.scrollBy({ top: row(), behavior: instant() ? "auto" : "smooth" }));
+    const tip = $("#btn-tip");
+    if (tip) tip.addEventListener("click", useVocabTip);
     const listen = $("#wheel-listen");
-    if (listen) listen.addEventListener("click", () => { if (game.wheelId) playAudio(game.wheelId, "normal"); });
-    const pref = game.wheelId && wheel.querySelector('.wheel-item[data-id="' + game.wheelId + '"]');
-    const first = pref || wheel.querySelector(".wheel-item");
-    if (first) {
-      game.wheelId = first.dataset.id;
-      requestAnimationFrame(() => { goTo(first, true); sync(); });
+    if (listen) listen.addEventListener("click", () => {
+      const w = (game.pool || []).find((x) => x.id === game.wheelId) || currentVocabTarget();
+      if (w && w.id) playAudio(w.id);
+      else toast("Wähl zuerst eine Antwort.");
+    });
+  }
+  function bindVocabWheel() {
+    bindVocabChoice();
+  }
+  function useVocabTip() {
+    if (!game || game.result || game.tipUsed) return;
+    const t = currentVocabTarget();
+    const hint = letterHintFor(t);
+    if (!hint) return;
+    game.tipUsed = true;
+    game.letterHint = hint;
+    const el = $("#letter-hint");
+    if (el) {
+      el.hidden = false;
+      el.textContent = hint;
+      el.classList.add("paid");
     }
-    game._wheelGoTo = goTo;
-    game._wheelSync = sync;
+    const btn = $("#btn-tip");
+    if (btn) btn.hidden = true;
   }
   function selectWheel(id) {
-    const el = document.querySelector('#vocab-wheel .wheel-item[data-id="' + id + '"]');
     game.wheelId = id;
-    if (el && game._wheelGoTo) game._wheelGoTo(el, true);
-    if (game._wheelSync) game._wheelSync();
-    else if (el) {
-      $$("#vocab-wheel .wheel-item").forEach((n) => n.classList.toggle("on", n === el));
-    }
+    $$(".opt-choice, #vocab-wheel .wheel-item").forEach((n) => n.classList.toggle("on", n.dataset.id === id));
   }
   function nudgeWheel(dir) {
-    const items = $$("#vocab-wheel .wheel-item");
+    const items = $$(".opt-choice, #vocab-wheel .wheel-item");
     if (!items.length) return;
     let i = 0;
     for (let k = 0; k < items.length; k++) if (items[k].dataset.id === game.wheelId) i = k;
@@ -2328,13 +2418,14 @@
     const t = currentVocabTarget();
     if (!t) return;
     const w = (game.pool || []).find((x) => x.id === game.wheelId);
-    if (!w) return toast("Dreh das Rad auf ein Wort.");
+    if (!w) return toast("Wähl zuerst eine Antwort.");
     const stage = $("#wheel-stage");
     const strip = $("#result-strip");
     if (w.id === t.id) {
       if (!game.solved) game.solved = [];
-      game.solved.push(t.id);
-      const gained = 5;
+      if (game.solved.indexOf(t.id) < 0) game.solved.push(t.id);
+      const gained = Math.max(1, 5 - (game.tipUsed ? VOCAB_TIP_COST : 0));
+      game.roundPoints = (game.roundPoints || 0) + gained;
       stats.points += gained;
       stats.streak += 1;
       if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
@@ -2342,6 +2433,9 @@
       game.feedback = { type: "ok", gained, text: "Richtig! +" + gained };
       const de = $("#wheel-de");
       if (de) de.classList.add("ok");
+      $$(".opt-choice").forEach((el) => {
+        if (el.dataset.id === t.id) el.classList.add("ok");
+      });
       if (stage) { stage.classList.remove("bad", "shake"); stage.classList.add("ok"); }
       if (strip) { strip.hidden = false; strip.className = "result-strip ok"; strip.textContent = game.feedback.text; }
       const pts = $("#wheel-points");
@@ -2350,16 +2444,25 @@
       if (streakEl) streakEl.textContent = "🔥 " + stats.streak;
       const prog = $("#wheel-progress");
       const bar = $("#wheel-bar");
-      if (prog && game.targets) prog.textContent = (game.solved.length) + " / " + game.targets.length;
-      if (bar && game.targets) bar.style.width = ((game.solved.length / game.targets.length) * 100) + "%";
-      if (game.solved.length >= game.targets.length) {
-        game.result = { perfect: true, gained: 5 * game.targets.length, tip: "Alle Zuordnungen stimmen. Hör die Wörter noch einmal, dann bleiben sie besser haften." };
+      const n = game.queue.length;
+      const done = game.solved.length;
+      if (prog) prog.textContent = done + " / " + n;
+      if (bar) bar.style.width = ((done / n) * 100) + "%";
+      const last = game.index >= n - 1;
+      if (last) {
+        game.result = { perfect: done === n && !game.timedOut, gained: game.roundPoints, tip: "Alle Zuordnungen stimmen." };
+        clearTimer();
       }
       const delay = wheelMotionInstant() ? 140 : 550;
       setTimeout(() => {
         if (!game || game.mode !== "vokabel") return;
-        if (!game.result) game.feedback = null;
-        renderVocab();
+        if (game.result) {
+          renderVocab();
+          return;
+        }
+        game.index += 1;
+        game.feedback = null;
+        loadVocabRound();
       }, delay);
     } else {
       stats.streak = 0;
@@ -2379,7 +2482,8 @@
   }
 
   function renderVocab() {
-    if (isVocabWheel()) return renderVocabWheel();
+    return renderVocabChoice();
+    if (false && isVocabWheel()) return renderVocabWheel();
     cleanupDragNodes();
     const root = $("#screen-game");
     const n = game.queue.length, i = game.index + 1;
@@ -3013,13 +3117,8 @@
   }
   function startMemory(topic, level) {
     clearTimer();
-    let all = (level === "schwer" && parentVocabGroup(topic))
-      ? vocabForTopic(parentVocabGroup(topic).id)
-      : vocabForTopic(topic);
-    if (level === "mittel" && all.length < memoryPairCount(level) && parentVocabGroup(topic)) {
-      all = vocabForTopic(parentVocabGroup(topic).id);
-    }
-    if (!all.length) return toast("Keine Vokabeln für dieses Thema.");
+    let all = vocabPoolForLevel(level);
+    if (!all.length) return toast("Keine Vokabeln für diese Stufe.");
     shuffle(all);
     const n = Math.min(memoryPairCount(level), all.length);
     // mittel: prefer a mix that includes similar first letters when possible
@@ -3037,7 +3136,7 @@
     const cards = [];
     pairs.forEach((w) => {
       cards.push({ key: w.id + "-vn", pairId: w.id, lang: "vn", text: w.t, audioId: w.id });
-      cards.push({ key: w.id + "-de", pairId: w.id, lang: "de", text: w.d, audioId: null, hint: letterHintFor(w) });
+      cards.push({ key: w.id + "-de", pairId: w.id, lang: "de", text: w.d, audioId: null, hint: "" });
     });
     shuffle(cards);
     game = {
@@ -3119,8 +3218,7 @@
       el.dataset.pair = c.pairId;
       el.dataset.lang = c.lang;
       el.setAttribute("aria-label", open ? c.text : "Verdeckte Karte");
-      const hint = (game.level === "leicht" && c.lang === "de" && c.hint) ? `<span class="letter-hint">${esc(c.hint)}</span>` : "";
-      el.innerHTML = `<span class="mem-inner"><span class="mem-face mem-back" aria-hidden="true"></span><span class="mem-face mem-front ${c.lang}">${esc(c.text)}${hint}</span></span>`;
+      el.innerHTML = `<span class="mem-inner"><span class="mem-face mem-back" aria-hidden="true"></span><span class="mem-face mem-front ${c.lang}">${esc(c.text)}</span></span>`;
       if (!matched && !game.result) el.addEventListener("click", () => memoryFlip(i));
       board.appendChild(el);
     });
@@ -3684,7 +3782,8 @@
   // Expose a tiny test hook for Playwright (no gameplay shortcuts besides this)
   window.__satzbau = {
     startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, enterSprintAnswer, finishSprintItem, nextSprint, memoryFlip,
-    isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel,
+    isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel, useVocabTip,
+    allVocabItems, vocabPoolForLevel, vocabItemBand, vocabItemStats, vocabOptionCount, vocabOptionsFor,
     prepareSentence, tokenizePhrase, distQuota, wordKey, bareKey, displayToken, stripCardPunct, loadSentence, buildDeck, filterByStaffelTopic, sentenceTopicTiles, sentencesInScope, queueForLevel, buildPool, isUtterance, sentenceKey, pickTwoConfusions, realLexicon, railPlan, playableList,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
