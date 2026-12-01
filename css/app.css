@@ -15,6 +15,7 @@
   --amber:#F3C68F; --amber-deep:#C4893A;
   --radius:22px; --pond-border:rgba(0,75,73,.18);
   --fs-body:18px; --fs-card:22px; --fs-card-de:14px; --fs-btn:18px;
+  --fs-prompt:clamp(24px, 6.8vw, 28px);
   --safe-l:max(16px,env(safe-area-inset-left,0px));
   --safe-r:max(16px,env(safe-area-inset-right,0px));
   --safe-t:max(16px,env(safe-area-inset-top,0px),var(--sim-chrome-top,0px));
@@ -157,7 +158,13 @@ button:disabled{opacity:.45;cursor:default}
 .prompt,.hintbox{margin:6px 0 0;background:var(--surface);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px;flex-shrink:0;min-width:0}
 .prompt .tag,.hintbox .tag{background:var(--amber);color:#1A1208;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 10px;flex:0 0 auto}
 html[data-theme="dark"] .prompt .tag,html[data-theme="dark"] .hintbox .tag{color:#1A1208}
-.prompt .de{font-size:clamp(20px,2.6vw,28px);font-weight:800;color:var(--jade);margin:0;letter-spacing:-.02em}
+.prompt .de,.gap-cue,.sprint-prompt .de{
+  font-size:var(--fs-prompt);font-weight:800;color:var(--ink);margin:0;
+  letter-spacing:-.02em;line-height:1.28;overflow-wrap:break-word;word-break:normal;
+  hyphens:manual;min-width:0;flex:1 1 auto
+}
+.prompt{align-items:flex-start}
+.prompt .de{margin:0}
 .hintbox .hint-text h3{margin:0 0 2px;font-size:20px;color:var(--jade);font-weight:800}
 .hintbox .hint-text p{margin:0;color:var(--muted);font-size:15px}
 .hint-ico{font-size:28px;width:56px;height:48px;display:grid;place-items:center;flex:0 0 56px}
@@ -244,7 +251,7 @@ html[data-theme="dark"] .toast{color:#061416}
 .vn-card.used{display:none}
 .vn-card.dist{border-style:dashed}
 .de-slot{min-width:min(100%,160px);flex:1 1 160px;background:var(--surface);border:2px dashed color-mix(in srgb,var(--jade) 30%,transparent);border-radius:16px;padding:10px 12px;min-height:68px;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.de-slot .de-lab{font-size:17px;font-weight:700;color:var(--muted)}
+.de-slot .de-lab{font-size:var(--fs-prompt);font-weight:800;color:var(--ink);line-height:1.28;overflow-wrap:break-word;word-break:normal}
 .de-slot.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
 .de-slot .filled{background:var(--jade-soft);border:2px solid var(--jade);border-radius:12px;padding:6px 10px;font-weight:800;color:var(--jade);font-size:var(--fs-card);display:flex;align-items:center;justify-content:space-between;gap:8px}
 .filled .listen{position:static;transform:none;width:28px;height:28px;flex:0 0 auto;background:transparent}
@@ -266,7 +273,7 @@ html[data-theme="dark"] .toast{color:#061416}
 .opt-card{background:var(--surface);border:2px solid var(--amber);border-radius:16px;padding:14px 20px;font-weight:800;color:var(--jade);font-size:var(--fs-card);box-shadow:var(--shadow-card);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .opt-card.selected{border-color:var(--jade);box-shadow:0 0 0 3px color-mix(in srgb,var(--jade) 25%,transparent)}
 .opt-card.used{opacity:.3}
-.gap-cue{margin:0 0 10px;color:var(--muted);font-weight:600;font-size:18px}
+.gap-cue{margin:0 0 12px;color:var(--ink);font-weight:800;font-size:var(--fs-prompt);text-align:center}
 
 @media (max-width:720px){
   :root{--fs-body:18px;--fs-card:22px;--fs-card-de:14px;--fs-btn:16px}
@@ -277,7 +284,7 @@ html[data-theme="dark"] .toast{color:#061416}
   .game-top .progress-wrap{flex:1.2;width:auto}
   .game-top .stat{flex:1}
   .game-meta h2{font-size:18px}
-  .prompt .de{font-size:19px}
+  .prompt .de,.gap-cue{font-size:var(--fs-prompt)}
   .hero h1{font-size:28px}
   .topic{min-height:108px}
   .result-row{grid-template-columns:1fr}
@@ -379,7 +386,7 @@ html[data-motion="off"] .mem-card.just-matched .mem-inner,html[data-noanim="1"] 
 .wheel-stage{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;padding:8px 0 0}
 .wheel-prompt{text-align:center;flex-shrink:0;padding:6px 8px 2px}
 .wheel-kicker{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-.wheel-de{margin:0;font-size:clamp(26px,7vw,32px);font-weight:800;color:var(--jade);line-height:1.2;overflow-wrap:anywhere}
+.wheel-de{margin:0;font-size:clamp(26px,7vw,32px);font-weight:800;color:var(--jade);line-height:1.2;overflow-wrap:break-word;word-break:normal}
 .wheel-de.ok{color:var(--ok)}
 .wheel-box{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;grid-template-rows:auto auto auto;align-items:center;justify-items:center;gap:4px 6px;flex:0 0 auto;width:100%}
 .wheel-up{grid-column:2;grid-row:1}
@@ -440,9 +447,8 @@ html[data-noanim="1"] .wheel{scroll-behavior:auto}
   .tip,.solution{padding:8px 12px 10px;border-radius:14px}
   .tip p{font-size:15px}
   .solution .vn-sol{font-size:20px}
-  .gap-cue{font-size:16px}
-  .gap-wrap{margin-top:8px;padding:14px 14px}
-  .gap-options{flex:0 1 auto}
+  .gap-cue{font-size:var(--fs-prompt)}
+  .gap-wrap{margin-top:8px;padding:16px 16px 18px}
 }
 
 @media (max-width:600px) and (max-height:720px){
@@ -576,9 +582,9 @@ html[data-theme="dark"] .staffel-row button.on{color:#061416}
   #screen-game .game-top .progress-wrap{width:auto;flex:1.4 1 0;min-width:0;padding:4px 8px}
   #screen-game .game-top .progress-wrap small{display:none}
   #screen-game .game-top .progress-wrap .bar{margin-top:3px;height:6px}
-  #screen-game .prompt,#screen-game .hintbox{padding:6px 10px;margin-top:2px;gap:8px}
+  #screen-game .prompt,#screen-game .hintbox{padding:10px 14px 12px;margin-top:6px;gap:8px}
   #screen-game .prompt .tag,#screen-game .hintbox .tag{display:none}
-  #screen-game .prompt .de{font-size:18px}
+  #screen-game .prompt .de,#screen-game .gap-cue,#screen-game .sprint-prompt .de{font-size:var(--fs-prompt);color:var(--ink)}
   #screen-game .hintbox .hint-ico{width:40px;height:40px;flex-basis:40px;font-size:22px}
   #game-play.play-scroll .zone-wrap{
     margin:2px 0 0;padding:4px 10px;
@@ -695,7 +701,7 @@ html[data-theme="dark"] .staffel-row button.on{color:#061416}
     flex:0 0 100%;
     scroll-snap-align:start;scroll-snap-stop:always;
     display:grid;
-    grid-template-rows:auto auto;
+    grid-auto-rows:auto;
     gap:6px;
     padding:0 8px;
     box-sizing:border-box;
@@ -785,3 +791,114 @@ html[data-theme="dark"] .staffel-row button.on{color:#061416}
 }
 .lightbox-close:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 html[data-theme="dark"] .lightbox{background:rgba(0,0,0,.92)}
+
+
+/* German prompt + gap layout: fill leftover height, keep play on one screen */
+@media (max-width: 600px) {
+  #screen-game #gap-play.play-scroll{
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    gap:12px;
+    min-height:0;
+    flex:1 1 0;
+    container-type:size;
+  }
+  #screen-game #gap-play.play-scroll::before,
+  #screen-game #gap-play.play-scroll::after{
+    content:"";
+    flex:1 1 0;
+    min-height:0;
+    pointer-events:none;
+  }
+  #screen-game #gap-play.play-scroll:has(.result-row){
+    overflow:auto;
+    touch-action:pan-y;
+    justify-content:flex-start;
+  }
+  #screen-game #gap-play.play-scroll:has(.result-row)::before,
+  #screen-game #gap-play.play-scroll:has(.result-row)::after{
+    display:none;
+  }
+  #gap-play .gap-wrap{
+    flex:0 0 auto;
+    margin:0;
+    padding:14px 16px 16px;
+  }
+  #gap-play .gap-options{
+    flex:0 0 auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-content:center;
+    align-items:center;
+    gap:10px;
+    margin:0;
+    min-height:0;
+  }
+  #gap-play .gap-options:has(.opt-card:nth-child(4)):not(:has(.opt-card:nth-child(5))){
+    display:grid;
+    grid-template-columns:repeat(2,minmax(7.2rem,9.6rem));
+    justify-content:center;
+    justify-items:stretch;
+  }
+  #gap-play .opt-card{
+    font-size:clamp(18px,5.2vw,22px);
+    padding:12px 14px;
+    min-width:4.4rem;
+    min-height:2.8rem;
+  }
+  #gap-play .gap-slot{
+    min-width:6.2rem;
+    min-height:2.7rem;
+    padding:4px 12px;
+  }
+  #gap-play .gap-line{font-size:clamp(18px,5vw,22px)}
+  #gap-play .hint-chip{margin:0 0 10px}
+
+  /* Taller phones: grow cards and the gap slot to use leftover height */
+  @container (min-height: 360px) {
+    #gap-play .gap-wrap{padding:16px 16px 18px}
+    #gap-play .opt-card{font-size:clamp(20px,5.6vw,24px);padding:16px 20px;min-width:5rem;min-height:3.1rem}
+    #gap-play .gap-slot{min-width:7.2rem;min-height:3.1rem;padding:6px 16px}
+    #gap-play .gap-line{font-size:clamp(20px,5.4vw,24px)}
+    #gap-play .gap-options{gap:14px}
+  }
+
+  /* Bilde / Foto / Sprint: leftover height goes to the card pond, zone never shrinks */
+  #game-play.play-scroll:not(.has-result) > .prompt,
+  #game-play.play-scroll:not(.has-result) > .hintbox,
+  #game-play.play-scroll:not(.has-result) > .foto-prompt{
+    flex:0 0 auto;
+  }
+  #game-play.play-scroll:not(.has-result) .zone-wrap{
+    flex:0 0 auto;
+  }
+  #game-play.play-scroll:not(.has-result) .zone-wrap .zone,
+  #game-play.play-scroll:not(.has-result) .zone-wrap #sprint-zone{
+    flex:0 0 auto;
+    min-height:48px;
+  }
+  #game-play.play-scroll:not(.has-result) .pond.pond-rail,
+  #game-play.play-scroll:not(.has-result) .sprint-pond.pond-rail{
+    flex:1 1 auto;
+    min-height:0;
+    justify-content:center;
+  }
+  #game-play.play-scroll:has(.sprint-count),
+  #game-play.play-scroll:has(.sprint-choice){
+    justify-content:space-evenly;
+  }
+}
+@media (max-width: 600px) and (max-height: 700px){
+  #screen-game .zone,#screen-game #sprint-zone{min-height:44px;padding:4px}
+  #screen-game .zone .slot,#screen-game .zone .placed{min-height:42px;padding:4px 8px}
+  .zone-placeholder{font-size:13px;padding:6px 8px}
+}
+@media (max-width: 600px) and (max-height: 600px){
+  #gap-play .opt-card{padding:10px 12px;min-height:2.5rem;font-size:18px}
+  #gap-play .gap-slot{min-height:2.4rem;min-width:5.6rem}
+  #screen-game .prompt,#screen-game .hintbox,#gap-play .gap-wrap{padding:8px 12px}
+}
+

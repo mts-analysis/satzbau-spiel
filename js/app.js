@@ -1360,13 +1360,13 @@
     let promptHtml;
     if (kind === "foto") {
       promptHtml = `<div class="foto-prompt">${fotoHtml}` + (showResult
-        ? `<div class="prompt"><span class="tag">Zielsatz auf Deutsch</span><p class="de">${esc(sent.de)}</p></div>`
+        ? `<div class="prompt"><span class="tag">Zielsatz auf Deutsch</span><p class="de" lang="de">${esc(sent.de)}</p></div>`
         : `<div class="prompt"><span class="tag">Satz zum Foto</span><p class="de">Bilde den passenden Satz aus den Bausteinen.</p></div>`) + `</div>`;
     } else if (kind === "bilde") {
-      promptHtml = `<div class="prompt"><span class="tag">Zielsatz auf Deutsch</span><p class="de">${esc(sent.de)}</p></div>`;
+      promptHtml = `<div class="prompt"><span class="tag">Zielsatz auf Deutsch</span><p class="de" lang="de">${esc(sent.de)}</p></div>`;
     } else {
       promptHtml = easy
-        ? `<div class="prompt"><span class="tag">Zielsatz auf Deutsch</span><p class="de">${esc(sent.de)}</p></div>`
+        ? `<div class="prompt"><span class="tag">Zielsatz auf Deutsch</span><p class="de" lang="de">${esc(sent.de)}</p></div>`
         : `<div class="hintbox"><div class="hint-ico">${sent.icon || "💡"}</div>
              <div class="hint-text"><h3>${esc(topicTitle())} · ${esc(sent.hint)}</h3>
              <p>Kein deutscher Satz auf dieser Stufe — nur der Themenhinweis.</p></div></div>`;
@@ -1602,6 +1602,10 @@
     if (!pond) return;
     pond.classList.add("pond-rail");
     const cards = game.pond || [];
+    if (!pond.dataset.relayout) {
+      pond.dataset.availH = String(pond.clientHeight || 0);
+      delete pond.dataset.maxRows;
+    }
     pond.innerHTML = "";
     const head = document.createElement("div");
     head.className = "pond-rail-head";
@@ -1700,6 +1704,38 @@
     });
     track.addEventListener("scroll", updateChrome, { passive: true });
     updateChrome();
+    const pass = Number(pond.dataset.relayout || 0);
+    const pageEl = track.querySelector(".pond-page");
+    const headEl = pond.querySelector(".pond-rail-head");
+    requestAnimationFrame(() => {
+      if (!pond.isConnected || pond.querySelector("#pond-track") !== track) return;
+      const pr = pond.getBoundingClientRect();
+      const overflowing = pageEl && [...pageEl.querySelectorAll(".card")].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.bottom > pr.bottom + 2 || r.top < pr.top - 2;
+      });
+      if (pass < 2) {
+        if (overflowing && plan.rows > 1) {
+          pond.dataset.relayout = String(pass + 1);
+          pond.dataset.maxRows = String(plan.rows - 1);
+          pond.dataset.availH = String(pond.clientHeight || pond.dataset.availH || 0);
+          layoutPondRail(easy);
+          return;
+        }
+        if (pages.length > 1 && plan.rows === 1) {
+          const used = (headEl ? headEl.offsetHeight : 0) + (pageEl ? pageEl.offsetHeight : 0);
+          if (pageEl && pond.clientHeight - used >= pageEl.offsetHeight * 0.9) {
+            pond.dataset.relayout = String(pass + 1);
+            delete pond.dataset.maxRows;
+            pond.dataset.availH = String(pond.clientHeight);
+            layoutPondRail(easy);
+            return;
+          }
+        }
+      }
+      delete pond.dataset.relayout;
+      delete pond.dataset.maxRows;
+    });
   }
 
   function bindPondDrag() {
@@ -2079,6 +2115,28 @@
     if (dense) return Math.max(3, Math.min(4, Math.floor((w - pad + gap) / (minW + gap))));
     return Math.max(2, Math.min(3, Math.floor((w - pad + gap) / (minW + gap))));
   }
+  function pondRowsAvailable(container) {
+    const play = document.getElementById("game-play");
+    const pond = (container && container.id === "pond") ? container
+      : (document.getElementById("pond") || document.getElementById("sprint-pond") || container);
+    let h = 0;
+    if (pond && pond.dataset && pond.dataset.availH) h = parseFloat(pond.dataset.availH) || 0;
+    if (!h && pond && pond.clientHeight >= 40) h = pond.clientHeight;
+    if (!h && play) {
+      const prompt = play.querySelector(":scope > .prompt, :scope > .hintbox, :scope > .foto-prompt, :scope > .sprint-prompt");
+      const zone = play.querySelector(".zone-wrap");
+      h = play.clientHeight - (prompt ? prompt.offsetHeight : 0) - (zone ? zone.offsetHeight : 0) - 8;
+    }
+    const easy = !!(game && game.level === "leicht");
+    const rowH = easy ? 64 : 52;
+    const head = 20;
+    let rowsFit = 1;
+    if (h >= head + rowH * 3 + 16) rowsFit = 3;
+    else if (h >= head + rowH * 2 + 10) rowsFit = 2;
+    const cap = pond && pond.dataset && pond.dataset.maxRows ? parseInt(pond.dataset.maxRows, 10) : 0;
+    if (cap > 0) rowsFit = Math.min(rowsFit, cap);
+    return Math.max(1, rowsFit);
+  }
   function railPlan(n, container, cardW) {
     const el = container || document.getElementById("game-play") || document.getElementById("pond");
     const w = (el && el.clientWidth) || Math.max(280, (window.innerWidth || 360) - 32);
@@ -2086,33 +2144,29 @@
     const hard = !!(game && game.level === "schwer");
     const easy = !!(game && game.level === "leicht");
     const pad = 16, gap = 6;
-    // Few cards (typical Easy rounds: 4–6) must share one page, never a leftover card on page 2.
-    const few = count <= 6 || (hard && count <= 9);
-    if (few || hard) {
-      const minNeed = easy ? 96 : 88;
-      const fits3 = (w - pad + gap) / 3 >= minNeed;
+    const rowsFit = pondRowsAvailable(el);
+    const minNeed = easy ? 96 : 88;
+    const fits3 = (w - pad + gap) / 3 >= minNeed;
+    // Pack onto as few pages as the available height allows, never clipping a row.
+    // 4–6 Easy cards stay on one page when two rows fit; Hard prefers one page up to 9.
+    const wantDense = count <= 9 || hard || fits3;
+    if (wantDense) {
       const cols = fits3 ? 3 : 2;
       const minW = fits3 ? minNeed : 108;
-      const rowsCap = (easy && !hard && count <= 6) ? 2 : 3;
-      if (count <= cols * rowsCap) {
-        const rows = Math.max(2, Math.ceil((count || 1) / cols));
-        return { cols: cols, rows: rows, minW: minW, pages: 1, dense: true };
-      }
-      return { cols: cols, rows: rowsCap, minW: minW, pages: 2, dense: true };
+      const rows = Math.max(1, Math.min(rowsFit, Math.max(1, Math.ceil((count || 1) / cols))));
+      const per = Math.max(1, cols * rows);
+      const pages = Math.max(1, Math.ceil((count || 1) / per));
+      return { cols: cols, rows: rows, minW: minW, pages: pages, dense: true };
     }
     const cols = railPageCols(container, Math.max(108, cardW || 108));
-    const per = cols * 2;
-    return { cols: cols, rows: 2, minW: 108, pages: Math.max(1, Math.ceil(count / per)), dense: false };
+    const rows = Math.max(1, Math.min(2, rowsFit));
+    const per = cols * rows;
+    return { cols: cols, rows: rows, minW: 108, pages: Math.max(1, Math.ceil(count / Math.max(1, per))), dense: false };
   }
   function splitRailPages(items, cols) {
     const n = (items || []).length;
     const plan = railPlan(n, null, 0);
-    if (plan.dense) {
-      if (plan.pages <= 1) return [items.slice()];
-      const mid = Math.ceil(n / 2);
-      return [items.slice(0, mid), items.slice(mid)];
-    }
-    const per = Math.max(2, (cols || plan.cols || 2) * 2);
+    const per = Math.max(1, (plan.cols || cols || 2) * (plan.rows || 1));
     const pages = [];
     for (let i = 0; i < n; i += per) pages.push(items.slice(i, i + per));
     if (!pages.length) pages.push([]);
@@ -2590,7 +2644,7 @@
       </div>
       <div class="play-scroll" id="gap-play">
       <div class="gap-wrap">
-        <p class="gap-cue">${easy ? esc(g.de) : esc(g.cue || g.de)}</p>
+        <p class="gap-cue de" lang="de">${easy ? esc(g.de) : esc(g.cue || g.de)}</p>
         ${hintHtml}
         <div class="gap-line">
           ${g.left ? `<span>${esc(g.left)}</span>` : ""}
