@@ -18,7 +18,7 @@
   let settings = { theme: "light", accent: "terra", motion: "auto", lang: "vi" };
   let stats = { points: 0, streak: 0, bestStreak: 0, done: {} };
   let game = null;
-  let audio = { el: null, rate: "slow" };
+  let audio = { el: null, rate: "slow", html: {}, buffers: {}, loading: {}, unlocked: false, ctx: null, currentNode: null, lastId: null };
   let drag = null;
 
 
@@ -239,25 +239,321 @@
     startGame(pick.topic, pick.level);
   }
 
+  function audioDir() {
+    return isEs() ? "audio/es/" : "audio/";
+  }
+  function audioKeyBag() {
+    const pack = window.SATZBAU_AUDIO_FILES;
+    if (!pack) return null;
+    return pack[isEs() ? "es" : "vi"] || pack;
+  }
+  function audioHasKey(key) {
+    const bag = audioKeyBag();
+    if (!bag) return key.slice(-7) === "_normal";
+    return !!bag[key];
+  }
+  function audioKeysFor(id, rate) {
+    const prefer = rate || audio.rate || "normal";
+    const keys = prefer === "slow" ? [id + "_slow", id + "_normal"] : [id + "_normal", id + "_slow"];
+    return keys;
+  }
   function audioUrl(id, rate) {
-    const keys = [];
-    if (rate) keys.push(id + "_" + rate);
-    keys.push(id + "_normal", id + "_slow");
+    if (!id) return "";
+    const keys = audioKeysFor(id, rate);
     if (window.SATZBAU_AUDIO) {
       for (let i = 0; i < keys.length; i++) {
         if (window.SATZBAU_AUDIO[keys[i]]) return window.SATZBAU_AUDIO[keys[i]];
       }
     }
-    const dir = isEs() ? "audio/es/" : "audio/";
-    return dir + keys[0] + ".mp3";
+    const dir = audioDir();
+    for (let i = 0; i < keys.length; i++) {
+      if (audioHasKey(keys[i])) return dir + keys[i] + ".mp3";
+    }
+    return dir + id + "_normal.mp3";
+  }
+  function audioFileExists(id, rate) {
+    if (!id) return false;
+    if (window.SATZBAU_AUDIO) {
+      const keys = audioKeysFor(id, rate);
+      for (let i = 0; i < keys.length; i++) if (window.SATZBAU_AUDIO[keys[i]]) return true;
+    }
+    const keys = audioKeysFor(id, rate);
+    for (let i = 0; i < keys.length; i++) if (audioHasKey(keys[i])) return true;
+    return false;
+  }
+  function ensureAudioCtx() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audio.ctx) {
+      try { audio.ctx = new Ctx(); } catch (e) { return null; }
+    }
+    return audio.ctx;
+  }
+  function unlockAudio() {
+    const ctx = ensureAudioCtx();
+    if (ctx && ctx.state === "suspended") {
+      try { ctx.resume(); } catch (e) {}
+    }
+    if (ctx && !audio.silentNodePlayed) {
+      try {
+        const buf = ctx.createBuffer(1, 1, ctx.sampleRate || 22050);
+        const node = ctx.createBufferSource();
+        node.buffer = buf;
+        node.connect(ctx.destination);
+        node.start(0);
+        audio.silentNodePlayed = true;
+      } catch (e) {}
+    }
+    if (!audio.unlockEl) {
+      const el = new Audio();
+      el.preload = "auto";
+      el.playsInline = true;
+      el.setAttribute("playsinline", "true");
+      el.setAttribute("webkit-playsinline", "true");
+      audio.unlockEl = el;
+    }
+    if (!audio.el) {
+      const el = new Audio();
+      el.preload = "auto";
+      el.playsInline = true;
+      el.setAttribute("playsinline", "true");
+      el.setAttribute("webkit-playsinline", "true");
+      audio.el = el;
+    }
+    if (!audio.unlocked) {
+      try {
+        const silent = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+        audio.unlockEl.src = silent;
+        const p = audio.unlockEl.play();
+        if (p && p.then) p.then(() => { try { audio.unlockEl.pause(); audio.unlockEl.currentTime = 0; } catch (e) {} }).catch(() => {});
+      } catch (e) {}
+    }
+    if (ctx && ctx.state === "running") audio.unlocked = true;
+    else if (!ctx) audio.unlocked = true;
+    warmVoices();
+    return audio.unlocked;
+  }
+  function bindAudioUnlock() {
+    const kick = () => { unlockAudio(); };
+    ["pointerdown", "touchstart", "click", "keydown"].forEach((ev) => {
+      document.addEventListener(ev, kick, { capture: true, passive: true });
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        const ctx = audio.ctx;
+        if (ctx && ctx.state === "suspended") { try { ctx.resume(); } catch (e) {} }
+      }
+    });
+    window.addEventListener("pageshow", () => {
+      const ctx = audio.ctx;
+      if (ctx && ctx.state === "suspended") { try { ctx.resume(); } catch (e) {} }
+    });
+    warmVoices();
+  }
+  function warmVoices() {
+    if (!window.speechSynthesis) return;
+    try {
+      const list = speechSynthesis.getVoices();
+      if (list && list.length) audio.voices = list;
+      if (!audio.voicesBound) {
+        audio.voicesBound = true;
+        const grab = () => { try { audio.voices = speechSynthesis.getVoices(); } catch (e) {} };
+        if (speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", grab);
+        else speechSynthesis.onvoiceschanged = grab;
+      }
+    } catch (e) {}
+  }
+  function audioTextFor(id) {
+    if (!id) return "";
+    const pickText = (x) => {
+      if (!x) return "";
+      if (x.id === id || x.audioId === id) return x.t || x.vi || x.text || "";
+      return "";
+    };
+    if (game) {
+      const buckets = []
+        .concat(game.pool || [])
+        .concat(game.targets || [])
+        .concat(game.cards || [])
+        .concat(game.queue || []);
+      for (let i = 0; i < buckets.length; i++) {
+        const t = pickText(buckets[i]);
+        if (t) return t;
+      }
+      const cur = game.queue && game.queue[game.index];
+      if (cur) {
+        const t = pickText(cur);
+        if (t) return t;
+        if ((cur.audioId || cur.id) === id) return cur.vi || cur.t || "";
+      }
+    }
+    const vocab = (DATA && DATA.vocab) || {};
+    const ids = Object.keys(vocab);
+    for (let i = 0; i < ids.length; i++) {
+      const arr = vocab[ids[i]] || [];
+      for (let j = 0; j < arr.length; j++) {
+        const t = pickText(arr[j]);
+        if (t) return t;
+      }
+    }
+    const lists = [DATA && DATA.sentences, DATA && DATA.gaps, DATA && DATA.fotos];
+    for (let i = 0; i < lists.length; i++) {
+      const arr = lists[i] || [];
+      for (let j = 0; j < arr.length; j++) {
+        if (arr[j] && (arr[j].id === id || arr[j].audioId === id)) return arr[j].vi || arr[j].t || "";
+      }
+    }
+    return "";
+  }
+  function speakItem(id) {
+    if (!window.speechSynthesis) return false;
+    const text = audioTextFor(id);
+    if (!text) return false;
+    try {
+      warmVoices();
+      speechSynthesis.cancel();
+      try { speechSynthesis.pause(); speechSynthesis.resume(); } catch (e) {}
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = isEs() ? "es-ES" : "vi-VN";
+      const voices = audio.voices || speechSynthesis.getVoices() || [];
+      const prefix = isEs() ? "es" : "vi";
+      let voice = null;
+      for (let i = 0; i < voices.length; i++) {
+        const lang = String(voices[i].lang || "").toLowerCase();
+        if (lang === (isEs() ? "es-es" : "vi-vn") || lang.indexOf(prefix) === 0) { voice = voices[i]; break; }
+      }
+      if (voice) u.voice = voice;
+      u.rate = (audio.rate === "slow") ? 0.8 : 1;
+      speechSynthesis.speak(u);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  function stopAudio() {
+    try {
+      if (audio.currentNode) {
+        audio.currentNode.stop(0);
+        audio.currentNode.disconnect();
+      }
+    } catch (e) {}
+    audio.currentNode = null;
+    const pause = (el) => { if (!el) return; try { el.pause(); } catch (e) {} };
+    pause(audio.el);
+    const html = audio.html || {};
+    Object.keys(html).forEach((k) => pause(html[k]));
+  }
+  function preloadAudio(id, rate) {
+    if (!id || !audioFileExists(id, rate)) return;
+    const src = audioUrl(id, rate);
+    if (!src) return;
+    if (!audio.html) audio.html = {};
+    if (!audio.buffers) audio.buffers = {};
+    if (!audio.loading) audio.loading = {};
+    if (!audio.html[src]) {
+      const el = new Audio();
+      el.preload = "auto";
+      el.playsInline = true;
+      el.setAttribute("playsinline", "true");
+      el.setAttribute("webkit-playsinline", "true");
+      el.src = src;
+      try { el.load(); } catch (e) {}
+      audio.html[src] = el;
+    }
+    // Buffers are filled lazily after a successful HTML play, never on the tap path.
+  }
+  function preloadGameAudio() {
+    if (!game) return;
+    const ids = [];
+    const add = (id) => { if (id && ids.indexOf(id) < 0) ids.push(id); };
+    if (game.mode === "vokabel") {
+      if (game.queue && game.queue[game.index]) add(game.queue[game.index].id);
+      (game.pool || []).forEach((w) => add(w && w.id));
+      (game.targets || []).forEach((w) => add(w && w.id));
+    } else if (game.mode === "memory") {
+      (game.cards || []).forEach((c) => add(c && c.audioId));
+    } else {
+      const cur = game.queue && game.queue[game.index];
+      if (cur) {
+        add(cur.audioId || cur.id);
+        (cur.tokens || []).forEach((t) => add(t && t.id));
+      }
+    }
+    ids.forEach((id) => preloadAudio(id, audio.rate));
+  }
+  function warmBuffer(src) {
+    if (!src || (audio.buffers && audio.buffers[src]) || (audio.loading && audio.loading[src])) return;
+    const ctx = ensureAudioCtx();
+    if (!ctx || !window.fetch) return;
+    if (!audio.loading) audio.loading = {};
+    if (!audio.buffers) audio.buffers = {};
+    audio.loading[src] = true;
+    fetch(src).then((r) => {
+      if (!r.ok) throw new Error("missing");
+      return r.arrayBuffer();
+    }).then((arr) => ctx.decodeAudioData(arr)).then((buf) => {
+      audio.buffers[src] = buf;
+      audio.loading[src] = false;
+    }).catch(() => { audio.loading[src] = false; });
+  }
+  function playHtmlSrc(src) {
+    if (!src) return false;
+    if (!audio.html) audio.html = {};
+    let el = audio.html[src] || audio.el;
+    if (!el) {
+      el = new Audio();
+      el.preload = "auto";
+      el.playsInline = true;
+      el.setAttribute("playsinline", "true");
+      el.setAttribute("webkit-playsinline", "true");
+    }
+    audio.html[src] = el;
+    audio.el = el;
+    const same = (el.getAttribute("src") === src) || (el.src && el.src.indexOf(src) >= 0);
+    if (!same) {
+      el.src = src;
+    }
+    try { if (el.readyState >= 1) el.currentTime = 0; } catch (e) {}
+    audio.lastSrc = src;
+    audio.lastMethod = "html";
+    const p = el.play();
+    if (p && p.then) {
+      p.then(() => { audio.lastPlayOk = true; warmBuffer(src); }).catch(() => {
+        if (!speakItem(audio.lastId)) toast("Tippe noch einmal auf Anhören.");
+      });
+    }
+    return true;
   }
   function playAudio(id, rate) {
+    audio.lastId = id;
     if (game) game.lastAudio = id;
-    const src = audioUrl(id, rate || audio.rate);
-    if (audio.el) { try { audio.el.pause(); } catch (e) {} }
-    audio.el = new Audio(src);
-    audio.el.play().catch(() => toast("Tippe noch einmal auf Anhören."));
+    unlockAudio();
+    stopAudio();
+    const chosenRate = rate || audio.rate;
+    if (audioFileExists(id, chosenRate)) {
+      const src = audioUrl(id, chosenRate);
+      const buf = audio.buffers && audio.buffers[src];
+      const ctx = audio.ctx;
+      if (buf && ctx) {
+        try {
+          if (ctx.state === "suspended") ctx.resume();
+          const node = ctx.createBufferSource();
+          node.buffer = buf;
+          node.connect(ctx.destination);
+          node.start(0);
+          audio.currentNode = node;
+          audio.lastPlayOk = true;
+          audio.lastSrc = src;
+          audio.lastMethod = "webaudio";
+          return;
+        } catch (e) {}
+      }
+      if (playHtmlSrc(src)) return;
+    }
+    if (speakItem(id)) { audio.lastMethod = "tts"; audio.lastSrc = ""; return; }
+    toast("Tippe noch einmal auf Anhören.");
   }
+
 
   function setGroup(g) {
     pick.group = g;
@@ -1321,6 +1617,7 @@
       }, 100);
     }
     renderGame();
+    preloadGameAudio();
   }
 
   function topicTitle() {
@@ -1418,6 +1715,7 @@
     renderZone(zoneCards, showResult, easy);
     renderActions(showResult);
     show("game");
+    preloadGameAudio();
     if (!showResult) {
       layoutPond(easy);
       bindPondDrag();
@@ -2505,6 +2803,7 @@
       bindVocabChoice();
     }
     show("game");
+    preloadGameAudio();
     schedulePlayFit();
     requestAnimationFrame(() => { fitVocabChoiceType(); requestAnimationFrame(fitVocabChoiceType); });
   }
@@ -2946,6 +3245,7 @@
       $("#a-reset").addEventListener("click", () => { game.placed = null; game.selected = null; renderGap(); });
     }
     show("game");
+    preloadGameAudio();
   }
   function bindGapDrag(el, opt) {
     el.addEventListener("pointerdown", (e) => {
@@ -3196,6 +3496,7 @@
   load();
   applyTheme();
   bindViewport();
+  bindAudioUnlock();
   bindLightbox();
   renderStart();
   let resizeT;
@@ -3345,6 +3646,7 @@
       $("#a-reset").addEventListener("click", () => startMemory(game.topic, game.level));
     }
     show("game");
+    preloadGameAudio();
     schedulePlayFit();
     requestAnimationFrame(() => { fitMemoryType(); requestAnimationFrame(fitMemoryType); });
   }
@@ -3863,6 +4165,7 @@
       $("#a-next").addEventListener("click", () => nextSprint());
     }
     show("game");
+    preloadGameAudio();
   }
 
   function sprintPondHtml() {
@@ -3937,6 +4240,8 @@
     setChromeInsets, setLang, isEs, isStandalone, applyStandalone, vocabForTopic, parentVocabGroup, letterHintFor, showVocabHelps,
     sprintPool, sprintThinkTime, sprintTiles, sprintDayStreak,
     openLightbox, closeLightbox, isLightboxOpen,
+    playAudio, audioUrl, audioFileExists, unlockAudio, preloadAudio, preloadGameAudio, audioTextFor,
+    get audio() { return audio; },
     version: "1.6",
     renderSettings, renderStart, renderGame, renderVocab, renderGap, renderMemory, renderCredits,
   };
