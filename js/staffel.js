@@ -1044,7 +1044,7 @@
     {
       "id": "w-l16-01",
       "t": "Cho tôi hai cốc bia hơi",
-      "d": "Zwei Fassbier, bitte.",
+      "d": "Zwei Gläser Fassbier, bitte.",
       "source": "L16"
     },
     {
@@ -1062,7 +1062,7 @@
     {
       "id": "w-l16-04",
       "t": "Thêm một cốc nữa!",
-      "d": "Noch eins!",
+      "d": "Noch ein Glas!",
       "source": "L16"
     },
     {
@@ -2710,7 +2710,7 @@
     {
       "id": "wd-l16-01",
       "t": "Cho tôi hai cốc bia hơi",
-      "d": "Zwei Fassbier, bitte."
+      "d": "Zwei Gläser Fassbier, bitte."
     },
     {
       "id": "wd-l16-02",
@@ -2725,7 +2725,7 @@
     {
       "id": "wd-l16-04",
       "t": "Thêm một cốc nữa!",
-      "d": "Noch eins!"
+      "d": "Noch ein Glas!"
     },
     {
       "id": "wd-l16-05",
@@ -2752,7 +2752,7 @@
     {
       "id": "wd-l16-01",
       "t": "Cho tôi hai cốc bia hơi",
-      "d": "Zwei Fassbier, bitte."
+      "d": "Zwei Gläser Fassbier, bitte."
     },
     {
       "id": "wd-l16-02",
@@ -2767,7 +2767,7 @@
     {
       "id": "wd-l16-04",
       "t": "Thêm một cốc nữa!",
-      "d": "Noch eins!"
+      "d": "Noch ein Glas!"
     },
     {
       "id": "wd-l16-05",
@@ -2794,7 +2794,7 @@
     {
       "id": "wd-l16-01",
       "t": "Cho tôi hai cốc bia hơi",
-      "d": "Zwei Fassbier, bitte."
+      "d": "Zwei Gläser Fassbier, bitte."
     },
     {
       "id": "wd-l16-02",
@@ -2809,7 +2809,7 @@
     {
       "id": "wd-l16-04",
       "t": "Thêm một cốc nữa!",
-      "d": "Noch eins!"
+      "d": "Noch ein Glas!"
     },
     {
       "id": "wd-l16-05",
@@ -2836,7 +2836,7 @@
     {
       "id": "wd-l16-01",
       "t": "Cho tôi hai cốc bia hơi",
-      "d": "Zwei Fassbier, bitte."
+      "d": "Zwei Gläser Fassbier, bitte."
     },
     {
       "id": "wd-l16-02",
@@ -2851,7 +2851,7 @@
     {
       "id": "wd-l16-04",
       "t": "Thêm một cốc nữa!",
-      "d": "Noch eins!"
+      "d": "Noch ein Glas!"
     },
     {
       "id": "wd-l16-05",
@@ -4139,7 +4139,7 @@
     "set": "l16",
     "level": "mittel",
     "vi": "Cho tôi hai cốc bia hơi.",
-    "de": "Zwei Fassbier, bitte.",
+    "de": "Zwei Gläser Fassbier, bitte.",
     "tokens": [
       "Cho tôi",
       "hai cốc",
@@ -4202,7 +4202,7 @@
     "set": "l01",
     "level": "schwer",
     "vi": "Cho tôi một cốc cà phê sữa đá.",
-    "de": "Einen Eiskaffee mit Milch, bitte.",
+    "de": "Eine Tasse Eiskaffee mit Milch, bitte.",
     "tokens": [
       "Cho tôi",
       "một cốc",
@@ -4615,10 +4615,10 @@
       "các"
     ],
     "vi": "Cho tôi một cốc cà phê.",
-    "de": "Einen Kaffee, bitte.",
+    "de": "Eine Tasse Kaffee, bitte.",
     "hint": "Klassifikator vor dem Nomen",
-    "rule": "Zahl und Klassifikator stehen vor dem Nomen: một cốc cà phê (ein Glas Kaffee). Nicht „cà phê một cốc“.",
-    "cue": "ein Glas",
+    "rule": "Zahl und Klassifikator stehen vor dem Nomen: một cốc cà phê (eine Tasse Kaffee). Nicht „cà phê một cốc“.",
+    "cue": "eine Tasse",
     "source": "L1+L4",
     "unsure": true
   },
@@ -4638,10 +4638,10 @@
       "vé"
     ],
     "vi": "Cho tôi hai cốc bia hơi.",
-    "de": "Zwei Fassbier, bitte.",
+    "de": "Zwei Gläser Fassbier, bitte.",
     "hint": "Klassifikator vor dem Nomen",
-    "rule": "Nach der Zahl kommt der Klassifikator, dann das Nomen: hai cốc bia hơi. cốc passt zu Getränken im Glas.",
-    "cue": "zwei … Fassbier",
+    "rule": "Nach der Zahl kommt der Klassifikator, dann das Nomen: hai cốc bia hơi (zwei Gläser Fassbier). cốc passt zu Getränken im Glas.",
+    "cue": "zwei Gläser Fassbier",
     "source": "L16"
   },
   {
@@ -4764,13 +4764,13 @@
       "photographer": "Nguyễn Tiến Thịnh",
       "page": "https://www.pexels.com/photo/refreshing-vietnamese-iced-coffee-on-a-wooden-table-32528933/",
     "vi": "Cho tôi một cốc cà phê sữa đá.",
-    "de": "Einen Eiskaffee mit Milch, bitte.",
+    "de": "Eine Tasse Eiskaffee mit Milch, bitte.",
     "tokens": [
       "Cho tôi",
       "một cốc",
       "cà phê sữa đá"
     ],
-    "alt": "Eiskaffee mit Milch"
+    "alt": "Eine Tasse Eiskaffee mit Milch"
   },
   {
     "id": "p02",
@@ -4779,13 +4779,13 @@
       "photographer": "Nam Phong Bùi",
       "page": "https://www.pexels.com/photo/pho-soup-noodles-in-white-ceramic-bowl-4153908/",
     "vi": "Cho tôi một bát phở, không cay.",
-    "de": "Eine Phở, bitte, nicht scharf.",
+    "de": "Eine Schale Phở, bitte, nicht scharf.",
     "tokens": [
       "Cho tôi",
       "một bát phở,",
       "không cay"
     ],
-    "alt": "Schüssel Phở",
+    "alt": "Schale Phở",
     "unsure": true
   },
   {
@@ -4880,7 +4880,7 @@
       "photographer": "Atlantic Ambience",
       "page": "https://www.pexels.com/photo/close-up-of-glasses-with-beer-on-table-12944780/",
     "vi": "Cho tôi hai cốc bia hơi.",
-    "de": "Zwei Fassbier, bitte.",
+    "de": "Zwei Gläser Fassbier, bitte.",
     "tokens": [
       "Cho tôi",
       "hai cốc",

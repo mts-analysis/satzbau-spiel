@@ -467,7 +467,7 @@ window.SATZBAU_DATA = {
       "topic": "cafe",
       "level": "leicht",
       "vi": "Cho tôi một cốc cà phê.",
-      "de": "Einen Kaffee, bitte.",
+      "de": "Eine Tasse Kaffee, bitte.",
       "tokens": [
         {
           "t": "Cho tôi",
@@ -475,11 +475,11 @@ window.SATZBAU_DATA = {
         },
         {
           "t": "một",
-          "d": "ein"
+          "d": "eine"
         },
         {
           "t": "cốc",
-          "d": "Glas"
+          "d": "Tasse"
         },
         {
           "t": "cà phê",
@@ -717,7 +717,7 @@ window.SATZBAU_DATA = {
       "topic": "cafe",
       "level": "schwer",
       "vi": "Cho tôi một cốc cà phê sữa đá.",
-      "de": "Einen Eiskaffee mit Milch, bitte.",
+      "de": "Eine Tasse Eiskaffee mit Milch, bitte.",
       "tokens": [
         {
           "t": "Cho tôi",
@@ -725,11 +725,11 @@ window.SATZBAU_DATA = {
         },
         {
           "t": "một",
-          "d": "ein"
+          "d": "eine"
         },
         {
           "t": "cốc",
-          "d": "Glas"
+          "d": "Tasse"
         },
         {
           "t": "cà phê",
@@ -755,7 +755,7 @@ window.SATZBAU_DATA = {
       "topic": "cafe",
       "level": "schwer",
       "vi": "Cho tôi một cốc cà phê, không đá.",
-      "de": "Einen Kaffee ohne Eis, bitte.",
+      "de": "Eine Tasse Kaffee ohne Eis, bitte.",
       "tokens": [
         {
           "t": "Cho tôi",
@@ -763,11 +763,11 @@ window.SATZBAU_DATA = {
         },
         {
           "t": "một",
-          "d": "ein"
+          "d": "eine"
         },
         {
           "t": "cốc",
-          "d": "Glas"
+          "d": "Tasse"
         },
         {
           "t": "cà phê",
@@ -1637,8 +1637,8 @@ window.SATZBAU_DATA = {
         "đá"
       ],
       "vi": "Cho tôi một cốc cà phê.",
-      "de": "Ich hätte gern ein Glas Kaffee.",
-      "cue": "Ich hätte gern … Kaffee.",
+      "de": "Ich hätte gern eine Tasse Kaffee.",
+      "cue": "Ich hätte gern eine Tasse … Kaffee.",
       "tip": "Die Zahl „một“ (ein) steht vor dem Gefäß „cốc“.",
       "source": "L1+L4",
       "unsure": null
@@ -1694,8 +1694,8 @@ window.SATZBAU_DATA = {
         "túi"
       ],
       "vi": "Tôi muốn một cốc cà phê.",
-      "de": "Ich möchte ein Glas Kaffee.",
-      "cue": "Ich … einen Kaffee.",
+      "de": "Ich möchte eine Tasse Kaffee.",
+      "cue": "Ich … eine Tasse Kaffee.",
       "tip": "„muốn“ heißt „möchten / wollen“ und steht vor dem Objekt.",
       "source": "Muster „Tôi muốn…“ (u. a. L18/L24) mit L1/L4-Vokabeln",
       "unsure": "Muster aus anderen Lektionen, Inhalt aus L1/L4. Natürlich so an der Theke?"

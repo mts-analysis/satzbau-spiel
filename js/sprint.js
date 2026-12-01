@@ -33,7 +33,7 @@
   {
     "id": "cafe-e2",
     "vi": "Cho tôi một cốc cà phê.",
-    "de": "Einen Kaffee, bitte.",
+    "de": "Eine Tasse Kaffee, bitte.",
     "tokens": [
       {
         "t": "Cho tôi",
@@ -41,11 +41,11 @@
       },
       {
         "t": "một",
-        "d": "ein"
+        "d": "eine"
       },
       {
         "t": "cốc",
-        "d": "Glas"
+        "d": "Tasse"
       },
       {
         "t": "cà phê",
@@ -265,7 +265,7 @@
   {
     "id": "cafe-h1",
     "vi": "Cho tôi một cốc cà phê sữa đá.",
-    "de": "Einen Eiskaffee mit Milch, bitte.",
+    "de": "Eine Tasse Eiskaffee mit Milch, bitte.",
     "tokens": [
       {
         "t": "Cho tôi",
@@ -273,11 +273,11 @@
       },
       {
         "t": "một",
-        "d": "ein"
+        "d": "eine"
       },
       {
         "t": "cốc",
-        "d": "Glas"
+        "d": "Tasse"
       },
       {
         "t": "cà phê",
@@ -301,7 +301,7 @@
   {
     "id": "cafe-h2",
     "vi": "Cho tôi một cốc cà phê, không đá.",
-    "de": "Einen Kaffee ohne Eis, bitte.",
+    "de": "Eine Tasse Kaffee ohne Eis, bitte.",
     "tokens": [
       {
         "t": "Cho tôi",
@@ -309,11 +309,11 @@
       },
       {
         "t": "một",
-        "d": "ein"
+        "d": "eine"
       },
       {
         "t": "cốc",
-        "d": "Glas"
+        "d": "Tasse"
       },
       {
         "t": "cà phê",
@@ -1093,7 +1093,7 @@
   {
     "id": "b-l16-1",
     "vi": "Cho tôi hai cốc bia hơi.",
-    "de": "Zwei Fassbier, bitte.",
+    "de": "Zwei Gläser Fassbier, bitte.",
     "tokens": [
       {
         "t": "Cho tôi",
@@ -1569,7 +1569,7 @@
   {
     "id": "p02",
     "vi": "Cho tôi một bát phở, không cay.",
-    "de": "Eine Phở, bitte, nicht scharf.",
+    "de": "Eine Schale Phở, bitte, nicht scharf.",
     "tokens": [
       {
         "t": "Cho tôi",
@@ -1657,7 +1657,7 @@
   {
     "id": "g-cafe-e4",
     "vi": "Tôi muốn một cốc cà phê.",
-    "de": "Ich möchte ein Glas Kaffee.",
+    "de": "Ich möchte eine Tasse Kaffee.",
     "tokens": [
       {
         "t": "Tôi",

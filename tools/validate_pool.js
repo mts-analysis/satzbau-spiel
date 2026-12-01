@@ -43,6 +43,8 @@ function collectRaw(DATA, lang) {
   (DATA.sentences || []).forEach((s) => add(s, "classic", "satz"));
   (DATA.sprintSentences || []).forEach((s) => add(s, "sprint", "sprint"));
   (DATA.photoSentences || []).forEach((s) => add(s, "foto", "foto"));
+  (DATA.ruleGaps || []).forEach((s) => add(s, "regel", "regel"));
+  (DATA.gaps || []).forEach((s) => add(s, "gap", "gap"));
   Object.keys(DATA.vocab || {}).forEach((id) => {
     (DATA.vocab[id] || []).forEach((w) => {
       add({ id: w.id, vi: w.t, de: w.d, t: w.t, source: w.source || "merkliste", set: id }, "merk", "merk");
@@ -120,6 +122,78 @@ const leaks = []
   .concat(viBuilt.pool.filter((s) => F.rejectReason(s, "vi")).map((s) => Object.assign({ lang: "vi" }, s, { reason: F.rejectReason(s, "vi") })))
   .concat(esBuilt.pool.filter((s) => F.rejectReason(s, "es")).map((s) => Object.assign({ lang: "es" }, s, { reason: F.rejectReason(s, "es") })));
 
+
+const MEASURE_DE = {
+  "cốc": [/tasse/, /gl(?:as|äser|äsern)?/, /becher/],
+  "ly": [/tasse/, /gl(?:as|äser|äsern)?/, /becher/],
+  "chai": [/flasche/],
+  "bát": [/schale/, /schüssel/],
+  "đĩa": [/teller/],
+  "lon": [/dose/],
+  "tô": [/schale/, /schüssel/],
+  "tách": [/tasse/],
+  "hộp": [/packung/, /schachtel/, /dose/, /\bbox\b/],
+  "suất": [/portion/]
+};
+const MEASURE_ES = {
+  "taza": [/tasse/],
+  "vaso": [/glas/, /gläser/],
+  "botella": [/flasche/],
+  "plato": [/teller/],
+  "ración": [/portion/],
+  "racion": [/portion/]
+};
+
+function fold(s) { return String(s || "").toLowerCase().normalize("NFC"); }
+
+function measureWarnings(rows, lang) {
+  const out = [];
+  const seen = new Set();
+  for (const r of rows) {
+    const vi = fold(r.vi);
+    const de = fold((r.de || "") + " " + (r.cue || ""));
+    if (!vi || !de) continue;
+    // merkliste single words are not sentence prompts
+    if (r.mode === "merk" && !/[.!?]/.test(r.vi || "") && (r.vi || "").trim().split(/\s+/).length < 3) continue;
+    if (lang === "vi") {
+      const re = /(?:một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|mấy)\s+(cốc|ly|chai|bát|đĩa|lon|tô|tách|hộp|suất)\b/g;
+      let m;
+      while ((m = re.exec(vi))) {
+        const cl = m[1];
+        const pats = MEASURE_DE[cl] || [];
+        if (pats.length && !pats.some((p) => p.test(de))) {
+          const key = lang + "|" + r.de + "|" + r.vi + "|" + m[0];
+          if (seen.has(key)) continue;
+          seen.add(key);
+          out.push({
+            lang: lang, mode: r.mode, id: r.id, src: r.src,
+            phrase: m[0], de: r.de, vi: r.vi,
+            warning: "VN-Zählwort „" + m[0] + "“ ohne passendes deutsches Mengenwort (Tasse, Glas, Flasche, Schale, …)"
+          });
+        }
+      }
+    } else if (lang === "es") {
+      const re = /(?:un[ao]?s?|dos|tres|cuatro)\s+(taza|vaso|botella|plato|ración|racion)s?(?:\s+de)?/g;
+      let m;
+      while ((m = re.exec(vi))) {
+        const cl = m[1];
+        const pats = MEASURE_ES[cl] || [];
+        if (pats.length && !pats.some((p) => p.test(de))) {
+          const key = lang + "|" + r.de + "|" + r.vi + "|" + m[0];
+          if (seen.has(key)) continue;
+          seen.add(key);
+          out.push({
+            lang: lang, mode: r.mode, id: r.id, src: r.src,
+            phrase: m[0], de: r.de, vi: r.vi,
+            warning: "ES-Mengenwort „" + m[0] + "“ ohne passendes deutsches Mengenwort"
+          });
+        }
+      }
+    }
+  }
+  return out;
+}
+
 const report = {
   ok: leaks.length === 0,
   pool: { vi: viBuilt.pool.length, es: esBuilt.pool.length },
@@ -131,8 +205,12 @@ const report = {
   examples: viBuilt.rejected.concat(esBuilt.rejected).slice(0, 20).map((x) => ({
     lang: x.lang, src: x.source, reason: x.reason, de: x.de, vi: x.vi, id: x.id
   })),
-  leaks: leaks
+  leaks: leaks,
+  warnings: []
 };
+
+const warnings = measureWarnings(viRaw, "vi").concat(measureWarnings(esRaw, "es"));
+report.warnings = warnings;
 
 console.log("easy Talk pool validation");
 console.log("Playable pool:  VN", report.pool.vi, " ES", report.pool.es);
@@ -166,6 +244,16 @@ const tipLeft = viBuilt.pool.filter((s) => /körperteil tauschen|passt in jede e
 if (badKaution.length || tipLeft.length) {
   console.error("FAIL: known bad prompts still in pool", badKaution, tipLeft);
   process.exit(1);
+}
+
+if (warnings.length) {
+  console.log("WARNINGS (" + warnings.length + ") — keine Fehler, aber prüfen:");
+  warnings.forEach((w) => {
+    console.log(" - [" + w.lang + "/" + w.mode + "/" + (w.id || "") + "] " + w.warning);
+    console.log("     DE: " + w.de + "  ||  " + w.vi);
+  });
+} else {
+  console.log("WARNINGS: 0");
 }
 
 const outPath = path.join(__dirname, "validate_pool_report.json");
