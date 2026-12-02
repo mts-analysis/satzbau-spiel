@@ -1594,6 +1594,7 @@
 
   function clearTimer() {
     if (game && game.timerId) { clearInterval(game.timerId); game.timerId = null; }
+    if (game && game.advanceTimer) { clearTimeout(game.advanceTimer); game.advanceTimer = null; }
   }
 
   function loadSentence() {
@@ -2527,9 +2528,14 @@
   function fitVocabChoiceType() {
     const box = document.getElementById("vocab-choice");
     if (!box) return 0;
+    if (game && game._tilePtr) return parseFloat(box.dataset.optFs) || 0;
     const els = Array.prototype.slice.call(box.querySelectorAll(".opt-choice"));
     if (!els.length) return 0;
     const el0 = els[0];
+    const h = box.clientHeight;
+    if (box.dataset.optFitLock === "1" && Math.abs(h - (parseFloat(box.dataset.optFitH) || 0)) < 24) {
+      return parseFloat(box.dataset.optFs) || 0;
+    }
     const cs = window.getComputedStyle(el0);
     const pad = cs.paddingTop + " " + cs.paddingRight + " " + cs.paddingBottom + " " + cs.paddingLeft;
     const texts = els.map((el) => el.textContent || "");
@@ -2539,6 +2545,8 @@
     px = shrinkToFit(els, px, minPx);
     box.style.setProperty("--opt-fs", px + "px");
     box.dataset.optFs = String(px);
+    box.dataset.optFitH = String(h);
+    box.dataset.optFitLock = "1";
     return px;
   }
   function fitMemoryType() {
@@ -2810,8 +2818,32 @@
   function bindVocabChoice() {
     const box = $("#vocab-choice");
     if (!box) return;
-    box.querySelectorAll(".opt-choice").forEach((el) => {
-      el.addEventListener("click", () => selectWheel(el.dataset.id));
+    // Select the tile that was under the finger at pointerdown. A delayed iOS
+    // click must not retarget a different tile after a font-fit or audio-unlock layout shift.
+    const down = (e) => {
+      if (e.pointerType === "mouse" && e.button != null && e.button !== 0) return;
+      const el = e.target.closest(".opt-choice");
+      if (!el || !box.contains(el) || (game && game.result)) return;
+      if (game) game._tilePtr = { id: el.dataset.id, x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+    };
+    const up = (e) => {
+      if (!game || !game._tilePtr || e.pointerId !== game._tilePtr.pointerId) return;
+      const start = game._tilePtr;
+      game._tilePtr = null;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if ((dx * dx + dy * dy) > 625) return;
+      if (start.id) selectWheel(start.id);
+    };
+    const cancel = (e) => {
+      if (game && game._tilePtr && e.pointerId === game._tilePtr.pointerId) game._tilePtr = null;
+    };
+    box.addEventListener("pointerdown", down);
+    box.addEventListener("pointerup", up);
+    box.addEventListener("pointercancel", cancel);
+    box.addEventListener("click", (e) => {
+      if (!e.target.closest(".opt-choice")) return;
+      e.preventDefault();
+      e.stopPropagation();
     });
     const tip = $("#btn-tip");
     if (tip) tip.addEventListener("click", useVocabTip);
@@ -2857,6 +2889,8 @@
     if (!game || game.result) return;
     const t = currentVocabTarget();
     if (!t) return;
+    const onEl = document.querySelector("#vocab-choice .opt-choice.on");
+    if (onEl && onEl.dataset.id) game.wheelId = onEl.dataset.id;
     const w = (game.pool || []).find((x) => x.id === game.wheelId);
     if (!w) return toast("Wähl zuerst eine Antwort.");
     const stage = $("#wheel-stage");
@@ -2894,8 +2928,10 @@
         clearTimer();
       }
       const delay = wheelMotionInstant() ? 140 : 550;
-      setTimeout(() => {
+      if (game.advanceTimer) clearTimeout(game.advanceTimer);
+      game.advanceTimer = setTimeout(() => {
         if (!game || game.mode !== "vokabel") return;
+        game.advanceTimer = null;
         if (game.result) {
           renderVocab();
           return;
@@ -3664,7 +3700,25 @@
       el.dataset.lang = c.lang;
       el.setAttribute("aria-label", open ? c.text : "Verdeckte Karte");
       el.innerHTML = `<span class="mem-inner"><span class="mem-face mem-back" aria-hidden="true"></span><span class="mem-face mem-front ${c.lang}">${esc(capVocabText(c.text))}</span></span>`;
-      if (!matched && !game.result) el.addEventListener("click", () => memoryFlip(i));
+      if (!matched && !game.result) {
+        el.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button != null && e.button !== 0) return;
+          if (game) game._tilePtr = { id: el.dataset.idx, x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+        });
+        el.addEventListener("pointerup", (e) => {
+          if (!game || !game._tilePtr || e.pointerId !== game._tilePtr.pointerId) return;
+          const start = game._tilePtr;
+          game._tilePtr = null;
+          const dx = e.clientX - start.x, dy = e.clientY - start.y;
+          if ((dx * dx + dy * dy) > 625) return;
+          const idx = parseInt(start.id, 10);
+          if (!isNaN(idx)) memoryFlip(idx);
+        });
+        el.addEventListener("pointercancel", (e) => {
+          if (game && game._tilePtr && e.pointerId === game._tilePtr.pointerId) game._tilePtr = null;
+        });
+        el.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); });
+      }
       board.appendChild(el);
     });
   }
