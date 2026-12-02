@@ -1292,7 +1292,11 @@
     {
       "id": "w-l23-05",
       "t": "Cho tôi mang về",
-      "d": "Zum Mitnehmen, bitte.",
+      "d": "Ich hätte es gern zum Mitnehmen.",
+      "accept": [
+        "Làm ơn cho tôi mang về",
+        "Làm ơn mang về"
+      ],
       "source": "L23"
     }
   ],
@@ -4263,7 +4267,7 @@
     ],
     "source": "L16",
     "dist": [
-      "thêm một cốc"
+      "một chai"
     ]
   },
   {

@@ -109,7 +109,15 @@
   {
     "id": "cafe-e5",
     "vi": "Cho tôi mang về.",
-    "de": "Zum Mitnehmen, bitte.",
+    "de": "Ich hätte es gern zum Mitnehmen.",
+    "accept": [
+      "Làm ơn cho tôi mang về.",
+      "Làm ơn mang về."
+    ],
+    "banDist": [
+      "làm ơn"
+    ],
+    "tip": "„mang về“ heißt wörtlich „mit nach Hause nehmen“.",
     "tokens": [
       {
         "t": "Cho tôi",

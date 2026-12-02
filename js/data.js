@@ -549,7 +549,7 @@ window.SATZBAU_DATA = {
       "topic": "cafe",
       "level": "leicht",
       "vi": "Cho tôi mang về.",
-      "de": "Zum Mitnehmen, bitte.",
+      "de": "Ich hätte es gern zum Mitnehmen.",
       "tokens": [
         {
           "t": "Cho tôi",
@@ -566,7 +566,14 @@ window.SATZBAU_DATA = {
       ],
       "hint": "Nicht hier trinken",
       "icon": "🥡",
-      "tip": "„mang về“ heißt wörtlich „mitnehmen und nach Hause“.",
+      "tip": "„mang về“ heißt wörtlich „mit nach Hause nehmen“.",
+      "accept": [
+        "Làm ơn cho tôi mang về.",
+        "Làm ơn mang về."
+      ],
+      "banDist": [
+        "làm ơn"
+      ],
       "source": "Lektion 23 (Kaffee-Kultur)",
       "unsure": null
     },

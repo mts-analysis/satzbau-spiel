@@ -993,6 +993,19 @@
   function wordKey(t) {
     return String(t || "").normalize("NFC").replace(/[¿¡?!.…,;:«»“”"]+/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase().normalize("NFC");
   }
+  function itemRules() { return window.SATZBAU_ITEM_RULES || null; }
+  function matchZoneToItem(zone, item) {
+    const R = itemRules();
+    const got = (zone || []).map((c) => wordKey((c && c.t) || c));
+    if (R && R.matchAccepted) return R.matchAccepted(got, item);
+    const sol = ((item && item.tokens) || []).map((t) => wordKey(t.t));
+    return { ok: sol.length > 0 && sol.join(" | ") === got.join(" | "), alt: false, text: "", canon: (item && (item.vi || item.es)) || "" };
+  }
+  function altHintText(item, hit) {
+    const canon = (hit && hit.canon) || (item && (item.vi || item.es)) || "";
+    return "Auch richtig! Gemeint war: " + canon;
+  }
+
   const PROPER_VI = {
     "huế": "Huế", "hà nội": "Hà Nội", "sài gòn": "Sài Gòn", "đà nẵng": "Đà Nẵng",
     "hội an": "Hội An", "nha trang": "Nha Trang", "việt nam": "Việt Nam", "việt": "Việt",
@@ -1369,13 +1382,18 @@
   }
   function fillDistractors(cards, sent, level, confuses) {
     const solKeys = new Set(cards.filter((c) => c.kind === "sol").map((c) => wordKey(c.t)));
+    const R = itemRules();
+    const solAll = R && R.expandedKeys ? R.expandedKeys(cards.filter((c) => c.kind === "sol")) : new Set(solKeys);
+    solAll.forEach((k) => solKeys.add(k));
+    const de = (sent && (sent.de || sent.d)) || "";
     const need = distQuota(level, solKeys.size);
     const cap = distCap(level, need);
     const pairs = (level === "schwer") ? (confuses || pickTwoConfusions(sent) || []) : [];
     const seen = new Set(solKeys);
+    const drop = (tok, gloss) => R && R.shouldDropDecoy && R.shouldDropDecoy(de, tok, gloss, solKeys, sent);
     pairs.forEach((p, i) => {
       const k = p.conf.key || wordKey(p.conf.t);
-      if (!k || seen.has(k)) return;
+      if (!k || seen.has(k) || drop(p.conf.t, p.conf.d || "")) return;
       seen.add(k);
       cards.push({
         id: "c-" + i,
@@ -1386,8 +1404,8 @@
         confuseForKey: p.solKey || ""
       });
     });
-    const remain = Math.max(0, Math.min(cap, need) - pairs.length);
-    const pool = distractorPool(sent, seen);
+    const remain = Math.max(0, Math.min(cap, need) - cards.filter((c) => c.kind !== "sol").length);
+    const pool = distractorPool(sent, seen).filter((w) => !drop(w.t, w.d));
     pool.slice(0, remain).forEach((w, i) => {
       const k = wordKey(w.t);
       if (!k || seen.has(k)) return;
@@ -1532,7 +1550,10 @@
         staffel: s.staffel,
         tip: s.tip,
         hint: s.hint,
-        icon: s.icon
+        icon: s.icon,
+        accept: s.accept || s.alt || s.accepted,
+        alt: s.alt || s.accept,
+        banDist: s.banDist || s.noDist || s.ban
       });
     };
     (DATA.buildSentences || []).forEach((s) => add(s, "build"));
@@ -1737,6 +1758,20 @@
 
   function renderResultBlock(sent) {
     const r = game.result;
+    if (r && r.altAccepted) {
+      const tip = sent.tip ? `<p>${esc(sent.tip)}</p>` : "";
+      return `<div class="result-row">
+      <div class="tip tip-alt"><div class="lbl">Auch richtig</div>
+        <p class="alt-ok">${esc(r.altHint || altHintText(sent))}</p>
+        <p class="de-sol" lang="de">${esc(sent.de)}</p>
+        ${tip}
+      </div>
+      <div class="solution"><div class="lbl">Gemeint war</div>
+        <p class="vn-sol">${esc(sent.vi)}</p>
+        <p class="de-sol">${esc(sent.de)}</p>
+      </div>
+    </div>`;
+    }
     const extra = [];
     const confused = (r.zoneView || []).filter((c) => c.kind === "confuse" && c.mark === "bad");
     if (confused.length) {
@@ -2242,8 +2277,18 @@
     });
     const missing = sent.tokens.filter((t, k) => !used[k]).map((t) => displayToken(t.t));
     const extras = zoneView.filter((c) => c.mark === "bad").map((c) => displayToken(c.t));
-    const perfect = zoneView.length === sol.length && zoneView.every((c) => c.mark === "ok") && !missing.length;
-    const almost = !extras.length && missing.length === 0 && zoneView.every((c) => c.mark === "ok" || c.mark === "warn");
+    let perfect = zoneView.length === sol.length && zoneView.every((c) => c.mark === "ok") && !missing.length;
+    let almost = !extras.length && missing.length === 0 && zoneView.every((c) => c.mark === "ok" || c.mark === "warn");
+    const altHit = (!perfect) ? matchZoneToItem(game.zone, sent) : { ok: false, alt: false };
+    let altAccepted = false;
+    if (!perfect && altHit.ok && altHit.alt) {
+      perfect = true;
+      almost = false;
+      altAccepted = true;
+      zoneView.forEach((c) => { c.mark = "ok"; });
+      missing.length = 0;
+      extras.length = 0;
+    }
 
     let gained = 0;
     if (perfect) {
@@ -2262,7 +2307,7 @@
     if (perfect && stats.done[key].indexOf(sent.id) < 0) stats.done[key].push(sent.id);
     save();
     clearTimer();
-    game.result = { zoneView, missing, extras, perfect, gained, almost };
+    game.result = { zoneView, missing, extras, perfect, gained, almost, altAccepted, altHint: altAccepted ? altHintText(sent, altHit) : "" };
     renderGame();
   }
 
@@ -2460,10 +2505,14 @@
     shuffle(sameShape);
     shuffle(pool);
     const out = [];
+    const R = itemRules();
+    const de = (target && (target.d || target.de)) || "";
+    const solKeys = R && R.expandedKeys ? R.expandedKeys([{ t: (target && target.t) || "" }]) : new Set();
     const add = (src, cap) => {
       src.forEach((w) => {
         if (out.length >= nDist) return;
         if (cap && out.length >= cap) return;
+        if (R && R.shouldDropDecoy && R.shouldDropDecoy(de, w.t, w.d, solKeys, target)) return;
         if (!out.some((x) => x.id === w.id || vocabMeaningKey(x) === vocabMeaningKey(w))) out.push(w);
       });
     };
@@ -2895,7 +2944,10 @@
     if (!w) return toast("Wähl zuerst eine Antwort.");
     const stage = $("#wheel-stage");
     const strip = $("#result-strip");
-    if (w.id === t.id) {
+    const R = itemRules();
+    const alts = R && R.acceptedList ? R.acceptedList(t) : [t.t];
+    const altHit = alts.some((a) => wordKey(a) === wordKey(w.t)) && w.id !== t.id;
+    if (w.id === t.id || altHit) {
       if (!game.solved) game.solved = [];
       if (game.solved.indexOf(t.id) < 0) game.solved.push(t.id);
       const gained = Math.max(1, 5 - (game.tipUsed ? VOCAB_TIP_COST : 0));
@@ -2904,7 +2956,7 @@
       stats.streak += 1;
       if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
       save();
-      game.feedback = { type: "ok", gained, text: "Richtig! +" + gained };
+      game.feedback = { type: "ok", gained, text: (altHit ? ("Auch richtig! Gemeint war: " + (t.t || "") + ". +") : "Richtig! +") + gained };
       const de = $("#wheel-de");
       if (de) de.classList.add("ok");
       $$(".opt-choice").forEach((el) => {
@@ -3233,14 +3285,21 @@
         </div>
       </div>
       <div class="gap-options" id="gap-opts"></div>
-      ${showRes ? `<div class="result-row">${(game.mode === "regel" ? (ruleText ? `<div class="rule-strip"><div class="lbl">Regel</div><p>${esc(ruleText)}</p></div>` : "") : `<div class="tip"><div class="lbl">💡 Erklärung</div><p>${esc(g.tip || "")}</p></div>`)}${game.result.perfect ? "" : `<div class="tip"><p>Richtig ist „${esc(g.answer)}“.</p></div>`}
-        <div class="solution"><div class="lbl">Richtige Lösung</div><p class="vn-sol">${esc(g.vi)}</p><p class="de-sol">${esc(g.de)}</p></div></div>` : ""}
+      ${showRes ? `<div class="result-row">${game.result.altAccepted ? `<div class="tip tip-alt"><div class="lbl">Auch richtig</div><p class="alt-ok">${esc(game.result.altHint)}</p><p class="de-sol" lang="de">${esc(g.de)}</p></div>` : (game.mode === "regel" ? (ruleText ? `<div class="rule-strip"><div class="lbl">Regel</div><p>${esc(ruleText)}</p></div>` : "") : `<div class="tip"><div class="lbl">💡 Erklärung</div><p>${esc(g.tip || "")}</p></div>`)}${game.result.perfect ? "" : `<div class="tip"><p>Richtig ist „${esc(g.answer)}“.</p></div>`}
+        <div class="solution"><div class="lbl">${game.result.altAccepted ? "Gemeint war" : "Richtige Lösung"}</div><p class="vn-sol">${esc(g.vi)}</p><p class="de-sol">${esc(g.de)}</p></div></div>` : ""}
       </div>
       <div class="actions" id="actions"></div>`;
     $("#g-back").addEventListener("click", () => renderStart());
     { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", renderSettings); }
     const opts = $("#gap-opts");
-    g.options.forEach((opt) => {
+    const R = itemRules();
+    const gapAlts = R && R.acceptedList ? R.acceptedList(g) : [g.answer];
+    const gapSol = R && R.expandedKeys ? R.expandedKeys([{ t: g.answer || "" }]) : new Set();
+    const gapOpts = (g.options || []).filter((opt) => {
+      if (gapAlts.some((a) => wordKey(a) === wordKey(opt))) return true;
+      return !(R && R.shouldDropDecoy && R.shouldDropDecoy(g.de || g.cue || "", opt, "", gapSol, g));
+    });
+    gapOpts.forEach((opt) => {
       const used = game.placed === opt;
       const b = document.createElement("div");
       b.className = "opt-card" + (game.selected === opt ? " selected" : "") + (used ? " used" : "");
@@ -3347,7 +3406,10 @@
   function checkGap() {
     if (!game.placed) return toast("Zieh oder tippe zuerst ein Wort in die Lücke.");
     const g = currentGap();
-    const perfect = wordKey(game.placed) === wordKey(g.answer);
+    const R = itemRules();
+    const alts = R && R.acceptedList ? R.acceptedList(g) : [g.answer];
+    const perfect = alts.some((a) => wordKey(a) === wordKey(game.placed));
+    const altAccepted = perfect && wordKey(game.placed) !== wordKey(g.answer);
     let gained = 0;
     if (perfect) {
       gained = 15;
@@ -3358,7 +3420,7 @@
     }
     stats.points += gained;
     save();
-    game.result = { perfect, gained };
+    game.result = { perfect, gained, altAccepted, altHint: altAccepted ? ("Auch richtig! Gemeint war: " + (g.answer || g.vi || "")) : "" };
     renderGap();
   }
   function nextGap() {
@@ -4034,9 +4096,9 @@
   }
   function sprintBuildOk() {
     const sent = game.queue[game.index];
-    const need = (sent.tokens || []).map((x) => sprintTokKey(x.t));
-    const got = (game.zone || []).map((x) => sprintTokKey(x.t));
-    return need.length > 0 && need.join(" | ") === got.join(" | ");
+    const hit = matchZoneToItem(game.zone, sent);
+    if (game) game._altAccepted = !!(hit && hit.ok && hit.alt);
+    return !!(hit && hit.ok);
   }
   function finishSprintItem(knew, fromTimer) {
     if (!game || game.result) return;
@@ -4067,7 +4129,7 @@
     }
     game.gainedTotal += gained;
     game.answers.push({ id: sent.id, perfect, gained });
-    game.result = { perfect, gained, timedOut: !!fromTimer };
+    game.result = { perfect, gained, timedOut: !!fromTimer, altAccepted: !!(perfect && game._altAccepted), altHint: (perfect && game._altAccepted) ? altHintText(sent) : "" };
     game.phase = "speak";
     save();
     renderSprint();
@@ -4149,6 +4211,7 @@
           <p class="de" id="sprint-de">${esc(sent.de)}</p>
         </div>
         <div class="sprint-speak">
+          ${fb.altAccepted ? `<p class="alt-ok">${esc(fb.altHint || altHintText(sent))}</p>` : ""}
           <p class="vn-sol" id="sprint-vi">${esc(sent.vi)}</p>
           <p class="sprint-hint">Die Lehrerin spricht. Sprich den Satz laut nach.</p>
           <p class="de-sol">${fb.perfect ? "+" + fb.gained + " Punkte" : (fb.timedOut ? "Die Zeit war um." : "Kommt gleich noch einmal in der Serie.")}</p>
@@ -4296,6 +4359,8 @@
     openLightbox, closeLightbox, isLightboxOpen,
     playAudio, audioUrl, audioFileExists, unlockAudio, preloadAudio, preloadGameAudio, audioTextFor,
     get audio() { return audio; },
+    itemRules, matchZoneToItem, altHintText,
+    get item_rules() { return itemRules(); },
     version: "1.6",
     renderSettings, renderStart, renderGame, renderVocab, renderGap, renderMemory, renderCredits,
   };
