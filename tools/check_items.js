@@ -137,13 +137,6 @@ function staticDecoys(row, DATA) {
 }
 
 function requestFrameOk(row) {
-  const vi = R.wordKey(row.vi);
-  const de = " " + R.deTokens(row.de).join(" ") + " ";
-  const hasChoToi = /(^| )cho tôi( |$)/.test(vi) || /(^| )cho toi( |$)/.test(vi);
-  const hasQuisiera = /quisiera|quiero|me pone|me das|me da/.test(R.wordKey(row.vi));
-  const hasBitte = / bitte[ .!?]*$/.test(" " + R.wordKey(row.de) + " ") || de.indexOf(" bitte ") >= 0;
-  const hasPorFavor = de.indexOf(" por favor ") >= 0 || /por favor/.test(R.wordKey(row.de));
-  if ((hasChoToi && hasBitte) || (hasQuisiera && (hasPorFavor || hasBitte))) return true;
   return false;
 }
 
@@ -151,16 +144,18 @@ function germanMismatch(row) {
   if (row.mode === "merk") return "";
   if (!row.de || !row.vi) return "";
   const de = R.deTokens(row.de);
-  const deSet = new Set(de);
+  const deJoin = de.join(" ");
   const vi = R.wordKey(row.vi);
   const hasChoToi = /(^| )cho tôi( |$)/.test(vi);
-  const hasIch = ["ich","mir","mich","mein","meine","meinen"].some((w) => deSet.has(w));
-  const hasBitte = deSet.has("bitte") || deSet.has("bitteschon") || deSet.has("bitteschön");
-  // "Cho tôi X" without any 1st-person or bitte in German (e.g. old "Zum Mitnehmen, bitte" is ok if bitte present;
-  // flag only when the request frame has no German counterpart at all).
-  if (hasChoToi && !hasIch && !hasBitte && !/hätte|hatte|gern|möchte|mochte/.test(de.join(" "))) {
-    return "cho_toi_without_ich_or_bitte";
-  }
+  const hasGibMir = /\bgib\b/.test(deJoin) || deJoin.indexOf("für mich") >= 0 || deJoin.indexOf("zeig mir") >= 0;
+  if (hasChoToi && !hasGibMir) return "cho_toi_not_mirrored";
+  const hasBitte = de.indexOf("bitte") >= 0;
+  const politeVi = /làm ơn|por favor|(^| )xin( |$)/.test(vi);
+  const politeEs = /por favor/.test(R.wordKey(row.vi));
+  if (hasBitte && !politeVi && !politeEs) return "bitte_without_politeness";
+  const hasTasseGlas = /tasse|tassen|glas|gläser|schale/.test(deJoin);
+  const hasCoc = /một cốc|một ly|một bát|hai cốc|hai ly|hai bát|cốc | ly | bát /.test(vi) || /(^| )cốc( |$)|(^| )ly( |$)|(^| )bát( |$)/.test(vi);
+  if (row.lang !== "es" && hasTasseGlas && !hasCoc) return "classifier_missing_in_vn";
   return "";
 }
 

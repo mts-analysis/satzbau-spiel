@@ -45,7 +45,7 @@ window.SATZBAU_ES = {
       "topic": "bar",
       "level": "mittel",
       "vi": "Un café con leche, por favor.",
-      "de": "Einen Milchkaffee, bitte!",
+      "de": "Einen Milchkaffee, bitte.",
       "tokens": [
         {
           "t": "Un",
@@ -513,7 +513,7 @@ window.SATZBAU_ES = {
       "topic": "bar",
       "level": "mittel",
       "vi": "Un pincho de tortilla.",
-      "de": "Ein Stück Tortilla, bitte.",
+      "de": "Ein Pincho Tortilla.",
       "tokens": [
         {
           "t": "Un",
@@ -3912,7 +3912,7 @@ window.SATZBAU_ES = {
       "set": "es01",
       "level": "mittel",
       "vi": "Un café con leche, por favor.",
-      "de": "Einen Milchkaffee, bitte!",
+      "de": "Einen Milchkaffee, bitte.",
       "tokens": [
         "Un café con leche,",
         "por favor."
@@ -4193,7 +4193,7 @@ window.SATZBAU_ES = {
         "también"
       ],
       "vi": "Un café con leche, por favor.",
-      "de": "Einen Milchkaffee, bitte!",
+      "de": "Einen Milchkaffee, bitte.",
       "hint": "kommt ans Ende",
       "rule": "por favor steht typischerweise am Satzende — nach der Bestellung, nicht am Anfang.",
       "cue": "bitte",
@@ -4477,7 +4477,7 @@ window.SATZBAU_ES = {
       "photographer": "Nguyễn Tiến Thịnh",
       "page": "https://www.pexels.com/photo/refreshing-vietnamese-iced-coffee-on-a-wooden-table-32528933/",
       "vi": "Un café con leche, por favor.",
-      "de": "Einen Milchkaffee, bitte!",
+      "de": "Einen Milchkaffee, bitte.",
       "tokens": [
         "Un café con leche,",
         "por favor."

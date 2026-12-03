@@ -436,12 +436,20 @@ window.SATZBAU_DATA = {
       "id": "cafe-e1",
       "topic": "cafe",
       "level": "leicht",
-      "vi": "Cho tôi cà phê sữa đá.",
-      "de": "Einen Eiskaffee mit Milch, bitte.",
+      "vi": "Cho tôi một cốc cà phê sữa đá.",
+      "de": "Gib mir ein Glas Eiskaffee mit Milch.",
       "tokens": [
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
+        },
+        {
+          "t": "một",
+          "d": "ein"
+        },
+        {
+          "t": "cốc",
+          "d": "Glas"
         },
         {
           "t": "cà phê",
@@ -467,11 +475,11 @@ window.SATZBAU_DATA = {
       "topic": "cafe",
       "level": "leicht",
       "vi": "Cho tôi một cốc cà phê.",
-      "de": "Eine Tasse Kaffee, bitte.",
+      "de": "Gib mir eine Tasse Kaffee.",
       "tokens": [
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
         },
         {
           "t": "một",
@@ -549,11 +557,11 @@ window.SATZBAU_DATA = {
       "topic": "cafe",
       "level": "leicht",
       "vi": "Cho tôi mang về.",
-      "de": "Ich hätte es gern zum Mitnehmen.",
+      "de": "Gib mir zum Mitnehmen.",
       "tokens": [
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
         },
         {
           "t": "mang",
@@ -581,16 +589,20 @@ window.SATZBAU_DATA = {
       "id": "cafe-m1",
       "topic": "cafe",
       "level": "mittel",
-      "vi": "Cho tôi một cà phê trứng.",
-      "de": "Einen Eierkaffee, bitte.",
+      "vi": "Cho tôi một cốc cà phê trứng.",
+      "de": "Gib mir ein Glas Eierkaffee.",
       "tokens": [
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
         },
         {
           "t": "một",
           "d": "ein"
+        },
+        {
+          "t": "cốc",
+          "d": "Glas"
         },
         {
           "t": "cà phê",
@@ -672,11 +684,11 @@ window.SATZBAU_DATA = {
       "topic": "cafe",
       "level": "mittel",
       "vi": "Cho tôi xem thực đơn.",
-      "de": "Die Speisekarte, bitte.",
+      "de": "Zeig mir die Speisekarte.",
       "tokens": [
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
         },
         {
           "t": "xem",
@@ -698,7 +710,7 @@ window.SATZBAU_DATA = {
       "topic": "cafe",
       "level": "mittel",
       "vi": "Tính tiền nhé.",
-      "de": "Die Rechnung, bitte.",
+      "de": "Die Rechnung, ja?",
       "tokens": [
         {
           "t": "Tính",
@@ -724,11 +736,11 @@ window.SATZBAU_DATA = {
       "topic": "cafe",
       "level": "schwer",
       "vi": "Cho tôi một cốc cà phê sữa đá.",
-      "de": "Ein Glas Eiskaffee mit Milch, bitte.",
+      "de": "Gib mir ein Glas Eiskaffee mit Milch.",
       "tokens": [
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
         },
         {
           "t": "một",
@@ -762,11 +774,11 @@ window.SATZBAU_DATA = {
       "topic": "cafe",
       "level": "schwer",
       "vi": "Cho tôi một cốc cà phê, không đá.",
-      "de": "Eine Tasse Kaffee ohne Eis, bitte.",
+      "de": "Gib mir eine Tasse Kaffee ohne Eis.",
       "tokens": [
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
         },
         {
           "t": "một",
@@ -799,8 +811,8 @@ window.SATZBAU_DATA = {
       "id": "cafe-h3",
       "topic": "cafe",
       "level": "schwer",
-      "vi": "Ngồi đây được không? Cho tôi cà phê sữa.",
-      "de": "Kann ich mich hier hinsetzen? Einen Milchkaffee, bitte.",
+      "vi": "Ngồi đây được không? Cho tôi một cốc cà phê sữa.",
+      "de": "Kann ich mich hier hinsetzen? Gib mir eine Tasse Milchkaffee.",
       "tokens": [
         {
           "t": "Ngồi",
@@ -820,7 +832,15 @@ window.SATZBAU_DATA = {
         },
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
+        },
+        {
+          "t": "một",
+          "d": "eine"
+        },
+        {
+          "t": "cốc",
+          "d": "Tasse"
         },
         {
           "t": "cà phê",
@@ -841,16 +861,20 @@ window.SATZBAU_DATA = {
       "id": "cafe-h4",
       "topic": "cafe",
       "level": "schwer",
-      "vi": "Cho tôi một cà phê trứng, mang về.",
-      "de": "Einen Eierkaffee zum Mitnehmen, bitte.",
+      "vi": "Cho tôi một cốc cà phê trứng, mang về.",
+      "de": "Gib mir ein Glas Eierkaffee zum Mitnehmen.",
       "tokens": [
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
         },
         {
           "t": "một",
           "d": "ein"
+        },
+        {
+          "t": "cốc",
+          "d": "Glas"
         },
         {
           "t": "cà phê",
@@ -1000,11 +1024,11 @@ window.SATZBAU_DATA = {
       "topic": "markt",
       "level": "leicht",
       "vi": "Cho tôi một ký xoài.",
-      "de": "Ein Kilo Mango, bitte.",
+      "de": "Gib mir ein Kilo Mango.",
       "tokens": [
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
         },
         {
           "t": "một",
@@ -1082,11 +1106,11 @@ window.SATZBAU_DATA = {
       "topic": "markt",
       "level": "mittel",
       "vi": "Cho tôi một ký chuối.",
-      "de": "Ein Kilo Bananen, bitte.",
+      "de": "Gib mir ein Kilo Bananen.",
       "tokens": [
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
         },
         {
           "t": "một",
@@ -1112,11 +1136,11 @@ window.SATZBAU_DATA = {
       "topic": "markt",
       "level": "mittel",
       "vi": "Cho tôi một ký dưa hấu.",
-      "de": "Ein Kilo Wassermelone, bitte.",
+      "de": "Gib mir ein Kilo Wassermelone.",
       "tokens": [
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
         },
         {
           "t": "một",
@@ -1142,11 +1166,11 @@ window.SATZBAU_DATA = {
       "topic": "markt",
       "level": "mittel",
       "vi": "Cho tôi xin một cái túi.",
-      "de": "Eine Tüte, bitte.",
+      "de": "Gib mir bitte eine Tüte.",
       "tokens": [
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
         },
         {
           "t": "xin",
@@ -1248,11 +1272,11 @@ window.SATZBAU_DATA = {
       "topic": "markt",
       "level": "schwer",
       "vi": "Cho tôi hai ký xoài. Bao nhiêu một ký?",
-      "de": "Zwei Kilo Mango, bitte. Wie viel kostet ein Kilo?",
+      "de": "Gib mir zwei Kilo Mango. Wie viel kostet ein Kilo?",
       "tokens": [
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
         },
         {
           "t": "hai",
@@ -1290,11 +1314,11 @@ window.SATZBAU_DATA = {
       "topic": "markt",
       "level": "schwer",
       "vi": "Cho tôi một ký chuối. Bớt được không?",
-      "de": "Ein Kilo Bananen, bitte. Kannst du etwas nachlassen?",
+      "de": "Gib mir ein Kilo Bananen. Kannst du etwas nachlassen?",
       "tokens": [
         {
           "t": "Cho tôi",
-          "d": "ich hätte gern"
+          "d": "gib mir"
         },
         {
           "t": "một",
@@ -1332,7 +1356,7 @@ window.SATZBAU_DATA = {
       "topic": "markt",
       "level": "schwer",
       "vi": "Cái này bao nhiêu? Gói giúp tôi nhé.",
-      "de": "Was kostet das? Bitte einpacken.",
+      "de": "Was kostet das? Pack es für mich ein, ja?",
       "tokens": [
         {
           "t": "Cái",
@@ -1473,7 +1497,7 @@ window.SATZBAU_DATA = {
       {
         "id": "w-cafe-11",
         "t": "Cho tôi",
-        "d": "ich hätte gern",
+        "d": "gib mir",
         "source": "L1"
       },
       {
@@ -1644,8 +1668,8 @@ window.SATZBAU_DATA = {
         "đá"
       ],
       "vi": "Cho tôi một cốc cà phê.",
-      "de": "Ich hätte gern eine Tasse Kaffee.",
-      "cue": "Ich hätte gern eine Tasse … Kaffee.",
+      "de": "Gib mir eine Tasse Kaffee.",
+      "cue": "Gib mir eine Tasse … Kaffee.",
       "tip": "Die Zahl „một“ (ein) steht vor dem Gefäß „cốc“.",
       "source": "L1+L4",
       "unsure": null
@@ -1654,7 +1678,7 @@ window.SATZBAU_DATA = {
       "id": "g-cafe-e2",
       "topic": "cafe",
       "level": "leicht",
-      "left": "Cho tôi cà phê",
+      "left": "Cho tôi một cốc cà phê",
       "right": ".",
       "answer": "sữa",
       "options": [
@@ -1662,9 +1686,9 @@ window.SATZBAU_DATA = {
         "muối",
         "túi"
       ],
-      "vi": "Cho tôi cà phê sữa.",
-      "de": "Einen Milchkaffee, bitte.",
-      "cue": "Ich hätte gern Kaffee mit …",
+      "vi": "Cho tôi một cốc cà phê sữa.",
+      "de": "Gib mir eine Tasse Milchkaffee.",
+      "cue": "Gib mir eine Tasse Kaffee mit …",
       "tip": "Die Sorte steht hinter dem Nomen: „cà phê sữa“.",
       "source": "L1-Baustein cà phê sữa",
       "unsure": null
@@ -1721,7 +1745,7 @@ window.SATZBAU_DATA = {
         "đá"
       ],
       "vi": "Cho tôi xem thực đơn.",
-      "de": "Die Speisekarte, bitte.",
+      "de": "Zeig mir die Speisekarte.",
       "cue": "Ich möchte die Karte …",
       "tip": "„xem“ heißt „ansehen“ und steht vor „thực đơn“.",
       "source": "L8",
@@ -1751,7 +1775,7 @@ window.SATZBAU_DATA = {
       "id": "g-cafe-m3",
       "topic": "cafe",
       "level": "mittel",
-      "left": "Cho tôi cà phê,",
+      "left": "Cho tôi một cốc cà phê,",
       "right": "đá.",
       "answer": "không",
       "options": [
@@ -1760,8 +1784,8 @@ window.SATZBAU_DATA = {
         "có",
         "sẽ"
       ],
-      "vi": "Cho tôi cà phê, không đá.",
-      "de": "Einen Kaffee ohne Eis, bitte.",
+      "vi": "Cho tôi một cốc cà phê, không đá.",
+      "de": "Gib mir eine Tasse Kaffee ohne Eis.",
       "cue": "Kaffee … Eis.",
       "tip": "„không đá“ kommt nach dem Getränk: ohne Eis.",
       "source": "Kombination L1+L8",
@@ -1843,7 +1867,7 @@ window.SATZBAU_DATA = {
         "đắt"
       ],
       "vi": "Cho tôi một ký xoài.",
-      "de": "Ein Kilo Mango, bitte.",
+      "de": "Gib mir ein Kilo Mango.",
       "cue": "Ich hätte gern … Kilo Mango.",
       "tip": "Zahl und „ký“ stehen vor der Frucht.",
       "source": "Obst-L4",
@@ -1920,7 +1944,7 @@ window.SATZBAU_DATA = {
         "cốc"
       ],
       "vi": "Cho tôi một ký chuối.",
-      "de": "Ein Kilo Bananen, bitte.",
+      "de": "Gib mir ein Kilo Bananen.",
       "cue": "Ein Kilo …, bitte.",
       "tip": "Die Frucht steht am Ende: Zahl, Kilo, dann „chuối“.",
       "source": "Obst-L4",

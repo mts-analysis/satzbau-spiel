@@ -4,12 +4,20 @@
     window.SATZBAU_DATA.sprintSentences = [
   {
     "id": "cafe-e1",
-    "vi": "Cho tôi cà phê sữa đá.",
-    "de": "Einen Eiskaffee mit Milch, bitte.",
+    "vi": "Cho tôi một cốc cà phê sữa đá.",
+    "de": "Gib mir ein Glas Eiskaffee mit Milch.",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
+      },
+      {
+        "t": "một",
+        "d": "ein"
+      },
+      {
+        "t": "cốc",
+        "d": "Glas"
       },
       {
         "t": "cà phê",
@@ -33,11 +41,11 @@
   {
     "id": "cafe-e2",
     "vi": "Cho tôi một cốc cà phê.",
-    "de": "Eine Tasse Kaffee, bitte.",
+    "de": "Gib mir eine Tasse Kaffee.",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
       },
       {
         "t": "một",
@@ -109,7 +117,7 @@
   {
     "id": "cafe-e5",
     "vi": "Cho tôi mang về.",
-    "de": "Ich hätte es gern zum Mitnehmen.",
+    "de": "Gib mir zum Mitnehmen.",
     "accept": [
       "Làm ơn cho tôi mang về.",
       "Làm ơn mang về."
@@ -121,7 +129,7 @@
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
       },
       {
         "t": "mang",
@@ -140,16 +148,20 @@
   },
   {
     "id": "cafe-m1",
-    "vi": "Cho tôi một cà phê trứng.",
-    "de": "Einen Eierkaffee, bitte.",
+    "vi": "Cho tôi một cốc cà phê trứng.",
+    "de": "Gib mir ein Glas Eierkaffee.",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
       },
       {
         "t": "một",
         "d": "ein"
+      },
+      {
+        "t": "cốc",
+        "d": "Glas"
       },
       {
         "t": "cà phê",
@@ -225,11 +237,11 @@
   {
     "id": "cafe-m4",
     "vi": "Cho tôi xem thực đơn.",
-    "de": "Die Speisekarte, bitte.",
+    "de": "Zeig mir die Speisekarte.",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
       },
       {
         "t": "xem",
@@ -249,7 +261,7 @@
   {
     "id": "cafe-m5",
     "vi": "Tính tiền nhé.",
-    "de": "Die Rechnung, bitte.",
+    "de": "Die Rechnung, ja?",
     "tokens": [
       {
         "t": "Tính",
@@ -273,11 +285,11 @@
   {
     "id": "cafe-h1",
     "vi": "Cho tôi một cốc cà phê sữa đá.",
-    "de": "Ein Glas Eiskaffee mit Milch, bitte.",
+    "de": "Gib mir ein Glas Eiskaffee mit Milch.",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
       },
       {
         "t": "một",
@@ -309,11 +321,11 @@
   {
     "id": "cafe-h2",
     "vi": "Cho tôi một cốc cà phê, không đá.",
-    "de": "Eine Tasse Kaffee ohne Eis, bitte.",
+    "de": "Gib mir eine Tasse Kaffee ohne Eis.",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
       },
       {
         "t": "một",
@@ -344,8 +356,8 @@
   },
   {
     "id": "cafe-h3",
-    "vi": "Ngồi đây được không? Cho tôi cà phê sữa.",
-    "de": "Kann ich mich hier hinsetzen? Einen Milchkaffee, bitte.",
+    "vi": "Ngồi đây được không? Cho tôi một cốc cà phê sữa.",
+    "de": "Kann ich mich hier hinsetzen? Gib mir eine Tasse Milchkaffee.",
     "tokens": [
       {
         "t": "Ngồi",
@@ -365,7 +377,15 @@
       },
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
+      },
+      {
+        "t": "một",
+        "d": "eine"
+      },
+      {
+        "t": "cốc",
+        "d": "Tasse"
       },
       {
         "t": "cà phê",
@@ -384,16 +404,20 @@
   },
   {
     "id": "cafe-h4",
-    "vi": "Cho tôi một cà phê trứng, mang về.",
-    "de": "Einen Eierkaffee zum Mitnehmen, bitte.",
+    "vi": "Cho tôi một cốc cà phê trứng, mang về.",
+    "de": "Gib mir ein Glas Eierkaffee zum Mitnehmen.",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
       },
       {
         "t": "một",
         "d": "ein"
+      },
+      {
+        "t": "cốc",
+        "d": "Glas"
       },
       {
         "t": "cà phê",
@@ -533,11 +557,11 @@
   {
     "id": "markt-e4",
     "vi": "Cho tôi một ký xoài.",
-    "de": "Ein Kilo Mango, bitte.",
+    "de": "Gib mir ein Kilo Mango.",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
       },
       {
         "t": "một",
@@ -609,11 +633,11 @@
   {
     "id": "markt-m2",
     "vi": "Cho tôi một ký chuối.",
-    "de": "Ein Kilo Bananen, bitte.",
+    "de": "Gib mir ein Kilo Bananen.",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
       },
       {
         "t": "một",
@@ -637,11 +661,11 @@
   {
     "id": "markt-m3",
     "vi": "Cho tôi một ký dưa hấu.",
-    "de": "Ein Kilo Wassermelone, bitte.",
+    "de": "Gib mir ein Kilo Wassermelone.",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
       },
       {
         "t": "một",
@@ -665,11 +689,11 @@
   {
     "id": "markt-m4",
     "vi": "Cho tôi xin một cái túi.",
-    "de": "Eine Tüte, bitte.",
+    "de": "Gib mir bitte eine Tüte.",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
       },
       {
         "t": "xin",
@@ -765,11 +789,11 @@
   {
     "id": "markt-h2",
     "vi": "Cho tôi hai ký xoài. Bao nhiêu một ký?",
-    "de": "Zwei Kilo Mango, bitte. Wie viel kostet ein Kilo?",
+    "de": "Gib mir zwei Kilo Mango. Wie viel kostet ein Kilo?",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
       },
       {
         "t": "hai",
@@ -805,11 +829,11 @@
   {
     "id": "markt-h3",
     "vi": "Cho tôi một ký chuối. Bớt được không?",
-    "de": "Ein Kilo Bananen, bitte. Kannst du etwas nachlassen?",
+    "de": "Gib mir ein Kilo Bananen. Kannst du etwas nachlassen?",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": "ich hätte gern"
+        "d": "gib mir"
       },
       {
         "t": "một",
@@ -845,7 +869,7 @@
   {
     "id": "markt-h4",
     "vi": "Cái này bao nhiêu? Gói giúp tôi nhé.",
-    "de": "Was kostet das? Bitte einpacken.",
+    "de": "Was kostet das? Pack es für mich ein, ja?",
     "tokens": [
       {
         "t": "Cái",
@@ -1101,7 +1125,7 @@
   {
     "id": "b-l16-1",
     "vi": "Cho tôi hai cốc bia hơi.",
-    "de": "Zwei Gläser Fassbier, bitte.",
+    "de": "Gib mir zwei Gläser Fassbier.",
     "tokens": [
       {
         "t": "Cho tôi",
@@ -1173,7 +1197,7 @@
   {
     "id": "b-l11-2",
     "vi": "Cho tôi một vé đi Huế.",
-    "de": "Ein Ticket nach Huế, bitte.",
+    "de": "Gib mir ein Ticket nach Huế.",
     "tokens": [
       {
         "t": "Cho tôi",
@@ -1273,7 +1297,7 @@
   {
     "id": "b-l17-2",
     "vi": "Đổ đầy bình nhé!",
-    "de": "Volltanken, bitte!",
+    "de": "Volltanken, ja!",
     "tokens": [
       {
         "t": "Đổ đầy",
@@ -1493,7 +1517,7 @@
   {
     "id": "r-cl-3",
     "vi": "Cho tôi thuê một cái ô.",
-    "de": "Ich möchte einen Sonnenschirm mieten.",
+    "de": "Gib mir einen Sonnenschirm zum Mieten.",
     "tokens": [
       {
         "t": "Cho tôi",
@@ -1577,7 +1601,7 @@
   {
     "id": "p02",
     "vi": "Cho tôi một bát phở, không cay.",
-    "de": "Eine Schale Phở, bitte, nicht scharf.",
+    "de": "Gib mir eine Schale Phở, nicht scharf.",
     "tokens": [
       {
         "t": "Cho tôi",
@@ -1601,7 +1625,7 @@
   {
     "id": "p03",
     "vi": "Cho tôi một bánh mì.",
-    "de": "Ein Bánh mì, bitte.",
+    "de": "Gib mir ein Bánh mì.",
     "tokens": [
       {
         "t": "Cho tôi",
@@ -1644,16 +1668,28 @@
   },
   {
     "id": "g-cafe-e2",
-    "vi": "Cho tôi cà phê sữa.",
-    "de": "Einen Milchkaffee, bitte.",
+    "vi": "Cho tôi một cốc cà phê sữa.",
+    "de": "Gib mir eine Tasse Milchkaffee.",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": ""
+        "d": "gib mir"
       },
       {
-        "t": "cà phê sữa.",
-        "d": ""
+        "t": "một",
+        "d": "eine"
+      },
+      {
+        "t": "cốc",
+        "d": "Tasse"
+      },
+      {
+        "t": "cà phê",
+        "d": "Kaffee"
+      },
+      {
+        "t": "sữa",
+        "d": "Milch"
       }
     ],
     "audioId": "g-cafe-e2",
@@ -1696,24 +1732,32 @@
   },
   {
     "id": "g-cafe-m3",
-    "vi": "Cho tôi cà phê, không đá.",
-    "de": "Einen Kaffee ohne Eis, bitte.",
+    "vi": "Cho tôi một cốc cà phê, không đá.",
+    "de": "Gib mir eine Tasse Kaffee ohne Eis.",
     "tokens": [
       {
         "t": "Cho tôi",
-        "d": ""
+        "d": "gib mir"
       },
       {
-        "t": "cà",
-        "d": ""
+        "t": "một",
+        "d": "eine"
       },
       {
-        "t": "phê,",
-        "d": ""
+        "t": "cốc",
+        "d": "Tasse"
       },
       {
-        "t": "không đá.",
-        "d": ""
+        "t": "cà phê",
+        "d": "Kaffee"
+      },
+      {
+        "t": "không",
+        "d": "ohne"
+      },
+      {
+        "t": "đá",
+        "d": "Eis"
       }
     ],
     "audioId": "g-cafe-m3",
@@ -2132,8 +2176,8 @@
   },
   {
     "id": "sp-vi-thema_bezahlen-7",
-    "vi": "Cho tôi một cà phê sữa đá.",
-    "de": "Einen Eiskaffee mit Milch, bitte.",
+    "vi": "Cho tôi một cốc cà phê sữa đá.",
+    "de": "Gib mir ein Glas Eiskaffee mit Milch.",
     "tokens": [
       {
         "t": "Cho tôi",
@@ -2142,6 +2186,10 @@
       {
         "t": "một",
         "d": "ein"
+      },
+      {
+        "t": "cốc",
+        "d": "Glas"
       },
       {
         "t": "cà phê",
@@ -2557,7 +2605,7 @@
   {
     "id": "sp-vi-thema_bezahlen-10",
     "vi": "Cho tôi hai bánh mì.",
-    "de": "Zwei Bánh mì, bitte.",
+    "de": "Gib mir zwei Bánh mì.",
     "tokens": [
       {
         "t": "Cho tôi",
@@ -3113,7 +3161,7 @@
   {
     "id": "sp-vi-thema_bezahlen-14",
     "vi": "Em ơi, tính tiền!",
-    "de": "Die Rechnung, bitte!",
+    "de": "Hallo, die Rechnung!",
     "tokens": [
       {
         "t": "Em ơi,",
@@ -3421,7 +3469,7 @@
   {
     "id": "sp-vi-l33-2",
     "vi": "Giao đến địa chỉ này.",
-    "de": "Bitte an diese Adresse liefern.",
+    "de": "An diese Adresse liefern.",
     "tokens": [
       {
         "t": "Giao",
@@ -3693,7 +3741,7 @@
   {
     "id": "sp-vi-l33-4",
     "vi": "Để trước cửa giúp tôi.",
-    "de": "Bitte vor die Tür stellen.",
+    "de": "Vor die Tür stellen für mich.",
     "tokens": [
       {
         "t": "Để",
@@ -3753,7 +3801,7 @@
   {
     "id": "sp-vi-l43-2",
     "vi": "Cho anh xem thực đơn.",
-    "de": "Die Speisekarte, bitte.",
+    "de": "Zeig mir die Speisekarte.",
     "tokens": [
       {
         "t": "Cho",
@@ -4013,7 +4061,7 @@
   {
     "id": "es-s-bar-02",
     "vi": "Un café con leche, por favor.",
-    "de": "Einen Milchkaffee, bitte!",
+    "de": "Einen Milchkaffee, bitte.",
     "tokens": [
       {
         "t": "Un",
@@ -4481,7 +4529,7 @@
   {
     "id": "es-s-bar-22",
     "vi": "Un pincho de tortilla.",
-    "de": "Ein Stück Tortilla, bitte.",
+    "de": "Ein Pincho Tortilla.",
     "tokens": [
       {
         "t": "Un",
@@ -5813,7 +5861,7 @@
   {
     "id": "sp-es-ES_YT_Thema_Bitte_KoenntenSie_DarfIch-11",
     "vi": "¿Podría hablar más despacio?",
-    "de": "Könnten Sie bitte langsamer sprechen?",
+    "de": "Könnten Sie langsamer sprechen?",
     "tokens": [
       {
         "t": "¿Podría",
@@ -5897,7 +5945,7 @@
   {
     "id": "sp-es-ES_YT_Thema_Bitte_KoenntenSie_DarfIch-12",
     "vi": "¿Podría repetirlo?",
-    "de": "Könnten Sie das bitte wiederholen?",
+    "de": "Könnten Sie das wiederholen?",
     "tokens": [
       {
         "t": "¿Podría",
@@ -5969,7 +6017,7 @@
   {
     "id": "sp-es-ES_YT_Thema_Bitte_KoenntenSie_DarfIch-13",
     "vi": "¿Podría escribirlo?",
-    "de": "Könnten Sie das bitte aufschreiben?",
+    "de": "Könnten Sie das aufschreiben?",
     "tokens": [
       {
         "t": "¿Podría",
@@ -6381,7 +6429,7 @@
   {
     "id": "sp-es-ES_YT_Thema_Bitte_KoenntenSie_DarfIch-18",
     "vi": "¿Podría comprobarlo?",
-    "de": "Könnten Sie das bitte überprüfen?",
+    "de": "Könnten Sie das überprüfen?",
     "tokens": [
       {
         "t": "¿Podría",

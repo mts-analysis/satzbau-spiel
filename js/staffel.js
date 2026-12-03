@@ -546,7 +546,7 @@
     {
       "id": "w-l01-03",
       "t": "Cho tôi…",
-      "d": "Ich hätte gern…",
+      "d": "Gib mir…",
       "source": "L1"
     },
     {
@@ -1292,7 +1292,7 @@
     {
       "id": "w-l23-05",
       "t": "Cho tôi mang về",
-      "d": "Ich hätte es gern zum Mitnehmen.",
+      "d": "Gib mir zum Mitnehmen.",
       "accept": [
         "Làm ơn cho tôi mang về",
         "Làm ơn mang về"
@@ -2094,7 +2094,7 @@
     {
       "id": "wd-l01-03",
       "t": "Cho tôi…",
-      "d": "Ich hätte gern…"
+      "d": "Gib mir…"
     },
     {
       "id": "wd-l01-04",
@@ -2136,7 +2136,7 @@
     {
       "id": "wd-l01-03",
       "t": "Cho tôi…",
-      "d": "Ich hätte gern…"
+      "d": "Gib mir…"
     },
     {
       "id": "wd-l01-04",
@@ -2178,7 +2178,7 @@
     {
       "id": "wd-l01-03",
       "t": "Cho tôi…",
-      "d": "Ich hätte gern…"
+      "d": "Gib mir…"
     },
     {
       "id": "wd-l01-04",
@@ -2220,7 +2220,7 @@
     {
       "id": "wd-l01-03",
       "t": "Cho tôi…",
-      "d": "Ich hätte gern…"
+      "d": "Gib mir…"
     },
     {
       "id": "wd-l01-04",
@@ -4067,10 +4067,12 @@
     "id": "b-l01-2",
     "set": "l01",
     "level": "mittel",
-    "vi": "Cho tôi cà phê sữa đá.",
-    "de": "Einen Eiskaffee mit Milch, bitte.",
+    "vi": "Cho tôi một cốc cà phê sữa đá.",
+    "de": "Gib mir ein Glas Eiskaffee mit Milch.",
     "tokens": [
       "Cho tôi",
+      "một",
+      "cốc",
       "cà phê sữa đá"
     ],
     "source": "L1",
@@ -4143,7 +4145,7 @@
     "set": "l16",
     "level": "mittel",
     "vi": "Cho tôi hai cốc bia hơi.",
-    "de": "Zwei Gläser Fassbier, bitte.",
+    "de": "Gib mir zwei Gläser Fassbier.",
     "tokens": [
       "Cho tôi",
       "hai cốc",
@@ -4206,7 +4208,7 @@
     "set": "l01",
     "level": "schwer",
     "vi": "Cho tôi một cốc cà phê sữa đá.",
-    "de": "Ein Glas Eiskaffee mit Milch, bitte.",
+    "de": "Gib mir ein Glas Eiskaffee mit Milch.",
     "tokens": [
       "Cho tôi",
       "một cốc",
@@ -4224,7 +4226,7 @@
     "set": "l08",
     "level": "schwer",
     "vi": "Cho tôi xem thực đơn.",
-    "de": "Die Speisekarte, bitte.",
+    "de": "Zeig mir die Speisekarte.",
     "tokens": [
       "Cho tôi",
       "xem",
@@ -4241,7 +4243,7 @@
     "set": "l11",
     "level": "schwer",
     "vi": "Cho tôi một vé đi Huế.",
-    "de": "Ein Ticket nach Huế, bitte.",
+    "de": "Gib mir ein Ticket nach Huế.",
     "tokens": [
       "Cho tôi",
       "một vé",
@@ -4309,7 +4311,7 @@
     "set": "l17",
     "level": "schwer",
     "vi": "Đổ đầy bình nhé!",
-    "de": "Volltanken, bitte!",
+    "de": "Volltanken, ja!",
     "tokens": [
       "Đổ đầy",
       "bình",
@@ -4619,7 +4621,7 @@
       "các"
     ],
     "vi": "Cho tôi một cốc cà phê.",
-    "de": "Eine Tasse Kaffee, bitte.",
+    "de": "Gib mir eine Tasse Kaffee.",
     "hint": "Klassifikator vor dem Nomen",
     "rule": "Zahl und Klassifikator stehen vor dem Nomen: một cốc cà phê (eine Tasse Kaffee). Nicht „cà phê một cốc“.",
     "cue": "eine Tasse",
@@ -4642,7 +4644,7 @@
       "vé"
     ],
     "vi": "Cho tôi hai cốc bia hơi.",
-    "de": "Zwei Gläser Fassbier, bitte.",
+    "de": "Gib mir zwei Gläser Fassbier.",
     "hint": "Klassifikator vor dem Nomen",
     "rule": "Nach der Zahl kommt der Klassifikator, dann das Nomen: hai cốc bia hơi (zwei Gläser Fassbier). cốc passt zu Getränken im Glas.",
     "cue": "zwei Gläser Fassbier",
@@ -4664,7 +4666,7 @@
       "người"
     ],
     "vi": "Cho tôi thuê một cái ô.",
-    "de": "Ich möchte einen Sonnenschirm mieten.",
+    "de": "Gib mir einen Sonnenschirm zum Mieten.",
     "hint": "Klassifikator vor dem Nomen",
     "rule": "cái ist der allgemeine Klassifikator für Dinge: một cái ô (ein Schirm). Er steht zwischen Zahl und Nomen.",
     "cue": "ein Schirm",
@@ -4768,7 +4770,7 @@
       "photographer": "Nguyễn Tiến Thịnh",
       "page": "https://www.pexels.com/photo/refreshing-vietnamese-iced-coffee-on-a-wooden-table-32528933/",
     "vi": "Cho tôi một cốc cà phê sữa đá.",
-    "de": "Ein Glas Eiskaffee mit Milch, bitte.",
+    "de": "Gib mir ein Glas Eiskaffee mit Milch.",
     "tokens": [
       "Cho tôi",
       "một cốc",
@@ -4783,7 +4785,7 @@
       "photographer": "Nam Phong Bùi",
       "page": "https://www.pexels.com/photo/pho-soup-noodles-in-white-ceramic-bowl-4153908/",
     "vi": "Cho tôi một bát phở, không cay.",
-    "de": "Eine Schale Phở, bitte, nicht scharf.",
+    "de": "Gib mir eine Schale Phở, nicht scharf.",
     "tokens": [
       "Cho tôi",
       "một bát phở,",
@@ -4799,7 +4801,7 @@
       "photographer": "Hậu Mai",
       "page": "https://www.pexels.com/photo/vietnamese-banh-mi-sandwich-on-newspaper-32961649/",
     "vi": "Cho tôi một bánh mì.",
-    "de": "Ein Bánh mì, bitte.",
+    "de": "Gib mir ein Bánh mì.",
     "tokens": [
       "Cho tôi",
       "một",
@@ -4884,7 +4886,7 @@
       "photographer": "Atlantic Ambience",
       "page": "https://www.pexels.com/photo/close-up-of-glasses-with-beer-on-table-12944780/",
     "vi": "Cho tôi hai cốc bia hơi.",
-    "de": "Zwei Gläser Fassbier, bitte.",
+    "de": "Gib mir zwei Gläser Fassbier.",
     "tokens": [
       "Cho tôi",
       "hai cốc",

@@ -1,0 +1,73 @@
+{
+  "voice": "vi-VN-Wavenet-A",
+  "unique_texts": 4,
+  "unique_chars": 142,
+  "billed_chars_this_run": 284,
+  "new_requests": 8,
+  "files": [
+    {
+      "id": "cafe-m1",
+      "rate": "normal",
+      "chars": 29,
+      "bytes": 10727,
+      "file": "cafe-m1_normal.mp3",
+      "text": "Cho tôi một cốc cà phê trứng."
+    },
+    {
+      "id": "cafe-m1",
+      "rate": "slow",
+      "chars": 29,
+      "bytes": 14018,
+      "file": "cafe-m1_slow.mp3",
+      "text": "Cho tôi một cốc cà phê trứng."
+    },
+    {
+      "id": "cafe-h3",
+      "rate": "normal",
+      "chars": 48,
+      "bytes": 18250,
+      "file": "cafe-h3_normal.mp3",
+      "text": "Ngồi đây được không? Cho tôi một cốc cà phê sữa."
+    },
+    {
+      "id": "cafe-h3",
+      "rate": "slow",
+      "chars": 48,
+      "bytes": 23893,
+      "file": "cafe-h3_slow.mp3",
+      "text": "Ngồi đây được không? Cho tôi một cốc cà phê sữa."
+    },
+    {
+      "id": "cafe-h4",
+      "rate": "normal",
+      "chars": 38,
+      "bytes": 14959,
+      "file": "cafe-h4_normal.mp3",
+      "text": "Cho tôi một cốc cà phê trứng, mang về."
+    },
+    {
+      "id": "cafe-h4",
+      "rate": "slow",
+      "chars": 38,
+      "bytes": 19818,
+      "file": "cafe-h4_slow.mp3",
+      "text": "Cho tôi một cốc cà phê trứng, mang về."
+    },
+    {
+      "id": "g-cafe-e2",
+      "rate": "normal",
+      "chars": 27,
+      "bytes": 10884,
+      "file": "g-cafe-e2_normal.mp3",
+      "text": "Cho tôi một cốc cà phê sữa."
+    },
+    {
+      "id": "g-cafe-e2",
+      "rate": "slow",
+      "chars": 27,
+      "bytes": 14175,
+      "file": "g-cafe-e2_slow.mp3",
+      "text": "Cho tôi một cốc cà phê sữa."
+    }
+  ]
+}

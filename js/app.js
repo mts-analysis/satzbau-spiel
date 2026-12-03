@@ -128,6 +128,12 @@
     if (sc) sc.scrollTop = 0;
     if (document.scrollingElement) document.scrollingElement.scrollLeft = 0;
     window.scrollTo(0, 0);
+    const gameScreen = $("#screen-game");
+    if (gameScreen) gameScreen.classList.toggle("is-sprint", name === "game" && game && game.mode === "sprint");
+  }
+  function literalLine(sent) {
+    if (!sent) return "";
+    return String(sent.literal || sent.wortlich || sent.wörtlich || "").trim();
   }
 
   function flagSVGs() {
@@ -1768,6 +1774,7 @@
       </div>
       <div class="solution"><div class="lbl">Gemeint war</div>
         <p class="vn-sol">${esc(sent.vi)}</p>
+        ${literalLine(sent) ? `<p class="literal-de">wörtlich: ${esc(literalLine(sent))}</p>` : ""}
         <p class="de-sol">${esc(sent.de)}</p>
       </div>
     </div>`;
@@ -1786,6 +1793,7 @@
       <div class="tip"><div class="lbl">💡 Tipp</div>${tipBody}
       <div class="solution"><div class="lbl">Richtige Lösung</div>
         <p class="vn-sol">${esc(sent.vi)}</p>
+        ${literalLine(sent) ? `<p class="literal-de">wörtlich: ${esc(literalLine(sent))}</p>` : ""}
         <p class="de-sol">${esc(sent.de)}</p>
       </div>
     </div>`;
@@ -4213,6 +4221,7 @@
         <div class="sprint-speak">
           ${fb.altAccepted ? `<p class="alt-ok">${esc(fb.altHint || altHintText(sent))}</p>` : ""}
           <p class="vn-sol" id="sprint-vi">${esc(sent.vi)}</p>
+          ${literalLine(sent) ? `<p class="literal-de">wörtlich: ${esc(literalLine(sent))}</p>` : ""}
           <p class="sprint-hint">Die Lehrerin spricht. Sprich den Satz laut nach.</p>
           <p class="de-sol">${fb.perfect ? "+" + fb.gained + " Punkte" : (fb.timedOut ? "Die Zeit war um." : "Kommt gleich noch einmal in der Serie.")}</p>
         </div>
@@ -4344,7 +4353,7 @@
 
   // Expose a tiny test hook for Playwright (no gameplay shortcuts besides this)
   window.__satzbau = {
-    startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, enterSprintAnswer, finishSprintItem, nextSprint, memoryFlip,
+    startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, startSprintItem, enterSprintAnswer, finishSprintItem, nextSprint, renderSprint, memoryFlip,
     isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel, useVocabTip,
     allVocabItems, vocabPoolForLevel, vocabItemBand, vocabItemStats, vocabOptionCount, vocabOptionsFor,
     vocabShape, vocabEndPunct, vocabDisplayMode, displayVocabOption, capVocabText, fitVocabChoiceType, fitMemoryType,
