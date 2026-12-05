@@ -1,0 +1,63 @@
+/* V2.0 Hören unterwegs – UI-Texte in den Menüsprachen [vi, th, es, en] */
+(function () {
+  if (!window.I18N || !window.I18N.dict) return;
+  Object.assign(window.I18N.dict, {
+    "Unterwegs hören": ["Nghe khi di chuyển", "ฟังระหว่างเดินทาง", "Escuchar en ruta", "Listen on the go"],
+    "Hören unterwegs": ["Nghe khi di chuyển", "ฟังระหว่างเดินทาง", "Escuchar en ruta", "Listen on the go"],
+    "easy Talk · Hören unterwegs": ["easy Talk · Nghe khi di chuyển", "easy Talk · ฟังระหว่างเดินทาง", "easy Talk · Escuchar en ruta", "easy Talk · Listen on the go"],
+    "Eine Spur für Kopfhörer, Auto & Sperrbildschirm": ["Một bản nghe cho tai nghe, xe hơi & màn hình khóa", "แทร็กเดียวสำหรับหูฟัง รถ และหน้าจอล็อก", "Una pista para auriculares, coche y pantalla de bloqueo", "One track for headphones, car & lock screen"],
+    "MP3 · Pausen zum Nachsprechen": ["MP3 · có khoảng lặng để nói theo", "MP3 · มีช่วงหยุดให้พูดตาม", "MP3 · pausas para repetir", "MP3 · pauses to repeat"],
+    "Themen": ["Chủ đề", "หัวข้อ", "Temas", "Topics"],
+    "Szenen": ["Tình huống", "สถานการณ์", "Escenas", "Scenes"],
+    "Fragewörter": ["Từ để hỏi", "คำถาม", "Interrogativos", "Question words"],
+    "Schwache Wörter": ["Từ còn yếu", "คำที่ยังไม่แม่น", "Palabras flojas", "Weak words"],
+    "Schwach": ["Từ yếu", "ยังไม่แม่น", "Flojas", "Weak"],
+    "Alle wählen": ["Chọn tất cả", "เลือกทั้งหมด", "Elegir todo", "Select all"],
+    "Keine": ["Bỏ chọn", "ไม่เลือก", "Ninguno", "None"],
+    "# Sätze": ["# câu", "# ประโยค", "# frases", "# sentences"],
+    "1 Satz": ["1 câu", "1 ประโยค", "1 frase", "1 sentence"],
+    "Pause zum Nachsprechen": ["Khoảng lặng để nói theo", "ช่วงหยุดให้พูดตาม", "Pausa para repetir", "Pause to repeat"],
+    "Wiederholungen": ["Số lần lặp", "จำนวนครั้งที่ซ้ำ", "Repeticiones", "Repetitions"],
+    "Schleife": ["Lặp lại cả bài", "เล่นวนซ้ำ", "Bucle", "Loop"],
+    "Auto": ["Tự động", "อัตโนมัติ", "Auto", "Auto"],
+    "Aus": ["Tắt", "ปิด", "No", "Off"],
+    "An": ["Bật", "เปิด", "Sí", "On"],
+    "▶ Abspielen": ["▶ Phát", "▶ เล่น", "▶ Reproducir", "▶ Play"],
+    "Wähle oben, was du hören willst.": ["Hãy chọn ở trên nội dung bạn muốn nghe.", "เลือกด้านบนว่าต้องการฟังอะไร", "Elige arriba lo que quieres escuchar.", "Choose above what you want to hear."],
+    "{n} Sätze · ca. {m} min": ["{n} câu · khoảng {m} phút", "{n} ประโยค · ประมาณ {m} นาที", "{n} frases · aprox. {m} min", "{n} sentences · approx. {m} min"],
+    "Spur auf {n} Sätze begrenzt": ["Bản nghe giới hạn {n} câu", "แทร็กจำกัดที่ {n} ประโยค", "Pista limitada a {n} frases", "Track limited to {n} sentences"],
+    "Noch keine schwachen Wörter. Übe zuerst ein paar Fragewörter – Wörter in Box 0–1 erscheinen dann hier.": ["Chưa có từ yếu. Hãy luyện vài từ để hỏi trước – các từ ở hộp 0–1 sẽ hiện ở đây.", "ยังไม่มีคำที่ยังไม่แม่น ลองฝึกคำถามก่อน – คำในกล่อง 0–1 จะแสดงที่นี่", "Aún no hay palabras flojas. Practica primero algunos interrogativos: las palabras en la caja 0–1 aparecerán aquí.", "No weak words yet. Practise a few question words first – words in box 0–1 will show up here."],
+    "Für dieses Sprachpaar gibt es hier noch nichts.": ["Cặp ngôn ngữ này chưa có nội dung ở đây.", "คู่ภาษานี้ยังไม่มีเนื้อหาในส่วนนี้", "Para este par de idiomas aún no hay nada aquí.", "Nothing here yet for this language pair."],
+    "Player": ["Trình phát", "เครื่องเล่น", "Reproductor", "Player"],
+    "Langsam": ["Chậm", "ช้า", "Despacio", "Slow"],
+    "Nachsprechen": ["Nói theo", "พูดตาม", "Repetir", "Repeat"],
+    "Normal": ["Bình thường", "ปกติ", "Normal", "Normal"],
+    "Satz {i} von {n}": ["Câu {i} / {n}", "ประโยค {i} จาก {n}", "Frase {i} de {n}", "Sentence {i} of {n}"],
+    "Spur wird gebaut …": ["Đang tạo bản nghe …", "กำลังสร้างแทร็ก …", "Creando la pista …", "Building the track …"],
+    "MP3 wird erstellt …": ["Đang tạo MP3 …", "กำลังสร้าง MP3 …", "Creando el MP3 …", "Creating the MP3 …"],
+    "MP3 konnte nicht erstellt werden.": ["Không tạo được MP3.", "สร้าง MP3 ไม่สำเร็จ", "No se pudo crear el MP3.", "The MP3 could not be created."],
+    "Vorheriger Satz": ["Câu trước", "ประโยคก่อนหน้า", "Frase anterior", "Previous sentence"],
+    "Nächster Satz": ["Câu tiếp", "ประโยคถัดไป", "Frase siguiente", "Next sentence"],
+    "Abspielen/Pause": ["Phát/Tạm dừng", "เล่น/หยุดชั่วคราว", "Reproducir/Pausa", "Play/Pause"],
+    "MP3 herunterladen": ["Tải MP3", "ดาวน์โหลด MP3", "Descargar MP3", "Download MP3"],
+    "Position": ["Vị trí", "ตำแหน่ง", "Posición", "Position"],
+    "Themen-Sätze": ["Câu theo chủ đề", "ประโยคตามหัวข้อ", "Frases por tema", "Topic sentences"],
+    "Staffel #": ["Mùa #", "ซีซัน #", "Temporada #", "Season #"],
+    "Ankommen": ["Mới đến", "มาถึง", "Llegar", "Arriving"],
+    "Unterwegs": ["Trên đường", "ระหว่างทาง", "De camino", "On the way"],
+    "In der Stadt": ["Trong thành phố", "ในเมือง", "En la ciudad", "In the city"],
+    "Länger bleiben": ["Ở lâu hơn", "อยู่นานขึ้น", "Quedarse más tiempo", "Staying longer"],
+    "Verstehen": ["Hiểu", "เข้าใจ", "Entender", "Understanding"],
+    "Alltag": ["Đời thường", "ชีวิตประจำวัน", "Día a día", "Everyday life"],
+    "Ich bleibe": ["Tôi ở lại", "ฉันอยู่ต่อ", "Me quedo", "I'm staying"],
+    "Organisieren": ["Sắp xếp", "จัดการ", "Organizar", "Organising"],
+    "Kennenlernen": ["Làm quen", "ทำความรู้จัก", "Conocerse", "Getting to know"],
+    "Langvideos": ["Video dài", "วิดีโอยาว", "Vídeos largos", "Long videos"],
+    "Alltag & Satzbau": ["Đời thường & cấu trúc câu", "ชีวิตประจำวันและโครงสร้างประโยค", "Día a día y estructura", "Everyday life & sentence building"],
+    "Grammatik": ["Ngữ pháp", "ไวยากรณ์", "Gramática", "Grammar"]
+  });
+  // Satzzeilen-Muster „Je Satz: …“ bleibt deutsch nur bei Menü Deutsch – Übersetzung mit Platzhaltern
+  Object.assign(window.I18N.dict, {
+    "Je Satz: {S} → {T} langsam → Pause zum Nachsprechen → normal.": ["Mỗi câu: {S} → {T} chậm → khoảng lặng để nói theo → bình thường.", "แต่ละประโยค: {S} → {T} ช้า → หยุดให้พูดตาม → ปกติ", "Cada frase: {S} → {T} despacio → pausa para repetir → normal.", "Each sentence: {S} → {T} slow → pause to repeat → normal."]
+  });
+})();

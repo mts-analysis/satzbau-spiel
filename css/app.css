@@ -1380,3 +1380,107 @@ html[data-theme="dark"] .hr-play{color:#061416}
 .fw-tile{flex-direction:column}
 .fw-tile .ml-ttr{font-size:max(12px,calc(var(--fw-fs,32px)*0.3));max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .fw-tile .ml-ttr{padding:0 4px;box-sizing:border-box}
+/* ---------- V2.0 Hören unterwegs ---------- */
+.hm-grid.hm-seven{grid-template-rows:repeat(3,1fr) minmax(76px,.72fr)}
+.hm-tile.hm-wide{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;background:linear-gradient(120deg,var(--surface) 55%,color-mix(in srgb,var(--amber) 40%,var(--surface)));border-color:color-mix(in srgb,var(--jade) 35%,transparent)}
+.hm-tile.hm-wide .ico{font-size:30px}
+.hm-tile.hm-wide h3{flex:1 1 auto;min-width:0}
+.hm-tile.hm-wide .sub{flex:1 1 100%;margin:0}
+.hm-tile.hm-wide .st{flex:0 0 auto}
+#screen-hoeren.screen.on{display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+.hr-head .game-meta{flex:1 1 auto;min-width:0}
+.hr-head .where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr-pair{display:flex;align-items:center;gap:4px;font-weight:800;color:var(--jade);font-size:14px;flex:0 0 auto}
+.hr-pair .flag svg{width:24px;height:17px;border-radius:3px;display:block}
+.hr-body{flex:1 1 auto;display:flex;flex-direction:column;gap:12px;padding:4px 14px 14px;min-height:0}
+.hr-lead{margin:0;font-size:17px;font-weight:700;color:var(--muted);line-height:1.35}
+.hr-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--bg2);border-radius:18px;padding:5px}
+.hr-tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;background:transparent;color:var(--muted);font-weight:800;font-size:14px;line-height:1.15;min-width:0;text-align:center}
+.hr-tab .ico{font-size:22px}
+.hr-tab.on{background:var(--surface);color:var(--jade);box-shadow:0 0 0 2px var(--accent),var(--shadow)}
+.hr-tools{display:flex;justify-content:flex-end}
+.hr-tools .btn{min-height:44px;padding:8px 16px;font-size:16px}
+.hr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;flex:1 0 auto;align-content:start}
+.hr-grid.words{grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr))}
+.hr-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:118px;padding:14px 14px 12px;background:var(--surface);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow-card);color:inherit;text-align:left;min-width:0}
+.hr-card.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),var(--shadow-card)}
+.hr-check{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;color:#fff;font-size:16px}
+.hr-card.on .hr-check{background:var(--accent);border-color:var(--accent)}
+.hr-emo{font-size:28px;line-height:1}
+.hr-ttl{font-size:22px;font-weight:800;color:var(--jade);line-height:1.15;overflow-wrap:anywhere;padding-right:26px}
+.hr-grid.words .hr-ttl{font-size:28px}
+.hr-tr{font-size:15px;font-style:italic;color:var(--muted);font-weight:600}
+.hr-sub{font-size:15px;font-weight:700;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}
+.hr-n{margin-top:auto;font-size:13px;font-weight:800;color:var(--amber-deep);letter-spacing:.02em}
+.hr-empty{grid-column:1/-1;padding:22px;border-radius:22px;background:var(--surface);border:2px dashed var(--line);font-size:18px;font-weight:700;color:var(--muted);line-height:1.4}
+.hr-set{display:flex;flex-direction:column;gap:12px;margin:0}
+.hr-set .section-label{margin:0 0 6px}
+.seg{display:flex;background:var(--bg2);border-radius:16px;padding:4px;gap:4px}
+.seg button{flex:1;border-radius:12px;padding:12px 6px;background:transparent;color:var(--muted);font-weight:800;font-size:17px;min-height:48px}
+.seg button.on{background:var(--surface);color:var(--jade);box-shadow:0 0 0 2px var(--accent),var(--shadow)}
+.hr-bar{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + var(--safe-b,0px));background:color-mix(in srgb,var(--bg) 94%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);flex-wrap:wrap}
+.hr-sum{flex:1 1 160px;min-width:0;font-size:17px;font-weight:800;color:var(--jade);line-height:1.25}
+.hr-sum small{display:block;font-size:13px;color:var(--warn);font-weight:700}
+.hr-bar-btns{display:flex;gap:8px;flex:1 1 220px;justify-content:flex-end}
+.hr-bar-btns .btn{min-height:54px}
+.hr-play{padding:14px 22px;min-width:0;flex:1 1 auto}
+.hr-dl{padding:14px 16px;flex:0 0 auto;background:var(--surface);color:var(--jade);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;box-shadow:none}
+.hr-pbody{gap:14px}
+.hr-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hr-steps span{padding:9px 4px;border-radius:14px;background:var(--bg2);color:var(--muted);font-weight:800;font-size:13px;text-align:center;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.hr-steps span.on{background:var(--jade);color:var(--bg)}
+.hr-now{flex:1 1 0;min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:20px 18px;background:var(--surface);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.hr-src{font-weight:800;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}
+.hr-tgt{font-weight:800;color:var(--jade);line-height:1.15;overflow-wrap:anywhere}
+.hr-ptr{font-size:19px;font-style:italic;color:var(--muted);font-weight:600}
+.hr-lit{font-size:16px;font-style:italic;color:var(--muted);font-weight:700;line-height:1.35}
+.hr-prog{display:flex;flex-direction:column;gap:6px}
+.hr-count{font-size:16px;font-weight:800;color:var(--amber-deep)}
+#hr-seek{width:100%;accent-color:var(--accent);height:32px}
+.hr-times{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:var(--muted)}
+.hr-ctl{justify-content:center;gap:12px;flex-wrap:nowrap}
+.hr-ctl .hr-c{width:56px;height:56px;font-size:24px}
+.hr-ctl .hr-c.on{box-shadow:0 0 0 3px var(--accent),var(--shadow)}
+.hr-pp{min-width:96px;padding:12px 26px;font-size:28px;min-height:60px}
+.hr-busy{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(3px)}
+.hr-busy-card{background:var(--surface);border-radius:24px;padding:24px 28px;box-shadow:var(--shadow);display:flex;align-items:center;gap:16px;max-width:88vw}
+.hr-busy-card p{margin:0;font-size:18px;font-weight:800;color:var(--jade)}
+.hr-spin{width:30px;height:30px;border-radius:50%;border:4px solid var(--bg2);border-top-color:var(--accent);animation:hrspin 1s linear infinite;flex:0 0 auto}
+@keyframes hrspin{to{transform:rotate(360deg)}}
+@media (min-width:700px){
+  .hr-body{padding:6px 24px 18px;max-width:1100px;width:100%;margin:0 auto}
+  .hr-lead{font-size:20px}
+  .hr-tab{font-size:17px;flex-direction:row;justify-content:center;gap:8px;padding:14px 8px}
+  .hr-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .hr-card{min-height:140px}
+  .hr-ttl{font-size:26px}
+  .hr-grid.words .hr-ttl{font-size:34px}
+  .hr-steps span{font-size:16px;padding:12px 6px}
+  .hr-ptr{font-size:24px}.hr-lit{font-size:19px}
+  .hr-bar{padding-left:24px;padding-right:24px}
+  .hr-set{flex-direction:row;flex-wrap:wrap}.hr-set-row{flex:1 1 280px}
+}
+.hr-tab span:last-child{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;max-width:100%}
+.hr-ttl{padding-right:0;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.hr-sub{overflow-wrap:break-word}
+.hr-tab{padding:9px 2px;font-size:13px}
+.hr-tab span:last-child{overflow-wrap:break-word}
+.hr-emo{padding-right:34px}
+@media (max-width:699px){.hr-lead{font-size:15px}.hr-steps span{font-size:12px;padding:8px 2px}}
+.hr-body{flex:1 0 auto;min-height:auto}
+.hr-pbody{flex:1 1 auto;min-height:0}
+.hr-ttl{hyphens:manual;-webkit-hyphens:manual}
+.hr-ttl.long{font-size:18px}
+@media (min-width:700px){.hr-ttl.long{font-size:22px}}
+/* V2.0 Fix: Leiste liegt bündig am unteren Rand, darunter nichts sichtbar (Safe-Area steckt in der Leiste selbst) */
+#screen-hoeren.screen{padding-bottom:0}
+.hr-bar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;padding-bottom:calc(10px + var(--safe-b,0px));box-shadow:0 -6px 14px color-mix(in srgb,var(--bg) 85%,transparent)}
+#screen-hoeren.screen{padding-left:0;padding-right:0}
+#screen-hoeren .hr-head{padding-left:calc(8px + var(--safe-l));padding-right:calc(8px + var(--safe-r))}
+#screen-hoeren .hr-body{padding-left:calc(14px + var(--safe-l));padding-right:calc(14px + var(--safe-r))}
+#screen-hoeren .hr-bar{padding-left:calc(14px + var(--safe-l));padding-right:calc(14px + var(--safe-r))}
+@media (min-width:700px){
+  #screen-hoeren .hr-body{padding-left:calc(24px + var(--safe-l));padding-right:calc(24px + var(--safe-r))}
+  #screen-hoeren .hr-bar{padding-left:calc(24px + var(--safe-l));padding-right:calc(24px + var(--safe-r))}
+}

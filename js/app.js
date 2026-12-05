@@ -1046,6 +1046,7 @@
         <button type="button" class="btn btn-ghost btn-close" id="cr-close">Schließen</button>
       </div>
       <p style="margin:8px 0 12px;color:var(--muted);font-size:15px">Alle Fotos stammen von Pexels und stehen unter der Pexels License (kostenlos nutzbar). Danke an die Fotografinnen und Fotografen.</p>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:15px">MP3-Export in „Unterwegs hören“: LAME über lamejs (LGPL, <a href="https://lame.sourceforge.io" target="_blank" rel="noopener">lame.sourceforge.io</a>), unverändert als eigene Datei eingebunden.</p>
       <div class="credits-list">${rows}</div>
       <div class="foot-note">Pexels License · Namensnennung erbeten</div>`;
     $("#cr-back").addEventListener("click", renderStart);
