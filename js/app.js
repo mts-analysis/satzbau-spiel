@@ -32,6 +32,7 @@
     applyLang();
     pick.staffel = "klassiker";
     pick.group = pick.group || "vokabel";
+    if (isEs() && pick.group === "frage") setGroup("vokabel");
     if (pick.group === "vokabel" || pick.mode === "vokabel") pick.topic = "g-klassiker";
     else if (pick.mode === "sprint") pick.topic = pick.staffel || "alle";
     else pick.topic = isEs() ? "bar" : "cafe";
@@ -563,6 +564,11 @@
 
   function setGroup(g) {
     pick.group = g;
+    if (g === "frage") {
+      pick.mode = "frage";
+      return;
+    }
+    if (pick.mode === "frage") pick.mode = "satz";
     if (g === "vokabel") {
       pick.mode = "vokabel";
       if (!pick.vocabGame) pick.vocabGame = "zuordnen";
@@ -672,6 +678,10 @@
     return [{ id: "alle", title: "Alle Themen", emoji: "📚", subtitle: "Mischung aus den Staffeln", kind: "all" }];
   }
   function renderStart() {
+    if (pick.group === "frage") {
+      if (!isEs() && window.FRAGEWORT) return window.FRAGEWORT.renderHome();
+      setGroup("vokabel");
+    }
     const root = $("#screen-start");
     const isMem = pick.mode === "vokabel" && pick.vocabGame === "memory";
     const meta = MODE_META[pick.mode] || MODE_META.satz;
@@ -711,9 +721,10 @@
       </div>
       <div class="panel">
         <div class="section-label">Bereich</div>
-        <div class="group-switch" id="group-switch">
+        <div class="group-switch${isEs() ? "" : " group-3"}" id="group-switch">
           <button type="button" data-group="vokabel" class="${inVocab ? "on" : ""}">Vokabeln</button>
           <button type="button" data-group="satzbau" class="${!inVocab ? "on" : ""}">Satzbau</button>
+          ${isEs() ? "" : `<button type="button" data-group="frage">Fragen</button>`}
         </div>
       </div>
       ${inVocab ? `<div class="panel">
@@ -736,7 +747,7 @@
         <div class="levels" id="level-grid"></div>
       </div>
       <div class="cta-wrap"><button class="btn btn-cta" id="btn-start">Spiel starten</button></div>
-      <div class="foot-note">easy Talk · V1.6 · ${isEs() ? "Spanisch (Spanien, es-ES)" : "Vietnamesisch (Hanoi)"} für Deutschsprachige · Stand bleibt auf diesem Gerät · <button type="button" class="linkish" id="btn-credits">Bildnachweis</button></div>`;
+      <div class="foot-note">easy Talk · V1.7 · ${isEs() ? "Spanisch (Spanien, es-ES)" : "Vietnamesisch (Hanoi)"} für Deutschsprachige · Stand bleibt auf diesem Gerät · <button type="button" class="linkish" id="btn-credits">Bildnachweis</button></div>`;
 
     $("#lang-switch").addEventListener("click", (e) => {
       const b = e.target.closest("[data-lang]");
@@ -874,7 +885,7 @@
     root.innerHTML = `
       <div class="topbar settings-head">
         <button class="icon-btn" id="set-back" aria-label="Schließen">×</button>
-        <div class="game-meta"><div class="where">easy Talk · V1.6</div><h2>Einstellungen</h2></div>
+        <div class="game-meta"><div class="where">easy Talk · V1.7</div><h2>Einstellungen</h2></div>
         <button type="button" class="btn btn-ghost btn-close" id="set-close">Schließen</button>
       </div>
       <div class="settings-grid">
@@ -906,7 +917,7 @@
         </div>
         <div class="cta-wrap" style="padding-top:8px"><button class="btn btn-cta" id="set-ok">Passt so</button></div>
       </div>
-      <div class="foot-note">V1.6 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät · <button type="button" class="linkish" id="set-credits">Bildnachweis</button></div>`;
+      <div class="foot-note">V1.7 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät · <button type="button" class="linkish" id="set-credits">Bildnachweis</button></div>`;
     $("#swatches").innerHTML = ACCENTS.map((a) =>
       `<button type="button" class="swatch${settings.accent === a.id ? " on" : ""}" data-accent="${a.id}" title="${a.name}" style="background:${a.color}"></button>`
     ).join("");
@@ -955,7 +966,7 @@
     root.innerHTML = `
       <div class="topbar settings-head">
         <button class="icon-btn" id="cr-back" aria-label="Zurück">${iconBack()}</button>
-        <div class="game-meta"><div class="where">easy Talk · V1.6</div><h2>Bildnachweis</h2></div>
+        <div class="game-meta"><div class="where">easy Talk · V1.7</div><h2>Bildnachweis</h2></div>
         <button type="button" class="btn btn-ghost btn-close" id="cr-close">Schließen</button>
       </div>
       <p style="margin:8px 0 12px;color:var(--muted);font-size:15px">Alle Fotos stammen von Pexels und stehen unter der Pexels License (kostenlos nutzbar). Danke an die Fotografinnen und Fotografen.</p>
@@ -4363,14 +4374,14 @@
     setTheme(t, a) { settings.theme = t || settings.theme; if (a) settings.accent = a; applyTheme(); save(); },
     setMotion(m) { settings.motion = m; applyTheme(); save(); },
     setNoAnim(on) { if (on) document.documentElement.dataset.noanim = "1"; else delete document.documentElement.dataset.noanim; },
-    setChromeInsets, setLang, isEs, isStandalone, applyStandalone, vocabForTopic, parentVocabGroup, letterHintFor, showVocabHelps,
+    setChromeInsets, setLang, isEs, setGroup, show, toast, clearTimer, iconGear, iconBack, flagSVGs, saveStats: save, isStandalone, applyStandalone, vocabForTopic, parentVocabGroup, letterHintFor, showVocabHelps,
     sprintPool, sprintThinkTime, sprintTiles, sprintDayStreak,
     openLightbox, closeLightbox, isLightboxOpen,
     playAudio, audioUrl, audioFileExists, unlockAudio, preloadAudio, preloadGameAudio, audioTextFor,
     get audio() { return audio; },
     itemRules, matchZoneToItem, altHintText,
     get item_rules() { return itemRules(); },
-    version: "1.6",
+    version: "1.7",
     renderSettings, renderStart, renderGame, renderVocab, renderGap, renderMemory, renderCredits,
   };
 })();
