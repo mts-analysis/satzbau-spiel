@@ -3,8 +3,9 @@
    Fortschritt pro Wort mit Leitner-Kästen, nur auf diesem Gerät (localStorage). */
 (function () {
   "use strict";
-  const D = window.FRAGEWORT_DATA;
-  const KEY = "easytalk_fragewort_v1";
+  let D = window.FRAGEWORT_DATA;
+  const LEGACY_D = D;
+  let KEY = "easytalk_fragewort_v1";
   const INTERVAL = [0, 0, 1, 3, 7, 14]; // Tage bis zur nächsten Wiederholung je Kasten 1–5
   const SESSION_MAX = 12;
   const MODES = [
@@ -15,20 +16,32 @@
     { id: "duell", title: "Duell", ico: "⚔️", sub: "Zwei ähnliche Wörter" },
     { id: "mix", title: "Mix", ico: "🔀", sub: "Alle Übungen gemischt" },
   ];
-  const WORD2CARD = { "ai": "ai", "của ai": "cuaai", "gì": "gi", "nào": "nao", "ở đâu": "odau", "đi đâu": "didau", "từ đâu": "tudau",
+  let WORD2CARD = { "ai": "ai", "của ai": "cuaai", "gì": "gi", "nào": "nao", "ở đâu": "odau", "đi đâu": "didau", "từ đâu": "tudau",
     "khi nào": "khinao", "bao giờ": "baogio", "mấy giờ": "maygio", "bao lâu": "baolau", "tại sao": "taisao", "để làm gì": "delamgi",
     "mấy": "may", "bao nhiêu": "baonhieu", "bao xa": "baoxa", "thế nào": "thenao", "không": "cokhong", "chưa": "chua", "phải không": "phaikhong" };
-  const SAY = { clnao: "cái nào, con nào, quyển nào", clmay: "mấy cái, mấy con", chua: "chưa", a: "ạ", tuoi: "bao nhiêu tuổi, mấy tuổi",
+  let SAY = { clnao: "cái nào, con nào, quyển nào", clmay: "mấy cái, mấy con", chua: "chưa", a: "ạ", tuoi: "bao nhiêu tuổi, mấy tuổi",
     gi: "gì, cái gì", taisao: "tại sao, vì sao, sao", thenao: "thế nào, như thế nào" };
-  const NO_WORD_AUDIO = { cokhong: 1, indob: 1, indwort: 1 };
+  let NO_WORD_AUDIO = { cokhong: 1, indob: 1, indwort: 1 };
   function wordSay(c) { return SAY[c.id] || c.w; }
   function wordBtn(c) { return NO_WORD_AUDIO[c.id] ? "" : speakBtn(audioId("w", c.id)); }
-  const CARD = {};
-  (D.cards || []).forEach((c) => { CARD[c.id] = c; });
-  const GROUP_OF = {};
-  (D.groups || []).forEach((g) => g.cards.forEach((id) => { GROUP_OF[id] = g.id; }));
+  const LEGACY_W2C = WORD2CARD, LEGACY_SAY = SAY, LEGACY_NWA = NO_WORD_AUDIO;
+  let CARD = {};
+  let GROUP_OF = {};
+  let DEFAULT_SEL = ["odau", "didau", "tudau"];
+  function indexCards() {
+    CARD = {}; GROUP_OF = {};
+    (D.cards || []).forEach((c) => { CARD[c.id] = c; });
+    (D.groups || []).forEach((g) => g.cards.forEach((id) => { GROUP_OF[id] = g.id; }));
+  }
+  indexCards();
+  // Sprache der Zielsprache / Ausgangssprache für lang-Attribute
+  const TL = () => (D && D.lang) || "vi";
+  const SL = () => (window.ML ? window.ML.src : "de");
+  function trHtml(o) { return o && o.tr ? `<div class="ml-tr">${esc(o.tr)}</div>` : ""; }
+  const F = (tpl, vars) => (window.I18N ? window.I18N.f(tpl, vars) : tpl.replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] != null ? vars[k] : m)));
 
-  let st = { words: {}, sel: ["odau", "didau", "tudau"], mode: "mix", learnFirst: true };
+  function defaultState() { return { words: {}, sel: DEFAULT_SEL.slice(), mode: "mix", learnFirst: true }; }
+  let st = defaultState();
   let S = null; // laufende Übung
 
   const api = () => window.__satzbau;
@@ -117,7 +130,11 @@
     const out = vi.replace("___", word);
     return vi.indexOf("___") === 0 ? capFirst(out) : out;
   }
-  function audioId(kind, a, b) { return "fw-" + kind + "-" + a + (b != null ? "-" + b : ""); }
+  function audioId(kind, a, b) {
+    const k = kind + "-" + a + (b != null ? "-" + b : "");
+    if (D && D.audioMap && D.audioMap[k]) return D.audioMap[k];
+    return "fw-" + k;
+  }
   function play(id) {
     const A = api();
     if (A && A.playAudio) A.playAudio(id, "normal");
@@ -174,7 +191,7 @@
         <label class="fw-toggle"><input type="checkbox" id="fw-learnfirst"${st.learnFirst ? " checked" : ""}> <span>Lernkarte vor neuen Wörtern zeigen</span></label>
       </div>
       <div class="cta-wrap fw-cta"><button class="btn btn-cta" id="fw-start"${sel.length ? "" : " disabled"}>${sel.length ? "Start · " + sel.length + (sel.length === 1 ? " Wort" : " Wörter") : "Erst Wörter wählen"}</button></div>
-      <div class="foot-note">easy Talk · V1.8 · Fragewörter Vietnamesisch (Hà Nội) · Fortschritt bleibt auf diesem Gerät</div>`;
+      <div class="foot-note">easy Talk · V1.9 · ${esc(D.footName || "Fragewörter Vietnamesisch (Hà Nội)")} · Fortschritt bleibt auf diesem Gerät</div>`;
 
     $("#btn-settings").addEventListener("click", () => A.renderSettings());
     $("#fw-home-back").addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); else A.renderStart(); });
@@ -226,7 +243,7 @@
       const c = CARD[id];
       const on = st.sel.indexOf(id) >= 0;
       const s = status(id);
-      return `<button type="button" class="fw-chip${on ? " on" : ""}" data-word="${id}" aria-pressed="${on}"><b class="dot ${s}" title="${STATUS_LABEL[s]}"></b><span class="vn" lang="vi">${esc(c.w)}</span><small>${esc(c.de)}</small></button>`;
+      return `<button type="button" class="fw-chip${on ? " on" : ""}" data-word="${id}" aria-pressed="${on}"><b class="dot ${s}" title="${STATUS_LABEL[s]}"></b><span class="vn" lang="${TL()}">${esc(c.w)}</span><small>${esc(c.de)}</small></button>`;
     }).join("");
     return `<div class="fw-group${g.extra ? " extra" : ""}">
       <button type="button" class="fw-group-head${allOn ? " on" : ""}" data-group-all="${g.id}"><span class="ico">${g.emoji}</span><span class="t">${esc(g.title)}</span>${g.extra ? `<span class="fw-tag">Extra</span>` : ""}<span class="fw-all">${allOn ? "✓ alle" : "alle"}</span></button>
@@ -362,14 +379,14 @@
 
   function learnCardHtml(c) {
     const exs = c.ex.map((e, i) => `<div class="fw-ex">
-        <div class="fw-ex-vi" lang="vi">${esc(e.vi)}</div>${speakBtn(audioId("e", c.id, i))}
-        <div class="fw-ex-de" lang="de">${esc(e.de)}</div>
+        <div class="fw-ex-vi" lang="${TL()}">${esc(e.vi)}</div>${speakBtn(audioId("e", c.id, i))}${trHtml(e)}
+        <div class="fw-ex-de" lang="${SL()}">${esc(e.de)}</div>
         ${e.lit ? `<div class="fw-lit">wörtlich: ${esc(e.lit)}</div>` : ""}
       </div>`).join("");
-    const contr = (c.contrast || []).map((k) => `<span class="fw-contrast"><b lang="vi">${esc(k.w)}</b> = ${esc(k.de)}</span>`).join("");
+    const contr = (c.contrast || []).map((k) => `<span class="fw-contrast"><b lang="${TL()}">${esc(k.w)}</b> = ${esc(k.de)}</span>`).join("");
     return `<div class="fw-learn">
-      <div class="fw-word-row"><div class="fw-word" lang="vi">${esc(c.w)}</div>${wordBtn(c)}</div>
-      ${c.alts && c.alts.length ? `<div class="fw-alts">auch: <span lang="vi">${c.alts.map(esc).join(" · ")}</span></div>` : ""}
+      <div class="fw-word-row"><div class="fw-word" lang="${TL()}">${esc(c.w)}</div>${wordBtn(c)}</div>${trHtml(c)}
+      ${c.alts && c.alts.length ? `<div class="fw-alts">auch: <span lang="${TL()}">${c.alts.map(esc).join(" · ")}</span></div>` : ""}
       <div class="fw-mean">${esc(c.de)}</div>
       <p class="fw-func">${esc(c.func)}</p>
       ${contr ? `<div class="fw-contrasts"><span class="lbl">Nicht verwechseln mit</span>${contr}</div>` : ""}
@@ -397,9 +414,9 @@
     const body = S.flipped
       ? `<div class="fw-flash back" id="fw-flash">
           <div class="fw-kicker">Rückseite</div>
-          <div class="fw-word-row"><div class="fw-word" lang="vi">${esc(c.w)}</div>${wordBtn(c)}</div>
-          ${c.alts && c.alts.length ? `<div class="fw-alts">auch: <span lang="vi">${c.alts.map(esc).join(" · ")}</span></div>` : ""}
-          <div class="fw-ex"><div class="fw-ex-vi" lang="vi">${esc(ex.vi)}</div>${speakBtn(audioId("e", c.id, 0))}<div class="fw-ex-de">${esc(ex.de)}</div>${ex.lit ? `<div class="fw-lit">wörtlich: ${esc(ex.lit)}</div>` : ""}</div>
+          <div class="fw-word-row"><div class="fw-word" lang="${TL()}">${esc(c.w)}</div>${wordBtn(c)}</div>
+          ${c.alts && c.alts.length ? `<div class="fw-alts">auch: <span lang="${TL()}">${c.alts.map(esc).join(" · ")}</span></div>` : ""}
+          <div class="fw-ex"><div class="fw-ex-vi" lang="${TL()}">${esc(ex.vi)}</div>${speakBtn(audioId("e", c.id, 0))}${trHtml(ex)}<div class="fw-ex-de">${esc(ex.de)}</div>${ex.lit ? `<div class="fw-lit">wörtlich: ${esc(ex.lit)}</div>` : ""}</div>
           <p class="fw-func small">${esc(c.trap)}</p>
         </div>`
       : `<button type="button" class="fw-flash front" id="fw-flash">
@@ -442,27 +459,27 @@
     if (it.type === "cloze") {
       prompt = `<div class="fw-prompt">
         <div class="fw-kicker">Welches Wort passt in die Lücke?</div>
-        <div class="fw-de-big" lang="de">${esc(it.de)}</div>
-        ${it.lit ? `<div class="fw-lit">wörtlich: ${esc(it.lit)}</div>` : ""}
-        <div class="fw-vi-gap" lang="vi">${gapSentence(it.vi, res ? res.shown : null, res ? (res.ok ? "ok" : "bad") : "")}</div>
+        <div class="fw-de-big" lang="${SL()}">${esc(it.de)}</div>
+        ${res && it.lit ? `<div class="fw-lit">wörtlich: ${esc(it.lit)}</div>` : ""}
+        <div class="fw-vi-gap" lang="${TL()}">${gapSentence(it.vi, res ? res.shown : null, res ? (res.ok ? "ok" : "bad") : "")}</div>${res ? trHtml(it) : ""}
       </div>`;
     } else if (it.type === "answer") {
       prompt = `<div class="fw-prompt">
         <div class="fw-kicker">Welche Frage passt zur Antwort?</div>
         <div class="fw-qa${res ? " res" : ""}">
-          <div class="fw-q"><span class="who">A</span>${res ? `<span class="txt" lang="vi">${markWord(it.qvi, it.answer)}</span>${speakBtn(audioId("q", it.id))}` : `<span class="txt"><span class="fw-gap q" aria-label="Frage"></span>?</span>`}</div>
+          <div class="fw-q"><span class="who">A</span>${res ? `<span class="txt" lang="${TL()}">${markWord(it.qvi, it.answer)}</span>${speakBtn(audioId("q", it.id))}` : `<span class="txt"><span class="fw-gap q" aria-label="Frage"></span>?</span>`}</div>
           ${res ? `<div class="fw-q-de">${esc(it.qde)}</div>${it.qlit ? `<div class="fw-lit">wörtlich: ${esc(it.qlit)}</div>` : ""}` : ""}
-          <div class="fw-a"><span class="who">B</span><span class="txt" lang="vi">${esc(it.vi)}</span></div>
+          <div class="fw-a"><span class="who">B</span><span class="txt" lang="${TL()}">${esc(it.vi)}</span></div>
           <div class="fw-a-de">${esc(it.de)}</div>
         </div>
       </div>`;
     } else {
       const pairTxt = it.label || it.pair.map((id) => CARD[id].w).join(" ⚔️ ");
       prompt = `<div class="fw-prompt">
-        <div class="fw-kicker">Duell · <span lang="vi">${esc(pairTxt)}</span></div>
-        <div class="fw-de-big" lang="de">${esc(it.de)}</div>
-        ${it.lit ? `<div class="fw-lit">wörtlich: ${esc(it.lit)}</div>` : ""}
-        ${it.kind === "sent" ? "" : `<div class="fw-vi-gap" lang="vi">${gapSentence(it.vi, res ? res.shown : null, res ? (res.ok ? "ok" : "bad") : "")}</div>`}
+        <div class="fw-kicker">Duell · <span lang="${TL()}">${esc(pairTxt)}</span></div>
+        <div class="fw-de-big" lang="${SL()}">${esc(it.de)}</div>
+        ${res && it.lit ? `<div class="fw-lit">wörtlich: ${esc(it.lit)}</div>` : ""}
+        ${it.kind === "sent" ? "" : `<div class="fw-vi-gap" lang="${TL()}">${gapSentence(it.vi, res ? res.shown : null, res ? (res.ok ? "ok" : "bad") : "")}</div>${res ? trHtml(it) : ""}`}
       </div>`;
     }
     const cols = it.type === "duel" ? (it.kind === "sent" ? 1 : 2) : (opts.length >= 4 ? 2 : 1);
@@ -473,7 +490,7 @@
         else if (o === S.picked && !res.ok) cls = " bad";
         else if (o === S.picked && res.ok) cls = " ok";
       } else if (o === S.picked) cls = " on";
-      return `<button type="button" class="fw-tile${cls}" data-opt="${esc(o)}" lang="vi"${res ? " disabled" : ""}><span class="fw-t">${esc(o)}</span></button>`;
+      return `<button type="button" class="fw-tile${cls}" data-opt="${esc(o)}" lang="${TL()}"${res ? " disabled" : ""}><span class="fw-t">${esc(o)}</span>${tTr(o)}</button>`;
     }).join("");
     let fb = "";
     if (res) {
@@ -503,6 +520,7 @@
   }
   function fullSentence(it) {
     const v = v18Full(it); if (v) return v;
+    if (it.full) return { vi: it.full, de: it.de, audio: audioId("s", it.id), tr: it.tr };
     if (it.type === "answer") return { vi: it.qvi + " – " + it.vi, de: it.qde + " – " + it.de, audio: audioId("q", it.id) };
     if (it.kind === "sent") return { vi: it.answer, de: it.de, audio: audioId("s", it.id) };
     return { vi: fill(it.vi, it.answer), de: it.de, audio: audioId("s", it.id) };
@@ -549,15 +567,15 @@
     const ctx = S.ctx || "fw";
     const words = S.sel.map((id) => {
       const s = status(id);
-      return `<li><b class="dot ${s}"></b><span class="vn" lang="vi">${esc(CARD[id].w)}</span><small>${esc(CARD[id].de)}</small><em class="st ${s}">${STATUS_LABEL[s]}</em></li>`;
+      return `<li><b class="dot ${s}"></b><span class="vn" lang="${TL()}">${esc(CARD[id].w)}</span><small>${esc(CARD[id].de)}</small><em class="st ${s}">${STATUS_LABEL[s]}</em></li>`;
     }).join("");
     const scenes = (S.scenes || []).map((pid) => {
       const x = PAIR[pid]; const s = status("sc:" + pid);
-      return `<li><b class="dot ${s}"></b><span class="vn sz" lang="vi">${esc(x.q.vi)}</span><small>${esc(x.q.de)}</small><em class="st ${s}">${STATUS_LABEL[s]}</em></li>`;
+      return `<li><b class="dot ${s}"></b><span class="vn sz" lang="${TL()}">${esc(x.q.vi)}</span><small>${esc(x.q.de)}</small><em class="st ${s}">${STATUS_LABEL[s]}</em></li>`;
     }).join("");
     const miss = S.mistakes.filter((m) => m.type !== "flash").map((m) => {
       const f = fullSentence(m);
-      return `<li><span lang="vi">${esc(f.vi)}</span>${speakBtn(f.audio)}<small>${esc(f.de)}</small></li>`;
+      return `<li><span lang="${TL()}">${esc(f.vi)}</span>${speakBtn(f.audio)}<small>${esc(f.de)}</small></li>`;
     }).join("");
     const onlyLearn = S.total === 0;
     if (!onlyLearn && window.HOME && window.HOME.markPracticed) window.HOME.markPracticed(ctx);
@@ -588,13 +606,24 @@
   }
 
   /* ========== V1.8: Hören, Szenen, Heute üben ========== */
-  const SZ = window.SZENEN_DATA || { packs: [] };
-  const PAIR = {}, PACK_OF = {};
-  SZ.packs.forEach((p) => p.pairs.forEach((x) => { PAIR[x.id] = x; PACK_OF[x.id] = p.id; }));
-  function szAudio(pid, part) { return "fw-sz-" + pid + "-" + part; }
+  const LEGACY_SZ = window.SZENEN_DATA || { packs: [] };
+  let SZ = LEGACY_SZ;
+  let PAIR = {}, PACK_OF = {};
+  function indexScenes() { PAIR = {}; PACK_OF = {}; SZ.packs.forEach((p) => p.pairs.forEach((x) => { PAIR[x.id] = x; PACK_OF[x.id] = p.id; })); }
+  indexScenes();
+  function tTr(t) {
+    if (TL() !== "th" || !window.ML || !window.ML.thTr) return "";
+    const tr = window.ML.thTr(t);
+    return tr ? `<span class="ml-ttr" data-noi18n>${esc(tr)}</span>` : "";
+  }
+  function szAudio(pid, part) {
+    for (const pk of (SZ.packs || [])) for (const x of pk.pairs) if (x.id === pid && x[part] && x[part].audio) return x[part].audio;
+    return (SZ.audioPrefix ? SZ.audioPrefix + "sz-" : "fw-sz-") + pid + "-" + part;
+  }
   function packById(id) { return SZ.packs.find((p) => p.id === id) || null; }
   // Wörter ohne festen hörbaren Fragewort-Baustein: nur im Bedeutungs-Modus
-  const HEAR_SKIP = { cokhong: 1, indob: 1, indwort: 1, clnao: 1, clmay: 1, xinhoi: 1, a: 1, chua: 1, phaikhong: 1 };
+  const LEGACY_HEAR_SKIP = { cokhong: 1, indob: 1, indwort: 1, clnao: 1, clmay: 1, xinhoi: 1, a: 1, chua: 1, phaikhong: 1 };
+  let HEAR_SKIP = LEGACY_HEAR_SKIP;
   const lc = (s) => String(s || "").toLowerCase();
   const isQ = (vi) => /\?\s*$/.test(vi);
   function wordsOf(s) { return lc(s).replace(/[?.!,;:„“"()]/g, " ").split(/\s+/).filter((w) => w.length > 2); }
@@ -610,7 +639,7 @@
     if (!c || HEAR_SKIP[cardId]) return [];
     const out = [];
     c.ex.forEach((e, i) => {
-      if (!isQ(e.vi)) return;
+      if (!(e.q || isQ(e.vi))) return;
       const v = lc(e.vi), w = lc(c.w);
       if (v.indexOf(w) < 0) return;
       const cand = [];
@@ -629,7 +658,7 @@
   }
   function allQEx() {
     const a = [];
-    D.cards.forEach((c) => c.ex.forEach((e, i) => { if (isQ(e.vi)) a.push({ card: c.id, i, e }); }));
+    D.cards.forEach((c) => c.ex.forEach((e, i) => { if (e.q || isQ(e.vi)) a.push({ card: c.id, i, e }); }));
     return a;
   }
   function meaningDecoys(de, pool, n) {
@@ -641,12 +670,12 @@
     const c = CARD[cardId];
     if (!c) return [];
     const pool = allQEx().filter((x) => x.card !== cardId).map((x) => x.e.de);
-    return c.ex.map((e, i) => ({ e, i })).filter((x) => isQ(x.e.vi)).map(({ e, i }) => ({
+    return c.ex.map((e, i) => ({ e, i })).filter((x) => x.e.q || isQ(x.e.vi)).map(({ e, i }) => ({
       type: "hear", kind: "mean", id: "h-m-" + cardId + "-" + i, card: cardId, scoreId: cardId, audio: audioId("e", cardId, i),
       vi: e.vi, de: e.de, lit: e.lit, answer: e.de, opts: [e.de].concat(meaningDecoys(e.de, pool, 2)) }));
   }
   function tokensOf(vi) {
-    const w = vi.replace(/[?.!,]/g, " ").split(/\s+/).filter(Boolean);
+    const w = vi.replace(/[?.!,¿¡]/g, " ").split(/\s+/).filter(Boolean);
     if (w.length) w[0] = w[0].charAt(0).toLowerCase() + w[0].slice(1);
     return w;
   }
@@ -656,21 +685,21 @@
     const alts = (x.q.alts || []).slice();
     const voc = x.q.vi.match(/^(\S+ ơi),\s*(.+?)([?.!]?)$/);
     if (voc) alts.push(voc[2] + " " + voc[1].toLowerCase() + voc[3]);
-    return { type: "build", id: "b-" + pid, pid, scoreId: "sc:" + pid, de: x.q.de, lit: x.q.lit, vi: x.q.vi, alts, tokens: tokensOf(x.q.vi), audio: szAudio(pid, "q") };
+    return { type: "build", id: "b-" + pid, pid, scoreId: "sc:" + pid, de: x.q.de, lit: x.q.lit, vi: x.q.vi, tr: x.q.tr, alts, tokens: x.q.tok ? x.q.tok.slice() : tokensOf(x.q.vi), audio: szAudio(pid, "q") };
   }
   function sceneCloze(pid) {
     const x = PAIR[pid];
     if (!x.gap) return null;
     const i = lc(x.q.vi).indexOf(lc(x.gap.word));
-    if (i < 0) return null;
-    const viGap = x.q.vi.slice(0, i) + "___" + x.q.vi.slice(i + x.gap.word.length);
-    return { type: "sclz", id: "z-" + pid, pid, scoreId: "sc:" + pid, de: x.q.de, lit: x.q.lit, vi: x.q.vi, viGap, answer: x.gap.word, opts: x.gap.opts.slice(), audio: szAudio(pid, "q") };
+    if (i < 0 && !x.gap.viGap) return null;
+    const viGap = x.gap.viGap || (x.q.vi.slice(0, i) + "___" + x.q.vi.slice(i + x.gap.word.length));
+    return { type: "sclz", id: "z-" + pid, pid, scoreId: "sc:" + pid, de: x.q.de, lit: x.q.lit, vi: x.q.vi, viGap, tr: x.q.tr, answer: x.gap.word, opts: x.gap.opts.slice(), audio: szAudio(pid, "q") };
   }
   function sceneHear(pid) {
     const x = PAIR[pid];
     const pool = Object.keys(PAIR).filter((k) => PACK_OF[k] !== PACK_OF[pid]).map((k) => PAIR[k].q.de);
     return { type: "hear", kind: "mean", scene: true, id: "s-h-" + pid, pid, scoreId: "sc:" + pid, audio: szAudio(pid, "q"),
-      vi: x.q.vi, de: x.q.de, lit: x.q.lit, answer: x.q.de, opts: [x.q.de].concat(meaningDecoys(x.q.de, pool, 2)) };
+      vi: x.q.vi, de: x.q.de, lit: x.q.lit, tr: x.q.tr, answer: x.q.de, opts: [x.q.de].concat(meaningDecoys(x.q.de, pool, 2)) };
   }
   function sceneItemFor(pid, k) {
     const kinds = ["build"];
@@ -786,7 +815,7 @@
         if (o === it.answer) cls = " ok";
         else if (o === S.picked) cls = res.ok ? " ok" : " bad";
       } else if (o === S.picked) cls = " on";
-      return `<button type="button" class="fw-tile${cls}" data-opt="${esc(o)}" lang="${sent && it.kind === "mean" ? "de" : "vi"}"${res ? " disabled" : ""}><span class="fw-t">${esc(o)}</span></button>`;
+      return `<button type="button" class="fw-tile${cls}" data-opt="${esc(o)}" lang="${sent && it.kind === "mean" ? SL() : TL()}"${res ? " disabled" : ""}><span class="fw-t">${esc(o)}</span>${sent && it.kind === "mean" ? "" : tTr(o)}</button>`;
     }).join("")}</div>`;
   }
   function optsFor(it) {
@@ -817,7 +846,7 @@
     const x = PAIR[pid];
     if (!x) return "";
     return `<div class="sz-reply"><div class="lbl">Typische Antwort</div>
-      <div class="sz-line"><span class="who">B</span><span class="txt" lang="vi">${esc(x.a.vi)}</span>${speakBtn(szAudio(pid, "a"))}</div>
+      <div class="sz-line"><span class="who">B</span><span class="txt" lang="${TL()}">${esc(x.a.vi)}</span>${speakBtn(szAudio(pid, "a"))}</div>${trHtml(x.a)}
       <div class="sz-de">${esc(x.a.de)}</div>${x.a.lit ? `<div class="fw-lit">wörtlich: ${esc(x.a.lit)}</div>` : ""}</div>`;
   }
   function resultRow(it) {
@@ -825,7 +854,7 @@
     return `<div class="fw-fb-row"><div class="result-strip ${res.ok ? "ok" : "bad"}">${esc(res.text)}</div>${speakBtn(it.audio, "Anhören")}</div>`;
   }
   function revealHtml(it, mark) {
-    return `<div class="sz-reveal"><div class="sz-line q"><span class="who">A</span><span class="txt" lang="vi">${mark ? markWord(it.vi, it.answer) : esc(it.vi)}</span></div>
+    return `<div class="sz-reveal"><div class="sz-line q"><span class="who">A</span><span class="txt" lang="${TL()}">${mark ? markWord(it.vi, it.answer) : esc(it.vi)}</span></div>${trHtml(it)}
       <div class="sz-de">${esc(it.de)}</div>${it.lit ? `<div class="fw-lit">wörtlich: ${esc(it.lit)}</div>` : ""}</div>`;
   }
   function renderHear(it) {
@@ -851,9 +880,9 @@
     const pk = packById(PACK_OF[it.pid]);
     const prompt = `<div class="fw-prompt">
         <div class="fw-kicker">${pk ? pk.emoji + " " + esc(pk.title) + " · " : ""}Welches Wort passt?</div>
-        <div class="fw-de-big" lang="de">${esc(it.de)}</div>
+        <div class="fw-de-big" lang="${SL()}">${esc(it.de)}</div>
         ${res && it.lit ? `<div class="fw-lit">wörtlich: ${esc(it.lit)}</div>` : ""}
-        <div class="fw-vi-gap" lang="vi">${res ? markWord(it.vi, it.answer) : gapSentence(it.viGap, null, "")}</div>
+        <div class="fw-vi-gap" lang="${TL()}">${res ? markWord(it.vi, it.answer) : gapSentence(it.viGap, null, "")}</div>${res ? trHtml(it) : ""}
       </div>`;
     const fb = res ? resultRow(it) + replyHtml(it.pid) : "";
     mount(prompt + tilesHtml(it, opts, opts.length >= 4 ? 2 : 1, false) + fb, quizActions());
@@ -865,12 +894,12 @@
     const pk = packById(PACK_OF[it.pid]);
     const usedIdx = S.built.map((b) => b.i);
     const line = S.built.length
-      ? S.built.map((b, k) => `<button type="button" class="sz-tok in" data-k="${k}" lang="vi"${res ? " disabled" : ""}>${esc(b.t)}</button>`).join("")
+      ? S.built.map((b, k) => `<button type="button" class="sz-tok in" data-k="${k}" lang="${TL()}"${res ? " disabled" : ""}>${esc(b.t)}${tTr(b.t)}</button>`).join("")
       : `<span class="sz-ph">Tippe die Wörter in der richtigen Reihenfolge an</span>`;
-    const pool = S.tokPool.map((b) => `<button type="button" class="sz-tok${usedIdx.indexOf(b.i) >= 0 ? " used" : ""}" data-i="${b.i}" lang="vi"${res || usedIdx.indexOf(b.i) >= 0 ? " disabled" : ""}>${esc(b.t)}</button>`).join("");
+    const pool = S.tokPool.map((b) => `<button type="button" class="sz-tok${usedIdx.indexOf(b.i) >= 0 ? " used" : ""}" data-i="${b.i}" lang="${TL()}"${res || usedIdx.indexOf(b.i) >= 0 ? " disabled" : ""}>${esc(b.t)}${tTr(b.t)}</button>`).join("");
     const prompt = `<div class="fw-prompt">
-        <div class="fw-kicker">${pk ? pk.emoji + " " + esc(pk.title) + " · " : ""}Bau den Satz auf Vietnamesisch</div>
-        <div class="fw-de-big" lang="de">${esc(it.de)}</div>
+        <div class="fw-kicker">${pk ? pk.emoji + " " + esc(pk.title) + " · " : ""}${esc(F("Bau den Satz auf {lang}", { lang: window.ML ? window.ML.langName(TL(), "de") : "Vietnamesisch" }))}</div>
+        <div class="fw-de-big" lang="${SL()}">${esc(it.de)}</div>
       </div>`;
     const body = res
       ? `<div class="sz-line-wrap ${res.ok ? "ok" : "bad"}"><div class="sz-build" id="sz-build">${line}</div></div>${resultRow(it)}${revealHtml(it, false)}${replyHtml(it.pid)}`
@@ -902,7 +931,9 @@
     const norm = (v) => tokensOf(v).map(lc).join(" ");
     const want = it.tokens.map(lc).join(" ");
     const exact = got === want;
-    const alt = !exact && (it.alts || []).some((a) => norm(a) === got);
+    const squash = (v) => lc(v).replace(/[\s?.!,¿¡]/g, "");
+    const gotSq = squash(S.built.map((b) => b.t).join(""));
+    const alt = !exact && (it.alts || []).some((a) => norm(a) === got || squash(a) === gotSq);
     const ok = exact || alt;
     score(it.scoreId, ok);
     if (!ok) S.mistakes.push(it);
@@ -916,9 +947,9 @@
     const rows = it.pids.map((pid) => {
       const x = PAIR[pid];
       return `<div class="sz-card">
-        <div class="sz-line q"><span class="who">A</span><span class="txt" lang="vi">${esc(x.q.vi)}</span>${speakBtn(szAudio(pid, "q"))}</div>
+        <div class="sz-line q"><span class="who">A</span><span class="txt" lang="${TL()}">${esc(x.q.vi)}</span>${speakBtn(szAudio(pid, "q"))}</div>${trHtml(x.q)}
         <div class="sz-de">${esc(x.q.de)}</div>${x.q.lit ? `<div class="fw-lit">wörtlich: ${esc(x.q.lit)}</div>` : ""}
-        <div class="sz-line"><span class="who">B</span><span class="txt" lang="vi">${esc(x.a.vi)}</span>${speakBtn(szAudio(pid, "a"))}</div>
+        <div class="sz-line"><span class="who">B</span><span class="txt" lang="${TL()}">${esc(x.a.vi)}</span>${speakBtn(szAudio(pid, "a"))}</div>${trHtml(x.a)}
         <div class="sz-de">${esc(x.a.de)}</div>${x.a.lit ? `<div class="fw-lit">wörtlich: ${esc(x.a.lit)}</div>` : ""}
       </div>`;
     }).join("");
@@ -956,12 +987,49 @@
     const over = () => tiles.some((t) => {
       const sp = t.querySelector(".fw-t");
       if (!sp) return false;
-      return sp.offsetWidth > t.clientWidth - 16 || sp.offsetHeight > t.clientHeight - 8;
+      const tr = t.querySelector(".ml-ttr");
+      const trH = tr ? tr.offsetHeight : 0, trW = tr ? tr.scrollWidth : 0;
+      return sp.offsetWidth > t.clientWidth - 16 || trW > t.clientWidth - 12 || sp.offsetHeight + trH > t.clientHeight - 8;
     });
     box.style.setProperty("--fw-fs", px + "px");
     while (px > min && over()) { px -= 2; box.style.setProperty("--fw-fs", px + "px"); }
   }
   window.addEventListener("resize", () => requestAnimationFrame(fitTiles));
+
+  /* ---------- Sprachpaar ---------- */
+  // Alte DE→VN-Erklärungen in der Menüsprache (Deutsch = Original)
+  function legacyInUi() {
+    const ui = (window.I18N && window.I18N.ui) || "de";
+    const X = window.ML_EXPL;
+    const k = { vi: 0, th: 1, es: 2, en: 3 }[ui];
+    if (ui === "de" || k == null || !X) return LEGACY_D;
+    const L = X.legacy || {}, W = X.why || {};
+    return Object.assign({}, LEGACY_D, {
+      cards: LEGACY_D.cards.map((c) => L[c.id] ? Object.assign({}, c, { func: L[c.id].func[k] || c.func, trap: L[c.id].trap[k] || c.trap }) : c),
+      duels: (LEGACY_D.duels || []).map((d) => W[d.id] ? Object.assign({}, d, { why: W[d.id][k] || d.why }) : d)
+    });
+  }
+  function applyPair() {
+    const ML = window.ML;
+    const fw = ML ? ML.buildFW() : null;
+    if (fw) {
+      D = fw; KEY = fw.key; WORD2CARD = fw.word2card || {}; SAY = fw.say || {}; NO_WORD_AUDIO = fw.noWordAudio || {};
+      HEAR_SKIP = fw.hearSkip || {}; DEFAULT_SEL = fw.defaultSel || [];
+    } else {
+      D = legacyInUi(); KEY = "easytalk_fragewort_v1"; WORD2CARD = LEGACY_W2C; SAY = LEGACY_SAY; NO_WORD_AUDIO = LEGACY_NWA;
+      HEAR_SKIP = LEGACY_HEAR_SKIP; DEFAULT_SEL = ["odau", "didau", "tudau"];
+    }
+    const sz = ML ? ML.buildScenes() : null;
+    SZ = sz || LEGACY_SZ;
+    indexCards(); indexScenes();
+    st = defaultState();
+    load();
+    if (!st.sel.length && !localStorage.getItem(KEY)) st.sel = DEFAULT_SEL.slice();
+    S = null;
+  }
+  applyPair();
+  if (window.ML) window.ML.onChange(applyPair);
+  if (window.I18N) window.I18N.onUi(() => { const keep = S; applyPair(); S = keep; });
 
   /* ---------- Export ---------- */
   window.FRAGEWORT = {
@@ -969,7 +1037,9 @@
     startToday, startHear, startScenes, todayPlan, sceneCounts, hearWordItems, hearMeanItems, sceneBuild, sceneCloze, sceneHear,
     get packs() { return SZ.packs; }, get pairs() { return PAIR; },
     get state() { return st; }, get session() { return S; },
-    reset() { st = { words: {}, sel: ["odau", "didau", "tudau"], mode: "mix", learnFirst: true }; save(); },
+    reset() { st = defaultState(); save(); },
+    applyPair, get data() { return D; }, get key() { return KEY; },
+    _begin(q, o) { begin(q, Object.assign({ ctx: "szenen", label: "Test" }, o || {})); }, // nur für Tests/Screenshots
     setWordState(id, r) { st.words[id] = Object.assign({ box: 0, due: dayStr(), ok: 0, bad: 0, seen: false, lastUp: "" }, r); save(); },
     pick(opt) { S.picked = opt; }, check, next, renderItem,
     audioJobs() {
@@ -989,7 +1059,7 @@
       SZ.packs.forEach((p) => p.pairs.forEach((x) => {
         ["q", "a"].forEach((k) => { const id = szAudio(x.id, k); jobs.push({ id, text: x[k].vi, rate: "normal" }); jobs.push({ id, text: x[k].vi, rate: "slow" }); });
       }));
-      D.cards.forEach((c) => c.ex.forEach((e, i) => { if (isQ(e.vi)) jobs.push({ id: audioId("e", c.id, i), text: e.vi, rate: "slow" }); }));
+      D.cards.forEach((c) => c.ex.forEach((e, i) => { if (e.q || isQ(e.vi)) jobs.push({ id: audioId("e", c.id, i), text: e.vi, rate: "slow" }); }));
       return jobs;
     },
   };

@@ -2,7 +2,10 @@
    Eigener Speicher easytalk_home_v1 (letzte Auswahl, Szenen-Pakete, Tagesserie). Alte Stände bleiben unberührt. */
 (function () {
   "use strict";
-  const KEY = "easytalk_home_v1";
+  const BASE_KEY = "easytalk_home_v1";
+  const ML = window.ML || null;
+  // Auswahl & Pakete je Sprachpaar (DE→VN behält den alten Schlüssel), Tagesserie gilt für alle Paare
+  let KEY = ML ? ML.storeKey(BASE_KEY) : BASE_KEY;
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const A = () => window.__satzbau;
@@ -10,22 +13,42 @@
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
-  let H = {
-    satz: { mode: "satz", level: "leicht", topic: "alle", label: "" },
-    wort: { game: "zuordnen", level: "leicht", label: "" },
-    hear: { kind: "word" },
-    packs: ["markt", "grab", "arzt"],
-    days: { last: "", streak: 0 },
-  };
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) {
-      const o = JSON.parse(raw) || {};
-      ["satz", "wort", "hear", "days"].forEach((k) => { if (o[k]) H[k] = Object.assign(H[k], o[k]); });
-      if (Array.isArray(o.packs)) H.packs = o.packs;
-    }
-  } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(H)); } catch (e) {} }
+  function freshH() {
+    return {
+      satz: { mode: "satz", level: "leicht", topic: "alle", label: "" },
+      wort: { game: "zuordnen", level: "leicht", label: "" },
+      hear: { kind: "word" },
+      packs: ["markt", "grab", "arzt"],
+      days: { last: "", streak: 0 },
+    };
+  }
+  let H = freshH();
+  function loadH() {
+    H = freshH();
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const o = JSON.parse(raw) || {};
+        ["satz", "wort", "hear", "days"].forEach((k) => { if (o[k]) H[k] = Object.assign(H[k], o[k]); });
+        if (Array.isArray(o.packs)) H.packs = o.packs;
+      }
+      if (KEY !== BASE_KEY) {
+        const b = JSON.parse(localStorage.getItem(BASE_KEY) || "null");
+        if (b && b.days) H.days = Object.assign(H.days, b.days);
+      }
+    } catch (e) {}
+  }
+  loadH();
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(H));
+      if (KEY !== BASE_KEY) {
+        const b = JSON.parse(localStorage.getItem(BASE_KEY) || "null") || freshH();
+        b.days = H.days;
+        localStorage.setItem(BASE_KEY, JSON.stringify(b));
+      }
+    } catch (e) {}
+  }
   let view = "home";
   let szEdit = false;
 
@@ -47,7 +70,8 @@
     save();
   }
   function isEs() { return A().isEs(); }
-  function langData() { return isEs() ? (window.SATZBAU_ES || window.SATZBAU_DATA) : window.SATZBAU_DATA; }
+  function langData() { return A().data || (isEs() ? (window.SATZBAU_ES || window.SATZBAU_DATA) : window.SATZBAU_DATA); }
+  function satzModes() { const D = langData(); return SATZ_MODES.filter((m) => m.id !== "regel" || (D.ruleGaps || []).length); }
 
   const SATZ_MODES = [
     { id: "satz", title: "Sätze bauen", ico: "🧩", sub: "Wörter in die Satzzone ziehen" },
@@ -66,7 +90,76 @@
     memory: { leicht: "4 Paare · Wörter", mittel: "6 Paare · kurze Sätze", schwer: "8 Paare · längere Sätze · Zeit" },
   };
 
+  /* ---------- Sprachpaar-Wähler: „Ich spreche / Ich lerne“ ---------- */
+  const NATIVE = { de: "Deutsch", vi: "Tiếng Việt", th: "ภาษาไทย", es: "Español", en: "English" };
+  const SHORT = { de: "DE", vi: "VN", th: "TH", es: "ES", en: "EN" };
+  function flagHtml(l) { return `<span class="flag" aria-hidden="true">${ML.flag(l)}</span>`; }
+  function pairPill() {
+    const p = ML.pair;
+    return `<button type="button" class="hm-pair" id="hm-pair" aria-haspopup="dialog" aria-label="Sprachen wählen">
+      ${flagHtml(p.src)}<span class="code">${SHORT[p.src]}</span><span class="arr" aria-hidden="true">→</span>${flagHtml(p.tgt)}<span class="code">${SHORT[p.tgt]}</span><span class="caret" aria-hidden="true">▾</span></button>`;
+  }
+  function openPairSheet() {
+    closePairSheet();
+    const el = document.createElement("div");
+    el.className = "ml-sheet-wrap";
+    el.id = "ml-sheet";
+    const row = (side) => {
+      const p = ML.pair;
+      return ML.ORDER.map((l) => {
+        const on = p[side] === l;
+        const dis = side === "tgt" && p.src === l;
+        return `<button type="button" class="ml-flag${on ? " on" : ""}" data-side="${side}" data-l="${l}"${dis ? " disabled" : ""} aria-pressed="${on}">
+          ${flagHtml(l)}<span class="nm" lang="${l}" data-noi18n>${esc(NATIVE[l])}</span></button>`;
+      }).join("");
+    };
+    const uiRow = () => window.I18N.LANGS.map((l) => `<button type="button" class="ml-flag${window.I18N.ui === l ? " on" : ""}" data-ui="${l}" aria-pressed="${window.I18N.ui === l}">
+          ${flagHtml(l)}<span class="nm" lang="${l}" data-noi18n>${esc(NATIVE[l])}</span></button>`).join("");
+    const draw = () => {
+      el.innerHTML = `<div class="ml-sheet" role="dialog" aria-modal="true" aria-label="Sprachen">
+        <div class="ml-sheet-head"><h2>Sprachen</h2><button type="button" class="icon-btn" id="ml-close" aria-label="Schließen">✕</button></div>
+        <div class="ml-lab">Ich spreche</div><div class="ml-row">${row("src")}</div>
+        <div class="ml-lab">Ich lerne</div><div class="ml-row">${row("tgt")}</div>
+        ${window.I18N ? `<div class="ml-lab">🌐 Menüsprache</div><div class="ml-row ml-ui">${uiRow()}</div>` : ""}
+        <p class="ml-note">Die Menüsprache startet wie „Ich spreche“ und lässt sich hier frei wählen. Jedes Sprachpaar hat seinen eigenen Fortschritt.</p>
+        <button type="button" class="btn btn-cta" id="ml-done">Fertig</button></div>`;
+    };
+    draw();
+    document.body.appendChild(el);
+    el.addEventListener("click", (e) => {
+      if (e.target === el || e.target.closest("#ml-close") || e.target.closest("#ml-done")) return closePairSheet();
+      const u = e.target.closest("[data-ui]");
+      if (u) { window.I18N.setUi(u.dataset.ui); draw(); render(); return; }
+      const b = e.target.closest(".ml-flag");
+      if (!b || b.disabled) return;
+      const p = ML.pair;
+      if (b.dataset.side === "src") ML.setPair(b.dataset.l, p.tgt === b.dataset.l ? p.src : p.tgt);
+      else ML.setPair(p.src, b.dataset.l);
+      draw();
+    });
+  }
+  function pairHint() {
+    try {
+      if ($("#hm-pair") && !localStorage.getItem("easytalk_hint_pair_v1")) {
+        const h = document.createElement("div");
+        h.className = "ml-hint"; h.textContent = "Sprachen & Menüsprache hier";
+        $("#hm-pair").parentNode.appendChild(h);
+        localStorage.setItem("easytalk_hint_pair_v1", "1");
+        setTimeout(() => h.remove(), 7000);
+      }
+    } catch (e) {}
+  }
+  function closePairSheet() { const el = document.getElementById("ml-sheet"); if (el) el.remove(); }
+  function onPair() {
+    KEY = ML.storeKey(BASE_KEY);
+    loadH();
+    view = "home";
+    setTimeout(() => { if (!document.getElementById("screen-game") || !document.getElementById("screen-game").classList.contains("on")) render(); }, 0);
+  }
+  if (ML) ML.onChange(onPair);
+
   function langSwitch() {
+    if (ML) return pairPill();
     const vi = !isEs();
     const fVN = `<span class="flag" aria-hidden="true"><svg viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="20" fill="#DA251D"/><polygon fill="#FF0" points="14,4.2 15.7,9.4 21.2,9.4 16.7,12.6 18.4,17.8 14,14.6 9.6,17.8 11.3,12.6 6.8,9.4 12.3,9.4"/></svg></span>`;
     const fES = `<span class="flag" aria-hidden="true"><svg viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="20" fill="#AA151B"/><rect y="6.66" width="28" height="6.68" fill="#F1BF00"/></svg></span>`;
@@ -101,7 +194,6 @@
 
   /* ---------- Startseite ---------- */
   function planText() {
-    if (isEs()) return "10 Vokabeln · gemischt aus allen Themen";
     const P = FW().todayPlan(H.packs);
     const parts = [];
     if (P.rev.length) parts.push(P.rev.length + (P.rev.length === 1 ? " Wiederholung" : " Wiederholungen"));
@@ -112,7 +204,6 @@
   }
   function renderHome() {
     const root = $("#screen-start");
-    const es = isEs();
     const fw = FW();
     const c = fw.counts();
     const total = c.neu + c.lernen + c.sitzt;
@@ -121,7 +212,8 @@
     const stats = A().stats;
     const szDue = fw.packs.reduce((n, p) => n + fw.sceneCounts(p.id).due, 0);
     const hearN = fw.state.sel.reduce((n, id) => n + fw.hearWordItems(id).length + fw.hearMeanItems(id).length, 0);
-    const vnOnly = { badge: "nur 🇻🇳", badgeCls: "muted", off: true, st: "nur Vietnamesisch" };
+    const es = false;
+    const vnOnly = {};
     const tiles = [
       tile({ attr: 'data-go="satz"', ico: "🧩", title: "Sätze", sub: "Sätze bauen & prüfen", st: H.satz.label ? "zuletzt: " + H.satz.label : "5 Spielarten" }),
       tile(Object.assign({ attr: 'data-go="fragen"', ico: "❓", title: "Fragen", sub: "Fragewörter üben" },
@@ -153,7 +245,8 @@
         </button>
       </div>
       <div class="hm-grid" id="hm-grid">${tiles}</div>`;
-    $("#hm-lang").addEventListener("click", (e) => {
+    if ($("#hm-pair")) { $("#hm-pair").addEventListener("click", openPairSheet); pairHint(); }
+    else $("#hm-lang").addEventListener("click", (e) => {
       const b = e.target.closest("[data-lang]");
       if (!b || b.dataset.lang === A().settings.lang) return;
       A().setLang(b.dataset.lang);
@@ -164,18 +257,12 @@
       if (!b) return;
       const t = b.dataset.go;
       if (t === "sprechen") return A().toast("„Sprechen“ kommt in einem der nächsten Updates.");
-      if (es && (t === "fragen" || t === "hoeren" || t === "szenen")) return A().toast("Gibt es bisher nur für Vietnamesisch.");
       if (t === "fragen") { A().pick.group = "frage"; A().pick.mode = "frage"; }
       go(t);
     });
     finish("hm-start");
   }
   function startToday() {
-    if (isEs()) {
-      const p = A().pick;
-      p.group = "vokabel"; p.mode = "vokabel"; p.vocabGame = "zuordnen"; p.topic = "alle"; p.level = H.wort.level || "leicht";
-      return A().startFromPick();
-    }
     FW().startToday(H.packs);
   }
 
@@ -192,8 +279,9 @@
   function renderSatz() {
     const root = $("#screen-start");
     const s = H.satz;
-    if (!SATZ_MODES.some((m) => m.id === s.mode)) s.mode = "satz";
-    const tiles = SATZ_MODES.map((m) => tile({ attr: `data-mode="${m.id}"`, ico: m.ico, title: m.title, sub: m.sub, on: s.mode === m.id, tick: true }))
+    const MODES = satzModes();
+    if (!MODES.some((m) => m.id === s.mode)) s.mode = "satz";
+    const tiles = MODES.map((m) => tile({ attr: `data-mode="${m.id}"`, ico: m.ico, title: m.title, sub: m.sub, on: s.mode === m.id, tick: true }))
       .concat([tile({ attr: 'data-to="wort"', ico: "📚", title: "Vokabeln", sub: "Zu den Wortgruppen", cls: "link" })]).join("");
     const topics = s.mode === "satz" ? satzTopics() : [];
     if (topics.length && !topics.some((t) => t.id === s.topic)) s.topic = "alle";
@@ -236,7 +324,7 @@
     const lv = LEVELS.map((l) => `<button type="button" class="hm-lvl${w.level === l.id ? " on" : ""}" data-level="${l.id}"><b>${l.name}</b><small>${esc(WORD_LEVEL_TXT[w.game][l.id])}</small></button>`).join("");
     const gTitle = WORD_GAMES.find((g) => g.id === w.game).title;
     root.innerHTML = `${subHead("Wortgruppen", "Vokabeln üben")}
-      <p class="hm-note">${n} Wörter und Phrasen aus allen Themen${isEs() ? " (Spanisch)" : ""}</p>
+      <p class="hm-note">${n} Wörter und Phrasen aus allen Themen${ML && !(ML.src === "de" && ML.tgt === "vi") ? " (" + esc(!window.I18N || window.I18N.ui === "de" ? ML.langName(ML.tgt, "de") : "Vietnamesisch") + ")" : isEs() ? " (Spanisch)" : ""}</p>
       <div class="hm-grid hm-two" id="hm-games">${games}</div>
       <div class="hm-lvls" id="hm-level">${lv}</div>
       <div class="hm-bar"><button class="btn btn-cta" id="hm-start">Start · ${esc(gTitle)}</button></div>`;
@@ -331,7 +419,6 @@
   }
   function render() {
     const root = $("#screen-start");
-    if (isEs() && (view === "fragen" || view === "hoeren" || view === "szenen")) view = "home";
     if (view === "fragen" || view === "classic") {
       root.className = "screen on";
       if (view === "fragen") return FW().renderHome();
@@ -350,7 +437,7 @@
   }
 
   window.HOME = {
-    render, go, onGroup, markPracticed, streak,
+    render, go, onGroup, markPracticed, streak, openPairSheet, closePairSheet,
     get view() { return view; }, set view(v) { view = v; },
     get state() { return H; },
     setPacks(p) { H.packs = (p || []).slice(); save(); },

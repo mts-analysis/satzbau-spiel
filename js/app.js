@@ -23,11 +23,51 @@
 
 
   function isEs() { return settings.lang === "es"; }
+  const ML = window.ML || null;
+  function isLegacyPair() { return !ML || ML.isLegacy(); }
+  function isLegacyEs() { return isEs() && isLegacyPair(); }
+  function isLegacyVi() { return settings.lang === "vi" && isLegacyPair(); }
+  function defTopic() { return isLegacyEs() ? "bar" : "cafe"; }
+  function sentFilter() { return isLegacyPair() ? window.SATZBAU_SENTENCE_FILTER : null; }
+  const LANG_ADJ = { vi: "vietnamesisch", es: "spanisch", th: "thailändisch", en: "englisch", de: "deutsch" };
+  // Bei fremder App-Sprache bleibt der deutsche Text kanonisch („Vietnamesisch“) – i18n.js setzt {T}/{S} ein.
+  function srcIsDe() { return !ML || ML.src === "de"; }
+  function uiIsDe() { return !window.I18N || window.I18N.ui === "de"; }
+  function tgtNameDe() { if (!uiIsDe()) return "Vietnamesisch"; return ML ? ML.langName(settings.lang, "de") : (isEs() ? "Spanisch" : "Vietnamesisch"); }
   function applyLang() {
+    if (ML) {
+      settings.lang = ML.tgt;
+      DATA = ML.dataFor();
+      return;
+    }
     if (settings.lang !== "es") settings.lang = "vi";
     DATA = isEs() ? (window.SATZBAU_ES || window.SATZBAU_DATA) : window.SATZBAU_DATA;
   }
+  /* Statistik je Sprachpaar: DE→VN nutzt wie bisher STORE.stats, DE→ES startet mit dem alten Stand */
+  let legacyStats = null;
+  function pairStatsKey() { return isLegacyVi() || !ML ? null : "easytalk_stats_v1@" + ML.pairId(); }
+  function freshStats() { return { points: 0, streak: 0, bestStreak: 0, done: {} }; }
+  function loadPairStats() {
+    if (!legacyStats) legacyStats = stats;
+    const k = pairStatsKey();
+    if (!k) { stats = legacyStats; return; }
+    try {
+      const raw = localStorage.getItem(k);
+      if (raw) { stats = Object.assign(freshStats(), JSON.parse(raw)); return; }
+    } catch (e) { /* ignore */ }
+    stats = ML.pairId() === "de-es" ? JSON.parse(JSON.stringify(legacyStats)) : freshStats();
+  }
+  function onPairChange() {
+    applyLang();
+    loadPairStats();
+    pick.staffel = "klassiker";
+    if (pick.group === "vokabel" || pick.mode === "vokabel") pick.topic = "g-klassiker";
+    else if (pick.mode === "sprint") pick.topic = "alle";
+    else pick.topic = defTopic();
+    save();
+  }
   function setLang(lang) {
+    if (ML) { ML.setPair(ML.src, lang); return; }
     settings.lang = lang === "es" ? "es" : "vi";
     applyLang();
     pick.staffel = "klassiker";
@@ -35,7 +75,7 @@
     if (isEs() && pick.group === "frage") setGroup("vokabel");
     if (pick.group === "vokabel" || pick.mode === "vokabel") pick.topic = "g-klassiker";
     else if (pick.mode === "sprint") pick.topic = pick.staffel || "alle";
-    else pick.topic = isEs() ? "bar" : "cafe";
+    else pick.topic = defTopic();
     save();
     renderStart();
   }
@@ -49,10 +89,16 @@
         if (!settings.motion) settings.motion = "auto";
       }
     } catch (e) { /* ignore */ }
+    legacyStats = stats;
     applyLang();
+    loadPairStats();
   }
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify({ settings, stats })); }
+    try {
+      const k = pairStatsKey();
+      localStorage.setItem(STORE, JSON.stringify({ settings, stats: k ? legacyStats : stats }));
+      if (k) localStorage.setItem(k, JSON.stringify(stats));
+    }
     catch (e) { /* ignore */ }
   }
   function motionOff() {
@@ -134,10 +180,16 @@
   }
   function literalLine(sent) {
     if (!sent) return "";
-    return String(sent.literal || sent.wortlich || sent.wörtlich || "").trim();
+    const own = String(sent.literal || sent.wortlich || sent.wörtlich || "").trim();
+    if (own || !ML || isLegacyPair() || !window.ML_LIT || !sent.vi || !sent.de) return own;
+    return window.ML_LIT.litFor({ t: sent.vi }, ML.tgt, { t: sent.de }, ML.src, (window.I18N && window.I18N.ui) || ML.src);
   }
 
   function flagSVGs() {
+    if (ML) {
+      const S = { de: "DE", vi: "VN", th: "TH", es: "ES", en: "EN" };
+      return `<span class="flag">${ML.flag(ML.src)}</span><span>${S[ML.src]}</span><span style="opacity:.5">→</span><span class="flag">${ML.flag(ML.tgt)}</span><span>${S[ML.tgt]}</span>`;
+    }
     return `<span class="flag" title="Deutsch"><svg viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="20" fill="#000"/><rect y="6.66" width="28" height="6.67" fill="#DD0000"/><rect y="13.33" width="28" height="6.67" fill="#FFCE00"/></svg></span>
       <span>DE</span><span style="opacity:.5">·</span>
       <span class="flag" title="Tiếng Việt"><svg viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="20" fill="#DA251D"/><polygon fill="#FF0" points="14,4.2 15.7,9.4 21.2,9.4 16.7,12.6 18.4,17.8 14,14.6 9.6,17.8 11.3,12.6 6.8,9.4 12.3,9.4"/></svg></span>
@@ -254,8 +306,17 @@
     if (!pack) return null;
     return pack[isEs() ? "es" : "vi"] || pack;
   }
-  function audioHasKey(key) {
-    const bag = audioKeyBag();
+  /* ml:<id> → audio/ml/<sprache>/<id>_normal|_slow.mp3 (eigene Liste je Sprache) */
+  function audioLoc(id) {
+    if (id && id.indexOf("ml:") === 0) {
+      const t = settings.lang;
+      const pack = window.SATZBAU_AUDIO_FILES_ML || {};
+      return { id: id.slice(3), dir: "audio/ml/" + t + "/", bag: pack[t] || {} };
+    }
+    return { id, dir: audioDir(), bag: audioKeyBag() };
+  }
+  function audioHasKey(key, bagIn) {
+    const bag = bagIn !== undefined ? bagIn : audioKeyBag();
     if (!bag) return key.slice(-7) === "_normal";
     return !!bag[key];
   }
@@ -272,11 +333,12 @@
         if (window.SATZBAU_AUDIO[keys[i]]) return window.SATZBAU_AUDIO[keys[i]];
       }
     }
-    const dir = audioDir();
-    for (let i = 0; i < keys.length; i++) {
-      if (audioHasKey(keys[i])) return dir + keys[i] + ".mp3";
+    const L = audioLoc(id);
+    const lk = audioKeysFor(L.id, rate);
+    for (let i = 0; i < lk.length; i++) {
+      if (audioHasKey(lk[i], L.bag)) return L.dir + lk[i] + ".mp3";
     }
-    return dir + id + "_normal.mp3";
+    return L.dir + L.id + "_normal.mp3";
   }
   function audioFileExists(id, rate) {
     if (!id) return false;
@@ -284,8 +346,9 @@
       const keys = audioKeysFor(id, rate);
       for (let i = 0; i < keys.length; i++) if (window.SATZBAU_AUDIO[keys[i]]) return true;
     }
-    const keys = audioKeysFor(id, rate);
-    for (let i = 0; i < keys.length; i++) if (audioHasKey(keys[i])) return true;
+    const L = audioLoc(id);
+    const lk = audioKeysFor(L.id, rate);
+    for (let i = 0; i < lk.length; i++) if (audioHasKey(lk[i], L.bag)) return true;
     return false;
   }
   function ensureAudioCtx() {
@@ -421,13 +484,14 @@
       speechSynthesis.cancel();
       try { speechSynthesis.pause(); speechSynthesis.resume(); } catch (e) {}
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = isEs() ? "es-ES" : "vi-VN";
+      const bcp = ML ? ML.bcp(settings.lang) : (isEs() ? "es-ES" : "vi-VN");
+      u.lang = bcp;
       const voices = audio.voices || speechSynthesis.getVoices() || [];
-      const prefix = isEs() ? "es" : "vi";
+      const prefix = settings.lang;
       let voice = null;
       for (let i = 0; i < voices.length; i++) {
         const lang = String(voices[i].lang || "").toLowerCase();
-        if (lang === (isEs() ? "es-es" : "vi-vn") || lang.indexOf(prefix) === 0) { voice = voices[i]; break; }
+        if (lang === bcp.toLowerCase() || lang.indexOf(prefix) === 0) { voice = voices[i]; break; }
       }
       if (voice) u.voice = voice;
       u.rate = (audio.rate === "slow") ? 0.8 : 1;
@@ -688,7 +752,7 @@
   function renderClassic() {
     $("#screen-start").className = "screen on";
     if (pick.group === "frage") {
-      if (!isEs() && window.FRAGEWORT) return window.FRAGEWORT.renderHome();
+      if (window.FRAGEWORT) return window.FRAGEWORT.renderHome();
       setGroup("vokabel");
     }
     const root = $("#screen-start");
@@ -698,12 +762,11 @@
     let heroBlurb = isMem
       ? "Dreh zwei Karten um und finde die Paare: vietnamesisches Wort und deutsche Bedeutung. Die Lehrerin spricht die vietnamesischen Wörter vor."
       : meta.blurb;
-    if (isEs()) {
+    if (settings.lang !== "vi" && uiIsDe()) {
+      const adj = LANG_ADJ[settings.lang] || "spanisch";
       heroBlurb = heroBlurb
-        .replace(/vietnamesischen/g, "spanischen")
-        .replace(/vietnamesisches/g, "spanisches")
-        .replace(/vietnamesische/g, "spanische")
-        .replace(/Vietnamesisch/g, "Spanisch");
+        .replace(/vietnamesisch(en|es|e)?/g, (m, e) => adj + (e || ""))
+        .replace(/Vietnamesisch/g, tgtNameDe());
     }
     const inVocab = pick.group === "vokabel";
     const isSprint = pick.mode === "sprint";
@@ -730,10 +793,10 @@
       </div>
       <div class="panel">
         <div class="section-label">Bereich</div>
-        <div class="group-switch${isEs() ? "" : " group-3"}" id="group-switch">
+        <div class="group-switch group-3" id="group-switch">
           <button type="button" data-group="vokabel" class="${inVocab ? "on" : ""}">Vokabeln</button>
           <button type="button" data-group="satzbau" class="${!inVocab ? "on" : ""}">Satzbau</button>
-          ${isEs() ? "" : `<button type="button" data-group="frage">Fragen</button>`}
+          <button type="button" data-group="frage">Fragen</button>
         </div>
       </div>
       ${inVocab ? `<div class="panel">
@@ -756,7 +819,7 @@
         <div class="levels" id="level-grid"></div>
       </div>
       <div class="cta-wrap"><button class="btn btn-cta" id="btn-start">Spiel starten</button></div>
-      <div class="foot-note">easy Talk · V1.8 · ${isEs() ? "Spanisch (Spanien, es-ES)" : "Vietnamesisch (Hanoi)"} für Deutschsprachige · Stand bleibt auf diesem Gerät · <button type="button" class="linkish" id="btn-credits">Bildnachweis</button></div>`;
+      <div class="foot-note">easy Talk · V1.9 · ${isLegacyEs() ? "Spanisch (Spanien, es-ES)" : isLegacyVi() ? "Vietnamesisch (Hanoi)" : uiIsDe() ? esc(tgtNameDe()) : "Vietnamesisch"} für Deutschsprachige · Stand bleibt auf diesem Gerät · <button type="button" class="linkish" id="btn-credits">Bildnachweis</button></div>`;
 
     $("#lang-switch").addEventListener("click", (e) => {
       const b = e.target.closest("[data-lang]");
@@ -818,7 +881,7 @@
       else if (pick.mode === "sprint") {
         chips = [{ id: "alle", name: "Alle" }, { id: "klassiker", name: "Klassiker" }]
           .concat(staffelMeta().filter((x) => x.id !== "klassiker"));
-        if (!isEs()) chips.push({ id: "s10", name: "Grammatik" });
+        if (isLegacyVi()) chips.push({ id: "s10", name: "Grammatik" });
       } else {
         chips = [{ id: "alle", name: "Alle" }].concat(staffelMeta().filter((x) => x.id !== "klassiker"));
       }
@@ -894,7 +957,7 @@
     root.innerHTML = `
       <div class="topbar settings-head">
         <button class="icon-btn" id="set-back" aria-label="Schließen">×</button>
-        <div class="game-meta"><div class="where">easy Talk · V1.8</div><h2>Einstellungen</h2></div>
+        <div class="game-meta"><div class="where">easy Talk · V1.9</div><h2>Einstellungen</h2></div>
         <button type="button" class="btn btn-ghost btn-close" id="set-close">Schließen</button>
       </div>
       <div class="settings-grid">
@@ -910,6 +973,10 @@
           <div class="swatches" id="swatches"></div>
         </div>
       </div>
+      ${window.I18N ? `<div class="panel">
+        <div class="section-label">Menüsprache</div>
+        <div class="ml-row" id="ui-switch">${window.I18N.LANGS.map((l) => `<button type="button" class="ml-flag${window.I18N.ui === l ? " on" : ""}" data-ui="${l}" aria-pressed="${window.I18N.ui === l}"><span class="flag" aria-hidden="true">${ML ? ML.flag(l) : ""}</span><span class="nm" lang="${l}" data-noi18n>${({ de: "Deutsch", vi: "Tiếng Việt", th: "ภาษาไทย", es: "Español", en: "English" })[l]}</span></button>`).join("")}</div>
+      </div>` : ""}
       <div class="panel">
         <div class="section-label">Bewegung der Karten</div>
         <div class="theme-switch" id="motion-switch">
@@ -920,16 +987,16 @@
       <div class="panel">
         <div class="section-label">Vorschau</div>
         <div class="preview-row">
-          <div class="pcard"><span class="vn">cà phê</span><span class="de">Kaffee</span></div>
-          <div class="pcard"><span class="vn">sữa</span><span class="de">Milch</span></div>
-          <div class="pcard"><span class="vn">xoài</span><span class="de">Mango</span></div>
+          ${previewCards()}
         </div>
         <div class="cta-wrap" style="padding-top:8px"><button class="btn btn-cta" id="set-ok">Passt so</button></div>
       </div>
-      <div class="foot-note">V1.8 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät · <button type="button" class="linkish" id="set-credits">Bildnachweis</button></div>`;
+      <div class="foot-note">V1.9 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät · <button type="button" class="linkish" id="set-credits">Bildnachweis</button></div>`;
     $("#swatches").innerHTML = ACCENTS.map((a) =>
       `<button type="button" class="swatch${settings.accent === a.id ? " on" : ""}" data-accent="${a.id}" title="${a.name}" style="background:${a.color}"></button>`
     ).join("");
+    const uiSw = $("#ui-switch");
+    if (uiSw) uiSw.addEventListener("click", (e) => { const b = e.target.closest("[data-ui]"); if (!b) return; window.I18N.setUi(b.dataset.ui); renderSettings(); });
     $("#theme-switch").addEventListener("click", (e) => {
       const b = e.target.closest("[data-theme]");
       if (!b) return;
@@ -975,7 +1042,7 @@
     root.innerHTML = `
       <div class="topbar settings-head">
         <button class="icon-btn" id="cr-back" aria-label="Zurück">${iconBack()}</button>
-        <div class="game-meta"><div class="where">easy Talk · V1.8</div><h2>Bildnachweis</h2></div>
+        <div class="game-meta"><div class="where">easy Talk · V1.9</div><h2>Bildnachweis</h2></div>
         <button type="button" class="btn btn-ghost btn-close" id="cr-close">Schließen</button>
       </div>
       <p style="margin:8px 0 12px;color:var(--muted);font-size:15px">Alle Fotos stammen von Pexels und stehen unter der Pexels License (kostenlos nutzbar). Danke an die Fotografinnen und Fotografen.</p>
@@ -988,7 +1055,7 @@
 
   /* ---------- Game ---------- */
   function playableList(list) {
-    const F = window.SATZBAU_SENTENCE_FILTER;
+    const F = sentFilter();
     if (!F) return (list || []).slice();
     return (list || []).filter((s) => F.isPlayableSentence(s));
   }
@@ -1019,7 +1086,10 @@
   function wordKey(t) {
     return String(t || "").normalize("NFC").replace(/[¿¡?!.…,;:«»“”"]+/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase().normalize("NFC");
   }
-  function itemRules() { return window.SATZBAU_ITEM_RULES || null; }
+  function itemRules() {
+    if (ML && !ML.isLegacy() && ML.rules) return ML.rules(window.SATZBAU_ITEM_RULES);
+    return window.SATZBAU_ITEM_RULES || null;
+  }
   function matchZoneToItem(zone, item) {
     const R = itemRules();
     const got = (zone || []).map((c) => wordKey((c && c.t) || c));
@@ -1080,9 +1150,15 @@
     "ngọt": "süß", "cay": "scharf", "đắt": "teuer", "quá": "zu", "caro": "teuer",
     "barato": "billig", "muy": "sehr", "demasiado": "zu", "poco": "wenig"
   };
-  function properMap() { return isEs() ? PROPER_ES : PROPER_VI; }
-  function catList() { return isEs() ? CATS_ES : CATS_VI; }
-  function locLang() { return isEs() ? "es" : "vi"; }
+  let properCache = { k: "", m: null };
+  function properMap() {
+    if (isLegacyPair()) return isEs() ? PROPER_ES : PROPER_VI;
+    const k = ML.pairId();
+    if (properCache.k !== k) properCache = { k, m: Object.assign({}, isEs() ? PROPER_ES : settings.lang === "vi" ? PROPER_VI : {}, ML.properMap(settings.lang)) };
+    return properCache.m;
+  }
+  function catList() { return isLegacyPair() ? (isEs() ? CATS_ES : CATS_VI) : []; }
+  function locLang() { return settings.lang; }
   function stripCardPunct(t) {
     return String(t || "").normalize("NFC")
       .replace(/^[¿¡«»“”"'\s]+/, "")
@@ -1095,6 +1171,12 @@
     const canon = properMap()[k];
     if (canon) return canon;
     return String(w || "").normalize("NFC").toLocaleLowerCase(locLang()).normalize("NFC");
+  }
+  // Thai: Umschrift klein unter der Kachel (Lesehilfe, verrät keine Reihenfolge)
+  function ttrHtml(t) {
+    if (!ML || ML.tgt !== "th" || !ML.thTr) return "";
+    const tr = ML.thTr(displayToken(t));
+    return tr ? `<span class="ml-ttr" data-noi18n>${esc(tr)}</span>` : "";
   }
   function displayToken(t) {
     const cleaned = stripCardPunct(String(t || "").normalize("NFC"));
@@ -1113,12 +1195,13 @@
   }
   function unitSet() {
     const s = new Set();
-    (isEs() ? UNITS_ES : UNITS_VI).forEach((u) => s.add(wordKey(u)));
+    (isEs() ? UNITS_ES : settings.lang === "vi" ? UNITS_VI : []).forEach((u) => s.add(wordKey(u)));
     return s;
   }
   function tokenizePhrase(text) {
     const raw = String(text || "").replace(/\s+/g, " ").trim();
     if (!raw) return [];
+    if (settings.lang === "th" && ML) return ML.segmentThai(raw);
     const units = unitSet();
     const words = raw.split(" ");
     const out = [];
@@ -1134,6 +1217,8 @@
     }
     return out;
   }
+  // deutsche Notfall-Glossen nur, wenn die Ausgangssprache Deutsch ist
+  function fbGloss() { return srcIsDe() ? FALLBACK_GLOSS : {}; }
   function glossMap() {
     const map = {};
     const add = (tok, d) => {
@@ -1196,7 +1281,8 @@
   function bareKey(t) {
     const s = wordKey(t);
     if (!s) return "";
-    if (isEs()) return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC");
+    if (settings.lang === "th") return s;
+    if (settings.lang !== "vi") return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC");
     return s.normalize("NFD").replace(/[\u0300\u0301\u0303\u0309\u0323]/g, "").normalize("NFC");
   }
   function editDist(a, b, cap) {
@@ -1218,7 +1304,7 @@
   }
   let lexCache = { lang: "", lex: null };
   function realLexicon() {
-    const lang = isEs() ? "es" : "vi";
+    const lang = ML ? ML.pairId() : (isEs() ? "es" : "vi");
     if (lexCache.lang === lang && lexCache.lex) return lexCache.lex;
     const map = glossMap();
     const byKey = new Map();
@@ -1229,7 +1315,7 @@
         const k = wordKey(t);
         if (!k) return;
         if (!byKey.has(k)) {
-          byKey.set(k, { t: t, d: glossFor(t, map) || d || FALLBACK_GLOSS[k] || "", key: k, bare: bareKey(t) });
+          byKey.set(k, { t: t, d: glossFor(t, map) || d || fbGloss()[k] || "", key: k, bare: bareKey(t) });
         }
         const item = byKey.get(k);
         const bare = item.bare;
@@ -1258,7 +1344,7 @@
     });
     (DATA.soundAlikes || []).forEach((pair) => { add(pair[0], ""); add(pair[1], ""); });
     catList().forEach((cat) => cat.forEach((w) => add(w, "")));
-    Object.keys(FALLBACK_GLOSS).forEach((k) => add(k, FALLBACK_GLOSS[k]));
+    Object.keys(fbGloss()).forEach((k) => add(k, fbGloss()[k]));
     (DATA.ruleGaps || []).forEach((g) => {
       if (g.answer) add(g.answer, "");
       (g.options || []).forEach((o) => add(typeof o === "string" ? o : (o.t || ""), ""));
@@ -1361,7 +1447,7 @@
     const seen = new Set(solKeys);
     const add = (text, d, bonus) => {
       tokenizePhrase(text).forEach((p) => {
-        const item = { t: p, d: glossFor(p, map) || d || FALLBACK_GLOSS[wordKey(p)] || "" };
+        const item = { t: p, d: glossFor(p, map) || d || fbGloss()[wordKey(p)] || "" };
         const k = wordKey(item.t);
         if (!k || seen.has(k)) return;
         seen.add(k);
@@ -1371,7 +1457,7 @@
     };
     catList().forEach((cat) => {
       if (!cat.some((w) => solKeys.has(wordKey(w)))) return;
-      cat.forEach((w) => add(w, glossFor(w, map) || FALLBACK_GLOSS[wordKey(w)] || "", 12));
+      cat.forEach((w) => add(w, glossFor(w, map) || fbGloss()[wordKey(w)] || "", 12));
     });
     (sent.dist || []).forEach((d) => {
       const text = typeof d === "string" ? d : d.t;
@@ -1559,7 +1645,7 @@
       if (!s) return;
       const vi = sentenceText(s);
       const de = s.de || s.d || "";
-      const F = window.SATZBAU_SENTENCE_FILTER;
+      const F = sentFilter();
       if (F && !F.isPlayableSentence({ vi: vi, de: de, tokens: s.tokens, id: s.id })) return;
       const k = wordKey(vi);
       if (!k || seen.has(k)) return;
@@ -1587,7 +1673,7 @@
     (DATA.sprintSentences || []).forEach((s) => add(s, "sprint"));
     Object.keys(DATA.vocab || {}).forEach((id) => {
       (DATA.vocab[id] || []).forEach((w) => {
-        const F = window.SATZBAU_SENTENCE_FILTER;
+        const F = sentFilter();
         if (F && !F.isSpokenUtterance(w.t, w.d)) return;
         add({ id: w.id, set: id, topic: id, vi: w.t, de: w.d, source: w.source || "merkliste" }, "merk");
       });
@@ -1611,7 +1697,7 @@
   function startRegel(topic, level) {
     let list = (DATA.ruleGaps || []).slice();
     if (!list.length) {
-      return startGap(isEs() ? "bar" : "cafe", level);
+      return startGap(defTopic(), level);
     }
     list = list.map((g) => Object.assign({ tip: g.rule, cue: g.cue || g.de, topic: g.set }, g));
     shuffle(list);
@@ -1793,7 +1879,7 @@
         ${tip}
       </div>
       <div class="solution"><div class="lbl">Gemeint war</div>
-        <p class="vn-sol">${esc(sent.vi)}</p>
+        <p class="vn-sol">${esc(sent.vi)}</p>${sent.tr ? `<p class="ml-tr">${esc(sent.tr)}</p>` : ""}
         ${literalLine(sent) ? `<p class="literal-de">wörtlich: ${esc(literalLine(sent))}</p>` : ""}
         <p class="de-sol">${esc(sent.de)}</p>
       </div>
@@ -1812,7 +1898,7 @@
     return `<div class="result-row">
       <div class="tip"><div class="lbl">💡 Tipp</div>${tipBody}
       <div class="solution"><div class="lbl">Richtige Lösung</div>
-        <p class="vn-sol">${esc(sent.vi)}</p>
+        <p class="vn-sol">${esc(sent.vi)}</p>${sent.tr ? `<p class="ml-tr">${esc(sent.tr)}</p>` : ""}
         ${literalLine(sent) ? `<p class="literal-de">wörtlich: ${esc(literalLine(sent))}</p>` : ""}
         <p class="de-sol">${esc(sent.de)}</p>
       </div>
@@ -1829,7 +1915,7 @@
       const confuseWrong = !!(locked && c.kind === "confuse" && c.mark === "bad");
       el.className = "placed" + (c.mark ? " " + c.mark : "") + (confuseWrong ? " confuse" : "");
       el.dataset.id = c.id;
-      el.innerHTML = `<span class="vn">${esc(displayToken(c.t))}</span>${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}${confuseWrong ? `<span class="confuse-note">ähnlich „${esc(displayToken(c.confuseFor))}“</span>` : ""}`;
+      el.innerHTML = `<span class="vn">${esc(displayToken(c.t))}</span>${ttrHtml(c.t)}${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}${confuseWrong ? `<span class="confuse-note">ähnlich „${esc(displayToken(c.confuseFor))}“</span>` : ""}`;
       if (!locked) bindZoneCard(el, idx);
       zone.appendChild(el);
     });
@@ -1900,7 +1986,7 @@
       el.style.setProperty("--rot", rot + "deg");
       el.style.setProperty("--spd", spd + "s");
       el.style.visibility = "hidden";
-      el.innerHTML = `<span class="vn">${esc(displayToken(c.t))}</span>${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}`;
+      el.innerHTML = `<span class="vn">${esc(displayToken(c.t))}</span>${ttrHtml(c.t)}${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}`;
       pond.appendChild(el);
       els.push(el);
     });
@@ -2010,7 +2096,7 @@
       const el = document.createElement("div");
       el.className = "card" + (displayToken(c.t).length > 6 ? " wide" : "");
       el.dataset.id = c.id;
-      el.innerHTML = `<span class="vn">${esc(displayToken(c.t))}</span>${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}`;
+      el.innerHTML = `<span class="vn">${esc(displayToken(c.t))}</span>${ttrHtml(c.t)}${easy ? `<span class="de-mini">${esc(c.d || "")}</span>` : ""}`;
       return el;
     });
     const probe = document.createElement("div");
@@ -2355,12 +2441,30 @@
     loadSentence();
   }
 
+  // Vorschau-Kärtchen in den Einstellungen: Wörter des aktuellen Sprachpaars
+  function previewCards() {
+    const V = (DATA && DATA.vocab) || {};
+    const cafe = V.cafe || [], markt = V.markt || [];
+    const mango = markt.find((w) => /mango|xoài|มะม่วง/i.test((w.t || "") + " " + (w.d || "")));
+    const list = [cafe[0], cafe[1], mango || markt[0]].filter(Boolean);
+    if (!list.length) return "";
+    const tl = ML ? ML.tgt : (isEs() ? "es" : "vi"), sl = ML ? ML.src : "de";
+    return list.map((w) => `<div class="pcard"><span class="vn" lang="${tl}">${esc(w.t)}</span><span class="de" lang="${sl}">${esc(w.d)}</span></div>`).join("");
+  }
   function toast(msg) {
     let t = $("#toast");
     if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.appendChild(t); }
     t.textContent = msg;
+    // Oben unter der Kopfzeile – nie über der Button-Leiste unten oder den Kacheln
+    let top = 12;
+    document.querySelectorAll(".screen.on .topbar, .screen.on .game-top, .screen.on .hm-top, .screen.on .hm-head").forEach((h) => {
+      const r = h.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > 0 && r.top < window.innerHeight / 2) top = Math.max(top, Math.round(r.bottom + 8));
+    });
+    t.style.top = top + "px";
     t.classList.add("on");
-    setTimeout(() => t.classList.remove("on"), 2200);
+    clearTimeout(t._tm);
+    t._tm = setTimeout(() => t.classList.remove("on"), 2200);
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -3062,7 +3166,7 @@
       </div>
       <div class="vocab-board">
         <div class="vocab-col">
-          <h3>${isEs() ? "Spanisch" : "Vietnamesisch"} · ziehen oder antippen</h3>
+          <h3>${esc(tgtNameDe())} · ziehen oder antippen</h3>
           <div class="vn-pool" id="vn-pool"></div>
         </div>
         <div class="vocab-col">
@@ -3625,6 +3729,7 @@
   bindAudioUnlock();
   bindLightbox();
   renderStart();
+  if (ML) ML.onChange(() => { onPairChange(); });
   let resizeT;
   window.addEventListener("resize", () => {
     clearTimeout(resizeT);
@@ -3950,7 +4055,9 @@
   }
   function sprintCard(id) {
     const sp = sprintEnsureStats();
-    const bag = isEs() ? sp.cards.es : sp.cards.vi;
+    const bk = isLegacyPair() ? (isEs() ? "es" : "vi") : ML.pairId();
+    if (!sp.cards[bk]) sp.cards[bk] = {};
+    const bag = sp.cards[bk];
     if (!bag[id]) bag[id] = { ok: 0, miss: 0, last: 0 };
     return bag[id];
   }
@@ -3976,7 +4083,7 @@
   function sprintTopicTitle(topic) {
     const sid = sprintStaffelId(topic);
     if (sid === "alle") return "Alle Alltagssätze";
-    if (sid === "klassiker") return isEs() ? "Bar und Markt" : "Café und Markt";
+    if (sid === "klassiker") return isLegacyEs() ? "Bar und Markt" : "Café und Markt";
     const num = Number(String(sid).replace(/^s/, ""));
     if (num === 10) return "Grammatik";
     const st = (DATA.staffeln || []).find((x) => x.id === num);
@@ -3999,12 +4106,12 @@
       return [tile(sid, sprintTopicTitle(sid), sid === "klassiker" ? "☕" : (sid === "s10" ? "📘" : "📚"), "", count(sid))];
     }
     const out = [tile("alle", "Alle Alltagssätze", "🧠", "Gemischt aus den Gruppen", count("alle"))];
-    out.push(tile("klassiker", isEs() ? "Bar und Markt" : "Café und Markt", "☕", "Klassiker", count("klassiker")));
+    out.push(tile("klassiker", isLegacyEs() ? "Bar und Markt" : "Café und Markt", "☕", "Klassiker", count("klassiker")));
     (DATA.staffeln || []).forEach((st) => {
       const id = "s" + st.id;
       out.push(tile(id, "Staffel " + st.id + " · " + st.name, "📚", "", count(id)));
     });
-    if (!isEs()) out.push(tile("s10", "Grammatik", "📘", "Alltagssätze aus den Themen-Videos", count("s10")));
+    if (isLegacyVi()) out.push(tile("s10", "Grammatik", "📘", "Alltagssätze aus den Themen-Videos", count("s10")));
     return out.filter((t) => !t.subtitle.startsWith("0 ") && !t.subtitle.includes("· 0 Sätze") && !/ 0 Sätze$/.test(t.subtitle));
   }
   function pickSprintQueue(pool, n) {
@@ -4218,7 +4325,7 @@
         </div>
       </div>`;
     } else if (phase === "answer") {
-      const zone = game.zone.map((c) => `<button type="button" class="sprint-chip on" data-zone="${c.id}"><span>${esc(displayToken(c.t))}</span></button>`).join("")
+      const zone = game.zone.map((c) => `<button type="button" class="sprint-chip on" data-zone="${c.id}"><span>${esc(displayToken(c.t))}</span>${ttrHtml(c.t)}</button>`).join("")
         || `<em class="sprint-placeholder">Tippe die Bausteine in der richtigen Reihenfolge an</em>`;
       body = `<div class="play-scroll" id="game-play">
         <div class="prompt sprint-prompt">
@@ -4240,7 +4347,7 @@
         </div>
         <div class="sprint-speak">
           ${fb.altAccepted ? `<p class="alt-ok">${esc(fb.altHint || altHintText(sent))}</p>` : ""}
-          <p class="vn-sol" id="sprint-vi">${esc(sent.vi)}</p>
+          <p class="vn-sol" id="sprint-vi">${esc(sent.vi)}</p>${sent.tr ? `<p class="ml-tr">${esc(sent.tr)}</p>` : ""}
           ${literalLine(sent) ? `<p class="literal-de">wörtlich: ${esc(literalLine(sent))}</p>` : ""}
           <p class="sprint-hint">Die Lehrerin spricht. Sprich den Satz laut nach.</p>
           <p class="de-sol">${fb.perfect ? "+" + fb.gained + " Punkte" : (fb.timedOut ? "Die Zeit war um." : "Kommt gleich noch einmal in der Serie.")}</p>
@@ -4317,14 +4424,14 @@
   function sprintPondHtml() {
     const chips = game.pond || [];
     if (!isCardRail()) {
-      const pond = chips.map((c) => `<button type="button" class="sprint-chip" data-pond="${c.id}"><span>${esc(displayToken(c.t))}</span></button>`).join("");
+      const pond = chips.map((c) => `<button type="button" class="sprint-chip" data-pond="${c.id}"><span>${esc(displayToken(c.t))}</span>${ttrHtml(c.t)}</button>`).join("");
       return `<div class="sprint-pond" id="sprint-pond">${pond}</div>`;
     }
     const plan = railPlan(chips.length, null, 96);
     const cols = plan.cols;
     const pages = splitRailPages(chips, cols);
     const pagesHtml = pages.map((pg) => {
-      const inner = pg.map((c) => `<button type="button" class="sprint-chip" data-pond="${c.id}"><span>${esc(displayToken(c.t))}</span></button>`).join("");
+      const inner = pg.map((c) => `<button type="button" class="sprint-chip" data-pond="${c.id}"><span>${esc(displayToken(c.t))}</span>${ttrHtml(c.t)}</button>`).join("");
       const rows = Math.max(plan.rows, Math.ceil((pg.length || 1) / cols));
       return `<div class="pond-page" style="grid-template-columns:repeat(${cols},minmax(${plan.minW}px,1fr));grid-template-rows:repeat(${rows},auto)">${inner}</div>`;
     }).join("");
@@ -4390,7 +4497,7 @@
     get audio() { return audio; },
     itemRules, matchZoneToItem, altHintText,
     get item_rules() { return itemRules(); },
-    version: "1.8",
+    version: "1.9", onPairChange, isLegacyPair, get data() { return DATA; },
     renderSettings, renderStart, renderClassic, renderGame, renderVocab, renderGap, renderMemory, renderCredits,
   };
 })();
