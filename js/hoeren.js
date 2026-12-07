@@ -95,7 +95,7 @@
   function root() { return $("#screen-hoeren"); }
   function ensureIndex() {
     if (window.HOEREN_AUDIO) return Promise.resolve();
-    return new Promise((res) => { const s = document.createElement("script"); s.src = "js/hoeren_index.js?v=41"; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+    return new Promise((res) => { const s = document.createElement("script"); s.src = "js/hoeren_index.js?v=42"; s.onload = res; s.onerror = res; document.head.appendChild(s); });
   }
   function open() { return ensureIndex().then(open2); }
   function open2() {
@@ -337,17 +337,43 @@
       const a = player.audio || (player.audio = new Audio());
       a.preload = "auto"; a.src = player.url; a.loop = !!set.loop;
       a.ontimeupdate = () => paint(false); a.onplay = () => { paint(true); ms("playing"); }; a.onpause = () => { paint(true); ms("paused"); };
-      a.onended = () => paint(true);
+      a.onended = () => { clearWatch(); paint(true); };
+      a.onerror = () => { clearWatch(); try { if (a.currentTime < (player.dur || 0) - 0.3) a.currentTime = Math.min(player.dur || a.duration || 0, a.currentTime + 0.2); a.play().catch(() => {}); } catch (e) {} paint(true); };
       mediaSession();
       return true;
     } finally { player.building = false; busy(false); }
   }
+  function clearWatch() { if (player.watch) { clearInterval(player.watch); player.watch = null; } }
+  function armWatch(a) {
+    clearWatch();
+    player._lastT = -1; player._stuck = 0;
+    player.watch = setInterval(() => {
+      if (!a || a.paused || a.ended) { player._stuck = 0; return; }
+      const t = a.currentTime || 0;
+      if (Math.abs(t - player._lastT) < 0.01) {
+        player._stuck += 1;
+        if (player._stuck >= 4) {
+          const dur = player.dur || a.duration || 0;
+          if (t >= dur - 0.25) { try { a.pause(); } catch (e) {} paint(true); clearWatch(); }
+          else { try { a.currentTime = t + 0.2; a.play().catch(() => {}); } catch (e) {} }
+          player._stuck = 0;
+        }
+      } else player._stuck = 0;
+      player._lastT = t;
+    }, 500);
+  }
   async function startTrack(play) {
     if (!(await ensureTrack())) return;
     view = "player"; render();
-    if (play && player.audio) player.audio.play().catch(() => {});
+    if (play && player.audio) {
+      const a = player.audio;
+      armWatch(a);
+      const p = a.play();
+      if (p && p.then) p.catch(() => { setTimeout(() => a.play().catch(() => {}), 250); });
+      setTimeout(() => { if (a.paused && view === "player" && !a.ended && (a.currentTime || 0) < 0.08) a.play().catch(() => {}); }, 1500);
+    }
   }
-  function stop() { if (player.audio) { try { player.audio.pause(); } catch (e) {} } }
+  function stop() { clearWatch(); if (player.audio) { try { player.audio.pause(); } catch (e) {} } }
 
   /* ---------- Anzeige + Steuerung ---------- */
   function segAt(t) {

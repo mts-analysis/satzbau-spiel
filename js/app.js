@@ -581,31 +581,73 @@
       audio.loading[src] = false;
     }).catch(() => { audio.loading[src] = false; });
   }
-  function playHtmlSrc(src) {
+  function isAppleTouch() {
+    const ua = String(navigator.userAgent || "");
+    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function makeAudioEl() {
+    const el = new Audio();
+    el.preload = "auto";
+    el.playsInline = true;
+    el.setAttribute("playsinline", "true");
+    el.setAttribute("webkit-playsinline", "true");
+    return el;
+  }
+  function clearAudioWatch() {
+    if (audio.playWatch) { clearTimeout(audio.playWatch); audio.playWatch = null; }
+  }
+  function onAudioFail(reason) {
+    audio.lastPlayOk = false;
+    clearAudioWatch();
+    if (!speakItem(audio.lastId)) toast("Tippe noch einmal auf Anhören.");
+  }
+  function playHtmlSrc(src, retry) {
     if (!src) return false;
     if (!audio.html) audio.html = {};
-    let el = audio.html[src] || audio.el;
-    if (!el) {
-      el = new Audio();
-      el.preload = "auto";
-      el.playsInline = true;
-      el.setAttribute("playsinline", "true");
-      el.setAttribute("webkit-playsinline", "true");
+    let el = (!retry && audio.html[src]) || audio.el;
+    if (!el || retry || el.error) {
+      el = makeAudioEl();
     }
     audio.html[src] = el;
     audio.el = el;
     const same = (el.getAttribute("src") === src) || (el.src && el.src.indexOf(src) >= 0);
     if (!same) {
-      el.src = src;
+      try { el.removeAttribute("src"); el.src = src; el.load(); } catch (e) { el.src = src; }
     }
-    try { if (el.readyState >= 1) el.currentTime = 0; } catch (e) {}
+    try { if (el.readyState >= 1 && el.currentTime) el.currentTime = 0; } catch (e) {}
     audio.lastSrc = src;
     audio.lastMethod = "html";
-    const p = el.play();
-    if (p && p.then) {
-      p.then(() => { audio.lastPlayOk = true; warmBuffer(src); }).catch(() => {
-        if (!speakItem(audio.lastId)) toast("Tippe noch einmal auf Anhören.");
-      });
+    audio.lastPlayOk = false;
+    if (el.onerror !== audio._onErr) {
+      audio._onErr = () => { if (audio.lastSrc === src && audio.lastMethod === "html") onAudioFail("error"); };
+      el.onerror = audio._onErr;
+    }
+    const start = () => {
+      const p = el.play();
+      clearAudioWatch();
+      audio.playWatch = setTimeout(() => {
+        audio.playWatch = null;
+        if (audio.lastSrc !== src || audio.lastMethod !== "html") return;
+        if (el.ended || audio.lastPlayOk) return;
+        if (!el.paused && (el.currentTime || 0) > 0.05) return;
+        if (!retry) playHtmlSrc(src, true);
+        else onAudioFail("timeout");
+      }, 2000);
+      if (p && p.then) {
+        p.then(() => {
+          audio.lastPlayOk = true;
+          if (!isAppleTouch()) warmBuffer(src);
+        }).catch(() => {
+          if (!retry) playHtmlSrc(src, true);
+          else onAudioFail("rejected");
+        });
+      }
+    };
+    if (el.readyState >= 2) start();
+    else {
+      const go = () => { el.removeEventListener("canplay", go); start(); };
+      el.addEventListener("canplay", go);
+      setTimeout(() => { el.removeEventListener("canplay", go); if (audio.lastSrc === src && audio.el === el && el.paused && !el.ended && (el.currentTime || 0) < 0.05) start(); }, 1200);
     }
     return true;
   }
@@ -614,12 +656,14 @@
     if (game) game.lastAudio = id;
     unlockAudio();
     stopAudio();
+    clearAudioWatch();
     const chosenRate = rate || audio.rate;
     if (audioFileExists(id, chosenRate)) {
       const src = audioUrl(id, chosenRate);
       const buf = audio.buffers && audio.buffers[src];
       const ctx = audio.ctx;
-      if (buf && ctx) {
+      // Auf iPhone/iPad nur HTML-Audio: WebAudio-Puffer können nach Unterbrechung stumm bleiben oder hängen.
+      if (buf && ctx && !isAppleTouch()) {
         try {
           if (ctx.state === "suspended") ctx.resume();
           const node = ctx.createBufferSource();
@@ -630,6 +674,12 @@
           audio.lastPlayOk = true;
           audio.lastSrc = src;
           audio.lastMethod = "webaudio";
+          clearAudioWatch();
+          audio.playWatch = setTimeout(() => {
+            audio.playWatch = null;
+            if (audio.lastMethod !== "webaudio" || audio.lastSrc !== src) return;
+            playHtmlSrc(src, true);
+          }, 2000);
           return;
         } catch (e) {}
       }
