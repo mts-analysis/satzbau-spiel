@@ -96,11 +96,14 @@
       });
       if (items.length) out.push({ kind: "frage", id: c.id, emoji: "❓", title: c.w, sub: c.de || "", tr: c.tr || "", items });
     });
+    // 4) 500 Wörter (nur DE↔VN): 7 Dateien als Spuren
+    if (W.W500API) W.W500API.hoerenGroups(p, ui).forEach((g) => out.push(g));
     return out;
   }
 
   /* Audio-Plan für einen Satz: Ausgangssprache normal, Ziel langsam + normal */
   function audioFor(it, p) {
+    if (it.w5 && W.W500API) return W.W500API.audioUrls(it.aid, p);
     const tn = urlForId(it.aid, "normal", p.tgt) || urlForText(p.tgt, it.t, "normal");
     const ts = urlForId(it.aid, "slow", p.tgt) || urlForText(p.tgt, it.t, "slow");
     const sn = urlForText(p.src, it.s, "normal");

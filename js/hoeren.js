@@ -15,7 +15,8 @@
   const MAX_ITEMS = 100;
   const MAX_SEC = 40 * 60; // Speicher auf dem iPhone schonen: höchstens ca. 40 min je Spur
   const SET_KEY = "easytalk_hoeren_set_v1";
-  const TABS = [["thema", "Themen", "📘"], ["szene", "Szenen", "🎬"], ["frage", "Fragen", "❓"], ["schwach", "Schwach", "💪"]];
+  const TABS = [["thema", "Themen", "📘"], ["szene", "Szenen", "🎬"], ["frage", "Fragen", "❓"], ["wort", "Wörter", "🔤"], ["schwach", "Schwach", "💪"]];
+  const MAX_WORDS = 150;
   const PAUSES = [["auto", "Auto"], ["2", "2 s"], ["4", "4 s"], ["6", "6 s"]];
 
   /* ---------- Speicher ---------- */
@@ -34,14 +35,28 @@
   function refresh() {
     const p = pair(), k = p.src + "-" + p.tgt + "|" + ui();
     if (k !== gpair) { groups = HI().groupsFor(p, ui()); gpair = k; loadSel(); }
+    if (sel.tab === "wort" && !groups.some((g) => g.kind === "wort")) { sel.tab = "thema"; sel.ids = []; }
   }
+  function tabsAvail() { return TABS.filter((t) => t[0] !== "wort" || groups.some((g) => g.kind === "wort")); }
+  function weakWordGroup() {
+    const api = window.W500API; if (!api || !groups.some((g) => g.kind === "wort")) return null;
+    const nrs = api.weakNrs(); if (!nrs.length) return null;
+    const map = {}; groups.filter((g) => g.kind === "wort").forEach((g) => g.items.forEach((it) => { map[it.w5] = it; }));
+    const items = nrs.map((n) => map[n]).filter(Boolean);
+    return items.length ? { kind: "wort", id: "w5weak", emoji: "💪", title: T("Wörter (schwach)"), sub: "", items } : null;
+  }
+  const isWordItems = (items) => items.length > 0 && items.every((it) => it.w5);
   function weakIds() {
     const fw = window.FRAGEWORT; if (!fw || !fw.state) return [];
     const w = fw.state.words || {};
     return Object.keys(w).filter((id) => { const x = w[id] || {}; return (x.box || 0) <= 1 && (x.seen || (x.ok || 0) + (x.bad || 0) > 0); });
   }
   function tabGroups(tab) {
-    if (tab === "schwach") { const wk = weakIds(); return groups.filter((g) => g.kind === "frage" && wk.indexOf(g.id) >= 0); }
+    if (tab === "schwach") {
+      const wk = weakIds(); const l = groups.filter((g) => g.kind === "frage" && wk.indexOf(g.id) >= 0);
+      const ww = weakWordGroup(); if (ww) l.push(ww);
+      return l;
+    }
     return groups.filter((g) => g.kind === tab);
   }
   function selectedItems() {
@@ -52,7 +67,8 @@
   }
   function capItems(items) {
     const out = [];
-    for (const it of items) { if (out.length >= MAX_ITEMS || (out.length && estimate(out.concat([it])) > MAX_SEC)) break; out.push(it); }
+    const max = isWordItems(items) ? MAX_WORDS : MAX_ITEMS;
+    for (const it of items) { if (out.length >= max || (out.length && estimate(out.concat([it])) > MAX_SEC)) break; out.push(it); }
     return out;
   }
   function selTitle() {
@@ -67,6 +83,7 @@
     items.forEach((it) => {
       const sl = 0.6 + it.t.length * 0.11, nl = 0.5 + it.t.length * 0.075, so = 0.6 + it.s.length * 0.065;
       const pause = set.pause === "auto" ? Math.max(2, sl * 1.2) : Number(set.pause);
+      if (it.noSlow) { s += so + 0.7 + set.reps * (pause + nl + 0.8) + 0.8; return; }
       s += so + 0.7 + set.reps * (sl + pause + nl + 0.8) + 0.8;
     });
     return s;
@@ -78,7 +95,7 @@
   function root() { return $("#screen-hoeren"); }
   function ensureIndex() {
     if (window.HOEREN_AUDIO) return Promise.resolve();
-    return new Promise((res) => { const s = document.createElement("script"); s.src = "js/hoeren_index.js?v=37"; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+    return new Promise((res) => { const s = document.createElement("script"); s.src = "js/hoeren_index.js?v=40"; s.onload = res; s.onerror = res; document.head.appendChild(s); });
   }
   function open() { return ensureIndex().then(open2); }
   function open2() {
@@ -103,13 +120,21 @@
     wire();
     if (window.I18N && window.I18N.sync) window.I18N.sync();
     if (view === "player") paint(true);
+    const fitTiles = () => {
+      const A = window.__satzbau;
+      if (!A || !A.fitNoSplitRoot) return;
+      // Player: fit() in paint() hält Text in der Box und verhindert Worttrennung
+      if (view !== "player") A.fitNoSplitRoot(r, ".hr-ttl, .hr-tab span:last-child");
+    };
+    requestAnimationFrame(() => { fitTiles(); requestAnimationFrame(fitTiles); });
   }
   function renderPick() {
     const p = pair();
-    const tabs = TABS.map(([id, label, ico]) => `<button type="button" class="hr-tab${sel.tab === id ? " on" : ""}" data-tab="${id}"><span class="ico">${ico}</span><span>${esc(label)}</span></button>`).join("");
+    const tabs = tabsAvail().map(([id, label, ico]) => `<button type="button" class="hr-tab${sel.tab === id ? " on" : ""}" data-tab="${id}"><span class="ico">${ico}</span><span>${esc(label)}</span></button>`).join("");
     const gs = tabGroups(sel.tab);
+    const hasWords = groups.some((g) => g.kind === "wort");
     let cards;
-    if (!gs.length) cards = `<div class="hr-empty">${sel.tab === "schwach" ? "Noch keine schwachen Wörter. Übe zuerst ein paar Fragewörter – Wörter in Box 0–1 erscheinen dann hier." : "Für dieses Sprachpaar gibt es hier noch nichts."}</div>`;
+    if (!gs.length) cards = `<div class="hr-empty">${sel.tab === "schwach" ? (hasWords ? "Noch keine schwachen Wörter. Übe zuerst ein paar Fragewörter oder Wörter (Zuordnen, Memory) – falsche Antworten erscheinen dann hier." : "Noch keine schwachen Wörter. Übe zuerst ein paar Fragewörter – Wörter in Box 0–1 erscheinen dann hier.") : "Für dieses Sprachpaar gibt es hier noch nichts."}</div>`;
     else cards = gs.map((g) => {
       const on = sel.ids.indexOf(g.id) >= 0;
       const isWord = g.kind === "frage";
@@ -119,18 +144,19 @@
         <span class="hr-ttl${!isWord && Math.max.apply(null, String(g.title).split(/\s+/).map((w) => w.length)) > 9 ? " long" : ""}"${isWord ? ` lang="${p.tgt}"` : ""}>${esc(g.title)}</span>
         ${isWord && g.tr ? `<span class="hr-tr" lang="${p.tgt}-Latn" data-noi18n>${esc(g.tr)}</span>` : ""}
         ${g.sub ? `<span class="hr-sub"${isWord ? ` lang="${p.src}"` : g.kind === "szene" ? ` lang="${p.tgt}"` : ""}>${esc(g.sub)}</span>` : ""}
-        <span class="hr-n">${g.items.length === 1 ? "1 Satz" : g.items.length + " Sätze"}</span>
+        <span class="hr-n">${g.kind === "wort" ? g.items.length + " Wörter" : g.items.length === 1 ? "1 Satz" : g.items.length + " Sätze"}</span>
       </button>`;
     }).join("");
     const items = selectedItems();
     const capped = capItems(items);
     const n = capped.length;
+    const wordsOnly = isWordItems(items);
     const est = estimate(capped);
     const seg = (name, opts, cur) => opts.map(([v, l]) => `<button type="button" class="${String(cur) === String(v) ? "on" : ""}" data-${name}="${v}">${esc(l)}</button>`).join("");
     return `${head("easy Talk", "Unterwegs hören")}
       <div class="hr-body">
-        <p class="hr-lead" data-noi18n>${esc(T("Je Satz: {S} → {T} langsam → Pause zum Nachsprechen → normal.").replace("{S}", ML() ? ML().langName(p.src, ui()) : "Deutsch").replace("{T}", ML() ? ML().langName(p.tgt, ui()) : "Vietnamesisch"))}</p>
-        <div class="hr-tabs" role="tablist">${tabs}</div>
+        <p class="hr-lead" data-noi18n>${esc(T(sel.tab === "wort" ? (p.tgt === "vi" ? "Je Wort: {S} → {T} langsam → Pause zum Nachsprechen → normal." : "Je Wort: {S} → Pause zum Antworten → {T}.") : "Je Satz: {S} → {T} langsam → Pause zum Nachsprechen → normal.").replace("{S}", ML() ? ML().langName(p.src, ui()) : "Deutsch").replace("{T}", ML() ? ML().langName(p.tgt, ui()) : "Vietnamesisch"))}</p>
+        <div class="hr-tabs" role="tablist" style="--n:${tabsAvail().length}">${tabs}</div>
         <div class="hr-tools">
           <button type="button" class="btn btn-ghost hr-all" id="hr-all">${gs.length && gs.every((g) => sel.ids.indexOf(g.id) >= 0) ? "Keine" : "Alle wählen"}</button>
         </div>
@@ -142,7 +168,7 @@
         </div>
       </div>
       <div class="hr-bar">
-        <div class="hr-sum">${n ? F("{n} Sätze · ca. {m} min", { n, m: Math.max(1, Math.round(est / 60)) }) : "Wähle oben, was du hören willst."}${items.length > n ? `<small>${F("Spur auf {n} Sätze begrenzt", { n })}</small>` : ""}</div>
+        <div class="hr-sum">${n ? F(wordsOnly ? "{n} Wörter · ca. {m} min" : "{n} Sätze · ca. {m} min", { n, m: Math.max(1, Math.round(est / 60)) }) : "Wähle oben, was du hören willst."}${items.length > n ? `<small>${F(wordsOnly ? "Spur auf {n} Wörter begrenzt" : "Spur auf {n} Sätze begrenzt", { n })}</small>` : ""}</div>
         <div class="hr-bar-btns">
           <button type="button" class="btn btn-ghost hr-dl" id="hr-dl"${n ? "" : " disabled"}>⬇ MP3</button>
           <button type="button" class="btn btn-cta hr-play" id="hr-go"${n ? "" : " disabled"}>▶ Abspielen</button>
@@ -153,8 +179,9 @@
     const p = pair();
     return `${head(player.title || "Hören unterwegs", "Player")}
       <div class="hr-body hr-pbody">
-        <div class="hr-steps" id="hr-steps">
-          <span data-ph="src">1 · ${esc(ML() ? ML().langName(p.src, ui()) : "Deutsch")}</span><span data-ph="slow">2 · Langsam</span><span data-ph="pause">3 · Sprechen</span><span data-ph="normal">4 · Normal</span>
+        <div class="hr-steps" id="hr-steps">${(player.items[0] && player.items[0].noSlow)
+          ? `<span data-ph="src">1 · ${esc(ML() ? ML().langName(p.src, ui()) : "Vietnamesisch")}</span><span data-ph="pause">2 · Antworten</span><span data-ph="normal">3 · ${esc(ML() ? ML().langName(p.tgt, ui()) : "Deutsch")}</span>`
+          : `<span data-ph="src">1 · ${esc(ML() ? ML().langName(p.src, ui()) : "Deutsch")}</span><span data-ph="slow">2 · Langsam</span><span data-ph="pause">3 · Sprechen</span><span data-ph="normal">4 · Normal</span>`}
         </div>
         <div class="hr-now" id="hr-now">
           <div class="hr-src" id="hr-src" lang="${p.src}"></div>
@@ -204,7 +231,7 @@
   /* ---------- Spur bauen ---------- */
   const player = { audio: null, url: "", track: null, segs: [], items: [], dur: 0, key: "", title: "", building: false, lastItem: -1, mp3: null };
   const cache = new Map();
-  function trackKey() { return [gpair, sel.tab, sel.ids.join(","), set.pause, set.reps].join("|"); }
+  function trackKey() { return [gpair, sel.tab, sel.ids.join(","), set.pause, set.reps, sel.ids.indexOf("w5weak") >= 0 && window.W500API ? window.W500API.weakNrs().join(".") : ""].join("|"); }
   function ctx() { const C = window.OfflineAudioContext || window.webkitOfflineAudioContext; return new C(1, SR, SR); }
   function decode(url) {
     if (cache.has(url)) return cache.get(url);
@@ -254,14 +281,18 @@
     const gap = (sec, i, ph) => { if (ph) segs.push({ i, ph, gap: true, a: pos / SR, b: (pos + S(sec)) / SR }); pos += S(sec); };
     const missing = [];
     plan.forEach((x, i) => {
-      const cs = clips[x.au.sn], sl = clips[x.au.ts] || clips[x.au.tn], nm = clips[x.au.tn] || clips[x.au.ts];
-      if (!cs) missing.push(x.it.id + ":src"); if (!clips[x.au.ts]) missing.push(x.it.id + ":slow"); if (!clips[x.au.tn]) missing.push(x.it.id + ":normal");
+      const cs = clips[x.au.sn], sl = x.it.noSlow ? null : (clips[x.au.ts] || clips[x.au.tn]), nm = clips[x.au.tn] || clips[x.au.ts];
+      if (!cs) missing.push(x.it.id + ":src"); if (!clips[x.au.ts] && !x.it.noSlow) missing.push(x.it.id + ":slow"); if (!clips[x.au.tn]) missing.push(x.it.id + ":normal");
       segs.push({ i, ph: "start", a: pos / SR, b: pos / SR });
       if (addClip(cs, i, "src")) gap(0.7, i, "src");
       for (let r = 0; r < set.reps; r++) {
         if (sl) {
           addClip(sl, i, "slow");
           const ps = set.pause === "auto" ? Math.max(2, (sl.length / SR) * 1.2) : Number(set.pause);
+          gap(ps, i, "pause");
+        } else if (x.it.noSlow && nm) {
+          // kein „langsam“-Clip (z. B. Zielwort Deutsch): Ausgangswort → Pause zum Antworten → Zielwort
+          const ps = set.pause === "auto" ? Math.max(2, (nm.length / SR) * 1.2) : Number(set.pause);
           gap(ps, i, "pause");
         }
         if (nm) addClip(nm, i, "normal");
@@ -341,15 +372,21 @@
     const sk = $("#hr-seek"); if (sk && document.activeElement !== sk) sk.value = String(Math.round((t / (player.dur || 1)) * 1000));
     if (!sg) return;
     $$("#hr-steps [data-ph]").forEach((el) => el.classList.toggle("on", el.dataset.ph === sg.ph));
-    if (sg.i !== player.lastItem || force) {
+    const it = player.items[sg.i]; if (!it) return;
+    // Nur Wörter VN→DE (noSlow): Zielwort (Deutsch) während der Antwort-Pause verbergen.
+    // Andere Tabs behalten das bisherige Verhalten (Text von Anfang an sichtbar, Pause = Nachsprechen).
+    const hideTgt = !!(it.w5 && it.noSlow && sg.ph !== "normal");
+    if (sg.i !== player.lastItem || force || player.lastHide !== hideTgt) {
       player.lastItem = sg.i;
-      const it = player.items[sg.i]; if (!it) return;
+      player.lastHide = hideTgt;
       $("#hr-src").textContent = it.s; $("#hr-tgt").textContent = it.t;
-      $("#hr-ptr").textContent = it.tr || ""; $("#hr-ptr").hidden = !it.tr;
-      const lit = $("#hr-lit"); lit.textContent = it.lit ? T("wörtlich:") + " " + it.lit : ""; lit.hidden = !it.lit;
-      $("#hr-count").textContent = F("Satz {i} von {n}", { i: sg.i + 1, n: player.items.length });
+      $("#hr-tgt").style.visibility = hideTgt ? "hidden" : "visible";
+      $("#hr-tgt").setAttribute("aria-hidden", hideTgt ? "true" : "false");
+      $("#hr-ptr").textContent = (!hideTgt && it.tr) ? it.tr : ""; $("#hr-ptr").hidden = hideTgt || !it.tr;
+      const lit = $("#hr-lit"); lit.textContent = (!hideTgt && it.lit) ? T("wörtlich:") + " " + it.lit : ""; lit.hidden = hideTgt || !it.lit;
+      $("#hr-count").textContent = F(it.w5 ? "Wort {i} von {n}" : "Satz {i} von {n}", { i: sg.i + 1, n: player.items.length });
       fit();
-      mediaMeta(it);
+      mediaMeta(it, hideTgt);
     }
     if ("mediaSession" in navigator && navigator.mediaSession.setPositionState && player.dur) {
       try { navigator.mediaSession.setPositionState({ duration: player.dur, playbackRate: a.playbackRate || 1, position: Math.min(t, player.dur) }); } catch (e) {}
@@ -359,20 +396,29 @@
   function fit() {
     const box = $("#hr-now"); if (!box) return;
     const tg = $("#hr-tgt"), sr = $("#hr-src");
-    let px = Math.min(box.clientWidth > 560 ? 96 : 66, Math.max(28, Math.round(box.clientWidth / 5.8)));
-    const over = () => box.scrollHeight > box.clientHeight + 1 || tg.scrollWidth > tg.clientWidth + 1;
+    const isW = !!(player.items[Math.max(0, player.lastItem)] || {}).w5;
+    let px = isW ? Math.min(box.clientWidth > 560 ? 150 : 104, Math.max(32, Math.round(box.clientWidth / 3.3)))
+      : Math.min(box.clientWidth > 560 ? 96 : 66, Math.max(28, Math.round(box.clientWidth / 5.8)));
+    const wordOk = (el, size) => {
+      if (!el || !window.__satzbau || !window.__satzbau.fitNoSplitSize) return true;
+      const t = el.textContent || "";
+      const need = window.__satzbau.fitNoSplitSize(t, el.clientWidth, 0, "0", size, 11);
+      return need >= size - 0.5;
+    };
+    const over = () => box.scrollHeight > box.clientHeight + 1 || tg.scrollWidth > tg.clientWidth + 1
+      || sr.scrollWidth > sr.clientWidth + 1 || !wordOk(tg, px) || !wordOk(sr, Math.round(px * 0.62));
     tg.style.fontSize = px + "px"; sr.style.fontSize = Math.round(px * 0.62) + "px";
-    while (px > 22 && over()) { px -= 2; tg.style.fontSize = px + "px"; sr.style.fontSize = Math.round(px * 0.62) + "px"; }
+    while (px > 16 && over()) { px -= 2; tg.style.fontSize = px + "px"; sr.style.fontSize = Math.round(px * 0.62) + "px"; }
   }
   window.addEventListener("resize", () => { if (view === "player") fit(); });
 
   /* ---------- Media Session ---------- */
   function ms(state) { if ("mediaSession" in navigator) try { navigator.mediaSession.playbackState = state; } catch (e) {} }
-  function mediaMeta(it) {
+  function mediaMeta(it, hideTgt) {
     if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: it.t, artist: it.s, album: "easy Talk · " + T("Hören unterwegs") + (player.title ? " – " + player.title : ""),
+        title: hideTgt ? "…" : it.t, artist: it.s, album: "easy Talk · " + T("Hören unterwegs") + (player.title ? " – " + player.title : ""),
         artwork: [96, 256, 512].map((s) => ({ src: new URL("assets/hoeren_art_" + s + ".png", location.href).href, sizes: s + "x" + s, type: "image/png" }))
       });
     } catch (e) {}
@@ -412,8 +458,8 @@
   }
   function fileName() {
     const p = pair();
-    const tab = { thema: "Themen", szene: "Szenen", frage: "Fragen", schwach: "Schwach" }[sel.tab] || "Auswahl";
-    const t = (tab + "-" + sel.ids.slice(0, 3).join("-") + (sel.ids.length > 3 ? "-plus" + (sel.ids.length - 3) : "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "auswahl";
+    const tab = { thema: "Themen", szene: "Szenen", frage: "Fragen", wort: "Woerter", schwach: "Schwach" }[sel.tab] || "Auswahl";
+    const t = (tab + "-" + sel.ids.slice(0, 3).map((x) => x.replace(/^wf/, "datei")).join("-") + (sel.ids.length > 3 ? "-plus" + (sel.ids.length - 3) : "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "auswahl";
     return "easyTalk_" + p.src.toUpperCase() + "-" + p.tgt.toUpperCase() + "_" + t + ".mp3";
   }
   async function download() {

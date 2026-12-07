@@ -89,6 +89,10 @@
     zuordnen: { leicht: "Wörter & kurze Phrasen · 6 Antworten", mittel: "Kurze Sätze · 8 Antworten", schwer: "Längere Sätze · 10 Antworten · Zeit" },
     memory: { leicht: "4 Paare · Wörter", mittel: "6 Paare · kurze Sätze", schwer: "8 Paare · längere Sätze · Zeit" },
   };
+  const WORD_LEVEL_TXT_W500 = {
+    zuordnen: { leicht: "6 Antworten", mittel: "8 Antworten", schwer: "10 Antworten · Zeit" },
+    memory: { leicht: "4 Paare", mittel: "6 Paare", schwer: "8 Paare · Zeit" },
+  };
 
   /* ---------- Sprachpaar-Wähler: „Ich spreche / Ich lerne“ ---------- */
   const NATIVE = { de: "Deutsch", vi: "Tiếng Việt", th: "ภาษาไทย", es: "Español", en: "English" };
@@ -190,6 +194,8 @@
     if (gear) gear.addEventListener("click", () => a.renderSettings());
     const back = $("#hm-back", root);
     if (back) back.addEventListener("click", () => go("home"));
+    const fit = () => { if (A().fitNoSplitRoot) A().fitNoSplitRoot(root, ".hm-tile h3, .hm-chip"); };
+    requestAnimationFrame(() => { fit(); requestAnimationFrame(fit); });
   }
 
   /* ---------- Startseite ---------- */
@@ -318,18 +324,40 @@
   }
 
   /* ---------- Wortgruppen ---------- */
+  const W5 = () => window.W500API;
+  function w5On() { return !!(W5() && W5().available()); }
+  function w5Chips() {
+    const api = W5();
+    if (api.state.mode !== "w500") return `<span class="hm-chip">Klassisch · alle Themen</span>`;
+    const gs = api.groups().filter((g) => api.has(g.id));
+    const wk = api.has("weak") ? [{ title: "💪 " + (window.I18N ? window.I18N.t("Schwache Wörter") : "Schwache Wörter") }] : [];
+    const all = wk.concat(gs);
+    if (!all.length) return `<span class="hm-chip off">noch keins gewählt</span>`;
+    const shown = all.slice(0, 3).map((g) => `<span class="hm-chip" data-noi18n>${esc(g.title)}</span>`).join("");
+    return shown + (all.length > 3 ? `<span class="hm-chip" data-noi18n>+${all.length - 3}</span>` : "");
+  }
   function renderWort() {
     const root = $("#screen-start");
     const w = H.wort;
+    const w5 = w5On();
+    const w5Mode = w5 && W5().state.mode === "w500";
     const n = (A().allVocabItems() || []).length;
     const games = WORD_GAMES.map((g) => tile({ attr: `data-game="${g.id}"`, ico: g.ico, title: g.title, sub: g.sub, on: w.game === g.id, tick: true })).join("");
-    const lv = LEVELS.map((l) => `<button type="button" class="hm-lvl${w.level === l.id ? " on" : ""}" data-level="${l.id}"><b>${l.name}</b><small>${esc(WORD_LEVEL_TXT[w.game][l.id])}</small></button>`).join("");
+    const lvTxt = (w5Mode ? WORD_LEVEL_TXT_W500 : WORD_LEVEL_TXT)[w.game];
+    const lv = LEVELS.map((l) => `<button type="button" class="hm-lvl${w.level === l.id ? " on" : ""}" data-level="${l.id}"><b>${l.name}</b><small>${esc(lvTxt[l.id])}</small></button>`).join("");
     const gTitle = WORD_GAMES.find((g) => g.id === w.game).title;
+    const w5Empty = w5Mode && !W5().count();
+    const pickBar = w5 ? `<div class="hm-pick" id="hm-w5bar">
+        <div class="row"><div class="lab">Wortschatz</div><button type="button" class="hm-edit" id="hm-w5">${w5Mode ? "Auswahl ändern" : "500 Wörter wählen"}</button></div>
+        <div class="chips">${w5Chips()}</div></div>` : "";
     root.innerHTML = `${subHead("Wortgruppen", "Vokabeln üben")}
-      <p class="hm-note">${n} Wörter und Phrasen aus allen Themen${ML && !(ML.src === "de" && ML.tgt === "vi") ? " (" + esc(!window.I18N || window.I18N.ui === "de" ? ML.langName(ML.tgt, "de") : "Vietnamesisch") + ")" : isEs() ? " (Spanisch)" : ""}</p>
+      ${pickBar}
+      ${w5Mode ? "" : `<p class="hm-note">${n} Wörter und Phrasen aus allen Themen${ML && !(ML.src === "de" && ML.tgt === "vi") ? " (" + esc(!window.I18N || window.I18N.ui === "de" ? ML.langName(ML.tgt, "de") : "Vietnamesisch") + ")" : isEs() ? " (Spanisch)" : ""}</p>`}
       <div class="hm-grid hm-two" id="hm-games">${games}</div>
       <div class="hm-lvls" id="hm-level">${lv}</div>
-      <div class="hm-bar"><button class="btn btn-cta" id="hm-start">Start · ${esc(gTitle)}</button></div>`;
+      <div class="hm-bar"><button class="btn btn-cta" id="hm-start"${w5Empty ? " disabled" : ""}>${w5Empty ? "Erst Themen wählen" : "Start · " + esc(gTitle)}</button></div>`;
+    const wb = $("#hm-w5");
+    if (wb) wb.addEventListener("click", () => go("w5"));
     $("#hm-games").addEventListener("click", (e) => { const b = e.target.closest("[data-game]"); if (b) { w.game = b.dataset.game; save(); renderWort(); } });
     $("#hm-level").addEventListener("click", (e) => { const b = e.target.closest("[data-level]"); if (b) { w.level = b.dataset.level; save(); renderWort(); } });
     $("#hm-start").addEventListener("click", () => {
@@ -340,6 +368,55 @@
       A().startFromPick();
     });
     finish("hm-subview");
+  }
+
+  /* ---------- 500 Wörter: Themen wählen ---------- */
+  function renderW5() {
+    const root = $("#screen-start");
+    const api = W5();
+    if (!w5On()) return renderWort();
+    const T = (x) => (window.I18N ? window.I18N.t(x) : x);
+    const mode = api.state.mode;
+    const gs = api.groups();
+    const wn = api.weakNrs().length;
+    const nSel = api.count();
+    const files = api.files();
+    const seg = `<div class="hm-seg" id="hm-w5mode" role="group">
+      <button type="button" data-mode="klassik" class="${mode === "klassik" ? "on" : ""}">Klassisch</button>
+      <button type="button" data-mode="w500" class="${mode === "w500" ? "on" : ""}">500 Wörter</button></div>`;
+    let body = "";
+    if (mode === "w500") {
+      const weakTile = tile({ attr: 'data-g="weak"' + (wn ? "" : " disabled"), ico: "💪", title: "Schwache Wörter", st: wn ? wn + " Wörter" : "noch keine", on: api.has("weak"), off: !wn, tick: true });
+      body = `<div class="hm-w5sec"><div class="hm-w5h">Zum Wiederholen</div><div class="hm-grid hm-w5grid">${weakTile}</div></div>` +
+        files.map((f) => {
+          const tiles = gs.filter((g) => g.file === f.id).map((g) => tile({ attr: `data-g="${g.id}"`, ico: g.ico, title: g.title, st: g.n + " Wörter", on: api.has(g.id), tick: true })).join("");
+          return `<div class="hm-w5sec"><div class="hm-w5h" data-noi18n>${f.ico} ${esc(f.title)}</div><div class="hm-grid hm-w5grid">${tiles}</div></div>`;
+        }).join("");
+    } else {
+      body = `<p class="hm-note">Die bisherigen Wortgruppen mit Wörtern und Phrasen aus allen Themen.</p>`;
+    }
+    root.innerHTML = `${subHead("Wortgruppen", "Wortschatz")}
+      ${seg}
+      ${mode === "w500" ? `<div class="hm-pick"><div class="row"><div class="lab">${nSel} Wörter</div>
+        <span class="hm-w5btns"><button type="button" class="hm-edit" id="hm-w5all">Alle wählen</button><button type="button" class="hm-edit" id="hm-w5none">Keine</button></span></div></div>` : ""}
+      <div class="hm-scroll" id="hm-w5list">${body}</div>
+      <div class="hm-bar"><button class="btn btn-cta" id="hm-w5done"${mode === "w500" && !nSel ? " disabled" : ""}>${mode === "w500" && !nSel ? "Erst Themen wählen" : "Fertig"}</button></div>`;
+    finish("hm-subview");
+    const back = $("#hm-back", root);
+    if (back) { const nb = back.cloneNode(true); back.replaceWith(nb); nb.addEventListener("click", () => go("wort")); }
+    $("#hm-w5mode").addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b) { api.setMode(b.dataset.mode); renderW5(); } });
+    const lst = $("#hm-w5list");
+    lst.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-g]");
+      if (!b || b.disabled) return;
+      const y = lst.scrollTop;
+      api.toggle(b.dataset.g); renderW5();
+      const l2 = $("#hm-w5list"); if (l2) l2.scrollTop = y;
+    });
+    const all = $("#hm-w5all"), none = $("#hm-w5none");
+    if (all) all.addEventListener("click", () => { api.setIds(gs.map((g) => g.id)); renderW5(); });
+    if (none) none.addEventListener("click", () => { api.setIds([]); renderW5(); });
+    $("#hm-w5done").addEventListener("click", () => go("wort"));
   }
 
   /* ---------- Hören ---------- */
@@ -428,6 +505,7 @@
     }
     if (view === "satz") return renderSatz();
     if (view === "wort") return renderWort();
+    if (view === "w5") return renderW5();
     if (view === "hoeren") return renderHoeren();
     if (view === "szenen") return renderSzenen();
     view = "home";

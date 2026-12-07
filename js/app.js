@@ -288,7 +288,17 @@
     { id: "schwer", name: "Schwer", items: ["8 Paare: längere Sätze", "Aus allen Themen, Zeitlimit", "Ohne Hinweise"] },
   ];
 
+  /* V2.1: Wörter-Auswahl (500 Wörter) für Zuordnen/Memory; null = klassische Wortgruppen */
+  let VSCOPE = null;
+  function w5Conflict(a, b) { return !!(window.W500API && window.W500API.conflict(a, b)); }
+  function w5Same(a, b) { return !!(window.W500API && window.W500API.same(a, b)); }
+  function w5Rec(id, ok) {
+    const m = /^w5-(\d+)$/.exec(String(id || ""));
+    if (m && window.W500API) window.W500API.record(parseInt(m[1], 10), ok);
+  }
   function startFromPick() {
+    VSCOPE = null;
+    if (pick.mode === "vokabel" && window.W500API && window.W500API.active()) VSCOPE = window.W500API.scope();
     if (pick.mode === "vokabel" && pick.vocabGame === "memory") return startMemory(pick.topic, pick.level);
     if (pick.mode === "vokabel") return startVocab(pick.topic, pick.level);
     if (pick.mode === "regel" || pick.mode === "luecke") return startRegel(pick.topic, pick.level);
@@ -308,6 +318,10 @@
   }
   /* ml:<id> → audio/ml/<sprache>/<id>_normal|_slow.mp3 (eigene Liste je Sprache) */
   function audioLoc(id) {
+    if (id && id.indexOf("w5-") === 0) {
+      const t = settings.lang;
+      return { id: id.slice(3), dir: "audio/w500/" + t + "/", bag: (window.W500_AUDIO || {})[t] || {} };
+    }
     if (id && id.indexOf("ml:") === 0) {
       const t = settings.lang;
       const pack = window.SATZBAU_AUDIO_FILES_ML || {};
@@ -1761,7 +1775,7 @@
     if (game.kind === "bilde" || game.mode === "bilde") return "Bilde diesen Satz";
     if (game.mode === "sprint") return sprintTopicTitle(game.topic);
     if (game.mode === "regel") return "Was kommt hier rein?";
-    if (game.mode === "vokabel" || game.mode === "memory") return "Vokabeln";
+    if (game.mode === "vokabel" || game.mode === "memory") return VSCOPE && VSCOPE.label ? "Vokabeln · " + VSCOPE.label : "Vokabeln";
     const grp = (DATA.vocabGroups || []).find((x) => x.id === game.topic);
     if (grp) return (grp.emoji ? grp.emoji + " " : "") + grp.title;
     const t = (DATA.topics || []).find((x) => x.id === game.topic);
@@ -2456,14 +2470,31 @@
     let t = $("#toast");
     if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.appendChild(t); }
     t.textContent = msg;
-    // Oben unter der Kopfzeile – nie über der Button-Leiste unten oder den Kacheln
-    let top = 12;
-    document.querySelectorAll(".screen.on .topbar, .screen.on .game-top, .screen.on .hm-top, .screen.on .hm-head").forEach((h) => {
-      const r = h.getBoundingClientRect();
-      if (r.height > 0 && r.bottom > 0 && r.top < window.innerHeight / 2) top = Math.max(top, Math.round(r.bottom + 8));
-    });
-    t.style.top = top + "px";
-    t.classList.add("on");
+    const head = document.querySelector(".screen.on .game-top, .screen.on .topbar, .screen.on .hm-top, .screen.on .hm-head, .screen.on .hr-head");
+    const slot = (game && game.mode === "memory" && head) ? (head.querySelector(".stats") || head) : null;
+    const inHead = !!slot;
+    t.classList.toggle("toast-head", inHead);
+    t.style.transform = "";
+    if (inHead) {
+      // In der Statistik-Zeile der Kopfzeile, nie über den Memory-Karten und nicht über dem Titel
+      t.style.top = "0px";
+      t.classList.add("on");
+      const r = slot.getBoundingClientRect();
+      const th = t.offsetHeight || 28;
+      let cy = r.top + r.height / 2;
+      if (cy + th / 2 > r.bottom - 1) cy = r.bottom - th / 2 - 1;
+      if (cy - th / 2 < r.top + 1) cy = r.top + th / 2 + 1;
+      t.style.top = Math.round(cy) + "px";
+      t.style.transform = "translate3d(-50%,-50%,0)";
+    } else {
+      let top = 12;
+      document.querySelectorAll(".screen.on .topbar, .screen.on .game-top, .screen.on .hm-top, .screen.on .hm-head, .screen.on .hr-head").forEach((h) => {
+        const r = h.getBoundingClientRect();
+        if (r.height > 0 && r.bottom > 0 && r.top < window.innerHeight / 2) top = Math.max(top, Math.round(r.bottom + 8));
+      });
+      t.style.top = top + "px";
+      t.classList.add("on");
+    }
     clearTimeout(t._tm);
     t._tm = setTimeout(() => t.classList.remove("on"), 2200);
   }
@@ -2496,6 +2527,7 @@
     return wordKey((w && w.t) || "") + "|" + uniqueKey(String((w && w.d) || "").toLowerCase());
   }
   function allVocabItems() {
+    if (VSCOPE) return VSCOPE.items.slice();
     const vocab = (DATA && DATA.vocab) || {};
     const seen = {};
     const out = [];
@@ -2548,6 +2580,7 @@
     };
   }
   function vocabPoolForLevel(level) {
+    if (VSCOPE) return VSCOPE.items.slice();
     const bands = vocabPoolBands();
     if (level === "leicht") return bands.leicht.length ? bands.leicht : allVocabItems();
     if (level === "schwer") return bands.schwer.length ? bands.schwer : allVocabItems();
@@ -2569,6 +2602,7 @@
     return "";
   }
   function vocabShape(t) {
+    if (VSCOPE && /\(/.test(String(t || ""))) return "paren";
     const p = vocabEndPunct(t);
     if (p === "?") return "question";
     if (p === "!") return "exclaim";
@@ -2618,6 +2652,7 @@
     const pool = [];
     allVocabItems().forEach((w) => {
       if (!w || have["id:" + w.id] || have[vocabMeaningKey(w)]) return;
+      if (VSCOPE && w5Conflict(target, w)) return;
       have["id:" + w.id] = true;
       have[vocabMeaningKey(w)] = true;
       pool.push(w);
@@ -2646,6 +2681,7 @@
         if (out.length >= nDist) return;
         if (cap && out.length >= cap) return;
         if (R && R.shouldDropDecoy && R.shouldDropDecoy(de, w.t, w.d, solKeys, target)) return;
+        if (VSCOPE && (w5Conflict(target, w) || out.some((x) => w5Same(x, w)))) return;
         if (!out.some((x) => x.id === w.id || vocabMeaningKey(x) === vocabMeaningKey(w))) out.push(w);
       });
     };
@@ -2664,35 +2700,113 @@
     if (out.filter((w) => firstLetter(w.t) === wantLetter).length < 2) add(sameLetter.filter(closeEnough), nDist);
     if (out.filter((w) => firstLetter(w.t) === wantLetter).length < 2) add(sameLetter);
     add(pool);
+    if (VSCOPE && out.length < nDist) {
+      // kleine Themen: restliche Optionen aus den übrigen Wörtern auffüllen (gleiche Konflikt-Regeln)
+      const more = VSCOPE.fill.filter((w) => !w5Conflict(target, w));
+      shuffle(more);
+      add(more.filter(closeEnough));
+      add(more);
+    }
     const opts = [Object.assign({}, target)].concat(out.map((w) => Object.assign({}, w)));
     shuffle(opts);
     return opts;
   }
-  function fitSharedFont(texts, width, height, padding, maxPx, minPx) {
+  const WORD_RE = /[^\s\-\u2010-\u2015\u2212]+/g;
+  function wordTokens(t) { return String(t || "").match(WORD_RE) || []; }
+  function midWordBreaks(el) {
+    const bad = [];
+    if (!el) return bad;
+    const walk = (node) => {
+      if (node.nodeType === 3) {
+        const text = node.nodeValue || "";
+        WORD_RE.lastIndex = 0;
+        let m;
+        while ((m = WORD_RE.exec(text))) {
+          const range = document.createRange();
+          try { range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length); } catch (e) { continue; }
+          const rects = Array.from(range.getClientRects()).filter((r) => r.width > 0 && r.height > 0);
+          if (rects.length > 1) {
+            const tops = rects.map((r) => r.top);
+            if (Math.max.apply(null, tops) - Math.min.apply(null, tops) > 1.5) bad.push(m[0]);
+          }
+        }
+      } else if (node.nodeType === 1 && !/^(SCRIPT|STYLE|BR)$/.test(node.tagName)) {
+        node.childNodes.forEach(walk);
+      }
+    };
+    walk(el);
+    return bad;
+  }
+  function tileOverflows(el) {
+    return !!(el && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1));
+  }
+  function fitNoSplitSize(text, width, height, padding, maxPx, minPx, fontFamily, border) {
     const w = Math.max(8, Math.floor(width));
-    const h = Math.max(8, Math.floor(height));
-    if (!texts || !texts.length || w < 16 || h < 16) return minPx || 16;
+    const h = height ? Math.max(0, Math.floor(height)) : 0;
+    const min = minPx == null ? 7 : minPx;
+    const max = maxPx == null ? 32 : maxPx;
+    if (!String(text || "").trim() || w < 8) return min;
+    const words = wordTokens(text);
     const probe = document.createElement("div");
-    probe.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.15;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;hyphens:auto;box-sizing:border-box;font-family:inherit;";
-    probe.style.width = w + "px";
-    probe.style.height = h + "px";
-    probe.style.padding = padding || "8px 10px";
+    probe.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;display:block;overflow:hidden;overflow-wrap:normal;word-break:keep-all;hyphens:none;-webkit-hyphens:none;box-sizing:border-box;font-weight:800;line-height:1.15;text-align:center;font-family:inherit;";
+    if (fontFamily) probe.style.fontFamily = fontFamily;
+    probe.style.padding = padding || "0";
+    if (border) probe.style.border = border;
     document.body.appendChild(probe);
-    let lo = minPx || 16, hi = maxPx || 32, best = lo;
     const fits = (px) => {
       probe.style.fontSize = px + "px";
-      for (let i = 0; i < texts.length; i++) {
-        probe.textContent = texts[i];
-        if (probe.scrollHeight > probe.clientHeight + 1 || probe.scrollWidth > probe.clientWidth + 1) return false;
+      probe.style.width = w + "px";
+      probe.style.whiteSpace = "nowrap";
+      probe.style.height = "auto";
+      for (let i = 0; i < words.length; i++) {
+        probe.textContent = words[i];
+        if (probe.scrollWidth > probe.clientWidth + 0.5) return false;
       }
-      return true;
+      if (!h) return true;
+      probe.style.whiteSpace = "normal";
+      probe.style.height = h + "px";
+      probe.textContent = text;
+      return probe.scrollHeight <= probe.clientHeight + 1 && probe.scrollWidth <= probe.clientWidth + 1;
     };
+    const floor = Math.min(min, 7);
+    let lo = floor, hi = max, best = floor;
     while (lo <= hi) {
       const mid = (lo + hi) >> 1;
       if (fits(mid)) { best = mid; lo = mid + 1; }
       else hi = mid - 1;
     }
+    // notfalls unter die Soll-Untergrenze, bis das längste Wort in eine Zeile passt
+    while (best > 5 && !fits(best)) best -= 1;
     probe.remove();
+    return best;
+  }
+  function fitNoSplitEl(el, opts) {
+    opts = opts || {};
+    if (!el) return 0;
+    const text = opts.text != null ? String(opts.text) : String(el.textContent || "");
+    const cs = window.getComputedStyle(el);
+    const maxPx = opts.max || Math.max(11, Math.round(parseFloat(cs.fontSize) || 32));
+    const minPx = opts.min || 7;
+    const boxW = opts.width != null ? opts.width : el.clientWidth;
+    const boxH = opts.height != null ? opts.height : (opts.fixed === false ? 0 : el.clientHeight);
+    const pad = opts.pad != null ? opts.pad : (cs.paddingTop + " " + cs.paddingRight + " " + cs.paddingBottom + " " + cs.paddingLeft);
+    const border = opts.border != null ? opts.border : ((cs.borderTopWidth || "0") + " solid transparent");
+    if (boxW < 8) return 0;
+    const px = fitNoSplitSize(text, boxW, boxH, pad, maxPx, minPx, cs.fontFamily, border);
+    el.style.fontSize = px + "px";
+    return px;
+  }
+  function fitNoSplitRoot(root, sel, opts) {
+    if (!root) return;
+    const list = Array.prototype.slice.call(root.querySelectorAll(sel));
+    list.forEach((el) => fitNoSplitEl(el, Object.assign({ fixed: false }, opts || {})));
+  }
+  function fitSharedFont(texts, width, height, padding, maxPx, minPx) {
+    let best = maxPx || 32;
+    (texts || []).forEach((t) => {
+      const px = fitNoSplitSize(t, width, height, padding || "0", maxPx, minPx);
+      if (px < best) best = px;
+    });
     return best;
   }
   function applySharedFont(els, px) {
@@ -2713,42 +2827,44 @@
     if (game && game._tilePtr) return parseFloat(box.dataset.optFs) || 0;
     const els = Array.prototype.slice.call(box.querySelectorAll(".opt-choice"));
     if (!els.length) return 0;
-    const el0 = els[0];
     const h = box.clientHeight;
     if (box.dataset.optFitLock === "1" && Math.abs(h - (parseFloat(box.dataset.optFitH) || 0)) < 24) {
       return parseFloat(box.dataset.optFs) || 0;
     }
-    const cs = window.getComputedStyle(el0);
-    const pad = cs.paddingTop + " " + cs.paddingRight + " " + cs.paddingBottom + " " + cs.paddingLeft;
-    const texts = els.map((el) => el.textContent || "");
-    const maxPx = 32;
-    const minPx = 16;
-    let px = fitSharedFont(texts, el0.clientWidth, el0.clientHeight, pad, maxPx, minPx);
-    px = shrinkToFit(els, px, minPx);
-    box.style.setProperty("--opt-fs", px + "px");
-    box.dataset.optFs = String(px);
+    let minUsed = 32;
+    els.forEach((el) => { minUsed = Math.min(minUsed, fitNoSplitEl(el, { max: 32, min: 7 }) || 11); });
+    const de = document.getElementById("wheel-de");
+    if (de) fitNoSplitEl(de, { max: 32, min: 14, fixed: false });
+    box.style.setProperty("--opt-fs", minUsed + "px");
+    box.dataset.optFs = String(minUsed);
     box.dataset.optFitH = String(h);
     box.dataset.optFitLock = "1";
-    return px;
+    return minUsed;
   }
   function fitMemoryType() {
     const board = document.getElementById("mem-board");
     if (!board || !game || !game.cards) return 0;
-    const card = board.querySelector(".mem-card");
-    if (!card) return 0;
-    const face = board.querySelector(".mem-front") || board.querySelector(".mem-face");
-    const cs = face ? window.getComputedStyle(face) : null;
-    const pad = cs ? (cs.paddingTop + " " + cs.paddingRight + " " + cs.paddingBottom + " " + cs.paddingLeft) : "8px 6px";
-    const texts = game.cards.map((c) => capVocabText(c.text));
-    const w = (face && face.clientWidth) || card.clientWidth;
-    const h = (face && face.clientHeight) || card.clientHeight;
-    let px = fitSharedFont(texts, w, h, pad, 28, 14);
-    const faces = Array.prototype.slice.call(board.querySelectorAll(".mem-face"));
-    // Face-down fronts are scaled to 0; do not shrinkToFit on them. Probe already used card size.
-    board.style.setProperty("--mem-fs", px + "px");
-    faces.forEach((el) => { el.style.fontSize = px + "px"; });
-    board.dataset.memFs = String(px);
-    return px;
+    const cards = board.querySelectorAll(".mem-card");
+    if (!cards.length) return 0;
+    let used = VSCOPE ? 40 : 28;
+    cards.forEach((card) => {
+      const front = card.querySelector(".mem-front");
+      if (!front) return;
+      const cs = window.getComputedStyle(front);
+      const pad = cs.paddingTop + " " + cs.paddingRight + " " + cs.paddingBottom + " " + cs.paddingLeft;
+      // Vorderseite ist verdeckt oft auf scaleX(0) – Maße von der Karte nehmen
+      const px = fitNoSplitEl(front, {
+        text: front.textContent || "",
+        width: card.clientWidth,
+        height: card.clientHeight,
+        pad,
+        max: VSCOPE ? 40 : 28,
+        min: 7,
+      });
+      if (px && px < used) used = px;
+    });
+    board.dataset.memFs = String(used);
+    return used;
   }
   let playFitTimer = null;
   function schedulePlayFit() {
@@ -3083,6 +3199,7 @@
     if (w.id === t.id || altHit) {
       if (!game.solved) game.solved = [];
       if (game.solved.indexOf(t.id) < 0) game.solved.push(t.id);
+      if (!(game.missed && game.missed[t.id])) w5Rec(t.id, true);
       const gained = Math.max(1, 5 - (game.tipUsed ? VOCAB_TIP_COST : 0));
       game.roundPoints = (game.roundPoints || 0) + gained;
       stats.points += gained;
@@ -3128,6 +3245,8 @@
     } else {
       stats.streak = 0;
       save();
+      if (!game.missed) game.missed = {};
+      if (!game.missed[t.id]) { game.missed[t.id] = 1; w5Rec(t.id, false); }
       game.feedback = { type: "bad", text: "Noch nicht — nochmal versuchen" };
       if (strip) { strip.hidden = false; strip.className = "result-strip bad"; strip.textContent = game.feedback.text; }
       if (stage) {
@@ -3806,7 +3925,15 @@
       }
       picked = used;
     }
-    const pairs = picked.slice(0, n);
+    if (VSCOPE) {
+      // 500 Wörter: keine zwei Paare mit gleicher Schreibweise/Bedeutung (Homonyme wie năm = fünf/Jahr)
+      const more = VSCOPE.fill.slice();
+      shuffle(more);
+      const sel = [];
+      all.concat(more).forEach((w) => { if (sel.length < memoryPairCount(level) && !sel.some((x) => w5Conflict(x, w))) sel.push(w); });
+      picked = sel;
+    }
+    const pairs = picked.slice(0, VSCOPE ? memoryPairCount(level) : n);
     const cards = [];
     pairs.forEach((w) => {
       cards.push({ key: w.id + "-vn", pairId: w.id, lang: "vn", text: w.t, audioId: w.id });
@@ -3857,7 +3984,7 @@
         <div class="flags">${flagSVGs()}</div>
         <button class="icon-btn btn-settings" id="g-settings" aria-label="Einstellungen" title="Einstellungen">${iconGear()}</button>
       </div>
-      <div class="mem-board pairs-${n}" id="mem-board"></div>
+      <div class="mem-board pairs-${n}${VSCOPE ? " fill" : ""}" id="mem-board"></div>
       ${showRes ? `<div class="result-row" style="margin-top:10px">
         <div class="solution"><div class="lbl">Ergebnis</div>
           <p class="vn-sol">${game.timedOut ? "Die Zeit war um · " + found + " von " + n + " Paaren" : "Alle " + n + " Paare gefunden"}</p>
@@ -3945,6 +4072,7 @@
     const b = game.cards[game.open[1]];
     if (a.pairId === b.pairId && a.lang !== b.lang) {
       game.matched[a.pairId] = true;
+      if (!(game.missed && game.missed[a.pairId])) w5Rec(a.pairId, true);
       game.lastMatch = a.pairId;
       game.open = [];
       toast("Paar gefunden!");
@@ -3970,6 +4098,8 @@
       if (found >= n) finishMemory();
     } else {
       game.busy = true;
+      if (!game.missed) game.missed = {};
+      [a.pairId, b.pairId].forEach((pid) => { if (!game.missed[pid]) { game.missed[pid] = 1; w5Rec(pid, false); } });
       const idxs = game.open.slice();
       setTimeout(() => {
         if (!game || game.mode !== "memory") return;
@@ -4484,7 +4614,7 @@
     startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, startSprintItem, enterSprintAnswer, finishSprintItem, nextSprint, renderSprint, memoryFlip,
     isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel, useVocabTip,
     allVocabItems, vocabPoolForLevel, vocabItemBand, vocabItemStats, vocabOptionCount, vocabOptionsFor,
-    vocabShape, vocabEndPunct, vocabDisplayMode, displayVocabOption, capVocabText, fitVocabChoiceType, fitMemoryType,
+    vocabShape, vocabEndPunct, vocabDisplayMode, displayVocabOption, capVocabText, fitVocabChoiceType, fitMemoryType, fitNoSplitEl, fitNoSplitRoot, fitNoSplitSize, midWordBreaks, tileOverflows, wordTokens,
     prepareSentence, tokenizePhrase, distQuota, wordKey, bareKey, displayToken, stripCardPunct, loadSentence, buildDeck, filterByStaffelTopic, sentenceTopicTiles, sentencesInScope, queueForLevel, buildPool, isUtterance, sentenceKey, pickTwoConfusions, realLexicon, railPlan, playableList,
     pick, get settings() { return settings; }, get stats() { return stats; },
     get game() { return game; }, doCheck, nextSentence, applyTheme,
