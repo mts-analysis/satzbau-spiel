@@ -95,7 +95,7 @@
   function root() { return $("#screen-hoeren"); }
   function ensureIndex() {
     if (window.HOEREN_AUDIO) return Promise.resolve();
-    return new Promise((res) => { const s = document.createElement("script"); s.src = "js/hoeren_index.js?v=40"; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+    return new Promise((res) => { const s = document.createElement("script"); s.src = "js/hoeren_index.js?v=41"; s.onload = res; s.onerror = res; document.head.appendChild(s); });
   }
   function open() { return ensureIndex().then(open2); }
   function open2() {
@@ -180,8 +180,8 @@
     return `${head(player.title || "Hören unterwegs", "Player")}
       <div class="hr-body hr-pbody">
         <div class="hr-steps" id="hr-steps">${(player.items[0] && player.items[0].noSlow)
-          ? `<span data-ph="src">1 · ${esc(ML() ? ML().langName(p.src, ui()) : "Vietnamesisch")}</span><span data-ph="pause">2 · Antworten</span><span data-ph="normal">3 · ${esc(ML() ? ML().langName(p.tgt, ui()) : "Deutsch")}</span>`
-          : `<span data-ph="src">1 · ${esc(ML() ? ML().langName(p.src, ui()) : "Deutsch")}</span><span data-ph="slow">2 · Langsam</span><span data-ph="pause">3 · Sprechen</span><span data-ph="normal">4 · Normal</span>`}
+          ? `<span data-ph="src" data-noi18n>1 · ${esc(ML() ? ML().langName(p.src, ui()) : "Vietnamesisch")}</span><span data-ph="pause">2 · Sprechen</span><span data-ph="normal" data-noi18n>3 · ${esc(ML() ? ML().langName(p.tgt, ui()) : "Deutsch")}</span>`
+          : `<span data-ph="src" data-noi18n>1 · ${esc(ML() ? ML().langName(p.src, ui()) : "Deutsch")}</span><span data-ph="slow">2 · Langsam</span><span data-ph="pause">3 · Sprechen</span><span data-ph="normal">4 · Normal</span>`}
         </div>
         <div class="hr-now" id="hr-now">
           <div class="hr-src" id="hr-src" lang="${p.src}"></div>
