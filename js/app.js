@@ -18,7 +18,7 @@
   let settings = { theme: "light", accent: "terra", motion: "auto", lang: "vi" };
   let stats = { points: 0, streak: 0, bestStreak: 0, done: {} };
   let game = null;
-  let audio = { el: null, rate: "slow", html: {}, buffers: {}, loading: {}, unlocked: false, ctx: null, currentNode: null, lastId: null };
+  let audio = { el: null, pre: null, rate: "slow", html: {}, buffers: {}, loading: {}, unlocked: false, ctx: null, currentNode: null, lastId: null, gen: 0, playWatch: null, canplayWatch: null, canplayFn: null };
   let drag = null;
 
 
@@ -374,7 +374,8 @@
     return audio.ctx;
   }
   function unlockAudio() {
-    const ctx = ensureAudioCtx();
+    if (audio.unlocked && isAppleTouch()) return true;
+    const ctx = isAppleTouch() ? null : ensureAudioCtx();
     if (ctx && ctx.state === "suspended") {
       try { ctx.resume(); } catch (e) {}
     }
@@ -516,6 +517,7 @@
     }
   }
   function stopAudio() {
+    clearAudioWatch();
     try {
       if (audio.currentNode) {
         audio.currentNode.stop(0);
@@ -525,49 +527,51 @@
     audio.currentNode = null;
     const pause = (el) => { if (!el) return; try { el.pause(); } catch (e) {} };
     pause(audio.el);
+    pause(audio.pre);
+    // Alte per-Wort-Audio-Objekte (v41/v42) freigeben, falls noch vorhanden.
     const html = audio.html || {};
-    Object.keys(html).forEach((k) => pause(html[k]));
+    Object.keys(html).forEach((k) => {
+      const el = html[k];
+      if (el && el !== audio.el && el !== audio.pre && el !== audio.unlockEl) {
+        try { el.pause(); } catch (e) {}
+        try { el.removeAttribute("src"); el.load(); } catch (e) {}
+        el.onerror = null;
+      } else pause(el);
+    });
+    audio.html = {};
+  }
+  function srcOn(el, src) {
+    if (!el || !src) return false;
+    return (el.getAttribute("src") === src) || (el.src && el.src.indexOf(src) >= 0);
   }
   function preloadAudio(id, rate) {
     if (!id || !audioFileExists(id, rate)) return;
     const src = audioUrl(id, rate);
     if (!src) return;
-    if (!audio.html) audio.html = {};
-    if (!audio.buffers) audio.buffers = {};
-    if (!audio.loading) audio.loading = {};
-    if (!audio.html[src]) {
-      const el = new Audio();
-      el.preload = "auto";
-      el.playsInline = true;
-      el.setAttribute("playsinline", "true");
-      el.setAttribute("webkit-playsinline", "true");
-      el.src = src;
-      try { el.load(); } catch (e) {}
-      audio.html[src] = el;
-    }
-    // Buffers are filled lazily after a successful HTML play, never on the tap path.
+    // Nur ein Preload-Element, nie ein Audio-Objekt pro Wort.
+    if (srcOn(audio.el, src) || srcOn(audio.pre, src)) return;
+    if (!audio.pre) audio.pre = makeAudioEl();
+    const el = audio.pre;
+    try { el.pause(); } catch (e) {}
+    try { el.removeAttribute("src"); el.src = src; el.load(); } catch (e) { el.src = src; }
   }
   function preloadGameAudio() {
     if (!game) return;
-    const ids = [];
-    const add = (id) => { if (id && ids.indexOf(id) < 0) ids.push(id); };
+    let id = null;
     if (game.mode === "vokabel") {
-      if (game.queue && game.queue[game.index]) add(game.queue[game.index].id);
-      (game.pool || []).forEach((w) => add(w && w.id));
-      (game.targets || []).forEach((w) => add(w && w.id));
+      id = game.queue && game.queue[game.index] && game.queue[game.index].id;
     } else if (game.mode === "memory") {
-      (game.cards || []).forEach((c) => add(c && c.audioId));
+      const c = (game.cards || []).find((x) => x && x.audioId && !(game.matched && game.matched[x.pairId]));
+      id = (c && c.audioId) || game.lastAudio;
     } else {
       const cur = game.queue && game.queue[game.index];
-      if (cur) {
-        add(cur.audioId || cur.id);
-        (cur.tokens || []).forEach((t) => add(t && t.id));
-      }
+      id = cur && (cur.audioId || cur.id);
     }
-    ids.forEach((id) => preloadAudio(id, audio.rate));
+    if (id) preloadAudio(id, audio.rate);
   }
   function warmBuffer(src) {
     if (!src || (audio.buffers && audio.buffers[src]) || (audio.loading && audio.loading[src])) return;
+    if (isAppleTouch()) return;
     const ctx = ensureAudioCtx();
     if (!ctx || !window.fetch) return;
     if (!audio.loading) audio.loading = {};
@@ -579,6 +583,8 @@
     }).then((arr) => ctx.decodeAudioData(arr)).then((buf) => {
       audio.buffers[src] = buf;
       audio.loading[src] = false;
+      const keys = Object.keys(audio.buffers);
+      if (keys.length > 24) delete audio.buffers[keys[0]];
     }).catch(() => { audio.loading[src] = false; });
   }
   function isAppleTouch() {
@@ -595,68 +601,86 @@
   }
   function clearAudioWatch() {
     if (audio.playWatch) { clearTimeout(audio.playWatch); audio.playWatch = null; }
+    if (audio.canplayWatch) { clearTimeout(audio.canplayWatch); audio.canplayWatch = null; }
+    if (audio.canplayFn && audio.el) {
+      try { audio.el.removeEventListener("canplay", audio.canplayFn); } catch (e) {}
+    }
+    audio.canplayFn = null;
   }
-  function onAudioFail(reason) {
+  function onAudioFail(reason, gen) {
+    if (gen != null && audio.gen !== gen) return;
     audio.lastPlayOk = false;
     clearAudioWatch();
-    if (!speakItem(audio.lastId)) toast("Tippe noch einmal auf Anhören.");
+    // Kein automatisches TTS nach Timeout — staut sich auf iOS und kommt „Sekunden später“.
+    toast("Tippe noch einmal auf Anhören.");
   }
   function playHtmlSrc(src, retry) {
     if (!src) return false;
-    if (!audio.html) audio.html = {};
-    let el = (!retry && audio.html[src]) || audio.el;
-    if (!el || retry || el.error) {
-      el = makeAudioEl();
-    }
-    audio.html[src] = el;
-    audio.el = el;
-    const same = (el.getAttribute("src") === src) || (el.src && el.src.indexOf(src) >= 0);
-    if (!same) {
+    if (!audio.el) audio.el = makeAudioEl();
+    const el = audio.el;
+    const gen = audio.gen;
+    if (!srcOn(el, src)) {
+      try { el.pause(); } catch (e) {}
       try { el.removeAttribute("src"); el.src = src; el.load(); } catch (e) { el.src = src; }
+    } else {
+      try { if (el.readyState >= 1 && el.currentTime) el.currentTime = 0; } catch (e) {}
     }
-    try { if (el.readyState >= 1 && el.currentTime) el.currentTime = 0; } catch (e) {}
     audio.lastSrc = src;
     audio.lastMethod = "html";
     audio.lastPlayOk = false;
-    if (el.onerror !== audio._onErr) {
-      audio._onErr = () => { if (audio.lastSrc === src && audio.lastMethod === "html") onAudioFail("error"); };
-      el.onerror = audio._onErr;
-    }
+    el.onerror = () => {
+      if (audio.gen !== gen || audio.lastSrc !== src || audio.lastMethod !== "html") return;
+      if (!retry) playHtmlSrc(src, true);
+      else onAudioFail("error", gen);
+    };
     const start = () => {
-      const p = el.play();
+      if (audio.gen !== gen || audio.el !== el) return;
       clearAudioWatch();
+      const p = el.play();
       audio.playWatch = setTimeout(() => {
         audio.playWatch = null;
-        if (audio.lastSrc !== src || audio.lastMethod !== "html") return;
+        if (audio.gen !== gen || audio.lastSrc !== src || audio.lastMethod !== "html") return;
         if (el.ended || audio.lastPlayOk) return;
         if (!el.paused && (el.currentTime || 0) > 0.05) return;
         if (!retry) playHtmlSrc(src, true);
-        else onAudioFail("timeout");
+        else onAudioFail("timeout", gen);
       }, 2000);
       if (p && p.then) {
         p.then(() => {
+          if (audio.gen !== gen) return;
           audio.lastPlayOk = true;
-          if (!isAppleTouch()) warmBuffer(src);
         }).catch(() => {
+          if (audio.gen !== gen) return;
           if (!retry) playHtmlSrc(src, true);
-          else onAudioFail("rejected");
+          else onAudioFail("rejected", gen);
         });
       }
     };
     if (el.readyState >= 2) start();
     else {
-      const go = () => { el.removeEventListener("canplay", go); start(); };
+      const go = () => {
+        el.removeEventListener("canplay", go);
+        if (audio.canplayFn === go) audio.canplayFn = null;
+        start();
+      };
+      audio.canplayFn = go;
       el.addEventListener("canplay", go);
-      setTimeout(() => { el.removeEventListener("canplay", go); if (audio.lastSrc === src && audio.el === el && el.paused && !el.ended && (el.currentTime || 0) < 0.05) start(); }, 1200);
+      audio.canplayWatch = setTimeout(() => {
+        audio.canplayWatch = null;
+        el.removeEventListener("canplay", go);
+        if (audio.canplayFn === go) audio.canplayFn = null;
+        if (audio.gen !== gen || audio.el !== el) return;
+        if (el.paused && !el.ended && (el.currentTime || 0) < 0.05) start();
+      }, 1200);
     }
     return true;
   }
   function playAudio(id, rate) {
     audio.lastId = id;
     if (game) game.lastAudio = id;
+    audio.gen = (audio.gen || 0) + 1;
     unlockAudio();
     stopAudio();
-    clearAudioWatch();
     const chosenRate = rate || audio.rate;
     if (audioFileExists(id, chosenRate)) {
       const src = audioUrl(id, chosenRate);
@@ -674,12 +698,6 @@
           audio.lastPlayOk = true;
           audio.lastSrc = src;
           audio.lastMethod = "webaudio";
-          clearAudioWatch();
-          audio.playWatch = setTimeout(() => {
-            audio.playWatch = null;
-            if (audio.lastMethod !== "webaudio" || audio.lastSrc !== src) return;
-            playHtmlSrc(src, true);
-          }, 2000);
           return;
         } catch (e) {}
       }
@@ -4662,7 +4680,7 @@
   // Expose a tiny test hook for Playwright (no gameplay shortcuts besides this)
   window.__satzbau = {
     startGame, startVocab, startGap, startMemory, startFromPick, startBilde, startFoto, startRegel, startSprint, startSprintItem, enterSprintAnswer, finishSprintItem, nextSprint, renderSprint, memoryFlip,
-    isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel, useVocabTip,
+    isVocabWheel, isCardRail, selectWheel, nudgeWheel, confirmVocabWheel, useVocabTip, loadVocabRound, nextVocab, renderVocab,
     allVocabItems, vocabPoolForLevel, vocabItemBand, vocabItemStats, vocabOptionCount, vocabOptionsFor,
     vocabShape, vocabEndPunct, vocabDisplayMode, displayVocabOption, capVocabText, fitVocabChoiceType, fitMemoryType, fitNoSplitEl, fitNoSplitRoot, fitNoSplitSize, midWordBreaks, tileOverflows, wordTokens,
     prepareSentence, tokenizePhrase, distQuota, wordKey, bareKey, displayToken, stripCardPunct, loadSentence, buildDeck, filterByStaffelTopic, sentenceTopicTiles, sentencesInScope, queueForLevel, buildPool, isUtterance, sentenceKey, pickTwoConfusions, realLexicon, railPlan, playableList,
