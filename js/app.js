@@ -546,14 +546,14 @@
   }
   function preloadAudio(id, rate) {
     if (!id || !audioFileExists(id, rate)) return;
+    if (isAppleTouch()) return; // iOS: nicht vorab laden, play() bleibt im Tipp auf einem Element.
     const src = audioUrl(id, rate);
     if (!src) return;
-    // Nur ein Preload-Element, nie ein Audio-Objekt pro Wort.
     if (srcOn(audio.el, src) || srcOn(audio.pre, src)) return;
     if (!audio.pre) audio.pre = makeAudioEl();
     const el = audio.pre;
     try { el.pause(); } catch (e) {}
-    try { el.removeAttribute("src"); el.src = src; el.load(); } catch (e) { el.src = src; }
+    if (!srcOn(el, src)) el.src = src;
   }
   function preloadGameAudio() {
     if (!game) return;
@@ -611,67 +611,38 @@
     if (gen != null && audio.gen !== gen) return;
     audio.lastPlayOk = false;
     clearAudioWatch();
-    // Kein automatisches TTS nach Timeout — staut sich auf iOS und kommt „Sekunden später“.
     toast("Tippe noch einmal auf Anhören.");
   }
-  function playHtmlSrc(src, retry) {
+  function playHtmlSrc(src) {
     if (!src) return false;
     if (!audio.el) audio.el = makeAudioEl();
     const el = audio.el;
     const gen = audio.gen;
+    // src setzen und sofort play() im selben Tipp — nicht auf canplay/Timer warten (iOS blockt das).
+    // Kein removeAttribute/load(): das setzt auf Safari den Entsperr-Status zurück.
     if (!srcOn(el, src)) {
-      try { el.pause(); } catch (e) {}
-      try { el.removeAttribute("src"); el.src = src; el.load(); } catch (e) { el.src = src; }
+      el.src = src;
     } else {
-      try { if (el.readyState >= 1 && el.currentTime) el.currentTime = 0; } catch (e) {}
+      try { if (el.readyState >= 1) el.currentTime = 0; } catch (e) {}
     }
     audio.lastSrc = src;
     audio.lastMethod = "html";
     audio.lastPlayOk = false;
     el.onerror = () => {
       if (audio.gen !== gen || audio.lastSrc !== src || audio.lastMethod !== "html") return;
-      if (!retry) playHtmlSrc(src, true);
-      else onAudioFail("error", gen);
+      onAudioFail("error", gen);
     };
-    const start = () => {
-      if (audio.gen !== gen || audio.el !== el) return;
-      clearAudioWatch();
-      const p = el.play();
-      audio.playWatch = setTimeout(() => {
-        audio.playWatch = null;
-        if (audio.gen !== gen || audio.lastSrc !== src || audio.lastMethod !== "html") return;
-        if (el.ended || audio.lastPlayOk) return;
-        if (!el.paused && (el.currentTime || 0) > 0.05) return;
-        if (!retry) playHtmlSrc(src, true);
-        else onAudioFail("timeout", gen);
-      }, 2000);
-      if (p && p.then) {
-        p.then(() => {
-          if (audio.gen !== gen) return;
-          audio.lastPlayOk = true;
-        }).catch(() => {
-          if (audio.gen !== gen) return;
-          if (!retry) playHtmlSrc(src, true);
-          else onAudioFail("rejected", gen);
-        });
-      }
-    };
-    if (el.readyState >= 2) start();
-    else {
-      const go = () => {
-        el.removeEventListener("canplay", go);
-        if (audio.canplayFn === go) audio.canplayFn = null;
-        start();
-      };
-      audio.canplayFn = go;
-      el.addEventListener("canplay", go);
-      audio.canplayWatch = setTimeout(() => {
-        audio.canplayWatch = null;
-        el.removeEventListener("canplay", go);
-        if (audio.canplayFn === go) audio.canplayFn = null;
-        if (audio.gen !== gen || audio.el !== el) return;
-        if (el.paused && !el.ended && (el.currentTime || 0) < 0.05) start();
-      }, 1200);
+    clearAudioWatch();
+    let p = null;
+    try { p = el.play(); } catch (e) { onAudioFail("threw", gen); return true; }
+    if (p && p.then) {
+      p.then(() => {
+        if (audio.gen !== gen) return;
+        audio.lastPlayOk = true;
+      }).catch(() => {
+        if (audio.gen !== gen) return;
+        onAudioFail("rejected", gen);
+      });
     }
     return true;
   }
@@ -683,10 +654,10 @@
     stopAudio();
     const chosenRate = rate || audio.rate;
     if (audioFileExists(id, chosenRate)) {
-      const src = audioUrl(id, chosenRate);
+      const src = audioUrl(id, rate || audio.rate);
       const buf = audio.buffers && audio.buffers[src];
       const ctx = audio.ctx;
-      // Auf iPhone/iPad nur HTML-Audio: WebAudio-Puffer können nach Unterbrechung stumm bleiben oder hängen.
+      // Auf iPhone/iPad nur HTML-Audio, und play() muss im Tipp liegen.
       if (buf && ctx && !isAppleTouch()) {
         try {
           if (ctx.state === "suspended") ctx.resume();

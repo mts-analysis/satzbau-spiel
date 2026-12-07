@@ -95,7 +95,7 @@
   function root() { return $("#screen-hoeren"); }
   function ensureIndex() {
     if (window.HOEREN_AUDIO) return Promise.resolve();
-    return new Promise((res) => { const s = document.createElement("script"); s.src = "js/hoeren_index.js?v=43"; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+    return new Promise((res) => { const s = document.createElement("script"); s.src = "js/hoeren_index.js?v=44"; s.onload = res; s.onerror = res; document.head.appendChild(s); });
   }
   function open() { return ensureIndex().then(open2); }
   function open2() {
@@ -341,7 +341,7 @@
       a.onplay = () => { armWatch(a); paint(true); ms("playing"); };
       a.onpause = () => { clearWatch(); paint(true); ms("paused"); };
       a.onended = () => { clearWatch(); clearKick(); paint(true); };
-      a.onerror = () => { clearWatch(); try { if (a.currentTime < (player.dur || 0) - 0.3) a.currentTime = Math.min(player.dur || a.duration || 0, a.currentTime + 0.2); a.play().catch(() => {}); } catch (e) {} paint(true); };
+      a.onerror = () => { clearWatch(); paint(true); };
       mediaSession();
       return true;
     } finally { player.building = false; busy(false); }
@@ -362,29 +362,33 @@
         if (player._stuck >= 4) {
           const dur = player.dur || a.duration || 0;
           if (t >= dur - 0.25) { try { a.pause(); } catch (e) {} paint(true); clearWatch(); }
-          else { try { a.currentTime = t + 0.2; a.play().catch(() => {}); } catch (e) {} }
+          else { try { a.currentTime = t + 0.2; } catch (e) {} }
           player._stuck = 0;
         }
       } else player._stuck = 0;
       player._lastT = t;
     }, 500);
   }
-  async function startTrack(play) {
+  function kickPlay(a) {
+    if (!a) return;
+    clearKick();
+    armWatch(a);
+    try { a.play().catch(() => {}); } catch (e) {}
+  }
+  function startTrack(play) {
+    // Track schon da: play() synchron im Tipp, ohne await.
+    if (play && player.audio && player.track && player.key === trackKey()) {
+      view = "player"; render();
+      kickPlay(player.audio);
+      return;
+    }
+    startTrackBuild(play);
+  }
+  async function startTrackBuild(play) {
     if (!(await ensureTrack())) return;
     view = "player"; render();
-    if (play && player.audio) {
-      const a = player.audio;
-      clearKick();
-      armWatch(a);
-      const p = a.play();
-      if (p && p.then) p.catch(() => {
-        player.retryT = setTimeout(() => { player.retryT = null; if (view === "player" && a.paused && !a.ended) a.play().catch(() => {}); }, 250);
-      });
-      player.kickT = setTimeout(() => {
-        player.kickT = null;
-        if (a.paused && view === "player" && !a.ended && (a.currentTime || 0) < 0.08) a.play().catch(() => {});
-      }, 1500);
-    }
+    if (play && player.audio) kickPlay(player.audio);
+    // Kein play() von Timern — auf iOS wird das blockiert.
   }
   function stop() { clearWatch(); clearKick(); if (player.audio) { try { player.audio.pause(); } catch (e) {} } }
 
