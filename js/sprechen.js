@@ -71,7 +71,7 @@
   const isWord = () => !!(S.group && S.group.kind === "wort");
   function unit(g, n) { return g.kind === "wort" ? (n === 1 ? " Wort" : " Wörter") : (n === 1 ? " Satz" : " Sätze"); }
   const countHTML = () => '<div class="sp-count"><span>' + esc(S.group.emoji) + " <b>" + esc(S.group.title) + "</b></span><span>" +
-    (isWord() ? "Wort " : "Satz ") + (S.idx + 1) + " von " + S.group.items.length + "</span></div>";
+    (S.group.countLabel ? S.group.countLabel + " " : (isWord() ? "Wort " : "Satz ")) + (S.idx + 1) + " von " + S.group.items.length + "</span></div>";
   function sentHTML(status) {
     const it = cur() || { s: "", t: "" };
     const p = pair();
@@ -109,6 +109,7 @@
 
   function teacherUrl() {
     const it = cur(); if (!it) return "";
+    if (it.audio) return it.audio;
     const a = window.HOEREN_ITEMS.audioFor(it, pair());
     return a.tn || a.ts || "";
   }
@@ -173,6 +174,7 @@
   /* ---------- Auswahl ---------- */
   function open() {
     stopAll();
+    S.customBack = null; S.customDone = null;
     const last = loadLast();
     const g = findGroup(last);
     S.sel = g ? { kind: g.kind, id: g.id } : null;
@@ -215,8 +217,25 @@
   }
   function startSession(g) {
     stopAll();
+    S.customBack = null; S.customDone = null;
     S.group = g; S.idx = 0; S.noRec = false;
     saveLast(g);
+    listenScreen(true);
+  }
+  function startCustom(opts) {
+    stopAll();
+    S.group = {
+      kind: opts.kind || "thema",
+      id: opts.id || "custom",
+      title: opts.title || "",
+      emoji: opts.emoji || "🎤",
+      countLabel: opts.countLabel || "",
+      items: opts.items || [],
+    };
+    S.idx = Math.max(0, Math.min(S.group.items.length - 1, opts.startIdx || 0));
+    S.noRec = false;
+    S.customBack = typeof opts.onBack === "function" ? opts.onBack : null;
+    S.customDone = typeof opts.onDone === "function" ? opts.onDone : null;
     listenScreen(true);
   }
 
@@ -238,7 +257,7 @@
     screen.innerHTML = head("Sprechen · " + S.group.title, "Lehrerin hören") +
       '<div class="sp-body">' + steps(1) + countHTML() + sentHTML('<div class="sp-status" id="sp-status">🔊 Die Lehrerin spricht …</div>') + "</div>" +
       '<div class="sp-bar"><button type="button" class="sp-btn ghost" id="sp-again">🔊 Nochmal hören</button><button type="button" class="sp-btn cta" id="sp-talk">🎤 Jetzt selbst sprechen</button></div>';
-    wireHead(() => { stopAll(); selectScreen(); });
+    wireHead(() => { stopAll(); if (S.customBack) { const fn = S.customBack; S.customBack = null; S.customDone = null; fn(); } else selectScreen(); });
     $("#sp-again", screen).addEventListener("click", () => playTeacher());
     $("#sp-talk", screen).addEventListener("click", () => { stopPlay(); S.noRec = false; askMic(() => recordScreen()); });
     fitWord();
@@ -365,6 +384,7 @@
     $("#sp-next", screen).addEventListener("click", () => {
       stopPlay(); dropRecording();
       if (S.idx + 1 < S.group.items.length) { S.idx++; listenScreen(true); }
+      else if (S.customDone) { const fn = S.customDone; S.group = null; S.customBack = null; S.customDone = null; fn(); }
       else { S.group = null; selectScreen(); }
     });
     if (autoplay) playBoth();
@@ -390,5 +410,5 @@
   // Aufnahme abbrechen, wenn die App in den Hintergrund geht
   document.addEventListener("visibilitychange", () => { if (document.hidden && isOpen() && S.view === "record") { stopRec(true); listenScreen(false); } });
 
-  window.SPRECHEN = { open, get state() { return S; }, lastLabel, stopAll };
+  window.SPRECHEN = { open, startCustom, get state() { return S; }, lastLabel, stopAll };
 })();

@@ -595,6 +595,22 @@
     S.score = 0;
     saveLast(meta);
     if (window.HOME && window.HOME.markPracticed) window.HOME.markPracticed();
+    if ((meta.id === "ts" || meta.id === "zs") && window.SPRECHEN && window.SPRECHEN.startCustom) {
+      const isTone = meta.id === "ts";
+      const list = itemsFor(meta.id).map((it) => ({ s: it.de, t: it.vi, audio: it.audio }));
+      window.SPRECHEN.startCustom({
+        kind: isTone ? "wort" : "szene",
+        id: "tz-" + meta.id,
+        title: isTone ? "Töne" : "Zahlen beim Bezahlen",
+        emoji: isTone ? "🎵" : "💵",
+        countLabel: isTone ? "Wort" : "Preis",
+        items: list,
+        startIdx: S.idx,
+        onBack: () => menuScreen(),
+        onDone: () => doneScreen(),
+      });
+      return;
+    }
     if (meta.id === "ts" || meta.id === "zs") speakListen(true);
     else if (meta.id === "tl") toneLSScreen(true);
     else if (meta.id === "zl") zahlLSScreen(false);
