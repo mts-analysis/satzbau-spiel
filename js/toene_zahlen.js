@@ -166,6 +166,7 @@
       const src = actx.createMediaStreamSource(stream);
       analyser = actx.createAnalyser(); analyser.fftSize = 256;
       src.connect(analyser);
+      if (actx.state === "suspended") actx.resume().catch(() => {});
       const buf = new Uint8Array(analyser.fftSize);
       const bars = Array.from(box.querySelectorAll("i"));
       levelHist = bars.map(() => 8);
@@ -303,17 +304,19 @@
     chunks = []; recStart = Date.now();
     const mime = pickMime();
     try { mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
-    catch (e) { stopRec(true); speakMic(); return; }
+    catch (e) { try { mr = new MediaRecorder(stream); } catch (e2) { stopRec(true); speakMic(); return; } }
     mr.ondataavailable = (ev) => { if (ev.data && ev.data.size) chunks.push(ev.data); };
     mr.onstop = () => {
       const secs = Math.max(1, Math.round((Date.now() - recStart) / 1000));
-      const blob = chunks.length ? new Blob(chunks, { type: (mr && mr.mimeType) || mime || "audio/webm" }) : null;
+      const type = (mr && mr.mimeType) || (chunks[0] && chunks[0].type) || mime || "audio/mp4";
+      const blob = chunks.length ? new Blob(chunks, { type }) : null;
       chunks = []; releaseStream(); mr = null;
+      if (S.view !== "record") return;
       if (blob && blob.size) { S.recBlob = blob; S.recUrl = URL.createObjectURL(blob); S.recSecs = secs; S.noRec = false; }
       else { S.noRec = true; }
       speakCompare(true);
     };
-    mr.start();
+    try { mr.start(250); } catch (e) { stopRec(true); speakMic(); return; }
     startWave($("#tz-wave", screen));
     tickT = setInterval(() => {
       const t = $("#tz-t", screen);
@@ -322,7 +325,8 @@
       if (sec >= 30 && mr && mr.state === "recording") mr.stop();
     }, 250);
     $("#tz-stop", screen).addEventListener("click", () => {
-      if (mr && mr.state === "recording") mr.stop();
+      if (tickT) { clearInterval(tickT); tickT = null; }
+      if (mr && mr.state !== "inactive") { try { mr.stop(); } catch (e) { stopRec(true); S.noRec = true; speakCompare(true); } }
       else { stopRec(true); S.noRec = true; speakCompare(true); }
     });
   }
@@ -363,22 +367,22 @@
       '<div class="sp-body">' + steps(3) +
       '<div class="sp-mini"><div class="de" lang="de">' + esc(it.de) + '</div><div class="vn' + (isTone ? " big" : "") + '" lang="vi">' + esc(it.vi) + "</div></div>" +
       '<div class="sp-cmp">' +
-      '<div class="sp-take' + (S.recUrl ? "" : " norec") + '" id="tz-take1"><div class="who">🗣️</div><div class="txt"><div class="ord">Zuerst</div><h3>Deine Aufnahme</h3><div class="sub" id="tz-sub1"></div></div>' +
-      '<button type="button" class="play" id="tz-p1" aria-label="Deine Aufnahme abspielen">▶</button></div>' +
-      '<div class="sp-seq"><span>↓</span><span>danach</span><span>↓</span></div>' +
-      '<div class="sp-take" id="tz-take2"><div class="who">👩‍🏫</div><div class="txt"><div class="ord">Dann</div><h3>Die Lehrerin</h3><div class="sub" id="tz-sub2"></div></div>' +
-      '<button type="button" class="play" id="tz-p2" aria-label="Die Lehrerin abspielen">▶</button></div>' +
+      '<div class="sp-take' + (S.recUrl ? "" : " norec") + '" id="tz-take1" role="button" tabindex="0"><div class="who">🗣️</div><div class="txt"><div class="ord">Zuerst</div><h3>Deine Aufnahme</h3><div class="sub" id="tz-sub1"></div></div>' +
+      '<div class="play" id="tz-p1">▶</div></div>' +
+      '<div class="sp-seq">↓ danach ↓</div>' +
+      '<div class="sp-take" id="tz-take2" role="button" tabindex="0"><div class="who">👩‍🏫</div><div class="txt"><div class="ord">Dann</div><h3>Die Lehrerin</h3><div class="sub" id="tz-sub2"></div></div>' +
+      '<div class="play" id="tz-p2">▶</div></div>' +
       "</div></div>" +
       '<div class="sp-bar"><button type="button" class="sp-btn jade" id="tz-both">🔁 Beide nacheinander hören</button>' +
       '<div class="sp-row"><button type="button" class="sp-btn ghost" id="tz-redo">🎤 Nochmal sprechen</button><button type="button" class="sp-btn cta" id="tz-next">Weiter ▶</button></div></div>';
     paintTakes(0);
     wireHead(() => { stopPlay(); dropRecording(); speakListen(false); });
-    $("#tz-p1", screen).addEventListener("click", () => {
+    $("#tz-take1", screen).addEventListener("click", () => {
       if (!S.recUrl) return;
       stopPlay(); paintTakes(1);
       playUrl(S.recUrl, () => { if (S.view === "compare") paintTakes(0); });
     });
-    $("#tz-p2", screen).addEventListener("click", () => {
+    $("#tz-take2", screen).addEventListener("click", () => {
       stopPlay(); paintTakes(2);
       playUrl(it.audio, () => { if (S.view === "compare") paintTakes(0); });
     });
