@@ -230,6 +230,7 @@
         es ? vnOnly : { badge: "neu", st: fw.packs.length + " Pakete" + (szDue ? " · " + szDue + " fällig" : "") })),
       tile({ attr: 'data-go="wort"', ico: "📚", title: "Wortgruppen", sub: "Vokabeln nach Thema", st: H.wort.label ? "zuletzt: " + H.wort.label : "Zuordnen · Memory" }),
       tile({ attr: 'data-go="sprechen"', ico: "🎤", title: "Sprechen", sub: "Selbst laut sprechen", badge: "neu", st: (window.SPRECHEN && window.SPRECHEN.lastLabel()) ? "zuletzt: " + window.SPRECHEN.lastLabel() : "Selbst aufnehmen & vergleichen" }),
+      tile({ attr: 'data-go="tz"', ico: "🎵", title: "Töne & Zahlen", badge: "neu", cls: "hm-wide", st: (window.TOENE_ZAHLEN && window.TOENE_ZAHLEN.lastLabel()) ? "zuletzt: " + window.TOENE_ZAHLEN.lastLabel() : "Töne · Bezahlen (Sprechen, Lesen & Schreiben)" }),
       tile({ attr: 'data-go="unterwegs"', ico: "🎧", title: "Unterwegs hören", badge: "neu", cls: "hm-wide", st: "MP3 · Pausen zum Nachsprechen" }),
     ].join("");
     const pct = es ? 0 : (total ? Math.round((c.sitzt / total) * 100) : 0);
@@ -251,7 +252,7 @@
           <span class="sub">${esc(planText())}</span>
         </button>
       </div>
-      <div class="hm-grid hm-seven" id="hm-grid">${tiles}</div>`;
+      <div class="hm-grid hm-eight" id="hm-grid">${tiles}</div>`;
     if ($("#hm-pair")) { $("#hm-pair").addEventListener("click", openPairSheet); pairHint(); }
     else $("#hm-lang").addEventListener("click", (e) => {
       const b = e.target.closest("[data-lang]");
@@ -265,6 +266,7 @@
       const t = b.dataset.go;
       if (t === "unterwegs") { if (window.HOEREN) window.HOEREN.open(); return; }
       if (t === "sprechen") { if (window.SPRECHEN) return window.SPRECHEN.open(); return A().toast("„Sprechen“ kommt in einem der nächsten Updates."); }
+      if (t === "tz") { if (window.TOENE_ZAHLEN) return window.TOENE_ZAHLEN.open(); return; }
       if (t === "fragen") { A().pick.group = "frage"; A().pick.mode = "frage"; }
       go(t);
     });
