@@ -96,3 +96,18 @@
   .tz-sec-h{font-size:16px}
   .tz-done h3{font-size:40px}.tz-done p{font-size:25px}
 }
+
+/* Sanfte Pegel-Animation ohne AudioContext (verhindert stumme iOS-Safari-Aufnahmen) */
+@keyframes tzWave{0%,100%{height:8px}50%{height:28px}}
+#tz-wave.tz-live i{animation:tzWave .85s ease-in-out infinite}
+#tz-wave.tz-live i:nth-child(odd){animation-duration:.7s}
+#tz-wave.tz-live i:nth-child(3n){animation-delay:.18s}
+#tz-wave.tz-live i:nth-child(4n){animation-delay:.34s}
+#tz-wave.tz-live i:nth-child(5n){animation-delay:.5s}
+
+/* Dunkelmodus-Kontrast für Jade-Buttons, Schritte und Play-Kreise */
+html[data-theme="dark"] .sp-btn.jade,
+html[data-theme="dark"] .sp-step.on,
+html[data-theme="dark"] .sp-take .play,
+html[data-theme="dark"] .tl-play{color:#061416}
+html[data-theme="dark"] .sp-step.on .n{background:#061416;color:var(--jade)}

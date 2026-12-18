@@ -114,7 +114,7 @@
     if (!url) { if (done) setTimeout(done, 0); return; }
     a.onended = () => { if (seq === playSeq && done) done(); };
     a.onerror = () => { if (seq === playSeq && done) done(); };
-    try { a.src = url; a.currentTime = 0; } catch (e) {}
+    try { a.src = url; a.load(); } catch (e) {}
     let p = null;
     try { p = a.play(); } catch (e) { if (done) done(); return; }
     if (p && p.catch) p.catch(() => { if (seq === playSeq && done) done(); });
@@ -157,31 +157,14 @@
     const s = Math.max(0, Math.floor(sec || 0));
     return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
   }
+  function setAudioSession(mode) {
+    try { if (navigator.audioSession) navigator.audioSession.type = mode; } catch (e) {}
+  }
+  // Bewusst OHNE AudioContext auf dem Aufnahme-Stream: unter iOS-Safari kann
+  // createMediaStreamSource(stream) parallel zum MediaRecorder eine stumme Aufnahme erzeugen.
   function startWave(box) {
-    if (!stream || !box) return;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    try {
-      actx = new AC();
-      const src = actx.createMediaStreamSource(stream);
-      analyser = actx.createAnalyser(); analyser.fftSize = 256;
-      src.connect(analyser);
-      if (actx.state === "suspended") actx.resume().catch(() => {});
-      const buf = new Uint8Array(analyser.fftSize);
-      const bars = Array.from(box.querySelectorAll("i"));
-      levelHist = bars.map(() => 8);
-      const step = () => {
-        if (!analyser) return;
-        analyser.getByteTimeDomainData(buf);
-        let sum = 0;
-        for (let i = 0; i < buf.length; i++) { const d = (buf[i] - 128) / 128; sum += d * d; }
-        const h = Math.min(34, Math.max(6, Math.round(6 + Math.sqrt(sum / buf.length) * 150)));
-        levelHist.shift(); levelHist.push(h);
-        bars.forEach((b, i) => { b.style.height = levelHist[i] + "px"; });
-        rafId = requestAnimationFrame(step);
-      };
-      rafId = requestAnimationFrame(step);
-    } catch (e) {}
+    if (!box) return;
+    box.classList.add("tz-live");
   }
 
   /* ---------- Sitzungszustand ---------- */
@@ -283,9 +266,10 @@
 
   function askMic(onOk) {
     if (!canRecord()) { speakMic(); return; }
+    setAudioSession("play-and-record");
     navigator.mediaDevices.getUserMedia({ audio: true }).then((st) => {
       stream = st; onOk();
-    }).catch(() => { speakMic(); });
+    }).catch(() => { setAudioSession("playback"); speakMic(); });
   }
 
   function speakRecord() {
@@ -311,10 +295,12 @@
       const type = (mr && mr.mimeType) || (chunks[0] && chunks[0].type) || mime || "audio/mp4";
       const blob = chunks.length ? new Blob(chunks, { type }) : null;
       chunks = []; releaseStream(); mr = null;
+      setAudioSession("playback");
       if (S.view !== "record") return;
       if (blob && blob.size) { S.recBlob = blob; S.recUrl = URL.createObjectURL(blob); S.recSecs = secs; S.noRec = false; }
       else { S.noRec = true; }
-      speakCompare(true);
+      speakCompare(false);
+      setTimeout(() => { if (S.view === "compare") playBoth(); }, 180);
     };
     try { mr.start(250); } catch (e) { stopRec(true); speakMic(); return; }
     startWave($("#tz-wave", screen));
