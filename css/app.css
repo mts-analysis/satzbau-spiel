@@ -1544,8 +1544,9 @@ html[data-theme="dark"] .hr-play{color:#061416}
 .wg-menu-grid .hm-tile .sub{display:block}
 .wg-menu-grid .hm-tile.hm-wide{grid-column:1 / -1}
 .wg-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wg-chip{grid-template-columns:1fr;row-gap:2px}
-.wg-chip small{font-size:14px;font-weight:650;color:var(--muted);line-height:1.25}
+.wg-chip{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:12px 36px 12px 14px}
+.wg-chip .vn{overflow-wrap:normal;word-break:normal}
+.wg-chip small{grid-column:auto;font-size:14px;font-weight:650;color:var(--muted);line-height:1.25}
 .wg-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wg-card{padding:18px 16px}
 .wg-word-row{display:flex;align-items:center;justify-content:center;gap:12px}
