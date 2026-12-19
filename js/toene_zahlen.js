@@ -303,7 +303,7 @@
   /* ---------- Wiedergabe (ein Audio-Element, iOS-kompatibel) ---------- */
   let playEl = null, playSeq = 0;
   function el() {
-    if (!playEl) { playEl = new Audio(); playEl.preload = "auto"; playEl.setAttribute("playsinline", "true"); }
+    if (!playEl) { playEl = new Audio(); playEl.preload = "auto"; playEl.playsInline = true; playEl.setAttribute("playsinline", "true"); playEl.setAttribute("webkit-playsinline", "true"); }
     return playEl;
   }
   function stopPlay() {
@@ -317,7 +317,7 @@
     if (!url) { if (done) setTimeout(done, 0); return; }
     a.onended = () => { if (seq === playSeq && done) done(); };
     a.onerror = () => { if (seq === playSeq && done) done(); };
-    try { a.src = url; a.load(); } catch (e) {}
+    try { if (a.getAttribute("src") !== url) { a.src = url; } else if (a.readyState >= 1) { a.currentTime = 0; } } catch (e) {}
     let p = null;
     try { p = a.play(); } catch (e) { if (done) done(); return; }
     if (p && p.catch) p.catch(() => { if (seq === playSeq && done) done(); });
