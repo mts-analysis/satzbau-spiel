@@ -13,6 +13,7 @@
   const U = (k) => { const o = D().ui[k]; return o ? (o[ui()] || o.de) : k; };
   const M = (o) => (o ? (o[src()] || o.de || "") : "");
   const api = () => window.__satzbau;
+  const VST = (k) => (window.VOKABEL_STUFEN && window.VOKABEL_STUFEN.t ? window.VOKABEL_STUFEN.t(k) : k);
   const gear = () => (api() && api().iconGear ? api().iconGear() : "⚙️");
   const CAT = { cur: null };
   let sel = {};
@@ -57,6 +58,7 @@
       <span class="ico">${ico}</span><h3>${esc(title)}</h3><p class="sub">${esc(sub)}</p></button>`;
     const tiles = [tile('data-wg-open="fragen"', "❓", U("fragen"), U("fragenSub"))]
       .concat(D().order.map((c) => { const k = D().cats[c]; return tile(`data-wg-open="${c}"`, k.emoji, M(k.title), M(k.sub)); }))
+      .concat(window.VOKABEL_STUFEN ? [tile('data-wg-open="vstufen"', "🪜", VST("title"), VST("tileSub"), "hm-wide")] : [])
       .concat([tile('data-wg-open="vokabeln"', "📚", U("vokabeln"), U("vokabelnSub"), "link hm-wide")]).join("");
     root.innerHTML = `<div class="hm-head"><button class="icon-btn" id="wg-menu-back" aria-label="Zur Startseite" title="Zur Startseite">←</button>
         <div class="game-meta"><div class="where">easy Talk</div><h2 data-noi18n>${esc(U("wortgruppen"))}</h2></div>
@@ -73,6 +75,7 @@
       const k = b.dataset.wgOpen;
       if (k === "fragen") { window.HOME.setWgFrom && window.HOME.setWgFrom(); A.pick.group = "frage"; A.pick.mode = "frage"; window.HOME.go("fragen"); }
       else if (k === "vokabeln") { window.HOME.go("wortvok"); }
+      else if (k === "vstufen") { if (window.VOKABEL_STUFEN) window.VOKABEL_STUFEN.open(); }
       else { window.HOME.view = "wgcat"; open(k); }
     });
   }
