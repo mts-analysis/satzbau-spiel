@@ -95,7 +95,7 @@
   function root() { return $("#screen-hoeren"); }
   function ensureIndex() {
     if (window.HOEREN_AUDIO) return Promise.resolve();
-    return new Promise((res) => { const s = document.createElement("script"); s.src = "js/hoeren_index.js?v=44"; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+    return new Promise((res) => { const s = document.createElement("script"); s.src = "js/hoeren_index.js?v=53"; s.onload = res; s.onerror = res; document.head.appendChild(s); });
   }
   function open() { return ensureIndex().then(open2); }
   function open2() {

@@ -194,7 +194,7 @@
       <div class="foot-note">easy Talk · V1.9 · ${esc(D.footName || "Fragewörter Vietnamesisch (Hà Nội)")} · Fortschritt bleibt auf diesem Gerät</div>`;
 
     $("#btn-settings").addEventListener("click", () => A.renderSettings());
-    $("#fw-home-back").addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); else A.renderStart(); });
+    $("#fw-home-back").addEventListener("click", () => { if (window.HOME && window.HOME.wgFrom && window.HOME.wgFrom()) { window.HOME.clearWgFrom(); window.HOME.go("wort"); } else if (window.HOME) window.HOME.go("home"); else A.renderStart(); });
     $("#fw-groups").addEventListener("click", (e) => {
       const w = e.target.closest("[data-word]");
       const g = e.target.closest("[data-group-all]");

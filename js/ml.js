@@ -26,7 +26,10 @@
     arzt: { de: "Arzt", vi: "Đi khám", th: "หาหมอ", es: "Médico", en: "Doctor" },
     smalltalk: { de: "Smalltalk", vi: "Trò chuyện", th: "คุยเล่น", es: "Charla", en: "Small talk" },
     restaurant: { de: "Restaurant", vi: "Ở quán ăn", th: "ร้านอาหาร", es: "Restaurante", en: "Restaurant" },
-    unterkunft: { de: "Unterkunft", vi: "Chỗ ở", th: "ที่พัก", es: "Alojamiento", en: "Accommodation" }
+    unterkunft: { de: "Unterkunft", vi: "Chỗ ở", th: "ที่พัก", es: "Alojamiento", en: "Accommodation" },
+    einladung: { de: "Einladung", vi: "Lời mời", th: "คำเชิญ", es: "Invitación", en: "Invitation" },
+    geschenke: { de: "Geschenke", vi: "Quà tặng", th: "ของขวัญ", es: "Regalos", en: "Gifts" },
+    feiertage: { de: "Feiertage", vi: "Ngày lễ", th: "วันหยุดเทศกาล", es: "Festivos", en: "Holidays" }
   };
   const TOPIC_TITLES = {
     cafe: { de: "Café", vi: "Quán cà phê", th: "ร้านกาแฟ", es: "Café", en: "Café" },

@@ -193,7 +193,7 @@
     const gear = $("#btn-settings", root);
     if (gear) gear.addEventListener("click", () => a.renderSettings());
     const back = $("#hm-back", root);
-    if (back) back.addEventListener("click", () => go("home"));
+    if (back) back.addEventListener("click", () => go(view === "wortvok" && window.WORTGRUPPEN ? "wort" : "home"));
     const fit = () => { if (A().fitNoSplitRoot) A().fitNoSplitRoot(root, ".hm-tile h3, .hm-chip"); };
     requestAnimationFrame(() => { fit(); requestAnimationFrame(fit); });
   }
@@ -230,7 +230,7 @@
         es ? vnOnly : { badge: "neu", st: fw.packs.length + " Pakete" + (szDue ? " · " + szDue + " fällig" : "") })),
       tile({ attr: 'data-go="wort"', ico: "📚", title: "Wortgruppen", sub: "Vokabeln nach Thema", st: H.wort.label ? "zuletzt: " + H.wort.label : "Zuordnen · Memory" }),
       tile({ attr: 'data-go="sprechen"', ico: "🎤", title: "Sprechen", sub: "Selbst laut sprechen", badge: "neu", st: (window.SPRECHEN && window.SPRECHEN.lastLabel()) ? "zuletzt: " + window.SPRECHEN.lastLabel() : "Selbst aufnehmen & vergleichen" }),
-      tile({ attr: 'data-go="tz"', ico: "🎵", title: "Töne & Zahlen", badge: "neu", cls: "hm-wide", st: (window.TOENE_ZAHLEN && window.TOENE_ZAHLEN.lastLabel()) ? "zuletzt: " + window.TOENE_ZAHLEN.lastLabel() : "Töne · Bezahlen (Sprechen, Lesen & Schreiben)" }),
+      tile({ attr: 'data-go="tz"', ico: "🎵", title: "Töne & Zahlen", badge: "neu", cls: "hm-wide", st: (window.TOENE_ZAHLEN && window.TOENE_ZAHLEN.homeStatus) ? window.TOENE_ZAHLEN.homeStatus() : ((window.TOENE_ZAHLEN && window.TOENE_ZAHLEN.lastLabel()) ? "zuletzt: " + window.TOENE_ZAHLEN.lastLabel() : "Töne · Bezahlen (Sprechen, Lesen & Schreiben)") }),
       tile({ attr: 'data-go="unterwegs"', ico: "🎧", title: "Unterwegs hören", badge: "neu", cls: "hm-wide", st: "MP3 · Pausen zum Nachsprechen" }),
     ].join("");
     const pct = es ? 0 : (total ? Math.round((c.sitzt / total) * 100) : 0);
@@ -267,7 +267,7 @@
       if (t === "unterwegs") { if (window.HOEREN) window.HOEREN.open(); return; }
       if (t === "sprechen") { if (window.SPRECHEN) return window.SPRECHEN.open(); return A().toast("„Sprechen“ kommt in einem der nächsten Updates."); }
       if (t === "tz") { if (window.TOENE_ZAHLEN) return window.TOENE_ZAHLEN.open(); return; }
-      if (t === "fragen") { A().pick.group = "frage"; A().pick.mode = "frage"; }
+      if (t === "fragen") { _wgFrom = false; A().pick.group = "frage"; A().pick.mode = "frage"; }
       go(t);
     });
     finish("hm-start");
@@ -405,7 +405,7 @@
       <div class="hm-bar"><button class="btn btn-cta" id="hm-w5done"${mode === "w500" && !nSel ? " disabled" : ""}>${mode === "w500" && !nSel ? "Erst Themen wählen" : "Fertig"}</button></div>`;
     finish("hm-subview");
     const back = $("#hm-back", root);
-    if (back) { const nb = back.cloneNode(true); back.replaceWith(nb); nb.addEventListener("click", () => go("wort")); }
+    if (back) { const nb = back.cloneNode(true); back.replaceWith(nb); nb.addEventListener("click", () => go("wortvok")); }
     $("#hm-w5mode").addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b) { api.setMode(b.dataset.mode); renderW5(); } });
     const lst = $("#hm-w5list");
     lst.addEventListener("click", (e) => {
@@ -418,7 +418,7 @@
     const all = $("#hm-w5all"), none = $("#hm-w5none");
     if (all) all.addEventListener("click", () => { api.setIds(gs.map((g) => g.id)); renderW5(); });
     if (none) none.addEventListener("click", () => { api.setIds([]); renderW5(); });
-    $("#hm-w5done").addEventListener("click", () => go("wort"));
+    $("#hm-w5done").addEventListener("click", () => go("wortvok"));
   }
 
   /* ---------- Hören ---------- */
@@ -506,7 +506,8 @@
       return A().renderClassic();
     }
     if (view === "satz") return renderSatz();
-    if (view === "wort") return renderWort();
+    if (view === "wort") return window.WORTGRUPPEN ? window.WORTGRUPPEN.renderMenu() : renderWort();
+    if (view === "wortvok") return renderWort();
     if (view === "w5") return renderW5();
     if (view === "hoeren") return renderHoeren();
     if (view === "szenen") return renderSzenen();
@@ -518,7 +519,9 @@
     else if (view === "fragen") view = g === "vokabel" ? "wort" : "satz";
   }
 
+  let _wgFrom = false;
   window.HOME = {
+    wgFrom() { return _wgFrom; }, setWgFrom() { _wgFrom = true; }, clearWgFrom() { _wgFrom = false; },
     render, go, onGroup, markPracticed, streak, openPairSheet, closePairSheet,
     get view() { return view; }, set view(v) { view = v; },
     get state() { return H; },

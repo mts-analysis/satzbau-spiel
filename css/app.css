@@ -1537,3 +1537,40 @@ html[data-theme="dark"] .hr-play{color:#061416}
   transform:translate3d(-50%,-50%,0);
   white-space:nowrap;
 }
+
+.hm-grid.hm-sz{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;grid-template-rows:none;grid-auto-rows:minmax(132px,auto);align-content:start;padding:2px 2px 6px}
+
+/* ===== Wortgruppen-Trainer (?v=54): Zählwörter, Zeitwörter, Anrede ===== */
+.wg-menu-grid .hm-tile .sub{display:block}
+.wg-menu-grid .hm-tile.hm-wide{grid-column:1 / -1}
+.wg-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wg-chip{grid-template-columns:1fr;row-gap:2px}
+.wg-chip small{font-size:14px;font-weight:650;color:var(--muted);line-height:1.25}
+.wg-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wg-card{padding:18px 16px}
+.wg-word-row{display:flex;align-items:center;justify-content:center;gap:12px}
+.wg-word{font-size:clamp(34px,9vw,52px);font-weight:850;color:var(--jade);line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.wg-mean{margin-top:6px;font-size:clamp(19px,5vw,24px);font-weight:750;text-align:center;color:var(--text,inherit)}
+.wg-func{margin:12px 0 14px;font-size:16px;line-height:1.4;text-align:center}
+.wg-card .fw-ex{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.wg-card .fw-ex .fw-ex-de,.wg-fb .fw-ex .fw-ex-de{grid-column:1 / -1}
+.wg-nav{display:flex;gap:10px;margin:12px 0 18px}
+.wg-nav .btn{flex:1;min-height:52px;font-size:18px}
+.wg-quiz{padding:16px}
+.wg-sent{font-size:clamp(24px,6.4vw,32px);font-weight:800;line-height:1.35;text-align:center;margin:8px 0 6px;overflow-wrap:anywhere}
+.wg-gap{display:inline-block;min-width:64px;border-bottom:3px solid var(--jade);color:transparent}
+.wg-fill{color:var(--jade);border-bottom:3px solid currentColor;padding:0 4px}
+.wg-fill.bad{color:var(--terra,#c4603a)}
+.wg-trans{text-align:center;font-size:17px;font-weight:650;color:var(--muted);margin-bottom:10px}
+.wg-mean-big{font-size:clamp(22px,6vw,30px)}
+.wg-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.wg-opt{min-height:58px;padding:8px 10px;border-radius:16px;border:2px solid var(--line);background:var(--surface-2);color:var(--jade);font-size:clamp(19px,5vw,24px);font-weight:800;overflow-wrap:anywhere}
+.wg-opt.on{border-color:var(--jade);background:var(--jade-soft)}
+.wg-opt.ok{border-color:#2e8b57;background:color-mix(in srgb,#2e8b57 18%,var(--surface))}
+.wg-opt.bad{border-color:#c0392b;background:color-mix(in srgb,#c0392b 16%,var(--surface))}
+.wg-fb{margin-top:12px;padding:10px 12px;border-radius:14px;font-weight:800;font-size:18px}
+.wg-fb.ok{background:color-mix(in srgb,#2e8b57 16%,var(--surface))}
+.wg-fb.bad{background:color-mix(in srgb,#c0392b 14%,var(--surface))}
+.wg-fb .fw-ex{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;margin-top:6px;font-weight:650}
+html[data-theme="dark"] .wg-opt,html[data-theme="dark"] .wg-chip{color:var(--jade)}
+@media (min-width:760px){.wg-menu-grid{grid-template-columns:1fr 1fr}}
