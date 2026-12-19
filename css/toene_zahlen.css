@@ -133,3 +133,14 @@ html[data-theme="dark"] .tl-opt.ok .tr,html[data-theme="dark"] .tl-opt.bad .tr{c
 .tl-grid .tl-opt .tr{font-size:.30em;padding:0 4px}
 .tl-grid:not(.th5) .tl-opt[lang="es"] .tw,.tl-grid .tl-opt[lang="de"] .tw,.tl-grid .tl-opt[lang="en"] .tw{font-size:.78em;line-height:1.2}
 .zl-key.clr{font-size:.8em}
+
+/* v56: Vietnamesisch – Auswahl der 10 Ton-Gruppen (Pill-Leiste) */
+.tz-groups{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.tz-groups-lab{font-size:14px;font-weight:700;color:var(--muted)}
+.tz-groups-lab b{color:var(--jade);font-size:17px}
+.tz-pills{display:flex;flex-wrap:wrap;gap:7px}
+.tz-pill{min-width:52px;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--jade);font-size:18px;font-weight:800;line-height:1.3;box-shadow:var(--shadow-card)}
+.tz-pill.on{background:var(--jade);border-color:var(--jade);color:#fff}
+.tz-pill:active{transform:scale(.96)}
+html[data-theme="dark"] .tz-pill.on{color:#061416}
+@media (max-width:380px){.tz-pill{min-width:46px;padding:5px 9px;font-size:17px}.tz-pills{gap:6px}}

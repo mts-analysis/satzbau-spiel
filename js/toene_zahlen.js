@@ -77,6 +77,7 @@
     unitWord: ["Wort", "Từ", "คำที่", "Palabra", "Word"],
     unitPrice: ["Preis", "Giá", "ราคาที่", "Precio", "Price"],
     tileDefault: ["Töne · Bezahlen (Sprechen, Lesen & Schreiben)", "Thanh điệu · Trả tiền (Nói, Đọc & viết)", "วรรณยุกต์ · จ่ายเงิน (พูด, อ่านและเขียน)", "Tonos · Pagar (hablar, leer y escribir)", "Tones · Paying (speaking, reading & writing)"],
+    groupLbl: ["Wortgruppe", "Nhóm từ", "กลุ่มคำ", "Grupo de palabras", "Word group"],
     last: ["zuletzt:", "lần trước:", "ล่าสุด:", "último:", "last:"],
   };
   function t(k, vars) {
@@ -111,6 +112,122 @@
     { id: "rs8", emoji: "🍜", scene: { de: "Restaurant", vi: "Nhà hàng", th: "ร้านอาหาร", es: "Restaurante", en: "Restaurant" }, w: "Của anh hết hai trăm nghìn.", num: 200000, audio: "audio/fw-sz-rs8-a_normal.mp3",
       m: { de: "Das macht zweihunderttausend für Sie.", vi: "Của anh hết hai trăm nghìn.", th: "ของคุณทั้งหมดสองแสน", es: "Son doscientos mil para usted.", en: "That’s two hundred thousand for you." } },
   ];
+
+  /* ---------- Vietnamesisch: 10 Ton-Gruppen (v56) ---------- */
+  const TG = (gid, label, rows) => ({
+    id: gid, label,
+    items: rows.map(([tn, w, de, vi, th, es, en]) => ({
+      id: gid === "ma" && tn === "ngang" ? "ma" : gid + "-" + tn, w, audio: "audio/tz-" + gid + "-" + tn + ".mp3", m: { de, vi, th, es, en },
+    })),
+    // Kachel-Reihenfolge wie bisher bei ma: ngang, sắc, huyền, hỏi, (ngã,) nặng
+    get opts() { const o = ["ngang", "sac", "huyen", "hoi", "nga", "nang"]; return o.map((tn) => rows.find((r) => r[0] === tn)).filter(Boolean).map((r) => r[1]); },
+  });
+  const TONE_GROUPS_VI = [
+    TG("ma", "ma", [
+      ["ngang", "ma", "Geist", "con ma", "ผี", "fantasma", "ghost"],
+      ["huyen", "mà", "aber", "nhưng", "แต่", "pero", "but"],
+      ["hoi", "mả", "Grab", "ngôi mộ", "หลุมศพ", "tumba", "grave"],
+      ["nga", "mã", "Pferd", "ngựa", "ม้า", "caballo", "horse"],
+      ["sac", "má", "Mama", "má", "แม่", "mamá", "mom"],
+      ["nang", "mạ", "Reissetzling", "cây mạ", "ต้นกล้าข้าว", "plantón de arroz", "rice seedling"],
+    ]),
+    TG("bo", "bo", [
+      ["ngang", "bo", "Trinkgeld", "tiền bo", "ทิป", "propina", "tip"],
+      ["huyen", "bò", "Rind", "con bò", "วัว", "vaca, buey", "cow, ox"],
+      ["hoi", "bỏ", "wegwerfen", "vứt bỏ", "ทิ้ง", "tirar", "to throw away"],
+      ["nga", "bõ", "sich lohnen", "bõ công", "คุ้มค่า", "valer la pena", "to be worth it"],
+      ["sac", "bó", "Strauß", "bó hoa", "ช่อ", "ramo", "bunch, bouquet"],
+      ["nang", "bọ", "Käfer", "con bọ", "แมลงปีกแข็ง", "escarabajo", "beetle"],
+    ]),
+    TG("la", "la", [
+      ["ngang", "la", "schreien", "la hét", "ตะโกน", "gritar", "to shout"],
+      ["huyen", "là", "sein", "là", "เป็น, คือ", "ser", "to be"],
+      ["hoi", "lả", "erschöpft", "mệt lả", "อ่อนเพลีย", "agotado", "exhausted"],
+      ["nga", "lã", "Leitungswasser / schlicht", "nước lã", "น้ำเปล่า", "agua del grifo", "tap water"],
+      ["sac", "lá", "Blatt", "lá cây", "ใบไม้", "hoja", "leaf"],
+      ["nang", "lạ", "fremd", "xa lạ", "แปลกหน้า", "extraño, desconocido", "strange, unfamiliar"],
+    ]),
+    TG("co", "cô", [
+      ["ngang", "cô", "Tante / Frau", "cô", "ป้า, คุณ (ผู้หญิง)", "tía, señorita", "aunt, young lady"],
+      ["huyen", "cồ", "groß", "to cồ", "ตัวใหญ่", "grandote", "big (animal)"],
+      ["hoi", "cổ", "Hals / antik", "cổ", "คอ, โบราณ", "cuello, antiguo", "neck, ancient"],
+      ["nga", "cỗ", "Festmahl", "cỗ", "งานเลี้ยง", "banquete", "feast"],
+      ["sac", "cố", "sich bemühen", "cố gắng", "พยายาม", "esforzarse", "to try hard"],
+      ["nang", "cộ", "Verkehr / Fuhrwerk", "xe cộ", "ยานพาหนะ", "vehículos", "vehicles"],
+    ]),
+    TG("ga", "ga", [
+      ["ngang", "ga", "Bahnhof / Gas", "ga", "สถานีรถไฟ, แก๊ส", "estación, gas", "station, gas"],
+      ["huyen", "gà", "Huhn", "con gà", "ไก่", "pollo, gallina", "chicken"],
+      ["hoi", "gả", "verheiraten", "gả chồng", "ยกให้แต่งงาน", "casar (a una hija)", "to marry off"],
+      ["nga", "gã", "Kerl", "gã", "หมอนั่น", "tipo", "guy, fellow"],
+      ["sac", "gá", "anlehnen", "gá vào", "พิง", "apoyar", "to lean, to rest on"],
+      ["nang", "gạ", "überreden", "gạ gẫm", "ชักชวน", "insistir, proponer", "to coax, to proposition"],
+    ]),
+    TG("mo", "mơ", [
+      ["ngang", "mơ", "träumen", "mơ", "ฝัน", "soñar", "to dream"],
+      ["huyen", "mờ", "verschwommen", "mờ", "พร่ามัว", "borroso", "blurry"],
+      ["hoi", "mở", "öffnen", "mở", "เปิด", "abrir", "to open"],
+      ["nga", "mỡ", "Fett", "mỡ", "ไขมัน", "grasa", "fat, grease"],
+      ["sac", "mớ", "Haufen", "một mớ", "กอง", "montón", "pile, bunch"],
+      ["nang", "mợ", "Tante", "mợ", "น้า, ป้า", "tía", "aunt"],
+    ]),
+    TG("mai", "mai", [
+      ["ngang", "mai", "morgen", "ngày mai", "พรุ่งนี้", "mañana", "tomorrow"],
+      ["huyen", "mài", "schleifen", "mài", "ลับ, ฝน", "afilar", "to sharpen, to grind"],
+      ["hoi", "mải", "vertieft", "mải mê", "มัวแต่", "absorto", "absorbed, engrossed"],
+      ["nga", "mãi", "ewig", "mãi mãi", "ตลอดไป", "para siempre", "forever"],
+      ["sac", "mái", "Dach", "mái nhà", "หลังคา", "tejado", "roof"],
+      ["nang", "mại", "Handel", "thương mại", "การค้า", "comercio", "trade, commerce"],
+    ]),
+    TG("ban", "ban", [
+      ["ngang", "ban", "Abteilung", "ban", "แผนก, คณะ", "departamento, comité", "department, board"],
+      ["huyen", "bàn", "Tisch", "cái bàn", "โต๊ะ", "mesa", "table"],
+      ["hoi", "bản", "Ausgabe", "bản", "ฉบับ", "edición, versión", "edition, version"],
+      ["sac", "bán", "verkaufen", "bán", "ขาย", "vender", "to sell"],
+      ["nang", "bạn", "Freund", "bạn", "เพื่อน", "amigo", "friend"],
+    ]),
+    TG("tien", "tiên", [
+      ["ngang", "tiên", "Fee", "nàng tiên", "นางฟ้า", "hada", "fairy"],
+      ["huyen", "tiền", "Geld", "tiền", "เงิน", "dinero", "money"],
+      ["hoi", "tiễn", "verabschieden", "tiễn", "ไปส่ง", "despedir", "to see off"],
+      ["sac", "tiến", "vorwärtsgehen", "tiến lên", "ไปข้างหน้า", "avanzar", "to advance"],
+      ["nang", "tiện", "praktisch", "tiện lợi", "สะดวก", "práctico, conveniente", "convenient"],
+    ]),
+    TG("ca", "ca", [
+      ["ngang", "ca", "Becher", "cái ca", "แก้วมีหู", "taza, jarra", "mug, cup"],
+      ["huyen", "cà", "Aubergine", "cà tím", "มะเขือ", "berenjena", "eggplant"],
+      ["hoi", "cả", "alle", "tất cả", "ทั้งหมด", "todo, todos", "all, whole"],
+      ["sac", "cá", "Fisch", "con cá", "ปลา", "pez, pescado", "fish"],
+      ["nang", "cạ", "Kumpel / reiben", "bạn cạ, cạ", "เพื่อน, ถู", "colega, frotar", "buddy, to rub"],
+    ]),
+  ];
+  const GKEY = "easytalk_tz_group_v1";
+  let activeGroup = "ma";
+  try { const g = localStorage.getItem(GKEY); if (g && TONE_GROUPS_VI.some((x) => x.id === g)) activeGroup = g; } catch (e) {}
+  const groupOf = () => TONE_GROUPS_VI.find((x) => x.id === activeGroup) || TONE_GROUPS_VI[0];
+  const hasGroups = () => tgtLang() === "vi" && !!PACKS.vi.toneGroups;
+  function setGroup(id) {
+    if (!TONE_GROUPS_VI.some((x) => x.id === id)) return;
+    activeGroup = id;
+    try { localStorage.setItem(GKEY, id); } catch (e) {}
+  }
+  function groupsHTML() {
+    if (!hasGroups()) return "";
+    return '<div class="tz-groups" id="tz-groups"><div class="tz-groups-lab">🎵 ' + esc(t("groupLbl")) + ": <b lang=\"vi\">" + esc(groupOf().label) + "</b></div>" +
+      '<div class="tz-pills" role="group" aria-label="' + esc(t("groupLbl")) + '">' + TONE_GROUPS_VI.map((g) =>
+        '<button type="button" class="tz-pill' + (g.id === activeGroup ? " on" : "") + '" data-grp="' + g.id + '" lang="vi" aria-pressed="' + (g.id === activeGroup) + '">' + esc(g.label) + "</button>"
+      ).join("") + "</div></div>";
+  }
+  function wireGroups(after) {
+    const box = $("#tz-groups", screen);
+    if (!box) return;
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-grp]");
+      if (!b || b.dataset.grp === activeGroup) return;
+      setGroup(b.dataset.grp);
+      after();
+    });
+  }
 
   /* ---------- Inhalte Thai ---------- */
   const TN = {
@@ -210,7 +327,7 @@
   ];
 
   const PACKS = {
-    vi: { lang: "vi", cur: "₫", tones: TONE_ITEMS_VI, opts: TONE_OPTS_VI, prices: ZAHL_ITEMS_VI, tlSub: "subTlVi", tlQ: "tlQVi" },
+    vi: { lang: "vi", cur: "₫", toneGroups: TONE_GROUPS_VI, get tones() { return groupOf().items; }, get opts() { return groupOf().opts; }, prices: ZAHL_ITEMS_VI, tlSub: "subTlVi", tlQ: "tlQVi" },
     th: { lang: "th", cur: "฿", tones: TONE_ITEMS_TH, opts: TONE_ITEMS_TH.map((x) => x.w), prices: ZAHL_ITEMS_TH, tlSub: "subTlTh", tlQ: "tlQTh", tonal: true },
     es: { lang: "es", cur: "€", tones: TONE_ITEMS_ES, opts: TONE_ITEMS_ES.map((x) => x.w), prices: ZAHL_ITEMS_ES, tlSub: "subTl2", tlQ: "tlQ2", tonal: false },
     de: { lang: "de", cur: "€", tones: TONE_ITEMS_DE, opts: TONE_ITEMS_DE.map((x) => x.w), prices: ZAHL_ITEMS_DE, tlSub: "subTl2", tlQ: "tlQ2", tonal: false },
@@ -370,13 +487,14 @@
       '<div class="sp-body">' +
       '<p class="sp-lead">' + esc(t(pack().tonal ? "lead" : "lead2")) + "</p>" +
       '<div class="tz-menu-grid">' +
-      '<div class="tz-sec-h">🎵 ' + esc(grp()) + '</div><div class="tz-sec-row">' + L.slice(0, 2).map(card).join("") + "</div>" +
+      '<div class="tz-sec-h">🎵 ' + esc(grp()) + '</div>' + groupsHTML() + '<div class="tz-sec-row">' + L.slice(0, 2).map(card).join("") + "</div>" +
       '<div class="tz-sec-h">💵 ' + esc(t("numbers")) + '</div><div class="tz-sec-row">' + L.slice(2, 4).map(card).join("") + "</div>" +
       "</div></div>";
     wireHead(goHome);
     screen.querySelectorAll("[data-ex]").forEach((b) => {
       b.addEventListener("click", () => openExercise(b.dataset.ex, 0));
     });
+    wireGroups(menuScreen);
   }
 
   /* ---------- 2. Töne · Lesen & Schreiben ---------- */
@@ -413,12 +531,12 @@
           : "✗ " + esc(t("wrong")) + " " + esc(label)) + "</div>"
       : "";
     const btnLabel = S.checked ? (S.idx + 1 < list.length ? t("next") : t("finish")) : t("check");
-    screen.innerHTML = head(grp() + " · " + t("ls"), t("tlTitle")) +
-      '<div class="sp-body">' + countHTML() +
+    screen.innerHTML = head(grp() + " · " + t("ls") + (hasGroups() ? " · " + groupOf().label : ""), t("tlTitle")) +
+      '<div class="sp-body">' + groupsHTML() + countHTML() +
       '<div class="tl-listen"><button type="button" class="tl-play" id="tz-tl-play" aria-label="' + esc(t("listenAria")) + '">🔊</button>' +
       '<div class="tl-txt"><div class="tl-big">' + esc(t("listen")) + '</div><div class="tl-sub">' + esc(t("listenSub")) + "</div></div></div>" +
       '<p class="tl-q">' + esc(t(P.tlQ)) + "</p>" +
-      '<div class="tl-grid' + (isTh ? " th5" : "") + '" id="tz-tl-grid">' + grid + "</div>" +
+      '<div class="tl-grid' + (P.opts.length === 5 ? " th5" : "") + '" id="tz-tl-grid">' + grid + "</div>" +
       "</div>" +
       '<div class="sp-bar">' + fb +
       '<button type="button" class="sp-btn cta" id="tz-tl-cta"' + (!S.checked && !S.selTone ? " disabled" : "") + ">" + esc(btnLabel) + "</button></div>";
@@ -455,6 +573,7 @@
         }
       }
     });
+    wireGroups(() => { S.idx = 0; S.selTone = ""; S.checked = false; S.correct = false; S.score = 0; toneLSScreen(true); });
     if (autoplay) playTone();
   }
 
@@ -597,7 +716,7 @@
       window.SPRECHEN.startCustom({
         kind: isTone ? "wort" : "szene",
         id: "tz-" + meta.id,
-        title: isTone ? grp() : t("numbers"),
+        title: isTone ? grp() + (hasGroups() ? " · " + groupOf().label : "") : t("numbers"),
         emoji: isTone ? "🎵" : "💵",
         countLabel: isTone ? t("unitWord") : t("unitPrice"),
         items: list,
