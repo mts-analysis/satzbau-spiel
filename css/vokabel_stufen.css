@@ -110,3 +110,6 @@ html[data-theme="dark"] .vs-know{color:#06210f}
 @media (min-width:700px){#screen-vs .vs-body{max-width:760px;width:100%;margin:0 auto}#screen-vs .vs-foot{max-width:760px;width:100%;margin:0 auto}}
 
 @media (min-width:700px){.vs-steps{grid-template-columns:repeat(7,1fr)}}
+
+/* v59: Button in der Spalten-Fußleiste wächst mit dem Text (kein Abschneiden bei langer Beschriftung oder größerer Schrift) */
+#screen-vs .vs-foot.col > .btn{flex:0 0 auto;height:auto;min-height:60px;max-width:100%;padding:12px 14px;line-height:1.25;white-space:normal;overflow:visible;text-wrap:balance;font-size:clamp(16px,4.6vw,19px)}
