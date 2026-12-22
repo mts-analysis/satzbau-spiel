@@ -579,7 +579,13 @@ html[data-theme="dark"] .ext-pill.on{
 
 @media (min-width:700px){
   .hm-grid.hm-twelve{
-    grid-auto-rows:minmax(136px,auto);
+    grid-auto-rows:minmax(176px,auto);
+  }
+  .hm-grid.hm-twelve .hm-tile{
+    min-height:176px;
+  }
+  .hm-grid.hm-twelve .hm-tile.hm-wide{
+    min-height:96px;
   }
   .ext-body{
     max-width:740px;

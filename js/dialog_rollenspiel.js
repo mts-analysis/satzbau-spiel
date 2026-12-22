@@ -12,6 +12,31 @@
   const srcLang = () => (ML() && ML().src) || "de";
   const tgtLang = () => (ML() && ML().tgt) || "vi";
 
+  /* v62: alle Zielsprachen (vi, th, es, de, en). Übersetzung in der Ausgangssprache (ML.src), Wort für Wort. */
+  const LANGS5 = ["vi", "th", "es", "de", "en"];
+  const tl = () => { const t = tgtLang(); return LANGS5.indexOf(t) >= 0 ? t : "vi"; };
+  const langName = (l) => (ML() && ML().langName) ? ML().langName(l, srcLang()) : l;
+  const trOf = (tr, fallbackDe) => { const s = srcLang(); return (tr && (tr[s] || tr.de)) || fallbackDe || ""; };
+  function dialogsFor(tgt) {
+    if (tgt === "vi") {
+      const V = window.DIALOG_TR_VI || {};
+      return DIALOGS.map((d) => Object.assign({}, d, { turns: d.turns.map((t, i) => {
+        const x = V[d.id] && V[d.id][i];
+        return Object.assign({}, t, {
+          wrong: t.wrong.map((w) => ({ vi: w })),
+          qTr: Object.assign({ de: t.qDe }, x ? x.q : {}),
+          aTr: Object.assign({ de: t.aDe }, x ? x.a : {}),
+        });
+      }) }));
+    }
+    return ((window.DIALOG_DATA_ML || {})[tgt] || []).map((d) => Object.assign({}, d, {
+      title: (DIALOGS.find((x) => x.id === d.id) || {}).title || d.id,
+      role: (DIALOGS.find((x) => x.id === d.id) || {}).role || "",
+    }));
+  }
+  const qText = (t) => trOf(t.qTr, t.qDe);
+  const aText = (t) => trOf(t.aTr, t.aDe);
+
   const DIALOGS = [
     {
       id: "cafe",
@@ -231,26 +256,15 @@
   function renderMenu() {
     S = null;
     showOnly();
-    const tgt = tgtLang();
-    if (tgt !== "vi") {
-      screen.innerHTML = head("Dialog-Rollenspiel", "Vietnamesisch", "dlg-back") +
-        '<div class="ext-body"><div class="ext-card ext-done">' +
-        '<div class="ico">💬</div><h3>Aktuell für Vietnamesisch</h3>' +
-        '<p class="ext-lead">Die 3 Dialoge (Café, Taxi, Bezahlen) gibt es zuerst auf Vietnamesisch. Wechsle auf Vietnamesisch, um direkt zu üben.</p></div></div>' +
-        '<div class="ext-foot"><button type="button" class="btn btn-cta" id="dlg-go-vi">🇻🇳 Auf Vietnamesisch wechseln</button></div>';
-      wireGear();
-      $("#dlg-back", screen).addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); });
-      $("#dlg-go-vi", screen).addEventListener("click", () => { if (ML()) { ML().setPair(srcLang(), "vi"); renderMenu(); } });
-      return;
-    }
-
-    const listHtml = '<div class="ext-menu-list">' + DIALOGS.map((d) =>
+    const tgt = tl();
+    const list = dialogsFor(tgt);
+    const listHtml = '<div class="ext-menu-list">' + list.map((d) =>
       '<button type="button" class="ext-menu-item" data-dlg="' + d.id + '">' +
       '<span class="ico">' + d.ico + "</span>" +
-      '<div><h3>' + esc(d.title) + "</h3><p>" + esc(d.sub) + "</p></div></button>"
+      '<div><h3>' + esc(d.title) + "</h3><p>" + esc((d.sub || "5 Wechsel · Antwort wählen oder selbst sprechen")) + "</p></div></button>"
     ).join("") + "</div>";
 
-    screen.innerHTML = head("Dialog-Rollenspiel", "3 Alltagsgespräche · Vietnamesisch", "dlg-back") +
+    screen.innerHTML = head("Dialog-Rollenspiel", "3 Alltagsgespräche · " + langName(tgt), "dlg-back") +
       '<div class="ext-body">' +
       '<div class="ext-card"><div class="ext-kicker">Rollenspiel</div>' +
       '<div class="ext-prompt">Die Lehrerin spricht – du antwortest.</div>' +
@@ -259,9 +273,9 @@
     wireGear();
     $("#dlg-back", screen).addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); });
     screen.querySelectorAll("[data-dlg]").forEach((b) => b.addEventListener("click", () => {
-      const dlg = DIALOGS.find((x) => x.id === b.dataset.dlg);
+      const dlg = list.find((x) => x.id === b.dataset.dlg);
       if (!dlg) return;
-      S = { dlg, i: 0, ok: 0, picked: null, checked: false, showHint: false, opts: null, history: [] };
+      S = { tgt, dlg, i: 0, ok: 0, picked: null, checked: false, showHint: false, opts: null, history: [] };
       playUrl(dlg.turns[0].qAud);
       renderTurn();
     }));
@@ -273,20 +287,20 @@
     const dlg = S.dlg;
     const t = dlg.turns[S.i];
     const pct = Math.round((S.i / dlg.turns.length) * 100);
-    if (!S.opts) S.opts = shuffle([t.a].concat(t.wrong));
+    if (!S.opts) S.opts = shuffle([t.a].concat(t.wrong.map((w) => w[S.tgt] || w.vi)));
 
     let histHtml = "";
     if (S.history.length) {
       histHtml = S.history.slice(-1).map((h) =>
-        '<div class="dlg-bubble learner" style="opacity:.78"><div class="who"><span>Du (vorher)</span></div><div class="txt" lang="vi">' + esc(h.a) + "</div></div>"
+        '<div class="dlg-bubble learner" style="opacity:.78"><div class="who"><span>Du (vorher)</span></div><div class="txt" lang="' + S.tgt + '">' + esc(h.a) + "</div></div>"
       ).join("");
     }
 
     const teacherBubble = '<div class="dlg-bubble teacher">' +
       '<div class="who"><span>👩 ' + esc(dlg.role) + '</span><button type="button" class="dlg-hint-btn" id="dlg-play-q">🔊 Anhören</button></div>' +
-      '<div class="txt" lang="vi">' + esc(t.q) + "</div>" +
+      '<div class="txt" lang="' + S.tgt + '">' + esc(t.q) + "</div>" +
       (S.showHint || S.checked
-        ? '<div class="de">' + esc(t.qDe) + "</div>"
+        ? '<div class="de">' + esc(qText(t)) + "</div>"
         : '<button type="button" class="dlg-hint-btn" id="dlg-hint">Übersetzung zeigen</button>') +
       "</div>";
 
@@ -296,7 +310,7 @@
         if (opt === t.a) cls = " ok";
         else if (S.picked === idx) cls = " bad";
       } else if (S.picked === idx) cls = " sel";
-      return '<button type="button" class="dlg-opt' + cls + '" data-dlg-opt="' + idx + '" lang="vi">' + esc(opt) + "</button>";
+      return '<button type="button" class="dlg-opt' + cls + '" data-dlg-opt="' + idx + '" lang="' + S.tgt + '">' + esc(opt) + "</button>";
     }).join("") + "</div>";
 
     let fbHtml = "";
@@ -304,8 +318,8 @@
       const right = S.opts[S.picked] === t.a;
       fbHtml = '<div class="ext-fb ' + (right ? "ok" : "bad") + '">' +
         '<div>' + (right ? "✓ Passende Antwort!" : "✗ Im Gespräch passt besser:") + "</div>" +
-        '<div class="big-ans" lang="vi">' + esc(t.a) + "</div>" +
-        '<div class="mean">' + esc(t.aDe) + "</div>" +
+        '<div class="big-ans" lang="' + S.tgt + '">' + esc(t.a) + "</div>" +
+        '<div class="mean">' + esc(aText(t)) + "</div>" +
         '<div class="ext-audio-row" style="justify-content:flex-start;margin-top:4px">' +
         '<button type="button" class="ext-play-slow" id="dlg-play-a" style="min-height:44px;padding:6px 14px">🔊 Antwort hören</button>' +
         (window.SPRECHEN && window.SPRECHEN.startCustom
@@ -343,13 +357,13 @@
         S.ok++;
       } else if (window.MEINE_FEHLER) {
         window.MEINE_FEHLER.recordWrong({
-          id: "dlg:" + dlg.id + ":" + S.i,
+          id: "dlg:" + S.tgt + ":" + dlg.id + ":" + S.i,
           game: "💬 Dialog · " + dlg.title,
-          prompt: t.q + " (" + t.qDe + ")",
+          prompt: t.q + " (" + qText(t) + ")",
           answer: t.a,
-          meaning: t.aDe,
+          meaning: aText(t),
           audioUrl: t.qAud,
-          options: [t.a].concat(t.wrong),
+          options: [t.a].concat(t.wrong.map((w) => w[S.tgt] || w.vi)),
         });
       }
       playUrl(t.aAud);
@@ -366,7 +380,7 @@
           title: dlg.title + " · Antwort",
           emoji: dlg.ico,
           countLabel: "Satz",
-          items: [{ s: t.aDe, t: t.a, audio: t.aAud }],
+          items: [{ s: aText(t), t: t.a, audio: t.aAud }],
           startIdx: 0,
           onBack: () => renderTurn(),
           onDone: () => renderTurn(),
@@ -412,7 +426,7 @@
         title: dlg.title + " · Sprechen",
         emoji: dlg.ico,
         countLabel: "Antwort",
-        items: dlg.turns.map((x) => ({ s: x.aDe, t: x.a, audio: x.aAud })),
+        items: dlg.turns.map((x) => ({ s: aText(x), t: x.a, audio: x.aAud })),
         startIdx: 0,
         onBack: () => renderDone(),
         onDone: () => renderDone(),
