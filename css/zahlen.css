@@ -1,0 +1,305 @@
+/* easy Talk v65 – Zahlen-Bereich (6 Übungen, alle 5 Sprachen, V1.2 Standard) */
+
+.zn-menu-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.zn-tile{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:4px;
+  min-height:118px;
+  padding:14px 13px;
+  border-radius:22px;
+  background:var(--surface);
+  border:2px solid var(--line);
+  color:var(--ink);
+  text-align:left;
+  box-shadow:var(--shadow-card);
+  cursor:pointer;
+}
+.zn-tile:active{transform:scale(.98)}
+.zn-tile .ico{font-size:28px;line-height:1}
+.zn-tile h3{
+  margin:2px 0 0;
+  font-size:clamp(16px,4.3vw,19px);
+  font-weight:800;
+  color:var(--jade);
+  line-height:1.18;
+}
+.zn-tile .sub{
+  margin:0;
+  font-size:clamp(12px,3.2vw,14px);
+  font-weight:650;
+  color:var(--muted);
+  line-height:1.28;
+}
+.zn-tile .st{
+  margin-top:auto;
+  padding-top:4px;
+  font-size:12px;
+  font-weight:800;
+  color:var(--accent);
+}
+
+/* Stufen-Auswahl */
+.zn-lvl-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.zn-lvl-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-height:86px;
+  padding:14px 12px;
+  border-radius:20px;
+  background:var(--surface);
+  border:2px solid var(--line);
+  color:var(--ink);
+  text-align:center;
+  box-shadow:var(--shadow-card);
+  cursor:pointer;
+}
+.zn-lvl-btn.sel{
+  border-color:var(--jade);
+  background:var(--jade-soft);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--jade) 20%,transparent);
+}
+.zn-lvl-btn .big{
+  font-size:clamp(19px,5vw,24px);
+  font-weight:900;
+  color:var(--jade);
+}
+.zn-lvl-btn .sm{
+  font-size:13px;
+  font-weight:700;
+  color:var(--muted);
+}
+
+/* Große Ziffern-Anzeige & Eingabe */
+.zn-big-display{
+  text-align:center;
+  font-size:clamp(34px,9vw,50px);
+  font-weight:900;
+  color:var(--jade);
+  letter-spacing:.01em;
+  line-height:1.15;
+  padding:8px 4px;
+  word-break:break-word;
+}
+.zn-big-display.is-word{
+  font-size:clamp(24px,6.4vw,34px);
+}
+.zn-input-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.zn-num-input{
+  flex:1;
+  min-width:0;
+  box-sizing:border-box;
+  min-height:62px;
+  padding:12px 16px;
+  border-radius:18px;
+  border:2px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:clamp(24px,6.5vw,32px);
+  font-weight:800;
+  text-align:center;
+  letter-spacing:.03em;
+}
+.zn-num-input:focus{
+  outline:none;
+  border-color:var(--jade);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--jade) 20%,transparent);
+}
+.zn-curr-tag{
+  flex-shrink:0;
+  padding:10px 14px;
+  border-radius:16px;
+  background:var(--jade-soft);
+  color:var(--jade);
+  font-size:clamp(18px,4.8vw,22px);
+  font-weight:900;
+  border:2px solid color-mix(in srgb,var(--jade) 30%,transparent);
+}
+
+/* Kontext-Badge & Hinweis */
+.zn-ctx-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.zn-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 12px;
+  border-radius:999px;
+  background:var(--jade-soft);
+  color:var(--jade);
+  font-size:13px;
+  font-weight:800;
+}
+.zn-hint-btn{
+  padding:6px 12px;
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--jade);
+  border:1.5px solid var(--line);
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+}
+.zn-spoken-hint{
+  text-align:center;
+  font-size:clamp(18px,4.8vw,22px);
+  font-weight:800;
+  color:var(--ink);
+  padding:8px 12px;
+  border-radius:14px;
+  background:var(--bg);
+  border:1.5px dashed var(--line);
+}
+.zn-lit{
+  font-size:13px;
+  font-weight:700;
+  color:var(--muted);
+  font-style:italic;
+}
+.zn-tip{
+  margin-top:2px;
+  padding:8px 12px;
+  border-radius:12px;
+  background:color-mix(in srgb,var(--amber,#f0c05a) 20%,var(--surface));
+  color:var(--ink);
+  font-size:13px;
+  font-weight:700;
+  line-height:1.35;
+}
+
+/* Auswahl-Optionen (V1.2, 22px Radius, große Schrift) */
+.zn-opts{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.zn-opt{
+  width:100%;
+  min-height:58px;
+  padding:13px 16px;
+  border-radius:20px;
+  background:var(--surface);
+  border:2px solid var(--line);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:clamp(17px,4.6vw,21px);
+  font-weight:800;
+  text-align:left;
+  line-height:1.25;
+  box-shadow:var(--shadow-card);
+  cursor:pointer;
+}
+.zn-opt.sel{
+  border-color:var(--jade);
+  background:var(--jade-soft);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--jade) 20%,transparent);
+}
+.zn-opt.ok{
+  border-color:var(--ok,#2e7d4f);
+  background:color-mix(in srgb,var(--ok,#2e7d4f) 16%,var(--surface));
+}
+.zn-opt.bad{
+  border-color:var(--bad,#c44332);
+  background:color-mix(in srgb,var(--bad,#c44332) 16%,var(--surface));
+}
+
+/* Segment-Umschalter (Richtung bei Zahl <-> Wort) */
+.zn-seg{
+  display:flex;
+  gap:6px;
+  background:var(--surface);
+  border:2px solid var(--line);
+  border-radius:16px;
+  padding:4px;
+}
+.zn-seg button{
+  flex:1;
+  min-height:42px;
+  border:none;
+  border-radius:12px;
+  background:transparent;
+  color:var(--muted);
+  font-family:inherit;
+  font-size:clamp(13px,3.5vw,15px);
+  font-weight:800;
+  cursor:pointer;
+}
+.zn-seg button.on{
+  background:var(--jade);
+  color:#fff;
+}
+html[data-theme="dark"] .zn-seg button.on{color:#061416}
+
+/* Zahlen-Sprint Leiste */
+.zn-sprint-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 14px;
+  border-radius:18px;
+  background:var(--surface);
+  border:2px solid var(--line);
+  flex-shrink:0;
+}
+.zn-timer{
+  font-size:clamp(22px,6vw,28px);
+  font-weight:900;
+  color:var(--jade);
+  font-variant-numeric:tabular-nums;
+}
+.zn-timer.low{color:var(--bad,#c44332)}
+.zn-score-pill{
+  font-size:clamp(16px,4.4vw,20px);
+  font-weight:900;
+  color:var(--ok,#2e7d4f);
+  font-variant-numeric:tabular-nums;
+}
+.zn-sprint-flash{
+  text-align:center;
+  min-height:28px;
+  font-size:clamp(15px,4vw,17px);
+  font-weight:800;
+}
+.zn-sprint-flash.ok{color:var(--ok,#2e7d4f)}
+.zn-sprint-flash.bad{color:var(--bad,#c44332)}
+
+/* Feedback-Details */
+.ext-fb .big-ans{
+  font-size:clamp(20px,5.2vw,25px);
+  font-weight:900;
+  color:var(--jade);
+}
+.ext-fb .sub-ans{
+  font-size:clamp(14px,3.8vw,16px);
+  font-weight:700;
+  color:var(--muted);
+}
+
+@media (min-width:700px){
+  .zn-menu-grid{gap:14px}
+  .zn-tile{min-height:132px;padding:18px 16px}
+  .zn-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+}

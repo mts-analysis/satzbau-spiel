@@ -245,6 +245,7 @@
           st: dueN ? dueN + " fällig" : (actN ? actN + " offen" : "Alles sitzt"),
         });
       })(),
+      tile({ attr: 'data-go="zahlen"', ico: "🔢", title: "Zahlen", sub: "Hören, Preise, Zeit & Sprint", badge: "neu", cls: "hm-wide", st: "6 Übungen" }),
       tile({ attr: 'data-go="tz"', ico: "🎵", title: "Töne & Zahlen", cls: "hm-wide", st: (window.TOENE_ZAHLEN && window.TOENE_ZAHLEN.homeStatus) ? window.TOENE_ZAHLEN.homeStatus() : ((window.TOENE_ZAHLEN && window.TOENE_ZAHLEN.lastLabel()) ? "zuletzt: " + window.TOENE_ZAHLEN.lastLabel() : "Töne · Bezahlen (Sprechen, Lesen & Schreiben)") }),
       tile({ attr: 'data-go="unterwegs"', ico: "🎧", title: "Unterwegs hören", cls: "hm-wide", st: "MP3 · Pausen zum Nachsprechen" }),
     ].join("");
@@ -281,6 +282,7 @@
       const t = b.dataset.go;
       if (t === "unterwegs") { if (window.HOEREN) window.HOEREN.open(); return; }
       if (t === "sprechen") { if (window.SPRECHEN) return window.SPRECHEN.open(); return A().toast("„Sprechen“ kommt in einem der nächsten Updates."); }
+      if (t === "zahlen") { if (window.ZAHLEN) return window.ZAHLEN.open(); return; }
       if (t === "tz") { if (window.TOENE_ZAHLEN) return window.TOENE_ZAHLEN.open(); return; }
       if (t === "tonhoer") { if (window.TON_HOERTEST) return window.TON_HOERTEST.open(); return; }
       if (t === "diktat") { if (window.HOERDIKTAT) return window.HOERDIKTAT.open(); return; }

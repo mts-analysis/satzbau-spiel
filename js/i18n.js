@@ -62,6 +62,9 @@
     "# Hören": ["# bài nghe", "ฟัง #", "# escucha", "# listening"],
     "# Szene": ["# tình huống", "สถานการณ์ #", "# escena", "# scene"],
     "zuletzt:": ["lần trước:", "ล่าสุด:", "último:", "last:"],
+    "Zahlen": ["Số đếm", "ตัวเลข", "Números", "Numbers"],
+    "Hören, Preise, Zeit & Sprint": ["Nghe, giá cả, giờ & chạy nước rút", "ฟัง ราคา เวลา & สปรินต์", "Escuchar, precios, hora y esprint", "Listen, prices, time & sprint"],
+    "6 Übungen": ["6 bài tập", "6 แบบฝึกหัด", "6 ejercicios", "6 exercises"],
     // Sätze-Untermenü
     "Spielart wählen": ["Chọn kiểu chơi", "เลือกแบบเล่น", "Elige el modo", "Choose a mode"],
     "Sätze bauen": ["Ghép câu", "ต่อประโยค", "Formar frases", "Build sentences"],
