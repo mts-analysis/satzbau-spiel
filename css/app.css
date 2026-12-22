@@ -1558,6 +1558,7 @@ html[data-theme="dark"] .hr-play{color:#061416}
 .wg-nav{display:flex;gap:10px;margin:12px 0 18px}
 .wg-nav .btn{flex:1;min-height:52px;font-size:18px}
 .wg-quiz{padding:16px}
+.wg-ctx{margin:4px auto 2px;padding:8px 12px;border-radius:14px;background:var(--jade-soft);color:var(--jade);font-size:clamp(17px,4.6vw,20px);font-weight:750;line-height:1.35;text-align:center;overflow-wrap:anywhere}
 .wg-sent{font-size:clamp(24px,6.4vw,32px);font-weight:800;line-height:1.35;text-align:center;margin:8px 0 6px;overflow-wrap:anywhere}
 .wg-gap{display:inline-block;min-width:64px;border-bottom:3px solid var(--jade);color:transparent}
 .wg-fill{color:var(--jade);border-bottom:3px solid currentColor;padding:0 4px}

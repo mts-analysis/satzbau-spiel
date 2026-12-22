@@ -183,6 +183,12 @@
     }
     return null;
   }
+  /* v60: Kontextzeile (z. B. Anrede: mit wem man spricht) über dem Satz – nur in der Übung, nur wenn die Daten ein ctx haben. */
+  function ctxHtml(cat, ctx) {
+    if (!ctx) return "";
+    const t = ctx[ui()] || ctx[src()] || ctx.de || "";
+    return t ? `<div class="wg-ctx" data-noi18n>${esc(t)}</div>` : "";
+  }
   function renderQuiz() {
     const cat = CAT.cur, g = gameRoot(), k = D().cats[cat];
     if (S.i >= S.queue.length) return renderDone();
@@ -210,6 +216,7 @@
     g.innerHTML = head(k.emoji + " " + M(k.title) + " · " + U("practice"), (S.i + 1) + " / " + S.queue.length, "wg-g-back") + `
       <div class="panel wg-quiz" data-noi18n>
         <div class="fw-kicker">${esc(U("which"))}</div>
+        ${ctxHtml(cat, q.ex.ctx || c.ctx)}
         <div class="wg-sent">${sent}</div>
         ${gap && src() !== tgt() ? `<div class="wg-trans">${esc(M(q.ex.m))}</div>` : ""}
         <div class="wg-opts">${optHtml}</div>
