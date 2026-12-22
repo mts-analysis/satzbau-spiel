@@ -17,7 +17,7 @@ window.DIALOG_DATA_ML = {
       "en": "Hello! What are you drinking?"
      },
      "aTr": {
-      "de": "Gib mir ein Glas Eiskaffee mit Milch.",
+      "de": "Geben Sie mir ein Glas Eiskaffee mit Milch.",
       "vi": "Cho tôi một cốc cà phê sữa đá.",
       "th": "ขอ กาแฟเย็น ใส่ นม หนึ่ง แก้ว",
       "es": "Deme un vaso de café con leche con hielo.",
@@ -51,7 +51,7 @@ window.DIALOG_DATA_ML = {
       "en": "Would you like a little sugar?"
      },
      "aTr": {
-      "de": "Ja, gib mir wenig Zucker.",
+      "de": "Ja, geben Sie mir wenig Zucker.",
       "vi": "Có, cho tôi ít đường.",
       "th": "ครับ ขอ น้ำตาล น้อย",
       "es": "Sí, deme poco azúcar.",
@@ -403,7 +403,7 @@ window.DIALOG_DATA_ML = {
       "en": "One kilo of mango costs fifty baht."
      },
      "aTr": {
-      "de": "Gib mir zwei Kilo Mango.",
+      "de": "Geben Sie mir zwei Kilo Mango.",
       "vi": "Cho tôi hai cân xoài.",
       "th": "ขอ มะม่วง สอง กิโล",
       "es": "Deme dos kilos de mango.",
@@ -547,7 +547,7 @@ window.DIALOG_DATA_ML = {
       "en": "Hello! What are you drinking?"
      },
      "aTr": {
-      "de": "Gib mir ein Glas Eiskaffee mit Milch.",
+      "de": "Geben Sie mir ein Glas Eiskaffee mit Milch.",
       "vi": "Cho tôi một cốc cà phê sữa đá.",
       "th": "ขอ กาแฟเย็น ใส่ นม หนึ่ง แก้ว",
       "es": "Deme un vaso de café con leche con hielo.",
@@ -581,7 +581,7 @@ window.DIALOG_DATA_ML = {
       "en": "Would you like a little sugar?"
      },
      "aTr": {
-      "de": "Ja, gib mir wenig Zucker.",
+      "de": "Ja, geben Sie mir wenig Zucker.",
       "vi": "Có, cho tôi ít đường.",
       "th": "ครับ ขอ น้ำตาล น้อย",
       "es": "Sí, deme poco azúcar.",
@@ -933,7 +933,7 @@ window.DIALOG_DATA_ML = {
       "en": "One kilo of mango costs four euros."
      },
      "aTr": {
-      "de": "Gib mir zwei Kilo Mango.",
+      "de": "Geben Sie mir zwei Kilo Mango.",
       "vi": "Cho tôi hai cân xoài.",
       "th": "ขอ มะม่วง สอง กิโล",
       "es": "Deme dos kilos de mango.",
@@ -1077,7 +1077,7 @@ window.DIALOG_DATA_ML = {
       "en": "Hello! What are you drinking?"
      },
      "aTr": {
-      "de": "Gib mir ein Glas Eiskaffee mit Milch.",
+      "de": "Geben Sie mir ein Glas Eiskaffee mit Milch.",
       "vi": "Cho tôi một cốc cà phê sữa đá.",
       "th": "ขอ กาแฟเย็น ใส่ นม หนึ่ง แก้ว",
       "es": "Deme un vaso de café con leche con hielo.",
@@ -1111,7 +1111,7 @@ window.DIALOG_DATA_ML = {
       "en": "Would you like a little sugar?"
      },
      "aTr": {
-      "de": "Ja, gib mir wenig Zucker.",
+      "de": "Ja, geben Sie mir wenig Zucker.",
       "vi": "Có, cho tôi ít đường.",
       "th": "ครับ ขอ น้ำตาล น้อย",
       "es": "Sí, deme poco azúcar.",
@@ -1463,7 +1463,7 @@ window.DIALOG_DATA_ML = {
       "en": "One kilo of mango costs four euros."
      },
      "aTr": {
-      "de": "Gib mir zwei Kilo Mango.",
+      "de": "Geben Sie mir zwei Kilo Mango.",
       "vi": "Cho tôi hai cân xoài.",
       "th": "ขอ มะม่วง สอง กิโล",
       "es": "Deme dos kilos de mango.",
@@ -1597,17 +1597,17 @@ window.DIALOG_DATA_ML = {
    "ico": "☕",
    "turns": [
     {
-     "q": "Hello! What are you drinking?",
+     "q": "Hello! What would you like to drink?",
      "a": "Give me one glass of iced coffee with milk.",
      "qTr": {
-      "de": "Hallo! Was trinken Sie?",
+      "de": "Hallo! Was möchten Sie trinken?",
       "vi": "Chào! Bạn uống gì?",
       "th": "สวัสดี! ดื่มอะไรดี",
       "es": "¡Hola! ¿Qué va a beber?",
-      "en": "Hello! What are you drinking?"
+      "en": "Hello! What would you like to drink?"
      },
      "aTr": {
-      "de": "Gib mir ein Glas Eiskaffee mit Milch.",
+      "de": "Geben Sie mir ein Glas Eiskaffee mit Milch.",
       "vi": "Cho tôi một cốc cà phê sữa đá.",
       "th": "ขอ กาแฟเย็น ใส่ นม หนึ่ง แก้ว",
       "es": "Deme un vaso de café con leche con hielo.",
@@ -1627,7 +1627,7 @@ window.DIALOG_DATA_ML = {
        "en": "I don't have any cash."
       }
      ],
-     "qAud": "audio/dlg/en/dlg-cafe-t1-q.mp3",
+     "qAud": "audio/dlg/en/dlg-cafe-t1-q_v63.mp3",
      "aAud": "audio/dlg/en/dlg-cafe-t1-a.mp3"
     },
     {
@@ -1641,7 +1641,7 @@ window.DIALOG_DATA_ML = {
       "en": "Would you like a little sugar?"
      },
      "aTr": {
-      "de": "Ja, gib mir wenig Zucker.",
+      "de": "Ja, geben Sie mir wenig Zucker.",
       "vi": "Có, cho tôi ít đường.",
       "th": "ครับ ขอ น้ำตาล น้อย",
       "es": "Sí, deme poco azúcar.",
@@ -1993,7 +1993,7 @@ window.DIALOG_DATA_ML = {
       "en": "One kilo of mango costs four dollars."
      },
      "aTr": {
-      "de": "Gib mir zwei Kilo Mango.",
+      "de": "Geben Sie mir zwei Kilo Mango.",
       "vi": "Cho tôi hai cân xoài.",
       "th": "ขอ มะม่วง สอง กิโล",
       "es": "Deme dos kilos de mango.",
