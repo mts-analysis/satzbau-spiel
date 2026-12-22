@@ -2467,6 +2467,16 @@
       stats.streak = 0;
       if (almost) gained = 8;
       else gained = 2 * zoneView.filter((c) => c.mark === "ok").length;
+      if (window.MEINE_FEHLER && sent) {
+        window.MEINE_FEHLER.recordWrong({
+          id: "satz:" + (sent.id || sent.vi),
+          game: "🧩 Satzbau",
+          prompt: sent.de || "Bilde den Satz",
+          answer: sent.vi || sent.es || "",
+          meaning: sent.de || "",
+          audioId: sent.id || "",
+        });
+      }
     }
     if (fromTimer && !game.zone.length) gained = 0;
     stats.points += gained;
@@ -4426,6 +4436,16 @@
       if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
     } else {
       stats.streak = 0;
+      if (window.MEINE_FEHLER && sent) {
+        window.MEINE_FEHLER.recordWrong({
+          id: "sprint:" + (sent.id || sent.vi),
+          game: "🧠 Kopf-Sprint",
+          prompt: sent.de || "Im Kopf bilden",
+          answer: sent.vi || sent.es || "",
+          meaning: sent.de || "",
+          audioId: sent.audioId || sent.id || "",
+        });
+      }
       if (!game.requeued[sent.id]) {
         game.requeued[sent.id] = true;
         const at = Math.min(game.queue.length, game.index + 3);

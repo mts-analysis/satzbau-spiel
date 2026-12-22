@@ -348,7 +348,7 @@
       const b = e.target.closest("[data-n]"); if (!b || S.answered != null) return;
       const n = parseInt(b.dataset.n, 10);
       S.answered = n;
-      if (n === nr) { S.right++; clearErr(nr); } else addErr(nr);
+      if (n === nr) { S.right++; clearErr(nr); } else { addErr(nr); if (window.MEINE_FEHLER) { window.MEINE_FEHLER.recordWrong({ id: "vs:" + tl() + ":" + nr, game: "🎓 Vokabel-Stufen", prompt: meanText(nr), answer: tgtText(nr), meaning: meanText(nr), audioId: "w500-" + nr }); } }
       say(nr);
       renderChoice();
     });

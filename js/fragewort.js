@@ -102,6 +102,19 @@
       r.bad += 1;
       r.box = 1;
       r.due = today;
+      if (window.MEINE_FEHLER && D && D.cards) {
+        const card = D.cards.find((x) => x.id === id);
+        if (card) {
+          window.MEINE_FEHLER.recordWrong({
+            id: "fw:" + id,
+            game: "❓ Fragewörter",
+            prompt: card.de || card.mean || "Fragewort",
+            answer: card.vi || card.word || id,
+            meaning: card.de || card.mean || "",
+            audioId: audioId("w", id),
+          });
+        }
+      }
     }
     save();
   }

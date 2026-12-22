@@ -230,7 +230,7 @@
     $("#wg-g-back", g).addEventListener("click", () => { S = null; renderSelect(); });
     g.querySelectorAll("[data-wg-opt]").forEach((b) => b.addEventListener("click", () => { if (!S.checked) { S.picked = b.dataset.wgOpt; renderQuiz(); } }));
     const ck = $("#wg-check", g);
-    if (ck) ck.addEventListener("click", () => { if (!S.picked) return; S.checked = true; S.total++; if (S.picked === c.id) S.right++; renderQuiz(); play(audioUrl(cat, tgt(), c.id, "e" + q.j)); });
+    if (ck) ck.addEventListener("click", () => { if (!S.picked) return; S.checked = true; S.total++; if (S.picked === c.id) S.right++; else if (window.MEINE_FEHLER) { window.MEINE_FEHLER.recordWrong({ id: "wg:" + cat + ":" + tgt() + ":" + c.id + ":" + q.j, game: "📚 Wortgruppen", prompt: M(q.ex.m) || q.ex.t, answer: c.w, meaning: q.ex.t + " (" + M(q.ex.m) + ")", audioUrl: audioUrl(cat, tgt(), c.id, "e" + q.j), options: q.opts.map((o) => o.w) }); } renderQuiz(); play(audioUrl(cat, tgt(), c.id, "e" + q.j)); });
     const nx = $("#wg-next", g);
     if (nx) nx.addEventListener("click", () => { S.i++; S.picked = null; S.checked = false; renderQuiz(); });
   }

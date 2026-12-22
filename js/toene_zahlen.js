@@ -563,6 +563,9 @@
         S.checked = true;
         S.correct = (S.selTone === it.w);
         if (S.correct) S.score++;
+        else if (window.MEINE_FEHLER) {
+          window.MEINE_FEHLER.recordWrong({ id: "tz:tl:" + tgtLang() + ":" + it.id, game: "🎵 Töne & Zahlen", prompt: meaning(it), answer: it.w, meaning: meaning(it), audioUrl: it.audio });
+        }
         toneLSScreen(false);
       } else {
         if (S.idx + 1 < list.length) {
@@ -646,6 +649,9 @@
         S.checked = true;
         S.correct = (Number(S.numInput) === it.num);
         if (S.correct) S.score++;
+        else if (window.MEINE_FEHLER) {
+          window.MEINE_FEHLER.recordWrong({ id: "tz:zl:" + tgtLang() + ":" + it.id, game: "🎵 Töne & Zahlen", prompt: it.w + " (" + meaning(it) + ")", answer: String(it.num), meaning: meaning(it), audioUrl: it.audio });
+        }
         zahlLSScreen(false);
       } else {
         if (S.idx + 1 < list.length) {
