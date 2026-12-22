@@ -46,12 +46,17 @@
   height:100%;
   overflow:hidden;
 }
+/* v64: Kopfzeile wie .topbar – unter der iPhone-Statusleiste/Dynamic Island sichtbar (safe-area oben), bleibt oben stehen */
 .ext-head{
   display:flex;
   align-items:center;
   gap:10px;
-  padding:10px 14px 8px;
+  padding:calc(10px + var(--safe-t, 0px)) 14px 8px;
   flex-shrink:0;
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:var(--bg);
 }
 .ext-head .ext-title{
   flex:1;

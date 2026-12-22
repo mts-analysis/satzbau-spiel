@@ -165,6 +165,8 @@
     document.querySelectorAll("#app .screen").forEach((s) => s.classList.remove("on"));
     screen.classList.add("on");
   }
+  const TITLE = () => { const u = (window.I18N && window.I18N.ui) || 'de'; const t = {"de": "🎶 Ton-Hörtest", "vi": "🎶 Nghe thanh điệu", "th": "🎶 ฟังเสียงวรรณยุกต์", "es": "🎶 Test de tonos", "en": "🎶 Tone quiz"}; return t[u] || t.de; };
+  function stopAudio() { try { if (player) { player.pause(); player.currentTime = 0; } } catch (e) {} }
   function head(title, sub, backId) {
     const backIco = A().iconBack ? A().iconBack() : "←";
     const gearIco = A().iconGear ? A().iconGear() : "⚙";
@@ -217,7 +219,7 @@
     showOnly();
     const tgt = tgtLang();
     if (tgt !== "vi" && tgt !== "th") {
-      screen.innerHTML = head("Ton-Hörtest", "Nur für Tonsprachen", "th-back") +
+      screen.innerHTML = head(TITLE(), "Nur für Tonsprachen", "th-back") +
         '<div class="ext-body"><div class="ext-card ext-done">' +
         '<div class="ico">🎧</div><h3>Für Vietnamesisch & Thai</h3>' +
         '<p class="ext-lead">Der Ton-Hörtest trainiert die 6 vietnamesischen und 5 thailändischen Töne. Wechsle auf Vietnamesisch oder Thai, um zu starten.</p>' +
@@ -226,7 +228,7 @@
         '<button type="button" class="btn btn-ghost" id="th-go-th">🇹🇭 Thai</button>' +
         '<button type="button" class="btn btn-cta" id="th-go-vi">🇻🇳 Vietnamesisch</button></div>';
       wireGear();
-      $("#th-back", screen).addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); });
+      $("#th-back", screen).addEventListener("click", () => { stopAudio(); if (window.HOME) window.HOME.go("home"); });
       $("#th-go-vi", screen).addEventListener("click", () => { if (ML()) { ML().setPair(srcLang(), "vi"); renderMenu(); } });
       $("#th-go-th", screen).addEventListener("click", () => { if (ML()) { ML().setPair(srcLang(), "th"); renderMenu(); } });
       return;
@@ -240,7 +242,7 @@
         "</div></div>"
       : "";
 
-    screen.innerHTML = head("Ton-Hörtest", isVi ? "Vietnamesisch · 6 Töne" : "Thai · 5 Töne", "th-back") +
+    screen.innerHTML = head(TITLE(), isVi ? "Vietnamesisch · 6 Töne" : "Thai · 5 Töne", "th-back") +
       '<div class="ext-body">' +
       '<div class="ext-card">' +
       '<div class="ext-kicker">So funktioniert’s</div>' +
@@ -251,7 +253,7 @@
       "</p></div>" + pills + "</div>" +
       '<div class="ext-foot"><button type="button" class="btn btn-cta" id="th-start">Start · 10 Wörter</button></div>';
     wireGear();
-    $("#th-back", screen).addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); });
+    $("#th-back", screen).addEventListener("click", () => { stopAudio(); if (window.HOME) window.HOME.go("home"); });
     const pb = $("#th-pills", screen);
     if (pb) pb.addEventListener("click", (e) => {
       const b = e.target.closest("[data-grp]");
@@ -315,7 +317,7 @@
         "</div>";
     }
 
-    screen.innerHTML = head("Ton-Hörtest", (S.i + 1) + " / " + S.queue.length, "th-q-back") +
+    screen.innerHTML = head(TITLE(), (S.i + 1) + " / " + S.queue.length, "th-q-back") +
       '<div class="ext-body">' +
       '<div class="ext-prog"><div class="bar"><i style="width:' + pct + '%"></i></div><span class="cnt">' + (S.i + 1) + " / " + S.queue.length + "</span></div>" +
       '<div class="ext-card">' +
@@ -328,7 +330,7 @@
         : '<button type="button" class="btn btn-cta" id="th-check"' + (S.picked ? "" : " disabled") + ">Prüfen</button>") +
       "</div>";
     wireGear();
-    $("#th-q-back", screen).addEventListener("click", renderMenu);
+    $("#th-q-back", screen).addEventListener("click", () => { stopAudio(); (renderMenu)(); });
     $("#th-play", screen).addEventListener("click", () => playUrl(it.audio));
     screen.querySelectorAll("[data-tone]").forEach((b) => b.addEventListener("click", () => {
       if (S.checked) return;
@@ -377,21 +379,21 @@
     showOnly();
     const ok = S ? S.ok : 0;
     const total = S ? S.queue.length : 10;
-    screen.innerHTML = head("Ton-Hörtest", "Runde fertig", "th-d-back") +
+    screen.innerHTML = head(TITLE(), "Runde fertig", "th-d-back") +
       '<div class="ext-body"><div class="ext-card ext-done">' +
       '<div class="ico">' + (ok >= 8 ? "🎉" : "🎧") + "</div>" +
       '<div class="score">' + ok + " / " + total + "</div>" +
       '<p class="ext-lead">' + (ok === total ? "Alle Töne sicher herausgehört!" : "Falsche Töne wurden automatisch unter „Meine Fehler“ gespeichert.") + "</p></div></div>" +
       '<div class="ext-foot"><button type="button" class="btn btn-ghost" id="th-again">Nochmal</button><button type="button" class="btn btn-cta" id="th-home">Startseite</button></div>';
     wireGear();
-    $("#th-d-back", screen).addEventListener("click", renderMenu);
+    $("#th-d-back", screen).addEventListener("click", () => { stopAudio(); (renderMenu)(); });
     $("#th-again", screen).addEventListener("click", () => {
       const queue = buildQueue(S.tgt, selectedGroup);
       S = { tgt: S.tgt, queue, i: 0, ok: 0, picked: null, checked: false };
       playUrl(queue[0].audio);
       renderQuestion();
     });
-    $("#th-home", screen).addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); });
+    $("#th-home", screen).addEventListener("click", () => { stopAudio(); if (window.HOME) window.HOME.go("home"); });
   }
 
   window.TON_HOERTEST = { open: renderMenu };

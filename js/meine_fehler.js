@@ -128,6 +128,9 @@
     document.querySelectorAll("#app .screen").forEach((s) => s.classList.remove("on"));
     screen.classList.add("on");
   }
+  const TITLE = () => { const u = (window.I18N && window.I18N.ui) || 'de'; const t = {"de": "🔁 Meine Fehler", "vi": "🔁 Lỗi của tôi", "th": "🔁 ข้อผิดพลาดของฉัน", "es": "🔁 Mis errores", "en": "🔁 My mistakes"}; return t[u] || t.de; };
+  const PRACTICE = () => { const u = (window.I18N && window.I18N.ui) || 'de'; const t = {"de": "Üben", "vi": "Luyện tập", "th": "ฝึก", "es": "Practicar", "en": "Practice"}; return t[u] || t.de; };
+  function stopAudio() { try { if (player) { player.pause(); player.currentTime = 0; } } catch (e) {} }
   function head(title, sub, backId) {
     const backIco = A().iconBack ? A().iconBack() : "←";
     const gearIco = A().iconGear ? A().iconGear() : "⚙";
@@ -191,11 +194,11 @@
         : '<button type="button" class="btn btn-cta" id="mf-home-btn">Zur Startseite</button>');
     const extraBtn = mastered > 0 ? '<button type="button" class="btn btn-ghost" id="mf-clean">Gelöste entfernen</button>' : "";
 
-    screen.innerHTML = head("Meine Fehler", all.length + " gespeichert", "mf-back") +
+    screen.innerHTML = head(TITLE(), all.length + " gespeichert", "mf-back") +
       '<div class="ext-body">' + body + "</div>" +
       '<div class="ext-foot">' + extraBtn + foot + "</div>";
     wireGear();
-    $("#mf-back", screen).addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); });
+    $("#mf-back", screen).addEventListener("click", () => { stopAudio(); if (window.HOME) window.HOME.go("home"); });
     const hb = $("#mf-home-btn", screen);
     if (hb) hb.addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); });
     const sd = $("#mf-start-due", screen);
@@ -267,12 +270,12 @@
         : '<button type="button" class="btn btn-cta" id="mf-reveal">Lösung zeigen</button>';
     }
 
-    screen.innerHTML = head("Meine Fehler · Üben", (S.i + 1) + " / " + S.list.length, "mf-q-back") +
+    screen.innerHTML = head(TITLE(), (S.i + 1) + " / " + S.list.length, "mf-q-back") +
       '<div class="ext-body"><div class="ext-prog"><div class="bar"><i style="width:' + pct + '%"></i></div><span class="cnt">' + (S.i + 1) + " / " + S.list.length + "</span></div>" +
       mainHtml + "</div>" +
       '<div class="ext-foot">' + foot + "</div>";
     wireGear();
-    $("#mf-q-back", screen).addEventListener("click", renderOverview);
+    $("#mf-q-back", screen).addEventListener("click", () => { stopAudio(); (renderOverview)(); });
     const pb = $("#mf-play", screen);
     if (pb) pb.addEventListener("click", () => playItem(it));
 
@@ -307,16 +310,16 @@
     showOnly();
     const total = S ? S.list.length : 0;
     const ok = S ? S.ok : 0;
-    screen.innerHTML = head("Meine Fehler", "Runde fertig", "mf-d-back") +
+    screen.innerHTML = head(TITLE(), "Runde fertig", "mf-d-back") +
       '<div class="ext-body"><div class="ext-card ext-done">' +
       '<div class="ico">' + (ok === total ? "🎉" : "💪") + "</div>" +
       '<div class="score">' + ok + " / " + total + "</div>" +
       '<p class="ext-lead">Richtige Einträge sind ein Leitner-Fach weiter gewandert. Falsche bleiben in Fach 1 für die nächste Runde.</p></div></div>' +
       '<div class="ext-foot"><button type="button" class="btn btn-ghost" id="mf-to-ov">Übersicht</button><button type="button" class="btn btn-cta" id="mf-to-home">Startseite</button></div>';
     wireGear();
-    $("#mf-d-back", screen).addEventListener("click", renderOverview);
+    $("#mf-d-back", screen).addEventListener("click", () => { stopAudio(); (renderOverview)(); });
     $("#mf-to-ov", screen).addEventListener("click", renderOverview);
-    $("#mf-to-home", screen).addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); });
+    $("#mf-to-home", screen).addEventListener("click", () => { stopAudio(); if (window.HOME) window.HOME.go("home"); });
   }
 
   window.MEINE_FEHLER = {

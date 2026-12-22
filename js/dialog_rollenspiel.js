@@ -233,6 +233,8 @@
     document.querySelectorAll("#app .screen").forEach((s) => s.classList.remove("on"));
     screen.classList.add("on");
   }
+  const TITLE = () => { const u = (window.I18N && window.I18N.ui) || 'de'; const t = {"de": "💬 Dialog-Rollenspiel", "vi": "💬 Đóng vai hội thoại", "th": "💬 บทสนทนาสวมบทบาท", "es": "💬 Diálogos", "en": "💬 Dialogues"}; return t[u] || t.de; };
+  function stopAudio() { try { if (player) { player.pause(); player.currentTime = 0; } } catch (e) {} }
   function head(title, sub, backId) {
     const backIco = A().iconBack ? A().iconBack() : "←";
     const gearIco = A().iconGear ? A().iconGear() : "⚙";
@@ -264,14 +266,14 @@
       '<div><h3>' + esc(d.title) + "</h3><p>" + esc((d.sub || "5 Wechsel · Antwort wählen oder selbst sprechen")) + "</p></div></button>"
     ).join("") + "</div>";
 
-    screen.innerHTML = head("Dialog-Rollenspiel", "3 Alltagsgespräche · " + langName(tgt), "dlg-back") +
+    screen.innerHTML = head(TITLE(), "3 Alltagsgespräche · " + langName(tgt), "dlg-back") +
       '<div class="ext-body">' +
       '<div class="ext-card"><div class="ext-kicker">Rollenspiel</div>' +
       '<div class="ext-prompt">Die Lehrerin spricht – du antwortest.</div>' +
       '<p class="ext-lead">Wähle in jedem Wechsel die passende Antwort oder sprich sie über „Selbst sprechen“ laut nach und vergleiche.</p></div>' +
       listHtml + "</div>";
     wireGear();
-    $("#dlg-back", screen).addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); });
+    $("#dlg-back", screen).addEventListener("click", () => { stopAudio(); if (window.HOME) window.HOME.go("home"); });
     screen.querySelectorAll("[data-dlg]").forEach((b) => b.addEventListener("click", () => {
       const dlg = list.find((x) => x.id === b.dataset.dlg);
       if (!dlg) return;
@@ -339,7 +341,7 @@
         : '<button type="button" class="btn btn-cta" id="dlg-check"' + (S.picked == null ? " disabled" : "") + ">Antworten</button>") +
       "</div>";
     wireGear();
-    $("#dlg-t-back", screen).addEventListener("click", renderMenu);
+    $("#dlg-t-back", screen).addEventListener("click", () => { stopAudio(); (renderMenu)(); });
     $("#dlg-play-q", screen).addEventListener("click", () => playUrl(t.qAud));
     const hb = $("#dlg-hint", screen);
     if (hb) hb.addEventListener("click", () => { S.showHint = true; renderTurn(); });
@@ -415,9 +417,9 @@
       "</div></div>" +
       '<div class="ext-foot"><button type="button" class="btn btn-ghost" id="dlg-to-menu">Alle Dialoge</button><button type="button" class="btn btn-cta" id="dlg-home">Startseite</button></div>';
     wireGear();
-    $("#dlg-d-back", screen).addEventListener("click", renderMenu);
+    $("#dlg-d-back", screen).addEventListener("click", () => { stopAudio(); (renderMenu)(); });
     $("#dlg-to-menu", screen).addEventListener("click", renderMenu);
-    $("#dlg-home", screen).addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); });
+    $("#dlg-home", screen).addEventListener("click", () => { stopAudio(); if (window.HOME) window.HOME.go("home"); });
     const sa = $("#dlg-speak-all", screen);
     if (sa) sa.addEventListener("click", () => {
       window.SPRECHEN.startCustom({

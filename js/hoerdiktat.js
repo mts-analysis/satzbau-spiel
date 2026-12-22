@@ -143,6 +143,8 @@
     document.querySelectorAll("#app .screen").forEach((s) => s.classList.remove("on"));
     screen.classList.add("on");
   }
+  const TITLE = () => { const u = (window.I18N && window.I18N.ui) || 'de'; const t = {"de": "✍️ Hördiktat", "vi": "✍️ Nghe viết chính tả", "th": "✍️ เขียนตามคำบอก", "es": "✍️ Dictado", "en": "✍️ Dictation"}; return t[u] || t.de; };
+  function stopAudio() { try { if (player) { player.pause(); player.currentTime = 0; } } catch (e) {} }
   function head(title, sub, backId) {
     const backIco = A().iconBack ? A().iconBack() : "←";
     const gearIco = A().iconGear ? A().iconGear() : "⚙";
@@ -165,17 +167,17 @@
     const tgt = tgtLang();
     const lName = ML() && ML().langName ? ML().langName(tgt, "de") : tgt;
     if (!pool.length) {
-      screen.innerHTML = head("Hördiktat", lName, "hd-back") +
+      screen.innerHTML = head(TITLE(), lName, "hd-back") +
         '<div class="ext-body"><div class="ext-card ext-done"><div class="ico">✍️</div><h3>Keine Satz-Audios verfügbar</h3>' +
         '<p class="ext-lead">Für diese Sprache wurden keine Satz-Aufnahmen gefunden.</p></div></div>' +
         '<div class="ext-foot"><button type="button" class="btn btn-cta" id="hd-home">Zur Startseite</button></div>';
       wireGear();
-      $("#hd-back", screen).addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); });
-      $("#hd-home", screen).addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); });
+      $("#hd-back", screen).addEventListener("click", () => { stopAudio(); if (window.HOME) window.HOME.go("home"); });
+      $("#hd-home", screen).addEventListener("click", () => { stopAudio(); if (window.HOME) window.HOME.go("home"); });
       return;
     }
 
-    screen.innerHTML = head("Hördiktat", lName + " · " + pool.length + " Sätze", "hd-back") +
+    screen.innerHTML = head(TITLE(), lName + " · " + pool.length + " Sätze", "hd-back") +
       '<div class="ext-body"><div class="ext-card">' +
       '<div class="ext-kicker">Hören & Schreiben</div>' +
       '<div class="ext-prompt">Höre einen kurzen Satz und schreibe ihn auf.</div>' +
@@ -185,7 +187,7 @@
       "</div></div>" +
       '<div class="ext-foot"><button type="button" class="btn btn-cta" id="hd-start">Start · 8 Sätze</button></div>';
     wireGear();
-    $("#hd-back", screen).addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); });
+    $("#hd-back", screen).addEventListener("click", () => { stopAudio(); if (window.HOME) window.HOME.go("home"); });
     $("#hd-start", screen).addEventListener("click", () => {
       const shortPool = pool.slice(0, Math.max(16, Math.ceil(pool.length * 0.6)));
       const queue = shuffle(shortPool).slice(0, Math.min(8, shortPool.length));
@@ -245,7 +247,7 @@
         "</div>";
     }
 
-    screen.innerHTML = head("Hördiktat", (S.i + 1) + " / " + S.queue.length, "hd-q-back") +
+    screen.innerHTML = head(TITLE(), (S.i + 1) + " / " + S.queue.length, "hd-q-back") +
       '<div class="ext-body">' +
       '<div class="ext-prog"><div class="bar"><i style="width:' + pct + '%"></i></div><span class="cnt">' + (S.i + 1) + " / " + S.queue.length + "</span></div>" +
       '<div class="ext-card">' +
@@ -262,7 +264,7 @@
         : '<button type="button" class="btn btn-ghost" id="hd-skip">Lösung</button><button type="button" class="btn btn-cta" id="hd-check">Prüfen</button>') +
       "</div>";
     wireGear();
-    $("#hd-q-back", screen).addEventListener("click", open);
+    $("#hd-q-back", screen).addEventListener("click", () => { stopAudio(); (open)(); });
     $("#hd-play", screen).addEventListener("click", () => playUrl(it.normalUrl, 1.0));
     $("#hd-slow", screen).addEventListener("click", () => {
       if (it.slowUrl) playUrl(it.slowUrl, 1.0);
@@ -312,16 +314,16 @@
     showOnly();
     const ok = S ? S.ok : 0;
     const total = S ? S.queue.length : 8;
-    screen.innerHTML = head("Hördiktat", "Runde fertig", "hd-d-back") +
+    screen.innerHTML = head(TITLE(), "Runde fertig", "hd-d-back") +
       '<div class="ext-body"><div class="ext-card ext-done">' +
       '<div class="ico">' + (ok >= total - 1 ? "🎉" : "✍️") + "</div>" +
       '<div class="score">' + ok + " / " + total + "</div>" +
       '<p class="ext-lead">' + (ok === total ? "Alles fehlerfrei geschrieben!" : "Sätze mit Fehlern findest du jetzt unter „Meine Fehler“.") + "</p></div></div>" +
       '<div class="ext-foot"><button type="button" class="btn btn-ghost" id="hd-again">Nochmal</button><button type="button" class="btn btn-cta" id="hd-home">Startseite</button></div>';
     wireGear();
-    $("#hd-d-back", screen).addEventListener("click", open);
+    $("#hd-d-back", screen).addEventListener("click", () => { stopAudio(); (open)(); });
     $("#hd-again", screen).addEventListener("click", open);
-    $("#hd-home", screen).addEventListener("click", () => { if (window.HOME) window.HOME.go("home"); });
+    $("#hd-home", screen).addEventListener("click", () => { stopAudio(); if (window.HOME) window.HOME.go("home"); });
   }
 
   window.HOERDIKTAT = { open };
