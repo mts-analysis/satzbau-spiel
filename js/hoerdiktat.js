@@ -1,4 +1,4 @@
-/* easy Talk v61 – Hördiktat (Feature 2)
+/* easy Talk v61 – Hördiktat (Feature 2) · v69: Vergleich aus js/satz_vergleich.js, Audio über audioId (richtige Zielsprache)
    Nutzt vorhandene Satz-MP3s in allen 5 Zielsprachen (vi, th, es, de, en).
    - Normal & Langsam abspielbar (iOS-sicheres einzelnes Audio-Element)
    - Wort-für-Wort-Vergleich nach dem Prüfen
@@ -28,69 +28,9 @@
     } catch (e) {}
   }
 
-  function stripPunct(s) {
-    return String(s || "").normalize("NFC")
-      .replace(/[¿¡?!.…,;:«»„“"'`()—–-]/g, " ")
-      .replace(/s+/g, " ")
-      .trim();
-  }
-  function normFull(s) {
-    return stripPunct(s).toLowerCase();
-  }
-  // Entfernt nur vietnamesische Ton- und Vokalzeichen für den Ton-Vergleich
-  function stripViDiacritics(s) {
-    return normFull(s)
-      .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
-      .replace(/đ/g, "d")
-      .normalize("NFC");
-  }
-  function splitWords(s, tgt) {
-    const clean = stripPunct(s);
-    if (!clean) return [];
-    if (tgt === "th" && ML() && ML().segmentThai && clean.indexOf(" ") < 0) {
-      return ML().segmentThai(clean).filter(Boolean);
-    }
-    return clean.split(" ").filter(Boolean);
-  }
-
-  // LCS-Wortvergleich
-  function wordDiff(typedStr, targetStr, tgt) {
-    const a = splitWords(typedStr, tgt);
-    const b = splitWords(targetStr, tgt);
-    const m = a.length, n = b.length;
-    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
-    const eq = (x, y) => {
-      if (x.toLowerCase() === y.toLowerCase()) return 2;
-      if (tgt === "vi" && stripViDiacritics(x) === stripViDiacritics(y)) return 1;
-      return 0;
-    };
-    for (let i = m - 1; i >= 0; i--) {
-      for (let j = n - 1; j >= 0; j--) {
-        const sc = eq(a[i], b[j]);
-        if (sc > 0) dp[i][j] = dp[i + 1][j + 1] + sc;
-        else dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
-      }
-    }
-    const tokens = [];
-    let i = 0, j = 0;
-    while (j < n) {
-      if (i < m && eq(a[i], b[j]) > 0 && dp[i][j] === dp[i + 1][j + 1] + eq(a[i], b[j])) {
-        const sc = eq(a[i], b[j]);
-        tokens.push({ kind: sc === 2 ? "ok" : "tone", exp: b[j], got: a[i] });
-        i++; j++;
-      } else if (i < m && dp[i + 1][j] >= dp[i][j + 1]) {
-        // überschüssiges Wort im Tipp überspringen
-        i++;
-      } else {
-        // fehlendes oder falsches Wort an Position j
-        const gotW = (i < m && (j + 1 >= n || dp[i + 1][j + 1] >= dp[i][j + 1])) ? a[i++] : "";
-        tokens.push({ kind: "bad", exp: b[j], got: gotW });
-        j++;
-      }
-    }
-    return tokens;
-  }
+  // v69: Vergleich liegt im gemeinsamen Modul js/satz_vergleich.js (auch für die Satz-Schmiede)
+  const V = () => window.SATZ_VERGLEICH;
+  const normFull = (s, tgt) => V().normFull(s, tgt);
 
   function germanOf(id) {
     const d = window.SATZBAU_DATA;
@@ -109,7 +49,7 @@
       if (!s || !s.id || seen.has(s.id)) return;
       const text = (s.vi || s.es || "").trim();
       if (!text || text.length > 70) return;
-      const normalUrl = a.audioUrl ? a.audioUrl(s.id, "normal") : "";
+      const normalUrl = a.audioUrl ? a.audioUrl(s.audioId || s.id, "normal") : "";
       if (!normalUrl) return;
       // v66: vorhandener Satzfilter – Hinweise/Merksätze statt Übersetzungen (z. B. „Passt in jede Einladung!“) nie im Hördiktat.
       // Nur „meta“/„mismatch“: „chunk“ würde echte Kurzantworten wie „Einmal im Jahr.“ entfernen.
@@ -125,7 +65,7 @@
           if (why === "meta" || why === "mismatch") return;
         }
       }
-      const slowUrl = a.audioUrl ? a.audioUrl(s.id, "slow") : "";
+      const slowUrl = a.audioUrl ? a.audioUrl(s.audioId || s.id, "slow") : "";
       seen.add(s.id);
       out.push({
         id: s.id,
@@ -219,26 +159,9 @@
   }
 
   function evaluate(item, typed, tgt) {
-    const gotNorm = normFull(typed);
-    const expNorm = normFull(item.text);
     const ir = window.ITEM_RULES;
-    const alts = ir && ir.acceptedList ? ir.acceptedList(item.raw) : [item.text];
-
-    if (gotNorm && gotNorm === expNorm) {
-      return { status: "ok", alt: false, tokens: wordDiff(typed, item.text, tgt) };
-    }
-    for (let i = 0; i < alts.length; i++) {
-      if (gotNorm && normFull(alts[i]) === gotNorm) {
-        return { status: "ok", alt: true, altText: alts[i], tokens: wordDiff(typed, alts[i], tgt) };
-      }
-    }
-    const tokens = wordDiff(typed, item.text, tgt);
-    const hasBad = tokens.some((t) => t.kind === "bad");
-    const hasTone = tokens.some((t) => t.kind === "tone");
-    if (!hasBad && hasTone && tokens.length > 0) {
-      return { status: "tone", alt: false, tokens };
-    }
-    return { status: "bad", alt: false, tokens };
+    const alts = ir && ir.acceptedList ? ir.acceptedList(item.raw) : [];
+    return V().evaluate(typed, item.text, alts, tgt);
   }
 
   function renderQuestion() {

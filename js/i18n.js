@@ -6,6 +6,32 @@
   "use strict";
   const IX = { vi: 0, th: 1, es: 2, en: 3 };
   const D = {
+    // v69 Satz-Schmiede
+    "Satz-Schmiede": ["Luyện gõ câu","ฝึกพิมพ์ประโยค","Forja de frases","Sentence Forge"],
+    "Ganze Sätze tippen": ["Gõ cả câu","พิมพ์ทั้งประโยค","Escribir frases completas","Type whole sentences"],
+    "# Stufen": ["# cấp độ","# ระดับ","# niveles","# levels"],
+    "So geht’s": ["Cách chơi","วิธีเล่น","Así funciona","How it works"],
+    "Du siehst einen Satz in deiner Sprache und tippst den ganzen Satz in der Zielsprache.": ["Bạn thấy một câu bằng ngôn ngữ của mình và gõ cả câu bằng ngôn ngữ đang học.","คุณจะเห็นประโยคในภาษาของคุณ แล้วพิมพ์ทั้งประโยคเป็นภาษาที่กำลังเรียน","Ves una frase en tu idioma y escribes la frase completa en el idioma que aprendes.","You see a sentence in your language and type the whole sentence in the language you are learning."],
+    "Groß- und Kleinschreibung und Satzzeichen zählen nicht.": ["Chữ hoa, chữ thường và dấu câu không tính.","ตัวพิมพ์ใหญ่-เล็กและเครื่องหมายวรรคตอนไม่นับ","No cuentan las mayúsculas ni los signos de puntuación.","Upper/lower case and punctuation don't count."],
+    "Gültige Alternativen werden angenommen.": ["Các cách nói đúng khác cũng được chấp nhận.","คำตอบอื่นที่ถูกต้องก็นับว่าถูก","Se aceptan alternativas válidas.","Valid alternatives are accepted."],
+    "Fehlende Tonzeichen werden extra markiert.": ["Dấu thanh bị thiếu sẽ được đánh dấu riêng.","วรรณยุกต์ที่ขาดจะถูกทำเครื่องหมายแยก","Las marcas de tono que faltan se señalan aparte.","Missing tone marks are flagged separately."],
+    "Tonzeichen-Hilfe: Vokal antippen, dann das Zeichen wählen.": ["Trợ giúp dấu: chạm vào nguyên âm, rồi chọn dấu.","ตัวช่วยวรรณยุกต์: แตะสระ แล้วเลือกเครื่องหมาย","Ayuda de tonos: toca una vocal y elige el signo.","Tone helper: tap a vowel, then pick the mark."],
+    "Thai-Leiste: Töne, Vokale und Konsonanten zum Antippen.": ["Thanh tiếng Thái: chạm để nhập dấu thanh, nguyên âm và phụ âm.","แถบภาษาไทย: แตะเพื่อใส่วรรณยุกต์ สระ และพยัญชนะ","Barra tailandesa: toca tonos, vocales y consonantes.","Thai bar: tap tone marks, vowels and consonants."],
+    "Stufe #": ["Cấp độ #","ระดับ #","Nivel #","Level #"],
+    "Sätze übersetzen": ["Dịch câu","แปลประโยค","Traducir frases","Translate sentences"],
+    "Sätze umformen": ["Viết lại câu","เขียนประโยคใหม่","Transformar frases","Rewrite sentences"],
+    "# Aufgaben": ["# bài","# ข้อ","# tareas","# tasks"],
+    "Übersetze und tippe": ["Dịch và gõ","แปลแล้วพิมพ์","Traduce y escribe","Translate and type"],
+    "Tippe den ganzen Satz auf": ["Gõ cả câu bằng","พิมพ์ทั้งประโยคเป็น","Escribe la frase completa en","Type the whole sentence in"],
+    "Ganzen Satz tippen …": ["Gõ cả câu …","พิมพ์ทั้งประโยค …","Escribe la frase completa …","Type the whole sentence …"],
+    "Tonzeichen-Hilfe": ["Trợ giúp dấu thanh","ตัวช่วยวรรณยุกต์","Ayuda de tonos","Tone helper"],
+    "Vokale": ["Nguyên âm","สระ","Vocales","Vowels"],
+    "Konsonanten": ["Phụ âm","พยัญชนะ","Consonantes","Consonants"],
+    "Tonzeichen prüfen": ["Kiểm tra dấu thanh","ตรวจวรรณยุกต์","Revisa el tono","Check tone marks"],
+    "getippt:": ["đã gõ:","ที่พิมพ์:","escrito:","typed:"],
+    "fehlt": ["thiếu","ขาด","falta","missing"],
+    "Alle Stufen": ["Tất cả cấp độ","ทุกระดับ","Todos los niveles","All levels"],
+    "Lösung": ["Đáp án","เฉลย","Solución","Solution"],
     // v68 Grammatik-Werkstatt
     "Regeln verstehen & üben": ["Hiểu quy tắc & luyện tập","เข้าใจกฎ & ฝึกฝน","Entender reglas y practicar","Understand rules & practise"],
     "# Themen": ["# chủ đề","# หัวข้อ","# temas","# topics"],

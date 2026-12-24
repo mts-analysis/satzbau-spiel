@@ -170,7 +170,7 @@
   }
 
   // v66: Einstellungen merken sich den Bildschirm, von dem sie geöffnet wurden, und kehren dorthin zurück.
-  const APP_VERSION = "v68";
+  const APP_VERSION = "v69";
   let settingsReturn = null;
   let settingsPausedAt = 0;
   function settingsAreOpen() { const s = $("#screen-settings"); return !!(s && s.classList.contains("on")); }
