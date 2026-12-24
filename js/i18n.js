@@ -6,6 +6,30 @@
   "use strict";
   const IX = { vi: 0, th: 1, es: 2, en: 3 };
   const D = {
+    // v68 Grammatik-Werkstatt
+    "Regeln verstehen & üben": ["Hiểu quy tắc & luyện tập","เข้าใจกฎ & ฝึกฝน","Entender reglas y practicar","Understand rules & practise"],
+    "# Themen": ["# chủ đề","# หัวข้อ","# temas","# topics"],
+    "# von # geübt": ["Đã luyện # / #","ฝึกแล้ว # จาก #","# de # practicados","# of # practised"],
+    "Lädt …": ["Đang tải …","กำลังโหลด …","Cargando …","Loading …"],
+    "Die Grammatik konnte nicht geladen werden. Bitte prüfe die Internetverbindung.": ["Không tải được phần ngữ pháp. Hãy kiểm tra kết nối Internet.","โหลดไวยากรณ์ไม่ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต","No se pudo cargar la gramática. Comprueba la conexión a Internet.","The grammar could not be loaded. Please check your internet connection."],
+    "Erklärung lesen, dann # Aufgaben pro Runde.": ["Đọc giải thích, rồi làm # bài mỗi lượt.","อ่านคำอธิบาย แล้วทำ # ข้อต่อรอบ","Lee la explicación y luego haz # tareas por ronda.","Read the explanation, then # tasks per round."],
+    "Erklärung": ["Giải thích","คำอธิบาย","Explicación","Explanation"],
+    "Beispiele": ["Ví dụ","ตัวอย่าง","Ejemplos","Examples"],
+    "Üben →": ["Luyện tập →","ฝึก →","Practicar →","Practise →"],
+    "Aufgabe # / #": ["Bài # / #","ข้อ # / #","Tarea # / #","Task # / #"],
+    "Satz umformen": ["Viết lại câu","เขียนประโยคใหม่","Transformar la frase","Rewrite the sentence"],
+    "Fehler finden": ["Tìm lỗi","หาจุดผิด","Encontrar el error","Find the mistake"],
+    "Reihenfolge": ["Thứ tự","ลำดับ","Orden","Word order"],
+    "Bedeutung:": ["Nghĩa:","ความหมาย:","Significado:","Meaning:"],
+    "Gemeint:": ["Ý là:","หมายถึง:","Se busca:","Meant:"],
+    "Ausgangssatz": ["Câu gốc","ประโยคเดิม","Frase de partida","Starting sentence"],
+    "Falsch:": ["Sai:","ผิด:","Incorrecto:","Wrong:"],
+    "Runde beendet": ["Hết lượt","จบรอบ","Ronda terminada","Round finished"],
+    "Super – alles richtig!": ["Tuyệt – đúng hết!","เยี่ยม – ถูกทั้งหมด!","¡Genial, todo correcto!","Great – all correct!"],
+    "Fehler wurden unter „Meine Fehler“ gespeichert.": ["Các lỗi đã được lưu vào „Lỗi của tôi“.","ข้อผิดพลาดถูกบันทึกไว้ใน „ข้อผิดพลาดของฉัน“","Los errores se guardaron en «Mis errores».","Mistakes were saved under “My mistakes”."],
+    "Zur Erklärung": ["Xem giải thích","ไปที่คำอธิบาย","A la explicación","To the explanation"],
+    "Deine Fehler": ["Lỗi của bạn","ข้อผิดพลาดของคุณ","Tus errores","Your mistakes"],
+    "Neue Runde": ["Lượt mới","รอบใหม่","Nueva ronda","New round"],
     // v67 Dialog-Welten
     "# Gespräche": ["# hội thoại", "# บทสนทนา", "# conversaciones", "# conversations"],
     "Rollenspiel": ["Đóng vai","บทบาทสมมติ","Juego de rol","Role-play"],

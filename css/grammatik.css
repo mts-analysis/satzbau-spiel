@@ -1,0 +1,118 @@
+/* easy Talk v68 – 📖 Grammatik-Werkstatt (V1.2-Standard: 22px-Karten, scrollbares Kartenfeld, einzeilige feste Knopfleiste, Zahnrad immer erreichbar) */
+#screen-gram .ext-head h2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:clamp(18px,4.8vw,23px)}
+#screen-gram .ext-foot .btn-cta{min-width:0}
+#screen-gram .ext-body{gap:12px}
+.gram-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:2px 4px}
+.gram-intro-txt{font-size:clamp(15px,4vw,18px);font-weight:750;color:var(--muted);line-height:1.35}
+.gram-intro-cnt{font-size:14px;font-weight:900;color:var(--jade)}
+.gram-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.gram-card{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;
+  min-height:150px;padding:13px 13px 12px;border-radius:22px;border:2px solid var(--line);
+  background:var(--surface);color:var(--ink);box-shadow:var(--shadow-card);
+}
+.gram-card.full{border-color:color-mix(in srgb,var(--jade) 45%,var(--line))}
+.gram-card-top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.gram-card .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--jade-soft)}
+.gram-card .num{font-size:13px;font-weight:900;color:var(--muted)}
+.gram-card h3{margin:0;font-size:clamp(16px,4.4vw,20px);font-weight:800;color:var(--jade);line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+.gram-card .focus{font-size:14px;font-weight:700;color:var(--muted);line-height:1.3;overflow-wrap:anywhere}
+.gram-card-prog{margin-top:auto;display:flex;align-items:center;gap:8px;width:100%}
+.gram-card-prog .bar{flex:1;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.gram-card-prog .bar i{display:block;height:100%;background:var(--jade);border-radius:99px}
+.gram-card-prog .lbl{font-size:13px;font-weight:900;color:var(--amber-deep,#C4893A);white-space:nowrap}
+/* Erklärkarte */
+.gram-expl-txt{font-size:clamp(18px,4.8vw,22px);font-weight:650;line-height:1.5;color:var(--ink)}
+.gram-example{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.gram-example:first-of-type{border-top:0;padding-top:4px}
+.gram-ex-s{font-size:clamp(22px,6vw,28px);font-weight:800;color:var(--jade);line-height:1.3}
+.gram-ex-tr{font-size:clamp(16px,4.3vw,19px);font-weight:650;color:var(--muted);line-height:1.35}
+.gram-ex-audio{display:flex;gap:10px;flex-wrap:wrap}
+.gram-ex-audio .ext-play-slow{min-height:46px;padding:6px 16px;flex:1 1 120px}
+.gram-best-line{text-align:center;font-size:15px;font-weight:900;color:var(--amber-deep,#C4893A)}
+/* Übung */
+.gram-ex-card{gap:12px;flex:1 0 auto}
+.gram-task{font-size:clamp(18px,4.9vw,22px);font-weight:800;line-height:1.3;color:var(--ink)}
+.gram-ctx{font-size:clamp(15px,4vw,17px);font-weight:700;line-height:1.35;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--amber,#E2A64B) 16%,var(--surface));color:var(--ink)}
+.gram-ctx .lbl{font-weight:900;color:var(--amber-deep,#C4893A)}
+.gram-sent{font-size:clamp(24px,6.6vw,32px);font-weight:800;line-height:1.35;color:var(--jade);overflow-wrap:anywhere}
+.gram-gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--terracotta,#C9634A);margin:0 .15em;text-align:center;line-height:1.1}
+.gram-gap.filled{color:var(--terracotta,#C9634A)}
+.gram-mean{font-size:clamp(16px,4.3vw,19px);font-weight:650;color:var(--muted);line-height:1.35}
+.gram-mean .lbl,.gram-start .lbl{font-weight:900;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.gram-start{display:flex;flex-direction:column;gap:4px}
+.gram-say{font-size:clamp(20px,5.4vw,26px);font-weight:800;line-height:1.35;color:var(--ink)}
+.gram-opts{display:grid;gap:10px}
+.gram-opts-words{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gram-opts-sent{grid-template-columns:1fr}
+.gram-opt{
+  min-height:64px;padding:10px 14px;border-radius:18px;border:2px solid var(--line);background:var(--surface);color:var(--ink);
+  font-size:clamp(22px,6vw,26px);font-weight:800;line-height:1.25;box-shadow:var(--shadow-card);overflow-wrap:anywhere;
+}
+.gram-opt.sent{font-size:clamp(20px,5.4vw,24px);text-align:left;min-height:72px}
+.gram-opt.sel{border-color:var(--jade);background:color-mix(in srgb,var(--jade-soft) 70%,var(--surface))}
+.gram-opt.ok,.gram-word.ok{border-color:var(--ok-bd,var(--ok));background:var(--ok-bg)}
+.gram-opt.bad,.gram-word.bad{border-color:var(--bad-bd,var(--bad));background:var(--bad-bg)}
+.gram-opt:disabled,.gram-word:disabled{opacity:1;color:var(--ink)}
+.gram-words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:4px 0}
+.gram-word{
+  min-height:56px;padding:8px 16px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);
+  font-size:clamp(22px,6vw,26px);font-weight:800;line-height:1.2;box-shadow:var(--shadow-card);
+}
+.gram-word.sel{border-color:var(--terracotta,#C9634A);background:color-mix(in srgb,var(--terracotta,#C9634A) 12%,var(--surface))}
+.gram-word.bad-word{border-color:var(--terracotta,#C9634A);text-decoration:line-through;text-decoration-thickness:3px}
+.gram-mode-row{display:flex;justify-content:flex-end}
+.gram-pool{gap:10px}
+#screen-gram .dlg-tile{font-size:clamp(22px,6vw,26px);min-height:56px}
+.gram-line{min-height:72px}
+.gram-fix{font-size:18px;font-weight:800}
+.gram-fix .lbl{color:var(--muted)}
+.gram-fix s{color:var(--bad,#c44332)}
+.gram-fb-audio{justify-content:flex-start;margin-top:4px}
+.gram-fb-audio .ext-play-slow{min-height:44px;padding:6px 14px}
+/* Platz ausnutzen: Antwortbereich wächst in den freien Raum, nach dem Prüfen wieder kompakt */
+#screen-gram .ext-foot .btn{white-space:nowrap}
+#screen-gram .ext-foot .btn-ghost{padding:0 14px}
+.gram-t-luecke .gram-opts,.gram-t-fehler_satz .gram-opts{flex:1 1 auto;align-content:center}
+.gram-t-luecke .gram-opts{grid-auto-rows:minmax(72px,112px)}
+.gram-t-luecke .gram-opt{font-size:clamp(24px,6.8vw,30px)}
+.gram-t-fehler_satz .gram-opts{grid-auto-rows:minmax(80px,150px)}
+.gram-t-fehler_wort .gram-words{flex:1 1 auto;align-content:center}
+.gram-t-fehler_wort .gram-word{min-height:66px;padding:10px 18px;font-size:clamp(24px,6.6vw,30px)}
+.gram-line{min-height:96px}
+.gram-ex-card.checked .gram-opts,.gram-ex-card.checked .gram-words{flex:0 0 auto}
+.gram-ex-card.checked .gram-opts{grid-auto-rows:auto}
+/* Ergebnis */
+.gram-done-best{font-size:16px;font-weight:900;color:var(--amber-deep,#C4893A)}
+.gram-redo{min-height:48px;padding:8px 18px;width:100%}
+.gram-wrong-row{padding:10px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.gram-wrong-row:first-of-type{border-top:0}
+.gram-wrong-row .s{font-size:clamp(19px,5vw,22px);font-weight:800;color:var(--jade)}
+.gram-wrong-row .m{font-size:15px;font-weight:650;color:var(--muted)}
+@media (min-width:700px){
+  .gram-menu-body .gram-grid{flex:1 1 auto;grid-auto-rows:minmax(165px,1fr)}
+  .gram-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gram-card{min-height:165px}
+  .gram-card h3{font-size:20px;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+  .gram-card .focus{font-size:16px}
+  .gram-task{font-size:26px}
+  .gram-say{font-size:32px}
+  .gram-mean{font-size:21px}
+  .gram-ctx{font-size:19px}
+  #screen-gram .dlg-tile{font-size:32px;min-height:72px;padding:12px 24px;border-radius:20px}
+  .gram-line{min-height:150px}
+  .gram-pool{flex:1 1 auto;align-content:center;gap:14px}
+  .gram-t-luecke .gram-opts{grid-auto-rows:minmax(90px,140px)}
+  .gram-t-luecke .gram-opt{font-size:34px}
+  .gram-opt.sent{font-size:28px}
+  .gram-t-fehler_wort .gram-word{font-size:34px;min-height:76px;padding:12px 24px}
+  .gram-expl-txt{font-size:24px}
+  .gram-ex-tr{font-size:21px}
+  .gram-opts-words{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gram-opts-sent{grid-template-columns:1fr 1fr}
+  .gram-ex-s{font-size:30px}
+  .gram-sent{font-size:34px}
+}
+@media (min-width:1000px){
+  .gram-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

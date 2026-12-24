@@ -245,6 +245,7 @@
           st: dueN ? dueN + " fällig" : (actN ? actN + " offen" : "Alles sitzt"),
         });
       })(),
+      tile({ attr: 'data-go="gram"', ico: "📖", title: "Grammatik", sub: "Regeln verstehen & üben", badge: "neu", cls: "hm-wide", st: (window.GRAMMATIK_UI && window.GRAMMATIK_UI.homeStatus) ? window.GRAMMATIK_UI.homeStatus() : "12 Themen" }),
       tile({ attr: 'data-go="zahlen"', ico: "🔢", title: "Zahlen", sub: "Hören, Preise, Zeit & Sprint", badge: "neu", cls: "hm-wide", st: "6 Übungen" }),
       tile({ attr: 'data-go="tz"', ico: "🎵", title: "Töne & Zahlen", cls: "hm-wide", st: (window.TOENE_ZAHLEN && window.TOENE_ZAHLEN.homeStatus) ? window.TOENE_ZAHLEN.homeStatus() : ((window.TOENE_ZAHLEN && window.TOENE_ZAHLEN.lastLabel()) ? "zuletzt: " + window.TOENE_ZAHLEN.lastLabel() : "Töne · Bezahlen (Sprechen, Lesen & Schreiben)") }),
       tile({ attr: 'data-go="unterwegs"', ico: "🎧", title: "Unterwegs hören", cls: "hm-wide", st: "MP3 · Pausen zum Nachsprechen" }),
@@ -286,6 +287,7 @@
       if (t === "tz") { if (window.TOENE_ZAHLEN) return window.TOENE_ZAHLEN.open(); return; }
       if (t === "tonhoer") { if (window.TON_HOERTEST) return window.TON_HOERTEST.open(); return; }
       if (t === "diktat") { if (window.HOERDIKTAT) return window.HOERDIKTAT.open(); return; }
+      if (t === "gram") { if (window.GRAMMATIK_UI) return window.GRAMMATIK_UI.open(); return; }
       if (t === "dialog") { if (window.DIALOG_ROLLENSPIEL) return window.DIALOG_ROLLENSPIEL.open(); return; }
       if (t === "fehler") { if (window.MEINE_FEHLER) return window.MEINE_FEHLER.open(); return; }
       if (t === "fragen") { _wgFrom = false; A().pick.group = "frage"; A().pick.mode = "frage"; }
