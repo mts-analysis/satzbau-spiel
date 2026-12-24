@@ -92,6 +92,13 @@
     return tokens;
   }
 
+  function germanOf(id) {
+    const d = window.SATZBAU_DATA;
+    if (!d) return "";
+    const all = [].concat(d.sentences || [], d.buildSentences || [], d.photoSentences || [], d.sprintSentences || []);
+    const hit = all.find((x) => x && x.id === id && x.de);
+    return hit ? String(hit.de).trim() : "";
+  }
   function sentencePool() {
     const a = A();
     const d = a.data || (ML() && ML().dataFor ? ML().dataFor() : null) || window.SATZBAU_DATA;
@@ -104,6 +111,20 @@
       if (!text || text.length > 70) return;
       const normalUrl = a.audioUrl ? a.audioUrl(s.id, "normal") : "";
       if (!normalUrl) return;
+      // v66: vorhandener Satzfilter – Hinweise/Merksätze statt Übersetzungen (z. B. „Passt in jede Einladung!“) nie im Hördiktat.
+      // Nur „meta“/„mismatch“: „chunk“ würde echte Kurzantworten wie „Einmal im Jahr.“ entfernen.
+      const F = window.SATZBAU_SENTENCE_FILTER;
+      if (F && F.rejectReason) {
+        let why = "";
+        try { why = F.rejectReason(s); } catch (e) { why = ""; }
+        if (why === "meta" || why === "mismatch") return;
+        // Andere Ausgangssprachen: deutscher Text desselben Satzes prüfen (Tipps gibt es nur bei VN-Sätzen).
+        const deTxt = germanOf(s.id);
+        if (deTxt && ((s.vi || s.es || "").trim() === text)) {
+          try { why = F.rejectReason({ vi: text, de: deTxt }); } catch (e) { why = ""; }
+          if (why === "meta" || why === "mismatch") return;
+        }
+      }
       const slowUrl = a.audioUrl ? a.audioUrl(s.id, "slow") : "";
       seen.add(s.id);
       out.push({

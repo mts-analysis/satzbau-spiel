@@ -654,7 +654,7 @@ window.SATZBAU_DATA = {
       "topic": "cafe",
       "level": "mittel",
       "vi": "Ngồi đây được không?",
-      "de": "Kann ich mich hier hinsetzen?",
+      "de": "Hier sitzen, geht das?",
       "tokens": [
         {
           "t": "Ngồi",
@@ -812,7 +812,7 @@ window.SATZBAU_DATA = {
       "topic": "cafe",
       "level": "schwer",
       "vi": "Ngồi đây được không? Cho tôi một cốc cà phê sữa.",
-      "de": "Kann ich mich hier hinsetzen? Gib mir eine Tasse Milchkaffee.",
+      "de": "Hier sitzen, geht das? Gib mir eine Tasse Milchkaffee.",
       "tokens": [
         {
           "t": "Ngồi",
@@ -946,7 +946,7 @@ window.SATZBAU_DATA = {
       "topic": "markt",
       "level": "leicht",
       "vi": "Cái này bao nhiêu?",
-      "de": "Was kostet das?",
+      "de": "Wie viel ist dieses?",
       "tokens": [
         {
           "t": "Cái",
@@ -1080,7 +1080,7 @@ window.SATZBAU_DATA = {
       "topic": "markt",
       "level": "mittel",
       "vi": "Bớt được không?",
-      "de": "Kannst du etwas nachlassen?",
+      "de": "Nachlassen, geht das?",
       "tokens": [
         {
           "t": "Bớt",
@@ -1230,7 +1230,7 @@ window.SATZBAU_DATA = {
       "topic": "markt",
       "level": "schwer",
       "vi": "Cái này bao nhiêu? Đắt quá, bớt đi!",
-      "de": "Was kostet das? Zu teuer, etwas billiger!",
+      "de": "Wie viel ist dieses? Zu teuer, etwas billiger!",
       "tokens": [
         {
           "t": "Cái",
@@ -1314,7 +1314,7 @@ window.SATZBAU_DATA = {
       "topic": "markt",
       "level": "schwer",
       "vi": "Cho tôi một ký chuối. Bớt được không?",
-      "de": "Gib mir ein Kilo Bananen. Kannst du etwas nachlassen?",
+      "de": "Gib mir ein Kilo Bananen. Nachlassen, geht das?",
       "tokens": [
         {
           "t": "Cho tôi",
@@ -1356,7 +1356,7 @@ window.SATZBAU_DATA = {
       "topic": "markt",
       "level": "schwer",
       "vi": "Cái này bao nhiêu? Gói giúp tôi nhé.",
-      "de": "Was kostet das? Pack es für mich ein, ja?",
+      "de": "Wie viel ist dieses? Pack es für mich ein, ja?",
       "tokens": [
         {
           "t": "Cái",
@@ -1765,7 +1765,7 @@ window.SATZBAU_DATA = {
         "phải"
       ],
       "vi": "Ngồi đây được không?",
-      "de": "Kann ich mich hier hinsetzen?",
+      "de": "Hier sitzen, geht das?",
       "cue": "Darf ich … hier sitzen?",
       "tip": "„được không?“ macht aus dem Satz eine höfliche Frage.",
       "source": "L23",
@@ -1964,8 +1964,8 @@ window.SATZBAU_DATA = {
         "phải"
       ],
       "vi": "Bớt được không?",
-      "de": "Kannst du etwas nachlassen?",
-      "cue": "Kannst du … nachlassen?",
+      "de": "Nachlassen, geht das?",
+      "cue": "Nachlassen, geht das?",
       "tip": "Höfliche Frage mit „được không?“ – nicht mit dem Zeitmarker „đã“ verwechseln.",
       "source": "Obst-L4",
       "unsure": null

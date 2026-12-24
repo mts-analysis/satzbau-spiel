@@ -692,7 +692,7 @@
     {
       "id": "w-l05-01",
       "t": "Cái này bao nhiêu?",
-      "d": "Was kostet das?",
+      "d": "Wie viel ist dieses?",
       "source": "L5"
     },
     {
@@ -1286,7 +1286,7 @@
     {
       "id": "w-l23-04",
       "t": "Ngồi đây được không?",
-      "d": "Kann ich mich hier hinsetzen?",
+      "d": "Hier sitzen, geht das?",
       "source": "L23"
     },
     {
@@ -1534,7 +1534,7 @@
     {
       "id": "w-l31-02",
       "t": "Cho tôi thuê một cái ô.",
-      "d": "Ich möchte einen Sonnenschirm mieten.",
+      "d": "Gib mir einen Schirm zum Mieten.",
       "source": "L31"
     },
     {
@@ -1898,7 +1898,7 @@
     {
       "id": "w-l42-04",
       "t": "Anh là người Đức.",
-      "d": "Ich komme aus Deutschland.",
+      "d": "Ich bin Deutscher.",
       "source": "L42"
     },
     {
@@ -3349,7 +3349,7 @@
     {
       "id": "wd-l31-02",
       "t": "Cho tôi thuê một cái ô.",
-      "d": "Ich möchte einen Sonnenschirm mieten."
+      "d": "Gib mir einen Schirm zum Mieten."
     },
     {
       "id": "wd-l31-03",
@@ -3391,7 +3391,7 @@
     {
       "id": "wd-l31-02",
       "t": "Cho tôi thuê một cái ô.",
-      "d": "Ich möchte einen Sonnenschirm mieten."
+      "d": "Gib mir einen Schirm zum Mieten."
     },
     {
       "id": "wd-l31-03",
@@ -3433,7 +3433,7 @@
     {
       "id": "wd-l31-02",
       "t": "Cho tôi thuê một cái ô.",
-      "d": "Ich möchte einen Sonnenschirm mieten."
+      "d": "Gib mir einen Schirm zum Mieten."
     },
     {
       "id": "wd-l31-03",
@@ -3475,7 +3475,7 @@
     {
       "id": "wd-l31-02",
       "t": "Cho tôi thuê một cái ô.",
-      "d": "Ich möchte einen Sonnenschirm mieten."
+      "d": "Gib mir einen Schirm zum Mieten."
     },
     {
       "id": "wd-l31-03",
@@ -3737,7 +3737,7 @@
     {
       "id": "wd-l42-04",
       "t": "Anh là người Đức.",
-      "d": "Ich komme aus Deutschland."
+      "d": "Ich bin Deutscher."
     },
     {
       "id": "wd-l42-05",
@@ -4010,7 +4010,7 @@
     "set": "l05",
     "level": "leicht",
     "vi": "Cái này bao nhiêu?",
-    "de": "Was kostet das?",
+    "de": "Wie viel ist dieses?",
     "tokens": [
       "Cái này",
       "bao nhiêu?"
@@ -4193,7 +4193,7 @@
     "set": "l23",
     "level": "mittel",
     "vi": "Ngồi đây được không?",
-    "de": "Kann ich mich hier hinsetzen?",
+    "de": "Hier sitzen, geht das?",
     "tokens": [
       "Ngồi đây",
       "được không?"
@@ -4666,7 +4666,7 @@
       "người"
     ],
     "vi": "Cho tôi thuê một cái ô.",
-    "de": "Gib mir einen Sonnenschirm zum Mieten.",
+    "de": "Gib mir einen Schirm zum Mieten.",
     "hint": "Klassifikator vor dem Nomen",
     "rule": "cái ist der allgemeine Klassifikator für Dinge: một cái ô (ein Schirm). Er steht zwischen Zahl und Nomen.",
     "cue": "ein Schirm",
@@ -4711,7 +4711,7 @@
       "gì"
     ],
     "vi": "Ngồi đây được không?",
-    "de": "Kann ich mich hier hinsetzen?",
+    "de": "Hier sitzen, geht das?",
     "hint": "kommt ans Ende",
     "rule": "…được không? am Satzende macht aus einem Satz eine höfliche Ja-Nein-Frage. không gehört hier zur Frageform, nicht zur Verneinung vor dem Verb.",
     "cue": "höfliche Frage",
@@ -4816,7 +4816,7 @@
       "photographer": "Theodore Nguyen",
       "page": "https://www.pexels.com/photo/fruit-stand-display-in-binh-thu-n-vietnam-31577036/",
     "vi": "Cái này bao nhiêu?",
-    "de": "Was kostet das?",
+    "de": "Wie viel ist dieses?",
     "tokens": [
       "Cái này",
       "bao nhiêu?"
@@ -4901,7 +4901,7 @@
       "photographer": "Kader D. Kahraman",
       "page": "https://www.pexels.com/photo/empty-tables-inside-a-coffee-shop-10506976/",
     "vi": "Ngồi đây được không?",
-    "de": "Kann ich mich hier hinsetzen?",
+    "de": "Hier sitzen, geht das?",
     "tokens": [
       "Ngồi đây",
       "được không?"

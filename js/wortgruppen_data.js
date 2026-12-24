@@ -30,7 +30,7 @@
           { id: "coc", w: "cốc", m: L("Glas / Tasse", "cốc (đựng nước)", "แก้ว", "vaso / taza", "glass / cup"),
             f: L("Zählwort für Getränke im Glas oder in der Tasse. Reihenfolge: Zahl + cốc + Getränk.", "Lượng từ cho đồ uống trong cốc. Thứ tự: số + cốc + đồ uống.", "ลักษณนามสำหรับเครื่องดื่มในแก้ว ลำดับ: จำนวน + cốc + เครื่องดื่ม", "Clasificador para bebidas en vaso. Orden: número + cốc + bebida.", "Classifier for drinks in a glass or cup. Order: number + cốc + drink."),
             ex: [ { t: "Cho tôi một cốc nước.", m: L("Gib mir ein Glas Wasser.", "Cho tôi một cốc nước.", "ขอน้ำหนึ่งแก้ว", "Dame un vaso de agua.", "Give me a glass of water.") },
-                  { t: "Tôi uống một cốc cà phê.", m: L("Ich trinke ein Glas Kaffee.", "Tôi uống một cốc cà phê.", "ฉันดื่มกาแฟหนึ่งแก้ว", "Bebo un vaso de café.", "I drink a glass of coffee.") } ] },
+                  { t: "Tôi uống một cốc cà phê.", m: L("Ich trinke eine Tasse Kaffee.", "Tôi uống một cốc cà phê.", "ฉันดื่มกาแฟหนึ่งแก้ว", "Bebo una taza de café.", "I drink a cup of coffee.") } ] },
         ],
         th: [
           { id: "an", w: "อัน", m: L("Stück (Gegenstände)", "cái (đồ vật)", "ลักษณนามสิ่งของ", "unidad (objetos)", "piece (objects)"),
@@ -52,7 +52,7 @@
           { id: "kaeo", w: "แก้ว", m: L("Glas", "cốc", "แก้ว (ลักษณนามเครื่องดื่ม)", "vaso", "glass"),
             f: L("Zählwort für Getränke im Glas. Reihenfolge: Getränk + Zahl + แก้ว.", "Lượng từ cho đồ uống trong cốc. Thứ tự: đồ uống + số + แก้ว.", "ลักษณนามสำหรับเครื่องดื่มในแก้ว ลำดับ: เครื่องดื่ม + จำนวน + แก้ว", "Clasificador para bebidas en vaso. Orden: bebida + número + แก้ว.", "Classifier for drinks in a glass. Order: drink + number + แก้ว."),
             ex: [ { t: "ผมขอน้ำหนึ่งแก้ว", m: L("Ich bitte um ein Glas Wasser.", "Tôi xin một cốc nước.", "ผมขอน้ำหนึ่งแก้ว", "Pido un vaso de agua.", "I ask for a glass of water.") },
-                  { t: "ผมดื่มกาแฟหนึ่งแก้ว", m: L("Ich trinke ein Glas Kaffee.", "Tôi uống một cốc cà phê.", "ผมดื่มกาแฟหนึ่งแก้ว", "Bebo un vaso de café.", "I drink a glass of coffee.") } ] },
+                  { t: "ผมดื่มกาแฟหนึ่งแก้ว", m: L("Ich trinke eine Tasse Kaffee.", "Tôi uống một cốc cà phê.", "ผมดื่มกาแฟหนึ่งแก้ว", "Bebo una taza de café.", "I drink a cup of coffee.") } ] },
         ],
         es: [
           { id: "un", w: "un / una", say: "un, una", m: L("ein / eine", "một", "หนึ่ง (un/una)", "artículo indefinido", "a / an"),

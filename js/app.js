@@ -169,7 +169,17 @@
     r.setProperty("--vv-height", Math.max(1, Math.round((window.innerHeight || 0) - t - b)) + "px");
   }
 
+  // v66: Einstellungen merken sich den Bildschirm, von dem sie geöffnet wurden, und kehren dorthin zurück.
+  const APP_VERSION = "v66";
+  let settingsReturn = null;
+  let settingsPausedAt = 0;
+  function settingsAreOpen() { const s = $("#screen-settings"); return !!(s && s.classList.contains("on")); }
   function show(name) {
+    if (name === "settings" && !settingsAreOpen()) {
+      const cur = $$(".screen").find((s) => s.classList.contains("on") && s.id !== "screen-settings");
+      settingsReturn = cur ? cur.id : null;
+      settingsPausedAt = Date.now();
+    }
     $$(".screen").forEach((s) => s.classList.toggle("on", s.id === "screen-" + name));
     const sc = $("#screen-" + name);
     if (sc) sc.scrollTop = 0;
@@ -872,7 +882,7 @@
         <div class="levels" id="level-grid"></div>
       </div>
       <div class="cta-wrap"><button class="btn btn-cta" id="btn-start">Spiel starten</button></div>
-      <div class="foot-note">easy Talk · V1.9 · ${isLegacyEs() ? "Spanisch (Spanien, es-ES)" : isLegacyVi() ? "Vietnamesisch (Hanoi)" : uiIsDe() ? esc(tgtNameDe()) : "Vietnamesisch"} für Deutschsprachige · Stand bleibt auf diesem Gerät · <button type="button" class="linkish" id="btn-credits">Bildnachweis</button></div>`;
+      <div class="foot-note">easy Talk · ${APP_VERSION} · ${isLegacyEs() ? "Spanisch (Spanien, es-ES)" : isLegacyVi() ? "Vietnamesisch (Hanoi)" : uiIsDe() ? esc(tgtNameDe()) : "Vietnamesisch"} für Deutschsprachige · Stand bleibt auf diesem Gerät · <button type="button" class="linkish" id="btn-credits">Bildnachweis</button></div>`;
 
     $("#lang-switch").addEventListener("click", (e) => {
       const b = e.target.closest("[data-lang]");
@@ -1005,12 +1015,25 @@
     show("start");
   }
 
+  function closeSettings() {
+    const id = settingsReturn;
+    settingsReturn = null;
+    if (settingsPausedAt && game && game.startedAt) game.startedAt += Date.now() - settingsPausedAt;
+    settingsPausedAt = 0;
+    const el = id && id !== "screen-settings" ? document.getElementById(id) : null;
+    if (el && id !== "screen-start" && el.innerHTML.trim()) {
+      $$(".screen").forEach((x) => x.classList.toggle("on", x === el));
+      return;
+    }
+    renderStart();
+  }
+
   function renderSettings() {
     const root = $("#screen-settings");
     root.innerHTML = `
       <div class="topbar settings-head">
         <button class="icon-btn" id="set-back" aria-label="Schließen">×</button>
-        <div class="game-meta"><div class="where">easy Talk · V1.9</div><h2>Einstellungen</h2></div>
+        <div class="game-meta"><div class="where">easy Talk · ${APP_VERSION}</div><h2>Einstellungen</h2></div>
         <button type="button" class="btn btn-ghost btn-close" id="set-close">Schließen</button>
       </div>
       <div class="settings-grid">
@@ -1044,7 +1067,7 @@
         </div>
         <div class="cta-wrap" style="padding-top:8px"><button class="btn btn-cta" id="set-ok">Passt so</button></div>
       </div>
-      <div class="foot-note">V1.9 · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät · <button type="button" class="linkish" id="set-credits">Bildnachweis</button></div>`;
+      <div class="foot-note">${APP_VERSION} · Punkte ${stats.points} · beste Serie ${stats.bestStreak} · gespeichert nur auf diesem Gerät · <button type="button" class="linkish" id="set-credits">Bildnachweis</button></div>`;
     $("#swatches").innerHTML = ACCENTS.map((a) =>
       `<button type="button" class="swatch${settings.accent === a.id ? " on" : ""}" data-accent="${a.id}" title="${a.name}" style="background:${a.color}"></button>`
     ).join("");
@@ -1068,9 +1091,9 @@
       settings.motion = b.dataset.motion;
       applyTheme(); save(); renderSettings();
     });
-    $("#set-back").addEventListener("click", renderStart);
-    $("#set-close").addEventListener("click", renderStart);
-    $("#set-ok").addEventListener("click", renderStart);
+    $("#set-back").addEventListener("click", closeSettings);
+    $("#set-close").addEventListener("click", closeSettings);
+    $("#set-ok").addEventListener("click", closeSettings);
     const sc = $("#set-credits");
     if (sc) sc.addEventListener("click", renderCredits);
     show("settings");
@@ -1095,15 +1118,15 @@
     root.innerHTML = `
       <div class="topbar settings-head">
         <button class="icon-btn" id="cr-back" aria-label="Zurück">${iconBack()}</button>
-        <div class="game-meta"><div class="where">easy Talk · V1.9</div><h2>Bildnachweis</h2></div>
+        <div class="game-meta"><div class="where">easy Talk · ${APP_VERSION}</div><h2>Bildnachweis</h2></div>
         <button type="button" class="btn btn-ghost btn-close" id="cr-close">Schließen</button>
       </div>
       <p style="margin:8px 0 12px;color:var(--muted);font-size:15px">Alle Fotos stammen von Pexels und stehen unter der Pexels License (kostenlos nutzbar). Danke an die Fotografinnen und Fotografen.</p>
       <p style="margin:0 0 12px;color:var(--muted);font-size:15px">MP3-Export in „Unterwegs hören“: LAME über lamejs (LGPL, <a href="https://lame.sourceforge.io" target="_blank" rel="noopener">lame.sourceforge.io</a>), unverändert als eigene Datei eingebunden.</p>
       <div class="credits-list">${rows}</div>
       <div class="foot-note">Pexels License · Namensnennung erbeten</div>`;
-    $("#cr-back").addEventListener("click", renderStart);
-    $("#cr-close").addEventListener("click", renderStart);
+    $("#cr-back").addEventListener("click", renderSettings);
+    $("#cr-close").addEventListener("click", renderSettings);
     show("settings");
   }
 
@@ -1794,6 +1817,7 @@
     if (game.level === "schwer") {
       game.remaining = timeFor(sent);
       game.timerId = setInterval(() => {
+        if (settingsAreOpen()) return; // v66: Zeit pausiert, solange die Einstellungen offen sind
         game.remaining -= 0.1;
         updateTimer();
         if (game.remaining <= 0) {
@@ -2941,6 +2965,7 @@
     game.remaining = vocabTimeFor(n);
     game.timerId = setInterval(() => {
       if (!game || game.mode !== "vokabel" || game.result) { clearTimer(); return; }
+      if (settingsAreOpen()) return; // v66: Zeit pausiert, solange die Einstellungen offen sind
       game.remaining -= 0.1;
       updateTimer();
       if (game.remaining <= 0) {
@@ -3145,7 +3170,7 @@
       `}
       <div class="actions" id="actions"></div>`;
     $("#g-back").addEventListener("click", () => { clearTimer(); renderStart(); });
-    { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", () => { clearTimer(); renderSettings(); }); }
+    { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", () => { renderSettings(); }); }
     const box = $("#actions");
     if (showRes) {
       box.innerHTML = `<button class="btn btn-primary" id="a-next">Fertig</button>
@@ -3348,7 +3373,7 @@
         <p class="de-sol">+${game.result.gained} Punkte</p></div></div>` : ""}
       <div class="actions" id="actions"></div>`;
     $("#g-back").addEventListener("click", () => { clearTimer(); renderStart(); });
-    { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", () => { clearTimer(); renderSettings(); }); }
+    { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", () => { renderSettings(); }); }
     drawVocabPool(showRes);
     drawVocabTargets(showRes);
     const box = $("#actions");
@@ -3937,6 +3962,7 @@
     if (!game.startedAt) game.startedAt = Date.now() - (game.elapsed * 1000 || 0);
     game.timerId = setInterval(() => {
       if (!game || game.mode !== "memory" || game.result) return;
+      if (settingsAreOpen()) return; // v66: Memory-Zeit pausiert in den Einstellungen
       game.elapsed = (Date.now() - game.startedAt) / 1000;
       if (game.level === "schwer") {
         game.remaining -= 0.25;
@@ -4041,7 +4067,7 @@
         </div></div>` : ""}
       <div class="actions" id="actions"></div>`;
     $("#g-back").addEventListener("click", () => { clearTimer(); renderStart(); });
-    { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", () => { clearTimer(); renderSettings(); }); }
+    { const gset = $("#g-settings"); if (gset) gset.addEventListener("click", () => { renderSettings(); }); }
     drawMemoryBoard();
     const box = $("#actions");
     if (showRes) {
@@ -4367,6 +4393,7 @@
     game.remaining = game.thinkFor;
     game.timerId = setInterval(() => {
       if (!game || game.mode !== "sprint" || game.phase !== "think") return;
+      if (settingsAreOpen()) return; // v66: Zeit pausiert, solange die Einstellungen offen sind
       game.remaining -= 0.1;
       const big = $("#sprint-count");
       const stat = $("#stat-timer b") || $("#stat-timer");
@@ -4393,6 +4420,7 @@
       if (game.level === "schwer") {
         game.timerId = setInterval(() => {
           if (!game || game.phase !== "answer") return;
+          if (settingsAreOpen()) return; // v66: Zeit pausiert, solange die Einstellungen offen sind
           game.remaining -= 0.1;
           updateTimer();
           if (game.remaining <= 0) {
@@ -4564,7 +4592,7 @@
       <div class="actions" id="actions"></div>`;
     $("#g-back").addEventListener("click", () => { clearTimer(); renderStart(); });
     const gset = $("#g-settings");
-    if (gset) gset.addEventListener("click", () => { clearTimer(); renderSettings(); });
+    if (gset) gset.addEventListener("click", () => { renderSettings(); });
     const box = $("#actions");
     if (showDone) {
       box.innerHTML = `<button class="btn btn-primary" id="a-next">Fertig</button>${resetBtn("a-retry", "Noch einmal")}`;
@@ -4687,7 +4715,7 @@
     get audio() { return audio; },
     itemRules, matchZoneToItem, altHintText,
     get item_rules() { return itemRules(); },
-    version: "1.9", onPairChange, isLegacyPair, get data() { return DATA; },
+    version: APP_VERSION, onPairChange, isLegacyPair, get data() { return DATA; },
     renderSettings, renderStart, renderClassic, renderGame, renderVocab, renderGap, renderMemory, renderCredits,
   };
 })();

@@ -124,6 +124,7 @@
     try { if (player) { player.pause(); player.currentTime = 0; } } catch (e) {}
   }
 
+  function settingsOpen() { const s = document.getElementById("screen-settings"); return !!(s && s.classList.contains("on")); }
   let sprintTimer = null;
   function clearSprintTimer() {
     if (sprintTimer) { clearInterval(sprintTimer); sprintTimer = null; }
@@ -268,7 +269,7 @@
     const b = $("#" + backId, screen);
     if (b) b.addEventListener("click", () => { cleanup(); onBack(); });
     const g = $("#zn-gear", screen);
-    if (g && A().renderSettings) g.addEventListener("click", () => { cleanup(); A().renderSettings(); });
+    if (g && A().renderSettings) g.addEventListener("click", () => { stopAudio(); A().renderSettings(); });
   }
 
   function langData() {
@@ -783,6 +784,7 @@
     playUrl(S6.cur.aud, 1.0);
     sprintTimer = setInterval(() => {
       if (!S6) return clearSprintTimer();
+      if (settingsOpen()) return; // v66: Sprint-Zeit pausiert, solange die Einstellungen offen sind
       S6.left--;
       const tEl = $("#zn-sprint-t", screen);
       if (tEl) {

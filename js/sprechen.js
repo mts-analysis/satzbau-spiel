@@ -60,7 +60,7 @@
   function wireHead(backFn) {
     const b = $("#sp-back", screen); if (b) b.addEventListener("click", backFn);
     const g = $("#sp-settings", screen);
-    if (g) g.addEventListener("click", () => { stopAll(); screen.classList.remove("on"); if (A().renderSettings) A().renderSettings(); });
+    if (g) g.addEventListener("click", () => { stopAll(); if (A().renderSettings) A().renderSettings(); });
   }
   const steps = (n) => '<div class="sp-steps">' + [["1", "Hören"], ["2", "Sprechen"], ["3", "Vergleichen"]].map((s, i) =>
     '<div class="sp-step' + (i + 1 === n ? " on" : i + 1 < n ? " done" : "") + '"><span class="n">' + (i + 1 < n ? "✓" : s[0]) + "</span><span>" + s[1] + "</span></div>").join("") + "</div>";

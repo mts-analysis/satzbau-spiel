@@ -209,7 +209,7 @@
   {
     "id": "cafe-m3",
     "vi": "Ngồi đây được không?",
-    "de": "Kann ich mich hier hinsetzen?",
+    "de": "Hier sitzen, geht das?",
     "tokens": [
       {
         "t": "Ngồi",
@@ -357,7 +357,7 @@
   {
     "id": "cafe-h3",
     "vi": "Ngồi đây được không? Cho tôi một cốc cà phê sữa.",
-    "de": "Kann ich mich hier hinsetzen? Gib mir eine Tasse Milchkaffee.",
+    "de": "Hier sitzen, geht das? Gib mir eine Tasse Milchkaffee.",
     "tokens": [
       {
         "t": "Ngồi",
@@ -485,7 +485,7 @@
   {
     "id": "markt-e1",
     "vi": "Cái này bao nhiêu?",
-    "de": "Was kostet das?",
+    "de": "Wie viel ist dieses?",
     "tokens": [
       {
         "t": "Cái",
@@ -609,7 +609,7 @@
   {
     "id": "markt-m1",
     "vi": "Bớt được không?",
-    "de": "Kannst du etwas nachlassen?",
+    "de": "Nachlassen, geht das?",
     "tokens": [
       {
         "t": "Bớt",
@@ -749,7 +749,7 @@
   {
     "id": "markt-h1",
     "vi": "Cái này bao nhiêu? Đắt quá, bớt đi!",
-    "de": "Was kostet das? Zu teuer, etwas billiger!",
+    "de": "Wie viel ist dieses? Zu teuer, etwas billiger!",
     "tokens": [
       {
         "t": "Cái",
@@ -829,7 +829,7 @@
   {
     "id": "markt-h3",
     "vi": "Cho tôi một ký chuối. Bớt được không?",
-    "de": "Gib mir ein Kilo Bananen. Kannst du etwas nachlassen?",
+    "de": "Gib mir ein Kilo Bananen. Nachlassen, geht das?",
     "tokens": [
       {
         "t": "Cho tôi",
@@ -869,7 +869,7 @@
   {
     "id": "markt-h4",
     "vi": "Cái này bao nhiêu? Gói giúp tôi nhé.",
-    "de": "Was kostet das? Pack es für mich ein, ja?",
+    "de": "Wie viel ist dieses? Pack es für mich ein, ja?",
     "tokens": [
       {
         "t": "Cái",
@@ -1517,7 +1517,7 @@
   {
     "id": "r-cl-3",
     "vi": "Cho tôi thuê một cái ô.",
-    "de": "Gib mir einen Sonnenschirm zum Mieten.",
+    "de": "Gib mir einen Schirm zum Mieten.",
     "tokens": [
       {
         "t": "Cho tôi",
@@ -3261,7 +3261,7 @@
   {
     "id": "sp-vi-l42-4",
     "vi": "Anh là người Đức.",
-    "de": "Ich komme aus Deutschland.",
+    "de": "Ich bin Deutscher.",
     "tokens": [
       {
         "t": "Anh",

@@ -153,7 +153,7 @@
   function bindHead(backFn) {
     const b = $("#vs-back", screen); if (b) b.addEventListener("click", () => { stopPlay(); backFn(); });
     const g = $("#vs-settings", screen);
-    if (g) g.addEventListener("click", () => { stopPlay(); screen.classList.remove("on"); if (A().renderSettings) A().renderSettings(); });
+    if (g) g.addEventListener("click", () => { stopPlay(); if (A().renderSettings) A().renderSettings(); });
   }
   function goWortMenu() { if (window.HOME) window.HOME.go("wort"); }
 

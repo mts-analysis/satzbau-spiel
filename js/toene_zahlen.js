@@ -414,7 +414,7 @@
   function wireHead(backFn) {
     const b = $("#tz-back", screen); if (b) b.addEventListener("click", backFn);
     const g = $("#tz-settings", screen);
-    if (g) g.addEventListener("click", () => { stopAll(); screen.classList.remove("on"); if (A().renderSettings) A().renderSettings(); });
+    if (g) g.addEventListener("click", () => { stopAll(); if (A().renderSettings) A().renderSettings(); });
   }
 
   /* ---------- Wiedergabe (ein Audio-Element, iOS-kompatibel) ---------- */
