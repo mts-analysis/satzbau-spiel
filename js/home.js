@@ -232,7 +232,7 @@
       tile({ attr: 'data-go="sprechen"', ico: "🎤", title: "Sprechen", sub: "Selbst laut sprechen", badge: "neu", st: (window.SPRECHEN && window.SPRECHEN.lastLabel()) ? "zuletzt: " + window.SPRECHEN.lastLabel() : "Selbst aufnehmen & vergleichen" }),
       tile({ attr: 'data-go="tonhoer"', ico: "🎶", title: "Ton-Hörtest", sub: "Töne heraushören", badge: "neu", st: "10 Gruppen" }),
       tile({ attr: 'data-go="diktat"', ico: "✍️", title: "Hördiktat", sub: "Satz hören & tippen", badge: "neu", st: "Wort-Diff" }),
-      tile({ attr: 'data-go="dialog"', ico: "💬", title: "Dialog", sub: "Alltags-Rollenspiel", badge: "neu", st: "3 Gespräche" }),
+      tile({ attr: 'data-go="dialog"', ico: "💬", title: "Dialog", sub: "Alltags-Rollenspiel", badge: "neu", st: "12 Gespräche" }),
       (() => {
         const mf = window.MEINE_FEHLER;
         const dueN = mf ? mf.dueCount() : 0;

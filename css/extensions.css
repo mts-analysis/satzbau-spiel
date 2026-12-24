@@ -607,3 +607,78 @@ html[data-theme="dark"] .ext-pill.on{
     grid-template-columns:repeat(3,1fr);
   }
 }
+
+
+/* ---------- v67: Dialog-Welten – Übersichtsraster (12 Karten) & Stufe „Selbst bauen“ ---------- */
+.dlg-intro{gap:8px}
+.dlg-level{display:flex;flex-wrap:wrap;gap:8px}
+.dlg-level .ext-pill{flex:1 1 140px;min-height:46px;font-size:16px}
+.dlg-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  align-content:start;
+}
+.dlg-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  text-align:left;
+  min-height:132px;
+  padding:14px 14px 12px;
+  border-radius:22px;
+  border:2px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:var(--shadow-card);
+}
+.dlg-card .ico{
+  width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+  font-size:26px;background:var(--jade-soft);flex-shrink:0;
+}
+.dlg-card h3{
+  margin:0;font-size:clamp(17px,4.6vw,21px);font-weight:800;color:var(--jade);line-height:1.2;
+  overflow-wrap:anywhere;hyphens:auto;
+}
+.dlg-card .meta{margin-top:auto;font-size:13px;font-weight:750;color:var(--muted)}
+.dlg-card .meta .new{color:var(--amber-deep,#C4893A);font-weight:900}
+.dlg-card .best{position:absolute;top:12px;right:12px;font-size:12px;font-weight:900;color:var(--amber-deep,#C4893A)}
+.dlg-card.is-new{border-color:color-mix(in srgb,var(--jade) 30%,var(--line))}
+.dlg-build-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dlg-say{font-size:clamp(16px,4.3vw,19px);font-weight:700;color:var(--muted);line-height:1.35}
+.dlg-say b{color:var(--ink);font-weight:800}
+.dlg-build-line{
+  display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;
+  min-height:64px;padding:10px;border-radius:18px;
+  border:2px dashed color-mix(in srgb,var(--jade) 45%,var(--line));
+  background:color-mix(in srgb,var(--jade-soft) 55%,var(--surface));
+}
+.dlg-build-line .ph{font-size:15px;font-weight:700;color:var(--muted);align-self:center}
+.dlg-pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding-top:2px}
+.dlg-tile{
+  min-height:52px;padding:8px 16px;border-radius:16px;
+  border:2px solid var(--line);background:var(--surface);color:var(--ink);
+  font-size:22px;font-weight:800;line-height:1.2;box-shadow:var(--shadow-card);
+}
+.dlg-tile.in{border-color:var(--jade);background:var(--surface)}
+.dlg-tile.used{opacity:.28;box-shadow:none}
+.dlg-type{
+  width:100%;box-sizing:border-box;min-height:58px;padding:12px 14px;border-radius:18px;
+  border:2px solid var(--jade);background:var(--surface);color:var(--ink);
+  font-size:22px;font-weight:700;font-family:inherit;
+}
+#screen-dialog .ext-foot .btn-cta{min-width:0}
+#screen-dialog .ext-head h2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:clamp(18px,4.8vw,23px)}
+#screen-dialog .dlg-bubble .who span{white-space:nowrap}
+.ext-fb.alt{border-color:var(--amber-deep,#C4893A)}
+.dlg-done-lvl{font-size:15px;font-weight:800;color:var(--muted)}
+.dlg-done-btns{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:6px}
+@media (min-width:700px){
+  .dlg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dlg-card{min-height:150px}
+}
+@media (min-width:1000px){
+  .dlg-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

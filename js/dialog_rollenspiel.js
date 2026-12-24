@@ -1,4 +1,4 @@
-/* easy Talk v61 – Dialog-Rollenspiel (Feature 3)
+/* easy Talk v61 – Dialog-Rollenspiel (Feature 3) · v67: + 9 Dialog-Welten, Übersichtsraster mit 12 Karten, Stufe „Selbst bauen“
    3 kurze Alltagsgespräche für Vietnamesisch (Café, Taxi, Bezahlen) mit je 5 Wechseln.
    - Lehrerin spricht (30 neue Google-TTS-MP3s in audio/dlg/), mit optionaler deutscher Übersetzung.
    - Lernender wählt aus 3 Antworten ODER spricht seine Antwort selbst (über window.SPRECHEN.startCustom).
@@ -17,7 +17,7 @@
   const tl = () => { const t = tgtLang(); return LANGS5.indexOf(t) >= 0 ? t : "vi"; };
   const langName = (l) => (ML() && ML().langName) ? ML().langName(l, srcLang()) : l;
   const trOf = (tr, fallbackDe) => { const s = srcLang(); return (tr && (tr[s] || tr.de)) || fallbackDe || ""; };
-  function dialogsFor(tgt) {
+  function dialogsOld(tgt) {
     if (tgt === "vi") {
       const V = window.DIALOG_TR_VI || {};
       return DIALOGS.map((d) => Object.assign({}, d, { turns: d.turns.map((t, i) => {
@@ -31,9 +31,20 @@
     }
     return ((window.DIALOG_DATA_ML || {})[tgt] || []).map((d) => Object.assign({}, d, {
       title: (DIALOGS.find((x) => x.id === d.id) || {}).title || d.id,
+      sub: (DIALOGS.find((x) => x.id === d.id) || {}).sub || "",
       role: (DIALOGS.find((x) => x.id === d.id) || {}).role || "",
     }));
   }
+  /* v67: Dialog-Welten – 9 neue Gespräche (js/dialog_welten_data.js) für alle Zielsprachen; Übersetzung in der Ausgangssprache. */
+  function dialogsNew(tgt) {
+    const W = window.DIALOG_WELTEN;
+    if (!W || !W.byTgt || !W.byTgt[tgt]) return [];
+    return W.byTgt[tgt].map((d) => Object.assign({}, d, {
+      isNew: true,
+      turns: d.turns.map((t) => Object.assign({}, t, { wrong: t.wrong.map((w) => ({ [tgt]: w })) })),
+    }));
+  }
+  function dialogsFor(tgt) { return dialogsOld(tgt).concat(dialogsNew(tgt)); }
   const qText = (t) => trOf(t.qTr, t.qDe);
   const aText = (t) => trOf(t.aTr, t.aDe);
 
@@ -255,56 +266,203 @@
 
   let S = null;
 
+  /* ---------- v67: Stufe & Bestwerte ---------- */
+  const LVL_KEY = "easytalk_dlg_level_v1";
+  const BEST_KEY = "easytalk_dlg_best_v1";
+  function getLevel() { try { return localStorage.getItem(LVL_KEY) === "bauen" ? "bauen" : "waehlen"; } catch (e) { return "waehlen"; } }
+  function setLevel(l) { try { localStorage.setItem(LVL_KEY, l); } catch (e) {} }
+  function bestAll() { try { return JSON.parse(localStorage.getItem(BEST_KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function bestOf(tgt, id, lvl) { const b = bestAll(); return b[tgt + ":" + id + ":" + lvl]; }
+  function saveBest(tgt, id, lvl, ok, total) {
+    const b = bestAll(); const k = tgt + ":" + id + ":" + lvl;
+    if (!b[k] || ok > b[k].ok) { b[k] = { ok, total }; try { localStorage.setItem(BEST_KEY, JSON.stringify(b)); } catch (e) {} }
+  }
+
+  /* ---------- v67: Wortkacheln für „Selbst bauen“ ---------- */
+  const PUNCT_RX = /[¿¡?!.…,;:«»„“”"'()—–]/g;
+  function rawWords(s) { return String(s || "").normalize("NFC").replace(PUNCT_RX, " ").split(/\s+/).filter(Boolean); }
+  // Groß-/Kleinschreibung: Kachel klein, außer das Wort steht im Korpus auch mitten im Satz groß (Namen, deutsche Nomen, „Sie“, „I“).
+  // So verrät kein großer Anfangsbuchstabe den Satzanfang.
+  const capCache = {};
+  function capSet(tgt) {
+    if (capCache[tgt]) return capCache[tgt];
+    const set = new Set();
+    const addS = (s) => {
+      String(s || "").normalize("NFC").split(/(?<=[.!?])\s+/).forEach((sent) => {
+        rawWords(sent).forEach((w, i) => { if (i > 0 && w !== w.toLocaleLowerCase(tgt)) set.add(w); });
+      });
+    };
+    dialogsFor(tgt).forEach((d) => d.turns.forEach((t) => {
+      addS(t.q); addS(t.a); (t.alts || []).forEach(addS); (t.wrong || []).forEach((w) => addS(w[tgt] || w.vi));
+    }));
+    capCache[tgt] = set;
+    return set;
+  }
+  function tilesFor(text, tgt) {
+    if (tgt === "th") {
+      const seg = (ML() && ML().segmentThai) ? ML().segmentThai(String(text || "").replace(PUNCT_RX, " ")) : rawWords(text);
+      return seg.map((x) => x.trim()).filter(Boolean);
+    }
+    const caps = capSet(tgt);
+    return rawWords(text).map((w) => (caps.has(w) ? w : w.toLocaleLowerCase(tgt)));
+  }
+  const keyOf = (w, tgt) => String(w || "").normalize("NFC").toLocaleLowerCase(tgt);
+  function normAns(s, tgt) {
+    let x = String(s || "").normalize("NFC").replace(PUNCT_RX, " ").toLocaleLowerCase(tgt).replace(/[’]/g, "'");
+    x = x.replace(/\s+/g, " ").trim();
+    if (tgt === "th") x = x.replace(/\s+/g, "");
+    return x;
+  }
+  const stripVi = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").normalize("NFC");
+  // Ablenker aus den falschen Antworten desselben Wechsels. Nie: Wort der Lösung, Wort einer erlaubten Alternative
+  // (gleiche Bedeutung → wäre auch richtig) oder ein Wort, dessen Bedeutung schon im Hinweis steht (ITEM_RULES).
+  function decoysFor(t, tgt) {
+    const sol = tilesFor(t.a, tgt);
+    const solK = new Set(sol.map((w) => keyOf(w, tgt)));
+    const altK = new Set();
+    (t.alts || []).forEach((x) => tilesFor(x, tgt).forEach((w) => altK.add(keyOf(w, tgt))));
+    const R = window.SATZBAU_ITEM_RULES;
+    const deGloss = (t.aTr && t.aTr.de) || "";
+    const cand = [];
+    (t.wrong || []).forEach((w) => tilesFor(w[tgt] || w.vi, tgt).forEach((x) => cand.push(x)));
+    const out = []; const seen = new Set();
+    cand.forEach((x) => {
+      const k = keyOf(x, tgt);
+      if (!k || solK.has(k) || altK.has(k) || seen.has(k)) return;
+      if (R && deGloss && tgt !== "de") {
+        try { if (R.shouldDropDecoy(deGloss, x, "", solK, { de: deGloss })) return; } catch (e) {}
+      }
+      seen.add(k); out.push(x);
+    });
+    const n = sol.length <= 3 ? 2 : 3;
+    return shuffle(out).slice(0, n);
+  }
+  function judge(given, t, tgt) {
+    const g = normAns(given, tgt);
+    if (!g) return { kind: "bad" };
+    if (g === normAns(t.a, tgt)) return { kind: "ok" };
+    if ((t.alts || []).some((x) => normAns(x, tgt) === g)) return { kind: "alt" };
+    if (tgt === "vi") {
+      const gs = stripVi(g);
+      if (gs === stripVi(normAns(t.a, tgt)) || (t.alts || []).some((x) => stripVi(normAns(x, tgt)) === gs)) return { kind: "bad", tone: true };
+    }
+    return { kind: "bad" };
+  }
+
   function renderMenu() {
     S = null;
     showOnly();
     const tgt = tl();
     const list = dialogsFor(tgt);
-    const listHtml = '<div class="ext-menu-list">' + list.map((d) =>
-      '<button type="button" class="ext-menu-item" data-dlg="' + d.id + '">' +
-      '<span class="ico">' + d.ico + "</span>" +
-      '<div><h3>' + esc(d.title) + "</h3><p>" + esc((d.sub || "5 Wechsel · Antwort wählen oder selbst sprechen")) + "</p></div></button>"
-    ).join("") + "</div>";
-
-    screen.innerHTML = head(TITLE(), "3 Alltagsgespräche · " + langName(tgt), "dlg-back") +
-      '<div class="ext-body">' +
-      '<div class="ext-card"><div class="ext-kicker">Rollenspiel</div>' +
+    const lvl = getLevel();
+    const card = (d) => {
+      const best = bestOf(tgt, d.id, lvl);
+      return '<button type="button" class="dlg-card' + (d.isNew ? " is-new" : "") + '" data-dlg="' + d.id + '">' +
+        '<span class="ico">' + d.ico + "</span>" +
+        "<h3>" + esc(d.title) + "</h3>" +
+        '<span class="meta">' + d.turns.length + " Wechsel" + (d.isNew ? ' · <b class="new">Neu</b>' : "") + "</span>" +
+        (best ? '<span class="best">★ ' + best.ok + " / " + best.total + "</span>" : "") +
+        "</button>";
+    };
+    screen.innerHTML = head(TITLE(), list.length + " Alltagsgespräche · " + langName(tgt), "dlg-back") +
+      '<div class="ext-body dlg-menu-body">' +
+      '<div class="ext-card dlg-intro"><div class="ext-kicker">Rollenspiel</div>' +
       '<div class="ext-prompt">Die Lehrerin spricht – du antwortest.</div>' +
-      '<p class="ext-lead">Wähle in jedem Wechsel die passende Antwort oder sprich sie über „Selbst sprechen“ laut nach und vergleiche.</p></div>' +
-      listHtml + "</div>";
+      '<div class="dlg-level" role="radiogroup" aria-label="Stufe">' +
+      '<button type="button" class="ext-pill' + (lvl === "waehlen" ? " on" : "") + '" data-lvl="waehlen" role="radio" aria-checked="' + (lvl === "waehlen") + '">☝️ Antwort wählen</button>' +
+      '<button type="button" class="ext-pill' + (lvl === "bauen" ? " on" : "") + '" data-lvl="bauen" role="radio" aria-checked="' + (lvl === "bauen") + '">🧩 Selbst bauen</button>' +
+      "</div>" +
+      '<p class="ext-lead">' + (lvl === "bauen"
+        ? "Baue deine Antwort aus Wortkacheln oder tippe sie selbst."
+        : "Wähle in jedem Wechsel die passende Antwort aus 3 Möglichkeiten.") + "</p></div>" +
+      '<div class="dlg-grid">' + list.map(card).join("") + "</div></div>";
     wireGear();
     $("#dlg-back", screen).addEventListener("click", () => { stopAudio(); if (window.HOME) window.HOME.go("home"); });
-    screen.querySelectorAll("[data-dlg]").forEach((b) => b.addEventListener("click", () => {
-      const dlg = list.find((x) => x.id === b.dataset.dlg);
-      if (!dlg) return;
-      S = { tgt, dlg, i: 0, ok: 0, picked: null, checked: false, showHint: false, opts: null, history: [] };
-      playUrl(dlg.turns[0].qAud);
-      renderTurn();
-    }));
+    screen.querySelectorAll("[data-lvl]").forEach((b) => b.addEventListener("click", () => { setLevel(b.dataset.lvl); renderMenu(); }));
+    screen.querySelectorAll("[data-dlg]").forEach((b) => b.addEventListener("click", () => startDialog(list.find((x) => x.id === b.dataset.dlg), tgt)));
   }
 
-  function renderTurn() {
-    if (!S || S.i >= S.dlg.turns.length) return renderDone();
-    showOnly();
-    const dlg = S.dlg;
-    const t = dlg.turns[S.i];
-    const pct = Math.round((S.i / dlg.turns.length) * 100);
-    if (!S.opts) S.opts = shuffle([t.a].concat(t.wrong.map((w) => w[S.tgt] || w.vi)));
+  function startDialog(dlg, tgt) {
+    if (!dlg) return;
+    S = { tgt, dlg, level: getLevel(), i: 0, ok: 0, picked: null, checked: false, showHint: false, opts: null, history: [],
+      built: null, pool: null, typing: false, typed: "", verdict: null };
+    playUrl(dlg.turns[0].qAud);
+    renderTurn();
+  }
 
+  function teacherHtml(t, dlg) {
     let histHtml = "";
     if (S.history.length) {
       histHtml = S.history.slice(-1).map((h) =>
         '<div class="dlg-bubble learner" style="opacity:.78"><div class="who"><span>Du (vorher)</span></div><div class="txt" lang="' + S.tgt + '">' + esc(h.a) + "</div></div>"
       ).join("");
     }
-
-    const teacherBubble = '<div class="dlg-bubble teacher">' +
+    return histHtml + '<div class="dlg-bubble teacher">' +
       '<div class="who"><span>👩 ' + esc(dlg.role) + '</span><button type="button" class="dlg-hint-btn" id="dlg-play-q">🔊 Anhören</button></div>' +
       '<div class="txt" lang="' + S.tgt + '">' + esc(t.q) + "</div>" +
       (S.showHint || S.checked
         ? '<div class="de">' + esc(qText(t)) + "</div>"
         : '<button type="button" class="dlg-hint-btn" id="dlg-hint">Übersetzung zeigen</button>') +
       "</div>";
+  }
+
+  function recordMiss(t, dlg, options) {
+    if (!window.MEINE_FEHLER) return;
+    window.MEINE_FEHLER.recordWrong({
+      id: "dlg:" + S.tgt + ":" + dlg.id + ":" + S.i,
+      game: "💬 Dialog · " + dlg.title,
+      prompt: t.q + " (" + qText(t) + ")",
+      answer: t.a,
+      meaning: aText(t),
+      audioUrl: t.qAud,
+      options: options,
+    });
+  }
+
+  function wireCommon(t, dlg) {
+    wireGear();
+    $("#dlg-t-back", screen).addEventListener("click", () => { stopAudio(); renderMenu(); });
+    $("#dlg-play-q", screen).addEventListener("click", () => playUrl(t.qAud));
+    const hb = $("#dlg-hint", screen);
+    if (hb) hb.addEventListener("click", () => { S.showHint = true; renderTurn(); });
+    const pa = $("#dlg-play-a", screen);
+    if (pa) pa.addEventListener("click", () => playUrl(t.aAud));
+    const sa = $("#dlg-speak-a", screen);
+    if (sa && window.SPRECHEN && window.SPRECHEN.startCustom) {
+      sa.addEventListener("click", () => {
+        window.SPRECHEN.startCustom({
+          kind: "szene", id: "dlg-" + dlg.id + "-" + S.i, title: dlg.title + " · Antwort", emoji: dlg.ico, countLabel: "Satz",
+          items: [{ s: aText(t), t: t.a, audio: t.aAud }], startIdx: 0,
+          onBack: () => renderTurn(), onDone: () => renderTurn(),
+        });
+      });
+    }
+    const nx = $("#dlg-next", screen);
+    if (nx) nx.addEventListener("click", () => {
+      S.history.push(t);
+      S.i++;
+      Object.assign(S, { picked: null, checked: false, showHint: false, opts: null, built: null, pool: null, typed: "", verdict: null });
+      if (S.i < dlg.turns.length) playUrl(dlg.turns[S.i].qAud);
+      renderTurn();
+    });
+  }
+
+  function answerAudioRow() {
+    return '<div class="ext-audio-row" style="justify-content:flex-start;margin-top:4px">' +
+      '<button type="button" class="ext-play-slow" id="dlg-play-a" style="min-height:44px;padding:6px 14px">🔊 Antwort hören</button>' +
+      (window.SPRECHEN && window.SPRECHEN.startCustom
+        ? '<button type="button" class="ext-play-slow" id="dlg-speak-a" style="min-height:44px;padding:6px 14px">🎤 Selbst sprechen</button>'
+        : "") + "</div>";
+  }
+
+  function renderTurn() {
+    if (!S || S.i >= S.dlg.turns.length) return renderDone();
+    if (S.level === "bauen") return renderBuild();
+    showOnly();
+    const dlg = S.dlg;
+    const t = dlg.turns[S.i];
+    const pct = Math.round((S.i / dlg.turns.length) * 100);
+    if (!S.opts) S.opts = shuffle([t.a].concat(t.wrong.map((w) => w[S.tgt] || w.vi)));
 
     const optsHtml = '<div class="dlg-opts">' + S.opts.map((opt, idx) => {
       let cls = "";
@@ -321,30 +479,20 @@
       fbHtml = '<div class="ext-fb ' + (right ? "ok" : "bad") + '">' +
         '<div>' + (right ? "✓ Passende Antwort!" : "✗ Im Gespräch passt besser:") + "</div>" +
         '<div class="big-ans" lang="' + S.tgt + '">' + esc(t.a) + "</div>" +
-        '<div class="mean">' + esc(aText(t)) + "</div>" +
-        '<div class="ext-audio-row" style="justify-content:flex-start;margin-top:4px">' +
-        '<button type="button" class="ext-play-slow" id="dlg-play-a" style="min-height:44px;padding:6px 14px">🔊 Antwort hören</button>' +
-        (window.SPRECHEN && window.SPRECHEN.startCustom
-          ? '<button type="button" class="ext-play-slow" id="dlg-speak-a" style="min-height:44px;padding:6px 14px">🎤 Selbst sprechen</button>'
-          : "") +
-        "</div></div>";
+        '<div class="mean">' + esc(aText(t)) + "</div>" + answerAudioRow() + "</div>";
     }
 
     screen.innerHTML = head(dlg.ico + " " + dlg.title, "Wechsel " + (S.i + 1) + " / " + dlg.turns.length, "dlg-t-back") +
       '<div class="ext-body">' +
       '<div class="ext-prog"><div class="bar"><i style="width:' + pct + '%"></i></div><span class="cnt">' + (S.i + 1) + " / " + dlg.turns.length + "</span></div>" +
-      '<div class="dlg-chat">' + histHtml + teacherBubble + "</div>" +
+      '<div class="dlg-chat">' + teacherHtml(t, dlg) + "</div>" +
       '<div class="ext-card"><div class="ext-kicker">Deine Antwort</div>' + optsHtml + fbHtml + "</div></div>" +
       '<div class="ext-foot">' +
       (S.checked
         ? '<button type="button" class="btn btn-cta" id="dlg-next">Weiter →</button>'
         : '<button type="button" class="btn btn-cta" id="dlg-check"' + (S.picked == null ? " disabled" : "") + ">Antworten</button>") +
       "</div>";
-    wireGear();
-    $("#dlg-t-back", screen).addEventListener("click", () => { stopAudio(); (renderMenu)(); });
-    $("#dlg-play-q", screen).addEventListener("click", () => playUrl(t.qAud));
-    const hb = $("#dlg-hint", screen);
-    if (hb) hb.addEventListener("click", () => { S.showHint = true; renderTurn(); });
+    wireCommon(t, dlg);
     screen.querySelectorAll("[data-dlg-opt]").forEach((b) => b.addEventListener("click", () => {
       if (S.checked) return;
       S.picked = parseInt(b.dataset.dlgOpt, 10);
@@ -355,50 +503,92 @@
       if (S.picked == null) return;
       S.checked = true;
       const right = S.opts[S.picked] === t.a;
-      if (right) {
-        S.ok++;
-      } else if (window.MEINE_FEHLER) {
-        window.MEINE_FEHLER.recordWrong({
-          id: "dlg:" + S.tgt + ":" + dlg.id + ":" + S.i,
-          game: "💬 Dialog · " + dlg.title,
-          prompt: t.q + " (" + qText(t) + ")",
-          answer: t.a,
-          meaning: aText(t),
-          audioUrl: t.qAud,
-          options: [t.a].concat(t.wrong.map((w) => w[S.tgt] || w.vi)),
-        });
-      }
+      if (right) S.ok++;
+      else recordMiss(t, dlg, [t.a].concat(t.wrong.map((w) => w[S.tgt] || w.vi)));
       playUrl(t.aAud);
       renderTurn();
     });
-    const pa = $("#dlg-play-a", screen);
-    if (pa) pa.addEventListener("click", () => playUrl(t.aAud));
-    const sa = $("#dlg-speak-a", screen);
-    if (sa && window.SPRECHEN && window.SPRECHEN.startCustom) {
-      sa.addEventListener("click", () => {
-        window.SPRECHEN.startCustom({
-          kind: "szene",
-          id: "dlg-" + dlg.id + "-" + S.i,
-          title: dlg.title + " · Antwort",
-          emoji: dlg.ico,
-          countLabel: "Satz",
-          items: [{ s: aText(t), t: t.a, audio: t.aAud }],
-          startIdx: 0,
-          onBack: () => renderTurn(),
-          onDone: () => renderTurn(),
-        });
-      });
+  }
+
+  /* ---------- v67: Stufe „Selbst bauen“ ---------- */
+  function renderBuild() {
+    showOnly();
+    const dlg = S.dlg;
+    const t = dlg.turns[S.i];
+    const tgt = S.tgt;
+    const pct = Math.round((S.i / dlg.turns.length) * 100);
+    if (!S.pool) {
+      const tiles = tilesFor(t.a, tgt).concat(decoysFor(t, tgt));
+      S.pool = shuffle(tiles.map((w, idx) => ({ w, idx })));
+      S.built = [];
     }
-    const nx = $("#dlg-next", screen);
-    if (nx) nx.addEventListener("click", () => {
-      S.history.push(t);
-      S.i++;
-      S.picked = null;
-      S.checked = false;
-      S.showHint = false;
-      S.opts = null;
-      if (S.i < dlg.turns.length) playUrl(dlg.turns[S.i].qAud);
-      renderTurn();
+    const sep = tgt === "th" ? "" : " ";
+    const builtStr = S.built.map((id) => S.pool.find((p) => p.idx === id).w).join(sep);
+
+    const lineHtml = S.typing
+      ? '<input type="text" class="dlg-type" id="dlg-type" lang="' + tgt + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Antwort tippen …" value="' + esc(S.typed) + '"' + (S.checked ? " disabled" : "") + ">"
+      : '<div class="dlg-build-line' + (S.built.length ? "" : " empty") + '" id="dlg-line" lang="' + tgt + '">' +
+        (S.built.length
+          ? S.built.map((id) => { const p = S.pool.find((x) => x.idx === id); return '<button type="button" class="dlg-tile in" data-out="' + id + '"' + (S.checked ? " disabled" : "") + ">" + esc(p.w) + "</button>"; }).join("")
+          : '<span class="ph">Tippe die Wörter in der richtigen Reihenfolge an.</span>') + "</div>";
+    const poolHtml = S.typing ? "" : '<div class="dlg-pool" lang="' + tgt + '">' + S.pool.map((p) => {
+      const used = S.built.indexOf(p.idx) >= 0;
+      return '<button type="button" class="dlg-tile' + (used ? " used" : "") + '" data-in="' + p.idx + '"' + (used || S.checked ? " disabled" : "") + ">" + esc(p.w) + "</button>";
+    }).join("") + "</div>";
+
+    let fbHtml = "";
+    if (S.checked) {
+      const v = S.verdict;
+      const cls = v.kind === "bad" ? "bad" : "ok";
+      const msg = v.kind === "ok" ? "✓ Richtig!" : v.kind === "alt" ? "✓ Auch richtig! Gemeint war:" : (v.tone ? "✗ Fast – achte auf die Tonzeichen. Richtig ist:" : "✗ So ist es richtig:");
+      fbHtml = '<div class="ext-fb ' + cls + (v.kind === "alt" ? " alt" : "") + '">' +
+        "<div>" + msg + "</div>" +
+        '<div class="big-ans" lang="' + tgt + '">' + esc(t.a) + "</div>" +
+        '<div class="mean">' + esc(aText(t)) + "</div>" + answerAudioRow() + "</div>";
+    }
+
+    screen.innerHTML = head(dlg.ico + " " + dlg.title, "Wechsel " + (S.i + 1) + " / " + dlg.turns.length + " · Selbst bauen", "dlg-t-back") +
+      '<div class="ext-body">' +
+      '<div class="ext-prog"><div class="bar"><i style="width:' + pct + '%"></i></div><span class="cnt">' + (S.i + 1) + " / " + dlg.turns.length + "</span></div>" +
+      '<div class="dlg-chat">' + teacherHtml(t, dlg) + "</div>" +
+      '<div class="ext-card dlg-build-card"><div class="dlg-build-top"><div class="ext-kicker">Deine Antwort · ' + esc(langName(tgt)) + "</div>" +
+      (S.checked ? "" : '<button type="button" class="dlg-hint-btn" id="dlg-mode">' + (S.typing ? "🧩 Kacheln" : "⌨️ Tippen") + "</button>") + "</div>" +
+      '<div class="dlg-say">Sag: <b>' + esc(aText(t)) + "</b></div>" +
+      lineHtml + poolHtml + fbHtml + "</div></div>" +
+      '<div class="ext-foot">' +
+      (S.checked
+        ? '<button type="button" class="btn btn-cta" id="dlg-next">Weiter →</button>'
+        : (S.typing ? "" : '<button type="button" class="btn btn-ghost" id="dlg-reset"' + (S.built.length ? "" : " disabled") + ">↺ Leeren</button>") +
+          '<button type="button" class="btn btn-cta" id="dlg-check"' + ((S.typing ? S.typed.trim() : S.built.length) ? "" : " disabled") + ">Prüfen</button>") +
+      "</div>";
+    wireCommon(t, dlg);
+    const md = $("#dlg-mode", screen);
+    if (md) md.addEventListener("click", () => { S.typing = !S.typing; renderBuild(); if (S.typing) { const i = $("#dlg-type", screen); if (i) i.focus(); } });
+    screen.querySelectorAll("[data-in]").forEach((b) => b.addEventListener("click", () => {
+      if (S.checked) return; const id = parseInt(b.dataset.in, 10);
+      if (S.built.indexOf(id) < 0) S.built.push(id); renderBuild();
+    }));
+    screen.querySelectorAll("[data-out]").forEach((b) => b.addEventListener("click", () => {
+      if (S.checked) return; const id = parseInt(b.dataset.out, 10);
+      S.built = S.built.filter((x) => x !== id); renderBuild();
+    }));
+    const rs = $("#dlg-reset", screen);
+    if (rs) rs.addEventListener("click", () => { S.built = []; renderBuild(); });
+    const inp = $("#dlg-type", screen);
+    if (inp) {
+      inp.addEventListener("input", () => { S.typed = inp.value; const ck = $("#dlg-check", screen); if (ck) ck.disabled = !inp.value.trim(); });
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { const ck = $("#dlg-check", screen); if (ck && !ck.disabled) ck.click(); } });
+    }
+    const ck = $("#dlg-check", screen);
+    if (ck) ck.addEventListener("click", () => {
+      const given = S.typing ? S.typed : builtStr;
+      if (!String(given).trim()) return;
+      S.verdict = judge(given, t, tgt);
+      S.checked = true;
+      if (S.verdict.kind !== "bad") S.ok++;
+      else recordMiss(t, dlg, [t.a].concat(t.wrong.map((w) => w[tgt] || w.vi)));
+      playUrl(t.aAud);
+      renderBuild();
     });
   }
 
@@ -407,34 +597,37 @@
     const dlg = S.dlg;
     const total = dlg.turns.length;
     const ok = S.ok;
+    saveBest(S.tgt, dlg.id, S.level, ok, total);
+    const best = bestOf(S.tgt, dlg.id, S.level);
     const canSpeak = !!(window.SPRECHEN && window.SPRECHEN.startCustom);
     screen.innerHTML = head(dlg.ico + " " + dlg.title, "Gespräch beendet", "dlg-d-back") +
       '<div class="ext-body"><div class="ext-card ext-done">' +
       '<div class="ico">' + (ok === total ? "🎉" : "💬") + "</div>" +
       '<div class="score">' + ok + " / " + total + "</div>" +
+      '<div class="dlg-done-lvl">' + (S.level === "bauen" ? "🧩 Selbst bauen" : "☝️ Antwort wählen") + (best ? " · Bestwert " + best.ok + " / " + best.total : "") + "</div>" +
       '<p class="ext-lead">' + (ok === total ? "Das Gespräch lief wie am Schnürchen!" : "Unsichere Antworten wurden unter „Meine Fehler“ gespeichert.") + "</p>" +
-      (canSpeak ? '<button type="button" class="ext-play-big" id="dlg-speak-all" style="margin-top:6px">🎤 Alle 5 Antworten sprechen</button>' : "") +
-      "</div></div>" +
+      '<div class="dlg-done-btns">' +
+      '<button type="button" class="ext-play-big" id="dlg-again">↻ Nochmal</button>' +
+      (S.level === "waehlen" ? '<button type="button" class="ext-play-big" id="dlg-lvl-up">🧩 Jetzt selbst bauen</button>' : "") +
+      (canSpeak ? '<button type="button" class="ext-play-big" id="dlg-speak-all">🎤 Alle ' + total + " Antworten sprechen</button>" : "") +
+      "</div></div></div>" +
       '<div class="ext-foot"><button type="button" class="btn btn-ghost" id="dlg-to-menu">Alle Dialoge</button><button type="button" class="btn btn-cta" id="dlg-home">Startseite</button></div>';
     wireGear();
-    $("#dlg-d-back", screen).addEventListener("click", () => { stopAudio(); (renderMenu)(); });
+    $("#dlg-d-back", screen).addEventListener("click", () => { stopAudio(); renderMenu(); });
     $("#dlg-to-menu", screen).addEventListener("click", renderMenu);
     $("#dlg-home", screen).addEventListener("click", () => { stopAudio(); if (window.HOME) window.HOME.go("home"); });
+    $("#dlg-again", screen).addEventListener("click", () => startDialog(dlg, S.tgt));
+    const up = $("#dlg-lvl-up", screen);
+    if (up) up.addEventListener("click", () => { setLevel("bauen"); startDialog(dlg, S.tgt); });
     const sa = $("#dlg-speak-all", screen);
     if (sa) sa.addEventListener("click", () => {
       window.SPRECHEN.startCustom({
-        kind: "szene",
-        id: "dlg-all-" + dlg.id,
-        title: dlg.title + " · Sprechen",
-        emoji: dlg.ico,
-        countLabel: "Antwort",
-        items: dlg.turns.map((x) => ({ s: aText(x), t: x.a, audio: x.aAud })),
-        startIdx: 0,
-        onBack: () => renderDone(),
-        onDone: () => renderDone(),
+        kind: "szene", id: "dlg-all-" + dlg.id, title: dlg.title + " · Sprechen", emoji: dlg.ico, countLabel: "Antwort",
+        items: dlg.turns.map((x) => ({ s: aText(x), t: x.a, audio: x.aAud })), startIdx: 0,
+        onBack: () => renderDone(), onDone: () => renderDone(),
       });
     });
   }
 
-  window.DIALOG_ROLLENSPIEL = { open: renderMenu, DIALOGS };
+  window.DIALOG_ROLLENSPIEL = { open: renderMenu, DIALOGS, dialogsFor, tilesFor, decoysFor, judge, normAns, state: () => S };
 })();
