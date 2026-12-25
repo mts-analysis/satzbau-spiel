@@ -6,6 +6,31 @@
   "use strict";
   const IX = { vi: 0, th: 1, es: 2, en: 3 };
   const D = {
+    // v72 Chat mit Abzweig
+    "Chat mit Abzweig": ["Trò chuyện có nhánh rẽ","แชทแบบมีทางแยก","Chat con ramificaciones","Branching chat"],
+    "# Szenen": ["# tình huống","# ฉาก","# escenas","# scenes"],
+    "Jede Antwort führt das Gespräch anders weiter.": ["Mỗi câu trả lời sẽ dẫn cuộc trò chuyện theo một hướng khác.","คำตอบแต่ละแบบจะทำให้บทสนทนาดำเนินไปต่างกัน","Cada respuesta lleva la conversación por un camino distinto.","Each answer takes the conversation in a different direction."],
+    "Wähle eine Antwort oder tippe sie selbst. Am Ende siehst du, welches Ende du erreicht hast, und kannst einen anderen Weg probieren.": ["Chọn một câu trả lời hoặc tự gõ. Cuối cùng bạn sẽ thấy mình đã đến kết thúc nào và có thể thử một hướng khác.","เลือกคำตอบหรือพิมพ์เอง เมื่อจบคุณจะเห็นว่าได้ตอนจบแบบไหน และลองเส้นทางอื่นได้","Elige una respuesta o escríbela tú. Al final verás a qué final llegaste y podrás probar otro camino.","Choose an answer or type it yourself. At the end you see which ending you reached and can try another path."],
+    "Tippe auf 🔊, um die Nachricht noch einmal zu hören. Mit „Übersetzung zeigen“ siehst du die Bedeutung.": ["Chạm vào 🔊 để nghe lại tin nhắn. Với „Hiện bản dịch“ bạn sẽ thấy nghĩa.","แตะ 🔊 เพื่อฟังข้อความอีกครั้ง ใช้ „แสดงคำแปล“ เพื่อดูความหมาย","Toca 🔊 para volver a escuchar el mensaje. Con «Mostrar traducción» ves el significado.","Tap 🔊 to hear the message again. Use “Show translation” to see the meaning."],
+    "Tipp": ["Mẹo","เคล็ดลับ","Consejo","Tip"],
+    "Du": ["Bạn","คุณ","Tú","You"],
+    "Übersetzung": ["Bản dịch","คำแปล","Traducción","Translation"],
+    "Senden": ["Gửi","ส่ง","Enviar","Send"],
+    "Alle Szenen": ["Tất cả tình huống","ทุกฉาก","Todas las escenas","All scenes"],
+    "schreibt …": ["đang nhập …","กำลังพิมพ์ …","escribiendo …","typing …"],
+    "Das passt zu keiner der Antworten.": ["Câu này không khớp với câu trả lời nào.","ไม่ตรงกับคำตอบใดเลย","No coincide con ninguna de las respuestas.","That doesn't match any of the answers."],
+    "Fast – achte auf die Tonzeichen.": ["Gần đúng – chú ý dấu thanh.","เกือบแล้ว – ระวังวรรณยุกต์","Casi: fíjate en los tonos.","Almost – watch the tone marks."],
+    "Gespeichert unter „Meine Fehler“.": ["Đã lưu vào „Lỗi của tôi“.","บันทึกไว้ใน „ข้อผิดพลาดของฉัน“","Guardado en «Mis errores».","Saved under “My mistakes”."],
+    "Mit „Nochmal“ kannst du einen anderen Weg probieren.": ["Với „Làm lại“ bạn có thể thử một hướng khác.","กด „อีกครั้ง“ เพื่อลองเส้นทางอื่น","Con «Otra vez» puedes probar otro camino.","With “Again” you can try another path."],
+    "Beste:": ["Tốt nhất:","ดีที่สุด:","Mejor:","Best:"],
+    "# Sterne": ["# sao","# ดาว","# estrellas","# stars"],
+    "# von 3 Sternen": ["# trên 3 sao","# จาก 3 ดาว","# de 3 estrellas","# of 3 stars"],
+    "Grab-Fahrt": ["Đi Grab","นั่ง Grab","Viaje en Grab","Grab ride"],
+    "Im Restaurant bestellen": ["Gọi món ở nhà hàng","สั่งอาหารที่ร้าน","Pedir en el restaurante","Ordering at a restaurant"],
+    "Auf dem Markt handeln": ["Mặc cả ở chợ","ต่อราคาที่ตลาด","Regatear en el mercado","Haggling at the market"],
+    "In der Apotheke": ["Ở hiệu thuốc","ที่ร้านขายยา","En la farmacia","At the pharmacy"],
+    "Grab-Fahrerin": ["Tài xế Grab","คนขับ Grab","Conductora de Grab","Grab driver"],
+    "Verkäuferin": ["Người bán hàng","แม่ค้า","Vendedora","Vendor"],
     // v70 Lesen & Verstehen
     "Lesen & Verstehen": ["Đọc hiểu","อ่านและเข้าใจ","Leer y comprender","Read & Understand"],
     "Texte lesen, Fragen beantworten": ["Đọc bài, trả lời câu hỏi","อ่านข้อความ ตอบคำถาม","Leer textos, responder preguntas","Read texts, answer questions"],
