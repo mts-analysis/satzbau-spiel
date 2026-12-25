@@ -6,6 +6,29 @@
   "use strict";
   const IX = { vi: 0, th: 1, es: 2, en: 3 };
   const D = {
+    // v70 Lesen & Verstehen
+    "Lesen & Verstehen": ["Đọc hiểu","อ่านและเข้าใจ","Leer y comprender","Read & Understand"],
+    "Texte lesen, Fragen beantworten": ["Đọc bài, trả lời câu hỏi","อ่านข้อความ ตอบคำถาม","Leer textos, responder preguntas","Read texts, answer questions"],
+    "# Texte": ["# bài đọc","# ข้อความ","# textos","# texts"],
+    "# von # gelesen": ["Đã đọc # / #","อ่านแล้ว # จาก #","# de # leídos","# of # read"],
+    "Lies einen kurzen Alltagstext und beantworte die Fragen dazu.": ["Đọc một đoạn văn ngắn về đời sống hằng ngày và trả lời các câu hỏi.","อ่านข้อความสั้น ๆ ในชีวิตประจำวัน แล้วตอบคำถาม","Lee un texto corto de la vida diaria y responde a las preguntas.","Read a short everyday text and answer the questions."],
+    "▶ Weiterlesen": ["▶ Đọc tiếp","▶ อ่านต่อ","▶ Seguir leyendo","▶ Continue reading"],
+    "Weiterlesen": ["Đọc tiếp","อ่านต่อ","Seguir leyendo","Continue reading"],
+    "↻ Nochmal lesen": ["↻ Đọc lại","↻ อ่านอีกครั้ง","↻ Leer otra vez","↻ Read again"],
+    "Nochmal lesen": ["Đọc lại","อ่านอีกครั้ง","Leer otra vez","Read again"],
+    "Tippe auf ein unterstrichenes Wort, um die Bedeutung zu sehen.": ["Chạm vào một từ được gạch chân để xem nghĩa.","แตะคำที่มีขีดเส้นใต้เพื่อดูความหมาย","Toca una palabra subrayada para ver su significado.","Tap an underlined word to see its meaning."],
+    "Zu den Fragen →": ["Đến câu hỏi →","ไปที่คำถาม →","A las preguntas →","To the questions →"],
+    "Richtig oder falsch?": ["Đúng hay sai?","ถูกหรือผิด?","¿Verdadero o falso?","True or false?"],
+    "Wortschatz": ["Từ vựng","คำศัพท์","Vocabulario","Vocabulary"],
+    "Frage zum Text": ["Câu hỏi về bài đọc","คำถามเกี่ยวกับข้อความ","Pregunta sobre el texto","Question about the text"],
+    "Frage # von #": ["Câu # / #","คำถาม # จาก #","Pregunta # de #","Question # of #"],
+    "Text": ["Bài đọc","ข้อความ","Texto","Text"],
+    "Leider falsch.": ["Tiếc quá, sai rồi.","เสียใจด้วย ผิด","Lo siento, incorrecto.","Sorry, that's wrong."],
+    "Richtige Antwort:": ["Đáp án đúng:","คำตอบที่ถูก:","Respuesta correcta:","Correct answer:"],
+    "Auswertung": ["Kết quả","ผลลัพธ์","Resultado","Results"],
+    "Alle Texte": ["Tất cả bài đọc","ข้อความทั้งหมด","Todos los textos","All texts"],
+    "Nächster Text →": ["Bài tiếp theo →","ข้อความถัดไป →","Siguiente texto →","Next text →"],
+    "Die Texte konnten nicht geladen werden. Bitte prüfe die Internetverbindung.": ["Không tải được bài đọc. Vui lòng kiểm tra kết nối mạng.","โหลดข้อความไม่ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต","No se pudieron cargar los textos. Comprueba tu conexión a internet.","The texts could not be loaded. Please check your internet connection."],
     // v69 Satz-Schmiede
     "Satz-Schmiede": ["Luyện gõ câu","ฝึกพิมพ์ประโยค","Forja de frases","Sentence Forge"],
     "Ganze Sätze tippen": ["Gõ cả câu","พิมพ์ทั้งประโยค","Escribir frases completas","Type whole sentences"],

@@ -1,0 +1,77 @@
+/* easy Talk v70 – 📰 Lesen & Verstehen (V1.2-Standard: große Schrift, Platz genutzt, einzeilige feste Knopfleiste, Zahnrad immer erreichbar) */
+#screen-lesen .ext-body{gap:12px}
+#screen-lesen .ext-foot .btn{white-space:nowrap;min-width:0}
+#screen-lesen .ext-foot .btn-ghost{padding:0 14px;flex:0 1 auto;min-width:0}
+#screen-lesen .ext-foot .btn-cta{flex:1 1 auto;padding:0 14px}
+#screen-lesen .ext-head h2{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:clamp(18px,4.9vw,24px);overflow-wrap:anywhere}
+/* Übersicht */
+.ls-intro{margin:0;font-size:clamp(17px,4.6vw,21px);font-weight:750;line-height:1.4;color:var(--ink)}
+.ls-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ls-tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 10px;border-radius:18px;border:2px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-card);min-width:0}
+.ls-tab .ico{font-size:24px;line-height:1}
+.ls-tab .nm{font-size:clamp(15px,4.2vw,19px);font-weight:850;color:var(--jade);line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.ls-tab .pg{font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap}
+.ls-tab .bar{width:80%;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.ls-tab .bar i{display:block;height:100%;background:var(--jade);border-radius:99px}
+.ls-tab.on{border-color:var(--jade);background:linear-gradient(180deg,var(--surface),var(--jade-soft));box-shadow:0 0 0 4px color-mix(in srgb,var(--jade) 16%,transparent)}
+.ls-cards{display:grid;grid-template-columns:1fr;gap:10px}
+.ls-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:12px 14px;border-radius:20px;border:2px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-card);min-width:0}
+.ls-card-top{display:flex;align-items:center;gap:10px;width:100%;min-width:0}
+.ls-card .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--jade-soft);flex:0 0 auto}
+.ls-card .gn{font-size:clamp(17px,4.6vw,20px);font-weight:850;color:var(--jade);line-height:1.2;overflow-wrap:anywhere;min-width:0}
+.ls-card .sn{font-size:clamp(16px,4.3vw,19px);font-weight:650;color:var(--muted);line-height:1.35;overflow-wrap:anywhere;width:100%}
+.ls-card .bs{font-size:14px;font-weight:900;color:var(--amber-deep,#C4893A)}
+.ls-card .bs.full{color:var(--ok)}
+.ls-card .bs.new{color:var(--muted)}
+.ls-card.done{border-color:color-mix(in srgb,var(--jade) 35%,var(--line))}
+/* Text */
+.ls-audio{display:flex;gap:10px}
+.ls-audio .ext-play-slow{flex:1 1 0;margin:0;min-height:52px;padding:8px 12px;white-space:nowrap}
+.ls-text{font-size:clamp(22px,5.9vw,28px);font-weight:650;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+.ls-text .ls-line{min-height:1em}
+.ls-text .ls-gap{height:.5em}
+.ls-text .ls-line:first-child{font-weight:850;color:var(--jade)}
+.ls-tip{all:unset;cursor:pointer;border-bottom:3px dotted color-mix(in srgb,var(--jade) 60%,transparent);border-radius:4px;padding:0 1px;-webkit-tap-highlight-color:transparent}
+.ls-tip.on{background:color-mix(in srgb,var(--amber) 55%,transparent);border-bottom-color:var(--amber-deep,#C4893A);color:var(--ink)}
+.ls-tipbar{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;padding:12px 16px;border-radius:18px;border:2px solid var(--line);background:var(--surface);box-shadow:var(--shadow-card);margin-top:auto}
+.ls-tipbar.on{border-color:var(--amber-deep,#C4893A)}
+.ls-tipbar .hint{font-size:clamp(15px,4vw,17px);font-weight:700;color:var(--muted)}
+.ls-tipbar .w{font-size:clamp(22px,6vw,28px);font-weight:850;color:var(--jade);overflow-wrap:anywhere}
+.ls-tipbar .ar{font-size:20px;font-weight:800;color:var(--muted)}
+.ls-tipbar .m{font-size:clamp(20px,5.4vw,24px);font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+/* Fragen */
+.ls-peek{border-radius:18px;border:2px solid var(--line);background:var(--surface);padding:8px 14px}
+.ls-peek summary{cursor:pointer;font-size:17px;font-weight:850;color:var(--jade);min-height:32px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+.ls-peek summary::-webkit-details-marker{display:none}
+.ls-peek summary::after{content:"▾";font-size:18px;color:var(--muted);transition:transform .15s}
+.ls-peek[open] summary::after{transform:rotate(180deg)}
+.ls-peek .ls-plain{font-size:clamp(18px,4.8vw,22px);line-height:1.5;padding:6px 0 4px}
+.ls-qcard{gap:12px;flex:1 0 auto}
+.ls-prompt{font-size:clamp(22px,6vw,28px);font-weight:850;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.ls-opts{display:grid;grid-template-columns:1fr;gap:10px}
+.ls-opts.words,.ls-opts.rf{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ls-opt{min-height:62px;padding:10px 14px;border-radius:18px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:clamp(19px,5.2vw,23px);font-weight:800;line-height:1.25;text-align:left;box-shadow:var(--shadow-card);overflow-wrap:anywhere}
+.ls-opts.words .ls-opt,.ls-opts.rf .ls-opt{text-align:center;font-size:clamp(22px,6vw,26px)}
+.ls-opt.ok{border-color:var(--ok-bd,var(--ok));background:var(--ok-bg)}
+.ls-opt.bad{border-color:var(--bad-bd,var(--bad));background:var(--bad-bg)}
+.ls-opt:disabled{opacity:1;color:var(--ink)}
+.ls-fb{font-size:clamp(18px,4.8vw,21px);font-weight:800}
+.ls-fb-ans{margin-top:4px;overflow-wrap:anywhere}
+.ls-fb-ans .k{font-weight:700;color:var(--muted)}
+@media (min-width:700px){
+  .ls-intro{font-size:22px}
+  .ls-cards{grid-template-columns:1fr 1fr;gap:14px}
+  .ls-cards>.ls-card:last-child:nth-child(odd){grid-column:1/-1}
+  .ls-card{padding:16px 18px;gap:8px}
+  .ls-card .ico{width:48px;height:48px;font-size:26px}
+  .ls-card .gn{font-size:22px}
+  .ls-card .sn{font-size:20px}
+  .ls-tab{padding:14px 8px}
+  .ls-tab .nm{font-size:22px}
+  .ls-tab .pg{font-size:15px}
+  .ls-text{font-size:32px;padding:24px 28px}
+  .ls-prompt{font-size:32px}
+  .ls-opt{font-size:25px;min-height:72px}
+  .ls-opts.words .ls-opt,.ls-opts.rf .ls-opt{font-size:28px}
+  .ls-opts:not(.words):not(.rf){grid-template-columns:1fr 1fr}
+}
