@@ -1,0 +1,132 @@
+/* easy Talk v71 – 🗂️ Karteikasten & 🎧 Hör-Vokabel (V1.2-Standard: große Schrift, Platz genutzt, einzeilige feste Knopfleiste, Zahnrad erreichbar) */
+#screen-vokueb .ext-body{gap:10px}
+#screen-vokueb .ext-foot .btn{white-space:nowrap;min-width:0;padding:0 12px}
+#screen-vokueb .ext-head h2{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;font-size:clamp(16px,4.3vw,22px);overflow-wrap:anywhere}
+/* A–Z-Leiste */
+.vk-letters{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 2px 6px;scrollbar-width:thin;flex:0 0 auto}
+.vk-letter{flex:0 0 auto;min-width:46px;min-height:52px;padding:4px 8px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;font-weight:850;line-height:1.1;box-shadow:var(--shadow-card)}
+.vk-letter small{font-size:11px;font-weight:800;color:var(--muted)}
+.vk-letter.on{border-color:var(--jade);background:linear-gradient(180deg,var(--surface),var(--jade-soft));color:var(--jade);box-shadow:0 0 0 3px color-mix(in srgb,var(--jade) 16%,transparent)}
+.vk-letter.on small{color:var(--jade)}
+.vk-letter.empty{opacity:.35;box-shadow:none;cursor:default}
+.vk-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto}
+.vk-sort{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:var(--ink);min-height:40px;cursor:pointer}
+.vk-sort input{width:22px;height:22px;accent-color:var(--jade)}
+.vk-count{font-size:15px;font-weight:800;color:var(--muted);white-space:nowrap}
+.vk-intro{margin:0;font-size:clamp(15px,4vw,18px);font-weight:700;color:var(--muted);line-height:1.35}
+/* Modus-Karten füllen den Platz */
+.vk-modes{display:grid;grid-template-columns:1fr;gap:12px;flex:1 0 auto}
+.vk-mode{justify-content:flex-start;gap:10px}
+.vk-mode-h{display:flex;align-items:center;gap:10px;font-size:clamp(21px,5.6vw,26px);font-weight:850;color:var(--jade)}
+.vk-mode-h .ico{font-size:28px}
+.vk-mode-s{margin:0;font-size:clamp(16px,4.3vw,19px);font-weight:650;color:var(--muted);line-height:1.35}
+.vk-stats{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:clamp(16px,4.3vw,19px);font-weight:700;color:var(--ink)}
+.vk-stats b{color:var(--terra,#C0603A);font-size:1.15em}
+.vk-boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vk-box{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:16px;border:2px solid var(--line);background:var(--bg);min-width:0}
+.vk-box .bn{font-size:14px;font-weight:800;color:var(--muted);text-align:center;overflow-wrap:break-word;hyphens:manual}
+.vk-box .bc{font-size:clamp(22px,6vw,28px);font-weight:900;color:var(--jade);line-height:1.1}
+.vk-box .bd{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.vk-box.bnew .bc{color:var(--amber-deep,#C4893A)}
+.vk-start{min-height:54px;font-size:clamp(17px,4.6vw,20px);font-weight:850;border-radius:16px;margin-top:auto}
+.vk-done{margin-top:auto;padding:12px;border-radius:16px;background:var(--jade-soft);color:var(--jade);font-size:clamp(17px,4.6vw,20px);font-weight:850;text-align:center}
+/* Karteikasten-Karte */
+.vk-card{flex:1 0 auto;align-items:center;justify-content:center;text-align:center;gap:16px;cursor:pointer;padding:24px 16px}
+.vk-kicker{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.vk-prompt{font-size:clamp(30px,8.5vw,44px);font-weight:850;color:var(--ink);line-height:1.2;overflow-wrap:anywhere}
+.vk-hint{font-size:clamp(17px,4.6vw,20px);font-weight:750;color:var(--muted);margin-top:10px}
+.vk-divider{width:60%;height:2px;background:var(--line);border-radius:2px}
+.vk-answer{font-size:clamp(32px,9vw,48px);font-weight:900;color:var(--jade);line-height:1.2;overflow-wrap:anywhere}
+.vk-audio{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%}
+.vk-audio .vk-play{flex:1 1 0;margin:0;min-height:52px;padding:8px 12px;white-space:nowrap;font-size:clamp(16px,4.4vw,19px);max-width:260px}
+.vk-audio .vk-play[hidden]{display:none}
+.vk-foot .vk-again{background:var(--surface);color:var(--bad);border:2px solid var(--bad-bd,var(--bad))}
+.vk-foot .vk-know{background:var(--ok);border-color:var(--ok)}
+/* Hör-Vokabel */
+.vk-hear{flex:1 0 auto;align-items:stretch;gap:12px}
+.vk-hear-ico{font-size:clamp(44px,12vw,64px);text-align:center;line-height:1}
+.vk-audio.big .vk-play{min-height:60px;font-size:clamp(18px,5vw,22px)}
+.vk-q{font-size:clamp(18px,4.8vw,22px);font-weight:800;color:var(--muted);text-align:center}
+.vk-opts{display:grid;grid-template-columns:1fr;gap:10px;flex:1 0 auto;align-content:stretch}
+.vk-opt{min-height:62px;padding:10px 14px;border-radius:18px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:clamp(20px,5.4vw,24px);font-weight:800;line-height:1.25;text-align:center;box-shadow:var(--shadow-card);overflow-wrap:anywhere}
+.vk-opt.ok{border-color:var(--ok-bd,var(--ok));background:var(--ok-bg)}
+.vk-opt.bad{border-color:var(--bad-bd,var(--bad));background:var(--bad-bg)}
+.vk-opt:disabled{opacity:1;color:var(--ink)}
+.vk-fb{font-size:clamp(18px,4.8vw,21px);font-weight:850;text-align:center}
+.vk-fb.ok{color:var(--ok)}
+.vk-fb.bad{color:var(--bad)}
+.vk-fb-ans{margin-top:4px;font-size:clamp(20px,5.4vw,24px);color:var(--ink);overflow-wrap:anywhere}
+/* Ergebnis */
+.vk-result{flex:1 0 auto;align-items:center;justify-content:center;text-align:center;gap:10px}
+.vk-res-ico{font-size:56px;line-height:1}
+.vk-res-h{font-size:clamp(24px,6.5vw,30px);font-weight:900;color:var(--jade)}
+.vk-res-n{font-size:clamp(40px,11vw,60px);font-weight:900;color:var(--ink)}
+.vk-res-l{font-size:clamp(17px,4.6vw,20px);font-weight:750;color:var(--muted)}
+.vk-saved{margin:6px 0 0;font-size:16px;font-weight:700;color:var(--muted)}
+@media (min-width:700px){
+  .vk-letter{min-width:56px;min-height:60px;font-size:24px}
+  .vk-letter small{font-size:13px}
+  .vk-modes{grid-template-columns:1fr 1fr;gap:16px}
+  .vk-boxes{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .vk-prompt{font-size:52px}
+  .vk-answer{font-size:56px}
+  .vk-opts{grid-template-columns:1fr 1fr}
+  .vk-opt{font-size:26px;min-height:84px}
+}
+/* v71 Nachbesserung: iPad-Platz in der Übersicht füllen (nur ab 700px Breite; iPhone unverändert) */
+.vk-ipad{display:none}
+@media (min-width:700px){
+  .vk-ipad{display:flex}
+  .vk-modes{align-items:stretch}
+  .vk-mode{gap:14px}
+  .vk-mode-h{font-size:32px}
+  .vk-mode-h .ico{font-size:38px}
+  .vk-mode-s{font-size:22px}
+  .vk-stats{font-size:22px}
+  .vk-boxes{grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+  .vk-khow{flex:1 1 auto}
+  .vk-box{justify-content:center;gap:4px;padding:10px 6px;border-radius:20px}
+  .vk-box .bn{font-size:20px}
+  .vk-box .bc{font-size:46px}
+  .vk-box .bd{font-size:16px}
+  .vk-khow{flex-direction:column;gap:10px}
+  .vk-hextra{flex-direction:column;gap:14px;flex:1 1 auto}
+  .vk-hstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .vk-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 6px;border-radius:20px;border:2px solid var(--line);background:var(--bg);min-width:0;text-align:center}
+  .vk-stat .si{font-size:34px;line-height:1}
+  .vk-stat .sv{font-size:40px;font-weight:900;color:var(--jade);line-height:1.1}
+  .vk-stat.best .sv{color:var(--amber-deep,#C4893A)}
+  .vk-stat.bad .sv{color:var(--bad)}
+  .vk-stat .sl{font-size:18px;font-weight:800;color:var(--muted);overflow-wrap:anywhere;line-height:1.2}
+  .vk-how-h{font-size:22px;font-weight:850;color:var(--jade)}
+  .vk-how{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;flex:1 1 auto;justify-content:space-evenly}
+  .vk-how li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:var(--jade-soft);font-size:20px;font-weight:750;color:var(--ink);line-height:1.25}
+  .vk-how .hi{font-size:34px;line-height:1;flex:0 0 auto}
+  .vk-start{min-height:64px;font-size:24px}
+  .vk-done{font-size:22px}
+}
+@media (min-width:1000px){
+  .vk-box .bc{font-size:44px}
+  .vk-stat .sv{font-size:46px}
+}
+/* iPad hochkant (schmaler): etwas kompakter, damit beide Start-Knöpfe ohne Scrollen sichtbar sind */
+@media (min-width:700px) and (max-width:899px){
+  #screen-vokueb .ext-body{gap:8px;padding-bottom:8px}
+  .vk-letters{padding-bottom:2px}
+  .vk-mode{gap:10px;padding:14px 14px}
+  .vk-mode-h{font-size:28px}
+  .vk-mode-s{font-size:20px}
+  .vk-box{padding:8px 4px}
+  .vk-box .bc{font-size:42px}
+  .vk-stat{padding:8px 6px}
+  .vk-stat .si{font-size:28px}
+  .vk-stat .sv{font-size:34px}
+  .vk-stat .sl{font-size:16px}
+  .vk-hextra{gap:10px}
+  .vk-hstats{gap:10px}
+  .vk-how{gap:8px}
+  .vk-how li{padding:8px 10px;font-size:19px}
+  .vk-how .hi{font-size:30px}
+  .vk-how-h{font-size:20px}
+  .vk-start{min-height:58px;font-size:22px}
+}

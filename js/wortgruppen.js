@@ -59,6 +59,7 @@
     const tiles = [tile('data-wg-open="fragen"', "❓", U("fragen"), U("fragenSub"))]
       .concat(D().order.map((c) => { const k = D().cats[c]; return tile(`data-wg-open="${c}"`, k.emoji, M(k.title), M(k.sub)); }))
       .concat(window.VOKABEL_STUFEN ? [tile('data-wg-open="vstufen"', "🪜", VST("title"), VST("tileSub"), "hm-wide")] : [])
+      .concat(window.VOKABEL_UEBUNGEN ? [tile('data-wg-open="kartei"', "🗂️", window.VOKABEL_UEBUNGEN.t("kartei"), window.VOKABEL_UEBUNGEN.t("karteiSub")), tile('data-wg-open="hoervok"', "🎧", window.VOKABEL_UEBUNGEN.t("hoer"), window.VOKABEL_UEBUNGEN.t("hoerSub"))] : [])
       .concat([tile('data-wg-open="vokabeln"', "📚", U("vokabeln"), U("vokabelnSub"), "link hm-wide")]).join("");
     root.innerHTML = `<div class="hm-head"><button class="icon-btn" id="wg-menu-back" aria-label="Zur Startseite" title="Zur Startseite">←</button>
         <div class="game-meta"><div class="where">easy Talk</div><h2 data-noi18n>${esc(U("wortgruppen"))}</h2></div>
@@ -76,6 +77,7 @@
       if (k === "fragen") { window.HOME.setWgFrom && window.HOME.setWgFrom(); A.pick.group = "frage"; A.pick.mode = "frage"; window.HOME.go("fragen"); }
       else if (k === "vokabeln") { window.HOME.go("wortvok"); }
       else if (k === "vstufen") { if (window.VOKABEL_STUFEN) window.VOKABEL_STUFEN.open(); }
+      else if (k === "kartei" || k === "hoervok") { if (window.VOKABEL_UEBUNGEN) { window.VOKABEL_UEBUNGEN.setLetter("*"); window.VOKABEL_UEBUNGEN.open(); } }
       else { window.HOME.view = "wgcat"; open(k); }
     });
   }
