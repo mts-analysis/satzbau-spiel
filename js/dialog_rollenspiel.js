@@ -364,7 +364,7 @@
         (best ? '<span class="best">★ ' + best.ok + " / " + best.total + "</span>" : "") +
         "</button>";
     };
-    screen.innerHTML = head(TITLE(), list.length + " Alltagsgespräche · " + langName(tgt), "dlg-back") +
+    screen.innerHTML = head(TITLE(), (list.length + 1) + " Alltagsgespräche · " + langName(tgt), "dlg-back") +
       '<div class="ext-body dlg-menu-body">' +
       '<div class="ext-card dlg-intro"><div class="ext-kicker">Rollenspiel</div>' +
       '<div class="ext-prompt">Die Lehrerin spricht – du antwortest.</div>' +

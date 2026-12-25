@@ -38,10 +38,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Cho tôi đến khách sạn Hoa Sen.",
         "tr": {
-         "th": "ไปโรงแรม Hoa Sen ครับ",
-         "es": "Al hotel Hoa Sen.",
-         "de": "Zum Hotel Hoa Sen.",
-         "en": "To the Hoa Sen hotel."
+         "th": "พาผมไปโรงแรม Hoa Sen ครับ",
+         "es": "Lléveme al hotel Hoa Sen.",
+         "de": "Bringen Sie mich zum Hotel Hoa Sen.",
+         "en": "Take me to the Hoa Sen hotel."
         },
         "aud": "audio/dlg/chat/vi/chat-6dcf4ac3a7.mp3",
         "next": "g2",
@@ -53,10 +53,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Cho tôi đến sân bay.",
         "tr": {
-         "th": "ไปสนามบินครับ",
-         "es": "Al aeropuerto.",
-         "de": "Zum Flughafen.",
-         "en": "To the airport."
+         "th": "พาผมไปสนามบินครับ",
+         "es": "Lléveme al aeropuerto.",
+         "de": "Bringen Sie mich zum Flughafen.",
+         "en": "Take me to the airport."
         },
         "aud": "audio/dlg/chat/vi/chat-69772fce59.mp3",
         "next": "g7",
@@ -71,23 +71,23 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Vâng, đi khoảng hai mươi phút ạ.",
        "tr": {
-        "th": "ได้ค่ะ ใช้เวลาประมาณยี่สิบนาทีค่ะ",
-        "es": "Vale, son unos veinte minutos.",
-        "de": "Gut. Die Fahrt dauert ungefähr zwanzig Minuten.",
-        "en": "OK. The ride takes about twenty minutes."
+        "th": "ได้ค่ะ ไปประมาณยี่สิบนาทีค่ะ",
+        "es": "Sí, unos veinte minutos.",
+        "de": "Ja, ungefähr zwanzig Minuten.",
+        "en": "Yes, about twenty minutes."
        },
        "aud": "audio/dlg/chat/vi/chat-3b31888ce2.mp3"
       },
       "c": [
        {
-        "t": "Đi hết bao nhiêu tiền?",
+        "t": "Hết bao nhiêu tiền?",
         "tr": {
-         "th": "ไปราคาเท่าไหร่ครับ",
-         "es": "¿Cuánto cuesta el viaje?",
-         "de": "Wie viel kostet die Fahrt?",
-         "en": "How much does the ride cost?"
+         "th": "ทั้งหมดเท่าไหร่ครับ",
+         "es": "¿Cuánto es en total?",
+         "de": "Wie viel ist es insgesamt?",
+         "en": "How much is it in total?"
         },
-        "aud": "audio/dlg/chat/vi/chat-c813fa16f9.mp3",
+        "aud": "audio/dlg/chat/vi/chat-aab5109070.mp3",
         "next": "g3",
         "k": 0
        },
@@ -149,21 +149,21 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "th": "ได้ค่ะ จะไปเส้นทางที่เร็วที่สุดค่ะ",
         "es": "Vale, iré por el camino más rápido.",
-        "de": "Ja, ich fahre die schnellste Strecke.",
+        "de": "Ja, ich werde die schnellste Strecke fahren.",
         "en": "OK, I'll take the fastest route."
        },
        "aud": "audio/dlg/chat/vi/chat-8034ff0205.mp3"
       },
       "c": [
        {
-        "t": "Cảm ơn chị. Đi hết bao nhiêu tiền?",
+        "t": "Cảm ơn chị. Hết bao nhiêu tiền?",
         "tr": {
-         "th": "ขอบคุณครับ ไปราคาเท่าไหร่ครับ",
-         "es": "Gracias. ¿Cuánto cuesta el viaje?",
-         "de": "Danke. Wie viel kostet die Fahrt?",
-         "en": "Thank you. How much does the ride cost?"
+         "th": "ขอบคุณครับ ทั้งหมดเท่าไหร่ครับ",
+         "es": "Gracias. ¿Cuánto es en total?",
+         "de": "Danke. Wie viel ist es insgesamt?",
+         "en": "Thank you. How much is it in total?"
         },
-        "aud": "audio/dlg/chat/vi/chat-159fc1044d.mp3",
+        "aud": "audio/dlg/chat/vi/chat-cc3f766533.mp3",
         "next": "g3",
         "k": 0
        },
@@ -224,9 +224,9 @@ window.CHAT_ABZWEIG = {
        "t": "Cảm ơn anh! Chào anh!",
        "tr": {
         "th": "ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "¡Gracias! ¡Adiós!",
-        "de": "Danke! Auf Wiedersehen!",
-        "en": "Thank you! Goodbye!"
+        "es": "¡Gracias! ¡Hola!",
+        "de": "Danke! Hallo!",
+        "en": "Thank you! Hello!"
        },
        "aud": "audio/dlg/chat/vi/chat-af699acd77.mp3"
       },
@@ -235,9 +235,9 @@ window.CHAT_ABZWEIG = {
         "t": "Chào chị!",
         "tr": {
          "th": "สวัสดีครับ",
-         "es": "¡Adiós!",
-         "de": "Auf Wiedersehen!",
-         "en": "Goodbye!"
+         "es": "¡Hola!",
+         "de": "Hallo!",
+         "en": "Hello!"
         },
         "aud": "audio/dlg/chat/vi/chat-930c56acc8.mp3",
         "next": "e_gut",
@@ -273,9 +273,9 @@ window.CHAT_ABZWEIG = {
         "t": "Cảm ơn chị, chào chị!",
         "tr": {
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡adiós!",
-         "de": "Danke, auf Wiedersehen!",
-         "en": "Thank you, goodbye!"
+         "es": "Gracias, ¡hola!",
+         "de": "Danke, hallo!",
+         "en": "Thank you, hello!"
         },
         "aud": "audio/dlg/chat/vi/chat-6ea6899523.mp3",
         "next": "e_quittung",
@@ -299,10 +299,10 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Được ạ, anh thanh toán thẻ ở đây.",
        "tr": {
-        "th": "ได้ค่ะ จ่ายด้วยบัตรตรงนี้ได้เลยค่ะ",
-        "es": "Sí, puede pagar con tarjeta aquí.",
-        "de": "Ja, Sie können hier mit Karte zahlen.",
-        "en": "Yes, you can pay by card here."
+        "th": "ได้ค่ะ จ่ายด้วยบัตรตรงนี้ค่ะ",
+        "es": "Sí, paga con tarjeta aquí.",
+        "de": "Ja, Sie zahlen hier mit Karte.",
+        "en": "Yes, you pay by card here."
        },
        "aud": "audio/dlg/chat/vi/chat-68d4f97813.mp3"
       },
@@ -337,10 +337,10 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Vậy anh trả tiền mặt nhé.",
        "tr": {
-        "th": "ถ้าอย่างนั้นจ่ายเงินสดก็ได้ค่ะ",
+        "th": "ถ้าอย่างนั้นจ่ายเงินสดค่ะ",
         "es": "Entonces pague en efectivo.",
         "de": "Dann zahlen Sie bar.",
-        "en": "Then please pay in cash."
+        "en": "Then pay in cash."
        },
        "aud": "audio/dlg/chat/vi/chat-b7a9c9951a.mp3"
       },
@@ -398,7 +398,7 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Đắt quá. Cho tôi đến khách sạn Hoa Sen.",
         "tr": {
-         "th": "แพงไปครับ ไปโรงแรม Hoa Sen แทนครับ",
+         "th": "แพงไปครับ พาผมไปโรงแรม Hoa Sen ครับ",
          "es": "Es muy caro. Lléveme al hotel Hoa Sen.",
          "de": "Zu teuer. Bringen Sie mich zum Hotel Hoa Sen.",
          "en": "Too expensive. Take me to the Hoa Sen hotel."
@@ -451,7 +451,7 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Được ạ, tôi đợi anh mười phút.",
        "tr": {
-        "th": "ได้ค่ะ จะรอสิบนาทีค่ะ",
+        "th": "ได้ค่ะ จะรอคุณสิบนาทีค่ะ",
         "es": "Sí, le espero diez minutos.",
         "de": "Ja, ich warte zehn Minuten auf Sie.",
         "en": "Yes, I'll wait for you for ten minutes."
@@ -463,9 +463,9 @@ window.CHAT_ABZWEIG = {
         "t": "Cảm ơn chị, chào chị!",
         "tr": {
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡adiós!",
-         "de": "Danke, auf Wiedersehen!",
-         "en": "Thank you, goodbye!"
+         "es": "Gracias, ¡hola!",
+         "de": "Danke, hallo!",
+         "en": "Thank you, hello!"
         },
         "aud": "audio/dlg/chat/vi/chat-6ea6899523.mp3",
         "next": "e_warten",
@@ -474,10 +474,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Thôi, chị không cần đợi đâu.",
         "tr": {
-         "th": "ไม่ต้องรอหรอกครับ",
-         "es": "No hace falta que me espere.",
-         "de": "Sie müssen nicht warten.",
-         "en": "You don't need to wait."
+         "th": "ไม่เป็นไร ไม่ต้องรอหรอกครับ",
+         "es": "No, no hace falta que espere.",
+         "de": "Nein, Sie müssen nicht warten.",
+         "en": "No, you don't need to wait."
         },
         "aud": "audio/dlg/chat/vi/chat-06f5154782.mp3",
         "next": "e_nicht_warten",
@@ -513,9 +513,9 @@ window.CHAT_ABZWEIG = {
        "t": "Chào anh, hẹn gặp lại!",
        "tr": {
         "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "es": "¡Adiós, hasta la próxima!",
-        "de": "Auf Wiedersehen, bis zum nächsten Mal!",
-        "en": "Goodbye, see you next time!"
+        "es": "¡Hola, hasta la próxima!",
+        "de": "Hallo, bis zum nächsten Mal!",
+        "en": "Hello, see you next time!"
        },
        "aud": "audio/dlg/chat/vi/chat-1c82d0bae5.mp3"
       },
@@ -582,9 +582,9 @@ window.CHAT_ABZWEIG = {
        "t": "Vâng, cảm ơn anh! Chào anh!",
        "tr": {
         "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡gracias! ¡Adiós!",
-        "de": "Gut, danke! Auf Wiedersehen!",
-        "en": "OK, thank you! Goodbye!"
+        "es": "Sí, ¡gracias! ¡Hola!",
+        "de": "Ja, danke! Hallo!",
+        "en": "Yes, thank you! Hello!"
        },
        "aud": "audio/dlg/chat/vi/chat-a3bfa71670.mp3"
       },
@@ -606,8 +606,8 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "th": "ถ้าอย่างนั้นโอนเงินให้ก็ได้ค่ะ",
         "es": "Entonces hágame una transferencia.",
-        "de": "Dann überweisen Sie mir das Geld.",
-        "en": "Then please transfer the money to me."
+        "de": "Dann überweisen Sie mir.",
+        "en": "Then transfer to me."
        },
        "aud": "audio/dlg/chat/vi/chat-607a05f8a3.mp3"
       },
@@ -617,9 +617,9 @@ window.CHAT_ABZWEIG = {
        "t": "Không có tiền mặt",
        "tr": {
         "th": "ไม่มีเงินสด",
-        "es": "No llevabas efectivo",
-        "de": "Kein Bargeld dabei",
-        "en": "No cash with you"
+        "es": "No tenía efectivo",
+        "de": "Kein Bargeld",
+        "en": "No cash"
        }
       }
      },
@@ -628,9 +628,9 @@ window.CHAT_ABZWEIG = {
        "t": "Vâng, chào anh!",
        "tr": {
         "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡adiós!",
-        "de": "Gut, auf Wiedersehen!",
-        "en": "OK, goodbye!"
+        "es": "Sí, ¡hola!",
+        "de": "Ja, hallo!",
+        "en": "Yes, hello!"
        },
        "aud": "audio/dlg/chat/vi/chat-f57f2f97f9.mp3"
       },
@@ -650,10 +650,10 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Cảm ơn anh, chúc anh đi đường bình an!",
        "tr": {
-        "th": "ขอบคุณค่ะ เดินทางปลอดภัยนะคะ",
-        "es": "¡Gracias y buen viaje!",
-        "de": "Danke und gute Reise!",
-        "en": "Thank you and have a good trip!"
+        "th": "ขอบคุณค่ะ ขอให้เดินทางปลอดภัยนะคะ",
+        "es": "¡Gracias, le deseo un buen viaje!",
+        "de": "Danke, ich wünsche Ihnen eine gute Reise!",
+        "en": "Thank you, I wish you a good trip!"
        },
        "aud": "audio/dlg/chat/vi/chat-35403d994e.mp3"
       },
@@ -674,9 +674,9 @@ window.CHAT_ABZWEIG = {
        "t": "Vâng, tôi đợi anh ở đây.",
        "tr": {
         "th": "ได้ค่ะ จะรอตรงนี้ค่ะ",
-        "es": "Vale, le espero aquí.",
-        "de": "Gut, ich warte hier auf Sie.",
-        "en": "OK, I'll wait for you here."
+        "es": "Sí, le espero aquí.",
+        "de": "Ja, ich warte hier auf Sie.",
+        "en": "Yes, I'll wait for you here."
        },
        "aud": "audio/dlg/chat/vi/chat-99b082515f.mp3"
       },
@@ -697,9 +697,9 @@ window.CHAT_ABZWEIG = {
        "t": "Vâng, chào anh!",
        "tr": {
         "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡adiós!",
-        "de": "Gut, auf Wiedersehen!",
-        "en": "OK, goodbye!"
+        "es": "Sí, ¡hola!",
+        "de": "Ja, hallo!",
+        "en": "Yes, hello!"
        },
        "aud": "audio/dlg/chat/vi/chat-f57f2f97f9.mp3"
       },
@@ -730,14 +730,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "ไปโรงแรม Hoa Sen ครับ",
+        "t": "พาผมไปโรงแรม Hoa Sen ครับ",
         "tr": {
          "vi": "Cho tôi đến khách sạn Hoa Sen.",
-         "es": "Al hotel Hoa Sen.",
-         "de": "Zum Hotel Hoa Sen.",
-         "en": "To the Hoa Sen hotel."
+         "es": "Lléveme al hotel Hoa Sen.",
+         "de": "Bringen Sie mich zum Hotel Hoa Sen.",
+         "en": "Take me to the Hoa Sen hotel."
         },
-        "aud": "audio/dlg/chat/th/chat-55b7687c4a.mp3",
+        "aud": "audio/dlg/chat/th/chat-4237dbf85b.mp3",
         "next": "g2",
         "k": 0,
         "alts": [
@@ -745,14 +745,14 @@ window.CHAT_ABZWEIG = {
         ]
        },
        {
-        "t": "ไปสนามบินครับ",
+        "t": "พาผมไปสนามบินครับ",
         "tr": {
          "vi": "Cho tôi đến sân bay.",
-         "es": "Al aeropuerto.",
-         "de": "Zum Flughafen.",
-         "en": "To the airport."
+         "es": "Lléveme al aeropuerto.",
+         "de": "Bringen Sie mich zum Flughafen.",
+         "en": "Take me to the airport."
         },
-        "aud": "audio/dlg/chat/th/chat-b6c1508d72.mp3",
+        "aud": "audio/dlg/chat/th/chat-5fef8a8559.mp3",
         "next": "g7",
         "k": 1,
         "alts": [
@@ -763,25 +763,25 @@ window.CHAT_ABZWEIG = {
      },
      "g2": {
       "p": {
-       "t": "ได้ค่ะ ใช้เวลาประมาณยี่สิบนาทีค่ะ",
+       "t": "ได้ค่ะ ไปประมาณยี่สิบนาทีค่ะ",
        "tr": {
         "vi": "Vâng, đi khoảng hai mươi phút ạ.",
-        "es": "Vale, son unos veinte minutos.",
-        "de": "Gut. Die Fahrt dauert ungefähr zwanzig Minuten.",
-        "en": "OK. The ride takes about twenty minutes."
+        "es": "Sí, unos veinte minutos.",
+        "de": "Ja, ungefähr zwanzig Minuten.",
+        "en": "Yes, about twenty minutes."
        },
-       "aud": "audio/dlg/chat/th/chat-6eed2aa7f5.mp3"
+       "aud": "audio/dlg/chat/th/chat-4f37e7b462.mp3"
       },
       "c": [
        {
-        "t": "ไปราคาเท่าไหร่ครับ",
+        "t": "ทั้งหมดเท่าไหร่ครับ",
         "tr": {
-         "vi": "Đi hết bao nhiêu tiền?",
-         "es": "¿Cuánto cuesta el viaje?",
-         "de": "Wie viel kostet die Fahrt?",
-         "en": "How much does the ride cost?"
+         "vi": "Hết bao nhiêu tiền?",
+         "es": "¿Cuánto es en total?",
+         "de": "Wie viel ist es insgesamt?",
+         "en": "How much is it in total?"
         },
-        "aud": "audio/dlg/chat/th/chat-ead4f55797.mp3",
+        "aud": "audio/dlg/chat/th/chat-87e8c61364.mp3",
         "next": "g3",
         "k": 0
        },
@@ -843,21 +843,21 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "vi": "Vâng, tôi sẽ đi đường nhanh nhất.",
         "es": "Vale, iré por el camino más rápido.",
-        "de": "Ja, ich fahre die schnellste Strecke.",
+        "de": "Ja, ich werde die schnellste Strecke fahren.",
         "en": "OK, I'll take the fastest route."
        },
        "aud": "audio/dlg/chat/th/chat-24b458749c.mp3"
       },
       "c": [
        {
-        "t": "ขอบคุณครับ ไปราคาเท่าไหร่ครับ",
+        "t": "ขอบคุณครับ ทั้งหมดเท่าไหร่ครับ",
         "tr": {
-         "vi": "Cảm ơn chị. Đi hết bao nhiêu tiền?",
-         "es": "Gracias. ¿Cuánto cuesta el viaje?",
-         "de": "Danke. Wie viel kostet die Fahrt?",
-         "en": "Thank you. How much does the ride cost?"
+         "vi": "Cảm ơn chị. Hết bao nhiêu tiền?",
+         "es": "Gracias. ¿Cuánto es en total?",
+         "de": "Danke. Wie viel ist es insgesamt?",
+         "en": "Thank you. How much is it in total?"
         },
-        "aud": "audio/dlg/chat/th/chat-acd4c3d845.mp3",
+        "aud": "audio/dlg/chat/th/chat-f8038b616d.mp3",
         "next": "g3",
         "k": 0
        },
@@ -918,9 +918,9 @@ window.CHAT_ABZWEIG = {
        "t": "ขอบคุณค่ะ สวัสดีค่ะ",
        "tr": {
         "vi": "Cảm ơn anh! Chào anh!",
-        "es": "¡Gracias! ¡Adiós!",
-        "de": "Danke! Auf Wiedersehen!",
-        "en": "Thank you! Goodbye!"
+        "es": "¡Gracias! ¡Hola!",
+        "de": "Danke! Hallo!",
+        "en": "Thank you! Hello!"
        },
        "aud": "audio/dlg/chat/th/chat-73c0020be2.mp3"
       },
@@ -929,9 +929,9 @@ window.CHAT_ABZWEIG = {
         "t": "สวัสดีครับ",
         "tr": {
          "vi": "Chào chị!",
-         "es": "¡Adiós!",
-         "de": "Auf Wiedersehen!",
-         "en": "Goodbye!"
+         "es": "¡Hola!",
+         "de": "Hallo!",
+         "en": "Hello!"
         },
         "aud": "audio/dlg/chat/th/chat-15a84784ce.mp3",
         "next": "e_gut",
@@ -967,9 +967,9 @@ window.CHAT_ABZWEIG = {
         "t": "ขอบคุณครับ สวัสดีครับ",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
-         "es": "Gracias, ¡adiós!",
-         "de": "Danke, auf Wiedersehen!",
-         "en": "Thank you, goodbye!"
+         "es": "Gracias, ¡hola!",
+         "de": "Danke, hallo!",
+         "en": "Thank you, hello!"
         },
         "aud": "audio/dlg/chat/th/chat-23ab0dcbea.mp3",
         "next": "e_quittung",
@@ -991,14 +991,14 @@ window.CHAT_ABZWEIG = {
      },
      "g9": {
       "p": {
-       "t": "ได้ค่ะ จ่ายด้วยบัตรตรงนี้ได้เลยค่ะ",
+       "t": "ได้ค่ะ จ่ายด้วยบัตรตรงนี้ค่ะ",
        "tr": {
         "vi": "Được ạ, anh thanh toán thẻ ở đây.",
-        "es": "Sí, puede pagar con tarjeta aquí.",
-        "de": "Ja, Sie können hier mit Karte zahlen.",
-        "en": "Yes, you can pay by card here."
+        "es": "Sí, paga con tarjeta aquí.",
+        "de": "Ja, Sie zahlen hier mit Karte.",
+        "en": "Yes, you pay by card here."
        },
-       "aud": "audio/dlg/chat/th/chat-86bfa98897.mp3"
+       "aud": "audio/dlg/chat/th/chat-712350a910.mp3"
       },
       "c": [
        {
@@ -1029,14 +1029,14 @@ window.CHAT_ABZWEIG = {
      },
      "g10": {
       "p": {
-       "t": "ถ้าอย่างนั้นจ่ายเงินสดก็ได้ค่ะ",
+       "t": "ถ้าอย่างนั้นจ่ายเงินสดค่ะ",
        "tr": {
         "vi": "Vậy anh trả tiền mặt nhé.",
         "es": "Entonces pague en efectivo.",
         "de": "Dann zahlen Sie bar.",
-        "en": "Then please pay in cash."
+        "en": "Then pay in cash."
        },
-       "aud": "audio/dlg/chat/th/chat-e7cc7e940a.mp3"
+       "aud": "audio/dlg/chat/th/chat-070517382c.mp3"
       },
       "c": [
        {
@@ -1090,14 +1090,14 @@ window.CHAT_ABZWEIG = {
         "k": 0
        },
        {
-        "t": "แพงไปครับ ไปโรงแรม Hoa Sen แทนครับ",
+        "t": "แพงไปครับ พาผมไปโรงแรม Hoa Sen ครับ",
         "tr": {
          "vi": "Đắt quá. Cho tôi đến khách sạn Hoa Sen.",
          "es": "Es muy caro. Lléveme al hotel Hoa Sen.",
          "de": "Zu teuer. Bringen Sie mich zum Hotel Hoa Sen.",
          "en": "Too expensive. Take me to the Hoa Sen hotel."
         },
-        "aud": "audio/dlg/chat/th/chat-aa95392a5d.mp3",
+        "aud": "audio/dlg/chat/th/chat-8f8103b961.mp3",
         "next": "g2",
         "k": 1
        }
@@ -1143,37 +1143,37 @@ window.CHAT_ABZWEIG = {
      },
      "g12": {
       "p": {
-       "t": "ได้ค่ะ จะรอสิบนาทีค่ะ",
+       "t": "ได้ค่ะ จะรอคุณสิบนาทีค่ะ",
        "tr": {
         "vi": "Được ạ, tôi đợi anh mười phút.",
         "es": "Sí, le espero diez minutos.",
         "de": "Ja, ich warte zehn Minuten auf Sie.",
         "en": "Yes, I'll wait for you for ten minutes."
        },
-       "aud": "audio/dlg/chat/th/chat-b1c17e0b0f.mp3"
+       "aud": "audio/dlg/chat/th/chat-f74d9ed9ec.mp3"
       },
       "c": [
        {
         "t": "ขอบคุณครับ สวัสดีครับ",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
-         "es": "Gracias, ¡adiós!",
-         "de": "Danke, auf Wiedersehen!",
-         "en": "Thank you, goodbye!"
+         "es": "Gracias, ¡hola!",
+         "de": "Danke, hallo!",
+         "en": "Thank you, hello!"
         },
         "aud": "audio/dlg/chat/th/chat-23ab0dcbea.mp3",
         "next": "e_warten",
         "k": 0
        },
        {
-        "t": "ไม่ต้องรอหรอกครับ",
+        "t": "ไม่เป็นไร ไม่ต้องรอหรอกครับ",
         "tr": {
          "vi": "Thôi, chị không cần đợi đâu.",
-         "es": "No hace falta que me espere.",
-         "de": "Sie müssen nicht warten.",
-         "en": "You don't need to wait."
+         "es": "No, no hace falta que espere.",
+         "de": "Nein, Sie müssen nicht warten.",
+         "en": "No, you don't need to wait."
         },
-        "aud": "audio/dlg/chat/th/chat-e95f97f131.mp3",
+        "aud": "audio/dlg/chat/th/chat-3c04222cee.mp3",
         "next": "e_nicht_warten",
         "k": 1
        }
@@ -1207,9 +1207,9 @@ window.CHAT_ABZWEIG = {
        "t": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
        "tr": {
         "vi": "Chào anh, hẹn gặp lại!",
-        "es": "¡Adiós, hasta la próxima!",
-        "de": "Auf Wiedersehen, bis zum nächsten Mal!",
-        "en": "Goodbye, see you next time!"
+        "es": "¡Hola, hasta la próxima!",
+        "de": "Hallo, bis zum nächsten Mal!",
+        "en": "Hello, see you next time!"
        },
        "aud": "audio/dlg/chat/th/chat-7b2fed4b28.mp3"
       },
@@ -1276,9 +1276,9 @@ window.CHAT_ABZWEIG = {
        "t": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
        "tr": {
         "vi": "Vâng, cảm ơn anh! Chào anh!",
-        "es": "Vale, ¡gracias! ¡Adiós!",
-        "de": "Gut, danke! Auf Wiedersehen!",
-        "en": "OK, thank you! Goodbye!"
+        "es": "Sí, ¡gracias! ¡Hola!",
+        "de": "Ja, danke! Hallo!",
+        "en": "Yes, thank you! Hello!"
        },
        "aud": "audio/dlg/chat/th/chat-2180641f4f.mp3"
       },
@@ -1300,8 +1300,8 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "vi": "Thế thì anh chuyển khoản cho tôi nhé.",
         "es": "Entonces hágame una transferencia.",
-        "de": "Dann überweisen Sie mir das Geld.",
-        "en": "Then please transfer the money to me."
+        "de": "Dann überweisen Sie mir.",
+        "en": "Then transfer to me."
        },
        "aud": "audio/dlg/chat/th/chat-60e9c56d80.mp3"
       },
@@ -1311,9 +1311,9 @@ window.CHAT_ABZWEIG = {
        "t": "ไม่มีเงินสด",
        "tr": {
         "vi": "Không có tiền mặt",
-        "es": "No llevabas efectivo",
-        "de": "Kein Bargeld dabei",
-        "en": "No cash with you"
+        "es": "No tenía efectivo",
+        "de": "Kein Bargeld",
+        "en": "No cash"
        }
       }
      },
@@ -1322,9 +1322,9 @@ window.CHAT_ABZWEIG = {
        "t": "ได้ค่ะ สวัสดีค่ะ",
        "tr": {
         "vi": "Vâng, chào anh!",
-        "es": "Vale, ¡adiós!",
-        "de": "Gut, auf Wiedersehen!",
-        "en": "OK, goodbye!"
+        "es": "Sí, ¡hola!",
+        "de": "Ja, hallo!",
+        "en": "Yes, hello!"
        },
        "aud": "audio/dlg/chat/th/chat-1258166d26.mp3"
       },
@@ -1342,14 +1342,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_flughafen": {
       "p": {
-       "t": "ขอบคุณค่ะ เดินทางปลอดภัยนะคะ",
+       "t": "ขอบคุณค่ะ ขอให้เดินทางปลอดภัยนะคะ",
        "tr": {
         "vi": "Cảm ơn anh, chúc anh đi đường bình an!",
-        "es": "¡Gracias y buen viaje!",
-        "de": "Danke und gute Reise!",
-        "en": "Thank you and have a good trip!"
+        "es": "¡Gracias, le deseo un buen viaje!",
+        "de": "Danke, ich wünsche Ihnen eine gute Reise!",
+        "en": "Thank you, I wish you a good trip!"
        },
-       "aud": "audio/dlg/chat/th/chat-d7eace4f9e.mp3"
+       "aud": "audio/dlg/chat/th/chat-9d053f5f7d.mp3"
       },
       "end": true,
       "stars": 3,
@@ -1368,9 +1368,9 @@ window.CHAT_ABZWEIG = {
        "t": "ได้ค่ะ จะรอตรงนี้ค่ะ",
        "tr": {
         "vi": "Vâng, tôi đợi anh ở đây.",
-        "es": "Vale, le espero aquí.",
-        "de": "Gut, ich warte hier auf Sie.",
-        "en": "OK, I'll wait for you here."
+        "es": "Sí, le espero aquí.",
+        "de": "Ja, ich warte hier auf Sie.",
+        "en": "Yes, I'll wait for you here."
        },
        "aud": "audio/dlg/chat/th/chat-03c46c5e55.mp3"
       },
@@ -1391,9 +1391,9 @@ window.CHAT_ABZWEIG = {
        "t": "ได้ค่ะ สวัสดีค่ะ",
        "tr": {
         "vi": "Vâng, chào anh!",
-        "es": "Vale, ¡adiós!",
-        "de": "Gut, auf Wiedersehen!",
-        "en": "OK, goodbye!"
+        "es": "Sí, ¡hola!",
+        "de": "Ja, hallo!",
+        "en": "Yes, hello!"
        },
        "aud": "audio/dlg/chat/th/chat-1258166d26.mp3"
       },
@@ -1424,58 +1424,58 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Al hotel Hoa Sen.",
+        "t": "Lléveme al hotel Hoa Sen.",
         "tr": {
          "vi": "Cho tôi đến khách sạn Hoa Sen.",
-         "th": "ไปโรงแรม Hoa Sen ครับ",
-         "de": "Zum Hotel Hoa Sen.",
-         "en": "To the Hoa Sen hotel."
+         "th": "พาผมไปโรงแรม Hoa Sen ครับ",
+         "de": "Bringen Sie mich zum Hotel Hoa Sen.",
+         "en": "Take me to the Hoa Sen hotel."
         },
-        "aud": "audio/dlg/chat/es/chat-08e62a114b.mp3",
+        "aud": "audio/dlg/chat/es/chat-747e9856b8.mp3",
         "next": "g2",
         "k": 0,
         "alts": [
-         "Lléveme al hotel Hoa Sen."
+         "Al hotel Hoa Sen."
         ]
        },
        {
-        "t": "Al aeropuerto.",
+        "t": "Lléveme al aeropuerto.",
         "tr": {
          "vi": "Cho tôi đến sân bay.",
-         "th": "ไปสนามบินครับ",
-         "de": "Zum Flughafen.",
-         "en": "To the airport."
+         "th": "พาผมไปสนามบินครับ",
+         "de": "Bringen Sie mich zum Flughafen.",
+         "en": "Take me to the airport."
         },
-        "aud": "audio/dlg/chat/es/chat-90e49ba388.mp3",
+        "aud": "audio/dlg/chat/es/chat-4000655237.mp3",
         "next": "g7",
         "k": 1,
         "alts": [
-         "Lléveme al aeropuerto."
+         "Al aeropuerto."
         ]
        }
       ]
      },
      "g2": {
       "p": {
-       "t": "Vale, son unos veinte minutos.",
+       "t": "Sí, unos veinte minutos.",
        "tr": {
         "vi": "Vâng, đi khoảng hai mươi phút ạ.",
-        "th": "ได้ค่ะ ใช้เวลาประมาณยี่สิบนาทีค่ะ",
-        "de": "Gut. Die Fahrt dauert ungefähr zwanzig Minuten.",
-        "en": "OK. The ride takes about twenty minutes."
+        "th": "ได้ค่ะ ไปประมาณยี่สิบนาทีค่ะ",
+        "de": "Ja, ungefähr zwanzig Minuten.",
+        "en": "Yes, about twenty minutes."
        },
-       "aud": "audio/dlg/chat/es/chat-b180cb1b38.mp3"
+       "aud": "audio/dlg/chat/es/chat-8a28ec1296.mp3"
       },
       "c": [
        {
-        "t": "¿Cuánto cuesta el viaje?",
+        "t": "¿Cuánto es en total?",
         "tr": {
-         "vi": "Đi hết bao nhiêu tiền?",
-         "th": "ไปราคาเท่าไหร่ครับ",
-         "de": "Wie viel kostet die Fahrt?",
-         "en": "How much does the ride cost?"
+         "vi": "Hết bao nhiêu tiền?",
+         "th": "ทั้งหมดเท่าไหร่ครับ",
+         "de": "Wie viel ist es insgesamt?",
+         "en": "How much is it in total?"
         },
-        "aud": "audio/dlg/chat/es/chat-5326f85e1c.mp3",
+        "aud": "audio/dlg/chat/es/chat-6b633aeb60.mp3",
         "next": "g3",
         "k": 0
        },
@@ -1537,21 +1537,21 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "vi": "Vâng, tôi sẽ đi đường nhanh nhất.",
         "th": "ได้ค่ะ จะไปเส้นทางที่เร็วที่สุดค่ะ",
-        "de": "Ja, ich fahre die schnellste Strecke.",
+        "de": "Ja, ich werde die schnellste Strecke fahren.",
         "en": "OK, I'll take the fastest route."
        },
        "aud": "audio/dlg/chat/es/chat-6da48d1bd4.mp3"
       },
       "c": [
        {
-        "t": "Gracias. ¿Cuánto cuesta el viaje?",
+        "t": "Gracias. ¿Cuánto es en total?",
         "tr": {
-         "vi": "Cảm ơn chị. Đi hết bao nhiêu tiền?",
-         "th": "ขอบคุณครับ ไปราคาเท่าไหร่ครับ",
-         "de": "Danke. Wie viel kostet die Fahrt?",
-         "en": "Thank you. How much does the ride cost?"
+         "vi": "Cảm ơn chị. Hết bao nhiêu tiền?",
+         "th": "ขอบคุณครับ ทั้งหมดเท่าไหร่ครับ",
+         "de": "Danke. Wie viel ist es insgesamt?",
+         "en": "Thank you. How much is it in total?"
         },
-        "aud": "audio/dlg/chat/es/chat-26aaf52c41.mp3",
+        "aud": "audio/dlg/chat/es/chat-7354ddce29.mp3",
         "next": "g3",
         "k": 0
        },
@@ -1609,25 +1609,25 @@ window.CHAT_ABZWEIG = {
      },
      "g6": {
       "p": {
-       "t": "¡Gracias! ¡Adiós!",
+       "t": "¡Gracias! ¡Hola!",
        "tr": {
         "vi": "Cảm ơn anh! Chào anh!",
         "th": "ขอบคุณค่ะ สวัสดีค่ะ",
-        "de": "Danke! Auf Wiedersehen!",
-        "en": "Thank you! Goodbye!"
+        "de": "Danke! Hallo!",
+        "en": "Thank you! Hello!"
        },
-       "aud": "audio/dlg/chat/es/chat-1c16130820.mp3"
+       "aud": "audio/dlg/chat/es/chat-7196cd2f94.mp3"
       },
       "c": [
        {
-        "t": "¡Adiós!",
+        "t": "¡Hola!",
         "tr": {
          "vi": "Chào chị!",
          "th": "สวัสดีครับ",
-         "de": "Auf Wiedersehen!",
-         "en": "Goodbye!"
+         "de": "Hallo!",
+         "en": "Hello!"
         },
-        "aud": "audio/dlg/chat/es/chat-0312d7cc4e.mp3",
+        "aud": "audio/dlg/chat/es/chat-1261e384dd.mp3",
         "next": "e_gut",
         "k": 0
        },
@@ -1658,14 +1658,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Gracias, ¡adiós!",
+        "t": "Gracias, ¡hola!",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "de": "Danke, auf Wiedersehen!",
-         "en": "Thank you, goodbye!"
+         "de": "Danke, hallo!",
+         "en": "Thank you, hello!"
         },
-        "aud": "audio/dlg/chat/es/chat-3c6a7a9f92.mp3",
+        "aud": "audio/dlg/chat/es/chat-8d0ce8d86e.mp3",
         "next": "e_quittung",
         "k": 0
        },
@@ -1685,14 +1685,14 @@ window.CHAT_ABZWEIG = {
      },
      "g9": {
       "p": {
-       "t": "Sí, puede pagar con tarjeta aquí.",
+       "t": "Sí, paga con tarjeta aquí.",
        "tr": {
         "vi": "Được ạ, anh thanh toán thẻ ở đây.",
-        "th": "ได้ค่ะ จ่ายด้วยบัตรตรงนี้ได้เลยค่ะ",
-        "de": "Ja, Sie können hier mit Karte zahlen.",
-        "en": "Yes, you can pay by card here."
+        "th": "ได้ค่ะ จ่ายด้วยบัตรตรงนี้ค่ะ",
+        "de": "Ja, Sie zahlen hier mit Karte.",
+        "en": "Yes, you pay by card here."
        },
-       "aud": "audio/dlg/chat/es/chat-de7cadaad7.mp3"
+       "aud": "audio/dlg/chat/es/chat-b86416ba00.mp3"
       },
       "c": [
        {
@@ -1726,9 +1726,9 @@ window.CHAT_ABZWEIG = {
        "t": "Entonces pague en efectivo.",
        "tr": {
         "vi": "Vậy anh trả tiền mặt nhé.",
-        "th": "ถ้าอย่างนั้นจ่ายเงินสดก็ได้ค่ะ",
+        "th": "ถ้าอย่างนั้นจ่ายเงินสดค่ะ",
         "de": "Dann zahlen Sie bar.",
-        "en": "Then please pay in cash."
+        "en": "Then pay in cash."
        },
        "aud": "audio/dlg/chat/es/chat-46e0b5d6c2.mp3"
       },
@@ -1787,7 +1787,7 @@ window.CHAT_ABZWEIG = {
         "t": "Es muy caro. Lléveme al hotel Hoa Sen.",
         "tr": {
          "vi": "Đắt quá. Cho tôi đến khách sạn Hoa Sen.",
-         "th": "แพงไปครับ ไปโรงแรม Hoa Sen แทนครับ",
+         "th": "แพงไปครับ พาผมไปโรงแรม Hoa Sen ครับ",
          "de": "Zu teuer. Bringen Sie mich zum Hotel Hoa Sen.",
          "en": "Too expensive. Take me to the Hoa Sen hotel."
         },
@@ -1840,7 +1840,7 @@ window.CHAT_ABZWEIG = {
        "t": "Sí, le espero diez minutos.",
        "tr": {
         "vi": "Được ạ, tôi đợi anh mười phút.",
-        "th": "ได้ค่ะ จะรอสิบนาทีค่ะ",
+        "th": "ได้ค่ะ จะรอคุณสิบนาทีค่ะ",
         "de": "Ja, ich warte zehn Minuten auf Sie.",
         "en": "Yes, I'll wait for you for ten minutes."
        },
@@ -1848,26 +1848,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Gracias, ¡adiós!",
+        "t": "Gracias, ¡hola!",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "de": "Danke, auf Wiedersehen!",
-         "en": "Thank you, goodbye!"
+         "de": "Danke, hallo!",
+         "en": "Thank you, hello!"
         },
-        "aud": "audio/dlg/chat/es/chat-3c6a7a9f92.mp3",
+        "aud": "audio/dlg/chat/es/chat-8d0ce8d86e.mp3",
         "next": "e_warten",
         "k": 0
        },
        {
-        "t": "No hace falta que me espere.",
+        "t": "No, no hace falta que espere.",
         "tr": {
          "vi": "Thôi, chị không cần đợi đâu.",
-         "th": "ไม่ต้องรอหรอกครับ",
-         "de": "Sie müssen nicht warten.",
-         "en": "You don't need to wait."
+         "th": "ไม่เป็นไร ไม่ต้องรอหรอกครับ",
+         "de": "Nein, Sie müssen nicht warten.",
+         "en": "No, you don't need to wait."
         },
-        "aud": "audio/dlg/chat/es/chat-94e655acd3.mp3",
+        "aud": "audio/dlg/chat/es/chat-0d96a183d5.mp3",
         "next": "e_nicht_warten",
         "k": 1
        }
@@ -1898,14 +1898,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_quittung": {
       "p": {
-       "t": "¡Adiós, hasta la próxima!",
+       "t": "¡Hola, hasta la próxima!",
        "tr": {
         "vi": "Chào anh, hẹn gặp lại!",
         "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "de": "Auf Wiedersehen, bis zum nächsten Mal!",
-        "en": "Goodbye, see you next time!"
+        "de": "Hallo, bis zum nächsten Mal!",
+        "en": "Hello, see you next time!"
        },
-       "aud": "audio/dlg/chat/es/chat-e38ae9ce72.mp3"
+       "aud": "audio/dlg/chat/es/chat-3fcd23133f.mp3"
       },
       "end": true,
       "stars": 3,
@@ -1967,14 +1967,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "Vale, ¡gracias! ¡Adiós!",
+       "t": "Sí, ¡gracias! ¡Hola!",
        "tr": {
         "vi": "Vâng, cảm ơn anh! Chào anh!",
         "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "de": "Gut, danke! Auf Wiedersehen!",
-        "en": "OK, thank you! Goodbye!"
+        "de": "Ja, danke! Hallo!",
+        "en": "Yes, thank you! Hello!"
        },
-       "aud": "audio/dlg/chat/es/chat-4a9c8fbe42.mp3"
+       "aud": "audio/dlg/chat/es/chat-90e9578619.mp3"
       },
       "end": true,
       "stars": 2,
@@ -1994,33 +1994,33 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "vi": "Thế thì anh chuyển khoản cho tôi nhé.",
         "th": "ถ้าอย่างนั้นโอนเงินให้ก็ได้ค่ะ",
-        "de": "Dann überweisen Sie mir das Geld.",
-        "en": "Then please transfer the money to me."
+        "de": "Dann überweisen Sie mir.",
+        "en": "Then transfer to me."
        },
        "aud": "audio/dlg/chat/es/chat-c8696fa103.mp3"
       },
       "end": true,
       "stars": 1,
       "label": {
-       "t": "No llevabas efectivo",
+       "t": "No tenía efectivo",
        "tr": {
         "vi": "Không có tiền mặt",
         "th": "ไม่มีเงินสด",
-        "de": "Kein Bargeld dabei",
-        "en": "No cash with you"
+        "de": "Kein Bargeld",
+        "en": "No cash"
        }
       }
      },
      "e_teuer": {
       "p": {
-       "t": "Vale, ¡adiós!",
+       "t": "Sí, ¡hola!",
        "tr": {
         "vi": "Vâng, chào anh!",
         "th": "ได้ค่ะ สวัสดีค่ะ",
-        "de": "Gut, auf Wiedersehen!",
-        "en": "OK, goodbye!"
+        "de": "Ja, hallo!",
+        "en": "Yes, hello!"
        },
-       "aud": "audio/dlg/chat/es/chat-1b35bdb615.mp3"
+       "aud": "audio/dlg/chat/es/chat-9c5094a5ff.mp3"
       },
       "end": true,
       "stars": 1,
@@ -2036,14 +2036,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_flughafen": {
       "p": {
-       "t": "¡Gracias y buen viaje!",
+       "t": "¡Gracias, le deseo un buen viaje!",
        "tr": {
         "vi": "Cảm ơn anh, chúc anh đi đường bình an!",
-        "th": "ขอบคุณค่ะ เดินทางปลอดภัยนะคะ",
-        "de": "Danke und gute Reise!",
-        "en": "Thank you and have a good trip!"
+        "th": "ขอบคุณค่ะ ขอให้เดินทางปลอดภัยนะคะ",
+        "de": "Danke, ich wünsche Ihnen eine gute Reise!",
+        "en": "Thank you, I wish you a good trip!"
        },
-       "aud": "audio/dlg/chat/es/chat-b9de4e0fff.mp3"
+       "aud": "audio/dlg/chat/es/chat-1a05678a91.mp3"
       },
       "end": true,
       "stars": 3,
@@ -2059,14 +2059,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_warten": {
       "p": {
-       "t": "Vale, le espero aquí.",
+       "t": "Sí, le espero aquí.",
        "tr": {
         "vi": "Vâng, tôi đợi anh ở đây.",
         "th": "ได้ค่ะ จะรอตรงนี้ค่ะ",
-        "de": "Gut, ich warte hier auf Sie.",
-        "en": "OK, I'll wait for you here."
+        "de": "Ja, ich warte hier auf Sie.",
+        "en": "Yes, I'll wait for you here."
        },
-       "aud": "audio/dlg/chat/es/chat-ce8088c1fe.mp3"
+       "aud": "audio/dlg/chat/es/chat-e17dcc8723.mp3"
       },
       "end": true,
       "stars": 2,
@@ -2082,14 +2082,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_warten": {
       "p": {
-       "t": "Vale, ¡adiós!",
+       "t": "Sí, ¡hola!",
        "tr": {
         "vi": "Vâng, chào anh!",
         "th": "ได้ค่ะ สวัสดีค่ะ",
-        "de": "Gut, auf Wiedersehen!",
-        "en": "OK, goodbye!"
+        "de": "Ja, hallo!",
+        "en": "Yes, hello!"
        },
-       "aud": "audio/dlg/chat/es/chat-1b35bdb615.mp3"
+       "aud": "audio/dlg/chat/es/chat-9c5094a5ff.mp3"
       },
       "end": true,
       "stars": 2,
@@ -2118,58 +2118,58 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Zum Hotel Hoa Sen.",
+        "t": "Bringen Sie mich zum Hotel Hoa Sen.",
         "tr": {
          "vi": "Cho tôi đến khách sạn Hoa Sen.",
-         "th": "ไปโรงแรม Hoa Sen ครับ",
-         "es": "Al hotel Hoa Sen.",
-         "en": "To the Hoa Sen hotel."
+         "th": "พาผมไปโรงแรม Hoa Sen ครับ",
+         "es": "Lléveme al hotel Hoa Sen.",
+         "en": "Take me to the Hoa Sen hotel."
         },
-        "aud": "audio/dlg/chat/de/chat-ba65717a3d.mp3",
+        "aud": "audio/dlg/chat/de/chat-eb18d0ff65.mp3",
         "next": "g2",
         "k": 0,
         "alts": [
-         "Bringen Sie mich zum Hotel Hoa Sen."
+         "Zum Hotel Hoa Sen."
         ]
        },
        {
-        "t": "Zum Flughafen.",
+        "t": "Bringen Sie mich zum Flughafen.",
         "tr": {
          "vi": "Cho tôi đến sân bay.",
-         "th": "ไปสนามบินครับ",
-         "es": "Al aeropuerto.",
-         "en": "To the airport."
+         "th": "พาผมไปสนามบินครับ",
+         "es": "Lléveme al aeropuerto.",
+         "en": "Take me to the airport."
         },
-        "aud": "audio/dlg/chat/de/chat-9a68137482.mp3",
+        "aud": "audio/dlg/chat/de/chat-97eb2f9b2f.mp3",
         "next": "g7",
         "k": 1,
         "alts": [
-         "Bringen Sie mich zum Flughafen."
+         "Zum Flughafen."
         ]
        }
       ]
      },
      "g2": {
       "p": {
-       "t": "Gut. Die Fahrt dauert ungefähr zwanzig Minuten.",
+       "t": "Ja, ungefähr zwanzig Minuten.",
        "tr": {
         "vi": "Vâng, đi khoảng hai mươi phút ạ.",
-        "th": "ได้ค่ะ ใช้เวลาประมาณยี่สิบนาทีค่ะ",
-        "es": "Vale, son unos veinte minutos.",
-        "en": "OK. The ride takes about twenty minutes."
+        "th": "ได้ค่ะ ไปประมาณยี่สิบนาทีค่ะ",
+        "es": "Sí, unos veinte minutos.",
+        "en": "Yes, about twenty minutes."
        },
-       "aud": "audio/dlg/chat/de/chat-33903c2ff7.mp3"
+       "aud": "audio/dlg/chat/de/chat-c3b665a317.mp3"
       },
       "c": [
        {
-        "t": "Wie viel kostet die Fahrt?",
+        "t": "Wie viel ist es insgesamt?",
         "tr": {
-         "vi": "Đi hết bao nhiêu tiền?",
-         "th": "ไปราคาเท่าไหร่ครับ",
-         "es": "¿Cuánto cuesta el viaje?",
-         "en": "How much does the ride cost?"
+         "vi": "Hết bao nhiêu tiền?",
+         "th": "ทั้งหมดเท่าไหร่ครับ",
+         "es": "¿Cuánto es en total?",
+         "en": "How much is it in total?"
         },
-        "aud": "audio/dlg/chat/de/chat-4dee31d5ec.mp3",
+        "aud": "audio/dlg/chat/de/chat-86374e187b.mp3",
         "next": "g3",
         "k": 0
        },
@@ -2227,25 +2227,25 @@ window.CHAT_ABZWEIG = {
      },
      "g4": {
       "p": {
-       "t": "Ja, ich fahre die schnellste Strecke.",
+       "t": "Ja, ich werde die schnellste Strecke fahren.",
        "tr": {
         "vi": "Vâng, tôi sẽ đi đường nhanh nhất.",
         "th": "ได้ค่ะ จะไปเส้นทางที่เร็วที่สุดค่ะ",
         "es": "Vale, iré por el camino más rápido.",
         "en": "OK, I'll take the fastest route."
        },
-       "aud": "audio/dlg/chat/de/chat-4116a28b9a.mp3"
+       "aud": "audio/dlg/chat/de/chat-35551ef2fd.mp3"
       },
       "c": [
        {
-        "t": "Danke. Wie viel kostet die Fahrt?",
+        "t": "Danke. Wie viel ist es insgesamt?",
         "tr": {
-         "vi": "Cảm ơn chị. Đi hết bao nhiêu tiền?",
-         "th": "ขอบคุณครับ ไปราคาเท่าไหร่ครับ",
-         "es": "Gracias. ¿Cuánto cuesta el viaje?",
-         "en": "Thank you. How much does the ride cost?"
+         "vi": "Cảm ơn chị. Hết bao nhiêu tiền?",
+         "th": "ขอบคุณครับ ทั้งหมดเท่าไหร่ครับ",
+         "es": "Gracias. ¿Cuánto es en total?",
+         "en": "Thank you. How much is it in total?"
         },
-        "aud": "audio/dlg/chat/de/chat-d13c824973.mp3",
+        "aud": "audio/dlg/chat/de/chat-a112b69719.mp3",
         "next": "g3",
         "k": 0
        },
@@ -2303,25 +2303,25 @@ window.CHAT_ABZWEIG = {
      },
      "g6": {
       "p": {
-       "t": "Danke! Auf Wiedersehen!",
+       "t": "Danke! Hallo!",
        "tr": {
         "vi": "Cảm ơn anh! Chào anh!",
         "th": "ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "¡Gracias! ¡Adiós!",
-        "en": "Thank you! Goodbye!"
+        "es": "¡Gracias! ¡Hola!",
+        "en": "Thank you! Hello!"
        },
-       "aud": "audio/dlg/chat/de/chat-002c016226.mp3"
+       "aud": "audio/dlg/chat/de/chat-adba7ec66f.mp3"
       },
       "c": [
        {
-        "t": "Auf Wiedersehen!",
+        "t": "Hallo!",
         "tr": {
          "vi": "Chào chị!",
          "th": "สวัสดีครับ",
-         "es": "¡Adiós!",
-         "en": "Goodbye!"
+         "es": "¡Hola!",
+         "en": "Hello!"
         },
-        "aud": "audio/dlg/chat/de/chat-bebce1ec10.mp3",
+        "aud": "audio/dlg/chat/de/chat-6e7e82faff.mp3",
         "next": "e_gut",
         "k": 0
        },
@@ -2352,14 +2352,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Danke, auf Wiedersehen!",
+        "t": "Danke, hallo!",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡adiós!",
-         "en": "Thank you, goodbye!"
+         "es": "Gracias, ¡hola!",
+         "en": "Thank you, hello!"
         },
-        "aud": "audio/dlg/chat/de/chat-4a43748c4a.mp3",
+        "aud": "audio/dlg/chat/de/chat-5d39e1995d.mp3",
         "next": "e_quittung",
         "k": 0
        },
@@ -2379,14 +2379,14 @@ window.CHAT_ABZWEIG = {
      },
      "g9": {
       "p": {
-       "t": "Ja, Sie können hier mit Karte zahlen.",
+       "t": "Ja, Sie zahlen hier mit Karte.",
        "tr": {
         "vi": "Được ạ, anh thanh toán thẻ ở đây.",
-        "th": "ได้ค่ะ จ่ายด้วยบัตรตรงนี้ได้เลยค่ะ",
-        "es": "Sí, puede pagar con tarjeta aquí.",
-        "en": "Yes, you can pay by card here."
+        "th": "ได้ค่ะ จ่ายด้วยบัตรตรงนี้ค่ะ",
+        "es": "Sí, paga con tarjeta aquí.",
+        "en": "Yes, you pay by card here."
        },
-       "aud": "audio/dlg/chat/de/chat-f76bbb31af.mp3"
+       "aud": "audio/dlg/chat/de/chat-2959a8f8de.mp3"
       },
       "c": [
        {
@@ -2420,9 +2420,9 @@ window.CHAT_ABZWEIG = {
        "t": "Dann zahlen Sie bar.",
        "tr": {
         "vi": "Vậy anh trả tiền mặt nhé.",
-        "th": "ถ้าอย่างนั้นจ่ายเงินสดก็ได้ค่ะ",
+        "th": "ถ้าอย่างนั้นจ่ายเงินสดค่ะ",
         "es": "Entonces pague en efectivo.",
-        "en": "Then please pay in cash."
+        "en": "Then pay in cash."
        },
        "aud": "audio/dlg/chat/de/chat-53234e33d7.mp3"
       },
@@ -2481,7 +2481,7 @@ window.CHAT_ABZWEIG = {
         "t": "Zu teuer. Bringen Sie mich zum Hotel Hoa Sen.",
         "tr": {
          "vi": "Đắt quá. Cho tôi đến khách sạn Hoa Sen.",
-         "th": "แพงไปครับ ไปโรงแรม Hoa Sen แทนครับ",
+         "th": "แพงไปครับ พาผมไปโรงแรม Hoa Sen ครับ",
          "es": "Es muy caro. Lléveme al hotel Hoa Sen.",
          "en": "Too expensive. Take me to the Hoa Sen hotel."
         },
@@ -2534,7 +2534,7 @@ window.CHAT_ABZWEIG = {
        "t": "Ja, ich warte zehn Minuten auf Sie.",
        "tr": {
         "vi": "Được ạ, tôi đợi anh mười phút.",
-        "th": "ได้ค่ะ จะรอสิบนาทีค่ะ",
+        "th": "ได้ค่ะ จะรอคุณสิบนาทีค่ะ",
         "es": "Sí, le espero diez minutos.",
         "en": "Yes, I'll wait for you for ten minutes."
        },
@@ -2542,26 +2542,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Danke, auf Wiedersehen!",
+        "t": "Danke, hallo!",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡adiós!",
-         "en": "Thank you, goodbye!"
+         "es": "Gracias, ¡hola!",
+         "en": "Thank you, hello!"
         },
-        "aud": "audio/dlg/chat/de/chat-4a43748c4a.mp3",
+        "aud": "audio/dlg/chat/de/chat-5d39e1995d.mp3",
         "next": "e_warten",
         "k": 0
        },
        {
-        "t": "Sie müssen nicht warten.",
+        "t": "Nein, Sie müssen nicht warten.",
         "tr": {
          "vi": "Thôi, chị không cần đợi đâu.",
-         "th": "ไม่ต้องรอหรอกครับ",
-         "es": "No hace falta que me espere.",
-         "en": "You don't need to wait."
+         "th": "ไม่เป็นไร ไม่ต้องรอหรอกครับ",
+         "es": "No, no hace falta que espere.",
+         "en": "No, you don't need to wait."
         },
-        "aud": "audio/dlg/chat/de/chat-4f62370ae3.mp3",
+        "aud": "audio/dlg/chat/de/chat-27956c1e11.mp3",
         "next": "e_nicht_warten",
         "k": 1
        }
@@ -2592,14 +2592,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_quittung": {
       "p": {
-       "t": "Auf Wiedersehen, bis zum nächsten Mal!",
+       "t": "Hallo, bis zum nächsten Mal!",
        "tr": {
         "vi": "Chào anh, hẹn gặp lại!",
         "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "es": "¡Adiós, hasta la próxima!",
-        "en": "Goodbye, see you next time!"
+        "es": "¡Hola, hasta la próxima!",
+        "en": "Hello, see you next time!"
        },
-       "aud": "audio/dlg/chat/de/chat-2b4c87f5ee.mp3"
+       "aud": "audio/dlg/chat/de/chat-6a677526cb.mp3"
       },
       "end": true,
       "stars": 3,
@@ -2661,14 +2661,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "Gut, danke! Auf Wiedersehen!",
+       "t": "Ja, danke! Hallo!",
        "tr": {
         "vi": "Vâng, cảm ơn anh! Chào anh!",
         "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡gracias! ¡Adiós!",
-        "en": "OK, thank you! Goodbye!"
+        "es": "Sí, ¡gracias! ¡Hola!",
+        "en": "Yes, thank you! Hello!"
        },
-       "aud": "audio/dlg/chat/de/chat-b83c051c0b.mp3"
+       "aud": "audio/dlg/chat/de/chat-1e55ae7088.mp3"
       },
       "end": true,
       "stars": 2,
@@ -2684,37 +2684,37 @@ window.CHAT_ABZWEIG = {
      },
      "e_kein_geld": {
       "p": {
-       "t": "Dann überweisen Sie mir das Geld.",
+       "t": "Dann überweisen Sie mir.",
        "tr": {
         "vi": "Thế thì anh chuyển khoản cho tôi nhé.",
         "th": "ถ้าอย่างนั้นโอนเงินให้ก็ได้ค่ะ",
         "es": "Entonces hágame una transferencia.",
-        "en": "Then please transfer the money to me."
+        "en": "Then transfer to me."
        },
-       "aud": "audio/dlg/chat/de/chat-065c8cd70b.mp3"
+       "aud": "audio/dlg/chat/de/chat-cdf728ab70.mp3"
       },
       "end": true,
       "stars": 1,
       "label": {
-       "t": "Kein Bargeld dabei",
+       "t": "Kein Bargeld",
        "tr": {
         "vi": "Không có tiền mặt",
         "th": "ไม่มีเงินสด",
-        "es": "No llevabas efectivo",
-        "en": "No cash with you"
+        "es": "No tenía efectivo",
+        "en": "No cash"
        }
       }
      },
      "e_teuer": {
       "p": {
-       "t": "Gut, auf Wiedersehen!",
+       "t": "Ja, hallo!",
        "tr": {
         "vi": "Vâng, chào anh!",
         "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡adiós!",
-        "en": "OK, goodbye!"
+        "es": "Sí, ¡hola!",
+        "en": "Yes, hello!"
        },
-       "aud": "audio/dlg/chat/de/chat-33a3806f1e.mp3"
+       "aud": "audio/dlg/chat/de/chat-60303d5fb4.mp3"
       },
       "end": true,
       "stars": 1,
@@ -2730,14 +2730,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_flughafen": {
       "p": {
-       "t": "Danke und gute Reise!",
+       "t": "Danke, ich wünsche Ihnen eine gute Reise!",
        "tr": {
         "vi": "Cảm ơn anh, chúc anh đi đường bình an!",
-        "th": "ขอบคุณค่ะ เดินทางปลอดภัยนะคะ",
-        "es": "¡Gracias y buen viaje!",
-        "en": "Thank you and have a good trip!"
+        "th": "ขอบคุณค่ะ ขอให้เดินทางปลอดภัยนะคะ",
+        "es": "¡Gracias, le deseo un buen viaje!",
+        "en": "Thank you, I wish you a good trip!"
        },
-       "aud": "audio/dlg/chat/de/chat-f3e6994eb0.mp3"
+       "aud": "audio/dlg/chat/de/chat-0be04f08c6.mp3"
       },
       "end": true,
       "stars": 3,
@@ -2753,14 +2753,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_warten": {
       "p": {
-       "t": "Gut, ich warte hier auf Sie.",
+       "t": "Ja, ich warte hier auf Sie.",
        "tr": {
         "vi": "Vâng, tôi đợi anh ở đây.",
         "th": "ได้ค่ะ จะรอตรงนี้ค่ะ",
-        "es": "Vale, le espero aquí.",
-        "en": "OK, I'll wait for you here."
+        "es": "Sí, le espero aquí.",
+        "en": "Yes, I'll wait for you here."
        },
-       "aud": "audio/dlg/chat/de/chat-80b0aaca8a.mp3"
+       "aud": "audio/dlg/chat/de/chat-ec772a0554.mp3"
       },
       "end": true,
       "stars": 2,
@@ -2776,14 +2776,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_warten": {
       "p": {
-       "t": "Gut, auf Wiedersehen!",
+       "t": "Ja, hallo!",
        "tr": {
         "vi": "Vâng, chào anh!",
         "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡adiós!",
-        "en": "OK, goodbye!"
+        "es": "Sí, ¡hola!",
+        "en": "Yes, hello!"
        },
-       "aud": "audio/dlg/chat/de/chat-33a3806f1e.mp3"
+       "aud": "audio/dlg/chat/de/chat-60303d5fb4.mp3"
       },
       "end": true,
       "stars": 2,
@@ -2812,58 +2812,58 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "To the Hoa Sen hotel.",
+        "t": "Take me to the Hoa Sen hotel.",
         "tr": {
          "vi": "Cho tôi đến khách sạn Hoa Sen.",
-         "th": "ไปโรงแรม Hoa Sen ครับ",
-         "es": "Al hotel Hoa Sen.",
-         "de": "Zum Hotel Hoa Sen."
+         "th": "พาผมไปโรงแรม Hoa Sen ครับ",
+         "es": "Lléveme al hotel Hoa Sen.",
+         "de": "Bringen Sie mich zum Hotel Hoa Sen."
         },
-        "aud": "audio/dlg/chat/en/chat-15968c2bd4.mp3",
+        "aud": "audio/dlg/chat/en/chat-7c20b797ce.mp3",
         "next": "g2",
         "k": 0,
         "alts": [
-         "Take me to the Hoa Sen hotel."
+         "To the Hoa Sen hotel."
         ]
        },
        {
-        "t": "To the airport.",
+        "t": "Take me to the airport.",
         "tr": {
          "vi": "Cho tôi đến sân bay.",
-         "th": "ไปสนามบินครับ",
-         "es": "Al aeropuerto.",
-         "de": "Zum Flughafen."
+         "th": "พาผมไปสนามบินครับ",
+         "es": "Lléveme al aeropuerto.",
+         "de": "Bringen Sie mich zum Flughafen."
         },
-        "aud": "audio/dlg/chat/en/chat-0c2f870e32.mp3",
+        "aud": "audio/dlg/chat/en/chat-3727d51c51.mp3",
         "next": "g7",
         "k": 1,
         "alts": [
-         "Take me to the airport."
+         "To the airport."
         ]
        }
       ]
      },
      "g2": {
       "p": {
-       "t": "OK. The ride takes about twenty minutes.",
+       "t": "Yes, about twenty minutes.",
        "tr": {
         "vi": "Vâng, đi khoảng hai mươi phút ạ.",
-        "th": "ได้ค่ะ ใช้เวลาประมาณยี่สิบนาทีค่ะ",
-        "es": "Vale, son unos veinte minutos.",
-        "de": "Gut. Die Fahrt dauert ungefähr zwanzig Minuten."
+        "th": "ได้ค่ะ ไปประมาณยี่สิบนาทีค่ะ",
+        "es": "Sí, unos veinte minutos.",
+        "de": "Ja, ungefähr zwanzig Minuten."
        },
-       "aud": "audio/dlg/chat/en/chat-14819672a7.mp3"
+       "aud": "audio/dlg/chat/en/chat-2397866041.mp3"
       },
       "c": [
        {
-        "t": "How much does the ride cost?",
+        "t": "How much is it in total?",
         "tr": {
-         "vi": "Đi hết bao nhiêu tiền?",
-         "th": "ไปราคาเท่าไหร่ครับ",
-         "es": "¿Cuánto cuesta el viaje?",
-         "de": "Wie viel kostet die Fahrt?"
+         "vi": "Hết bao nhiêu tiền?",
+         "th": "ทั้งหมดเท่าไหร่ครับ",
+         "es": "¿Cuánto es en total?",
+         "de": "Wie viel ist es insgesamt?"
         },
-        "aud": "audio/dlg/chat/en/chat-c928ee33f7.mp3",
+        "aud": "audio/dlg/chat/en/chat-ef19ac8d68.mp3",
         "next": "g3",
         "k": 0
        },
@@ -2926,20 +2926,20 @@ window.CHAT_ABZWEIG = {
         "vi": "Vâng, tôi sẽ đi đường nhanh nhất.",
         "th": "ได้ค่ะ จะไปเส้นทางที่เร็วที่สุดค่ะ",
         "es": "Vale, iré por el camino más rápido.",
-        "de": "Ja, ich fahre die schnellste Strecke."
+        "de": "Ja, ich werde die schnellste Strecke fahren."
        },
        "aud": "audio/dlg/chat/en/chat-ba9ab93ae8.mp3"
       },
       "c": [
        {
-        "t": "Thank you. How much does the ride cost?",
+        "t": "Thank you. How much is it in total?",
         "tr": {
-         "vi": "Cảm ơn chị. Đi hết bao nhiêu tiền?",
-         "th": "ขอบคุณครับ ไปราคาเท่าไหร่ครับ",
-         "es": "Gracias. ¿Cuánto cuesta el viaje?",
-         "de": "Danke. Wie viel kostet die Fahrt?"
+         "vi": "Cảm ơn chị. Hết bao nhiêu tiền?",
+         "th": "ขอบคุณครับ ทั้งหมดเท่าไหร่ครับ",
+         "es": "Gracias. ¿Cuánto es en total?",
+         "de": "Danke. Wie viel ist es insgesamt?"
         },
-        "aud": "audio/dlg/chat/en/chat-d80f8941a4.mp3",
+        "aud": "audio/dlg/chat/en/chat-b89e5106cd.mp3",
         "next": "g3",
         "k": 0
        },
@@ -2997,25 +2997,25 @@ window.CHAT_ABZWEIG = {
      },
      "g6": {
       "p": {
-       "t": "Thank you! Goodbye!",
+       "t": "Thank you! Hello!",
        "tr": {
         "vi": "Cảm ơn anh! Chào anh!",
         "th": "ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "¡Gracias! ¡Adiós!",
-        "de": "Danke! Auf Wiedersehen!"
+        "es": "¡Gracias! ¡Hola!",
+        "de": "Danke! Hallo!"
        },
-       "aud": "audio/dlg/chat/en/chat-fb7aecc857.mp3"
+       "aud": "audio/dlg/chat/en/chat-288312d92c.mp3"
       },
       "c": [
        {
-        "t": "Goodbye!",
+        "t": "Hello!",
         "tr": {
          "vi": "Chào chị!",
          "th": "สวัสดีครับ",
-         "es": "¡Adiós!",
-         "de": "Auf Wiedersehen!"
+         "es": "¡Hola!",
+         "de": "Hallo!"
         },
-        "aud": "audio/dlg/chat/en/chat-91009092e4.mp3",
+        "aud": "audio/dlg/chat/en/chat-0dcb331129.mp3",
         "next": "e_gut",
         "k": 0
        },
@@ -3046,14 +3046,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Thank you, goodbye!",
+        "t": "Thank you, hello!",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡adiós!",
-         "de": "Danke, auf Wiedersehen!"
+         "es": "Gracias, ¡hola!",
+         "de": "Danke, hallo!"
         },
-        "aud": "audio/dlg/chat/en/chat-15986166e4.mp3",
+        "aud": "audio/dlg/chat/en/chat-9760ecd74b.mp3",
         "next": "e_quittung",
         "k": 0
        },
@@ -3073,14 +3073,14 @@ window.CHAT_ABZWEIG = {
      },
      "g9": {
       "p": {
-       "t": "Yes, you can pay by card here.",
+       "t": "Yes, you pay by card here.",
        "tr": {
         "vi": "Được ạ, anh thanh toán thẻ ở đây.",
-        "th": "ได้ค่ะ จ่ายด้วยบัตรตรงนี้ได้เลยค่ะ",
-        "es": "Sí, puede pagar con tarjeta aquí.",
-        "de": "Ja, Sie können hier mit Karte zahlen."
+        "th": "ได้ค่ะ จ่ายด้วยบัตรตรงนี้ค่ะ",
+        "es": "Sí, paga con tarjeta aquí.",
+        "de": "Ja, Sie zahlen hier mit Karte."
        },
-       "aud": "audio/dlg/chat/en/chat-4ed508cddc.mp3"
+       "aud": "audio/dlg/chat/en/chat-6dd34e9738.mp3"
       },
       "c": [
        {
@@ -3111,14 +3111,14 @@ window.CHAT_ABZWEIG = {
      },
      "g10": {
       "p": {
-       "t": "Then please pay in cash.",
+       "t": "Then pay in cash.",
        "tr": {
         "vi": "Vậy anh trả tiền mặt nhé.",
-        "th": "ถ้าอย่างนั้นจ่ายเงินสดก็ได้ค่ะ",
+        "th": "ถ้าอย่างนั้นจ่ายเงินสดค่ะ",
         "es": "Entonces pague en efectivo.",
         "de": "Dann zahlen Sie bar."
        },
-       "aud": "audio/dlg/chat/en/chat-3ac693533f.mp3"
+       "aud": "audio/dlg/chat/en/chat-2f3a97dc07.mp3"
       },
       "c": [
        {
@@ -3175,7 +3175,7 @@ window.CHAT_ABZWEIG = {
         "t": "Too expensive. Take me to the Hoa Sen hotel.",
         "tr": {
          "vi": "Đắt quá. Cho tôi đến khách sạn Hoa Sen.",
-         "th": "แพงไปครับ ไปโรงแรม Hoa Sen แทนครับ",
+         "th": "แพงไปครับ พาผมไปโรงแรม Hoa Sen ครับ",
          "es": "Es muy caro. Lléveme al hotel Hoa Sen.",
          "de": "Zu teuer. Bringen Sie mich zum Hotel Hoa Sen."
         },
@@ -3228,7 +3228,7 @@ window.CHAT_ABZWEIG = {
        "t": "Yes, I'll wait for you for ten minutes.",
        "tr": {
         "vi": "Được ạ, tôi đợi anh mười phút.",
-        "th": "ได้ค่ะ จะรอสิบนาทีค่ะ",
+        "th": "ได้ค่ะ จะรอคุณสิบนาทีค่ะ",
         "es": "Sí, le espero diez minutos.",
         "de": "Ja, ich warte zehn Minuten auf Sie."
        },
@@ -3236,26 +3236,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Thank you, goodbye!",
+        "t": "Thank you, hello!",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡adiós!",
-         "de": "Danke, auf Wiedersehen!"
+         "es": "Gracias, ¡hola!",
+         "de": "Danke, hallo!"
         },
-        "aud": "audio/dlg/chat/en/chat-15986166e4.mp3",
+        "aud": "audio/dlg/chat/en/chat-9760ecd74b.mp3",
         "next": "e_warten",
         "k": 0
        },
        {
-        "t": "You don't need to wait.",
+        "t": "No, you don't need to wait.",
         "tr": {
          "vi": "Thôi, chị không cần đợi đâu.",
-         "th": "ไม่ต้องรอหรอกครับ",
-         "es": "No hace falta que me espere.",
-         "de": "Sie müssen nicht warten."
+         "th": "ไม่เป็นไร ไม่ต้องรอหรอกครับ",
+         "es": "No, no hace falta que espere.",
+         "de": "Nein, Sie müssen nicht warten."
         },
-        "aud": "audio/dlg/chat/en/chat-53b82b60cc.mp3",
+        "aud": "audio/dlg/chat/en/chat-3d84a6f0c5.mp3",
         "next": "e_nicht_warten",
         "k": 1
        }
@@ -3286,14 +3286,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_quittung": {
       "p": {
-       "t": "Goodbye, see you next time!",
+       "t": "Hello, see you next time!",
        "tr": {
         "vi": "Chào anh, hẹn gặp lại!",
         "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "es": "¡Adiós, hasta la próxima!",
-        "de": "Auf Wiedersehen, bis zum nächsten Mal!"
+        "es": "¡Hola, hasta la próxima!",
+        "de": "Hallo, bis zum nächsten Mal!"
        },
-       "aud": "audio/dlg/chat/en/chat-e1435ffb5c.mp3"
+       "aud": "audio/dlg/chat/en/chat-b01a837a1f.mp3"
       },
       "end": true,
       "stars": 3,
@@ -3355,14 +3355,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "OK, thank you! Goodbye!",
+       "t": "Yes, thank you! Hello!",
        "tr": {
         "vi": "Vâng, cảm ơn anh! Chào anh!",
         "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡gracias! ¡Adiós!",
-        "de": "Gut, danke! Auf Wiedersehen!"
+        "es": "Sí, ¡gracias! ¡Hola!",
+        "de": "Ja, danke! Hallo!"
        },
-       "aud": "audio/dlg/chat/en/chat-4ae3a4c766.mp3"
+       "aud": "audio/dlg/chat/en/chat-dd127f04a2.mp3"
       },
       "end": true,
       "stars": 2,
@@ -3378,37 +3378,37 @@ window.CHAT_ABZWEIG = {
      },
      "e_kein_geld": {
       "p": {
-       "t": "Then please transfer the money to me.",
+       "t": "Then transfer to me.",
        "tr": {
         "vi": "Thế thì anh chuyển khoản cho tôi nhé.",
         "th": "ถ้าอย่างนั้นโอนเงินให้ก็ได้ค่ะ",
         "es": "Entonces hágame una transferencia.",
-        "de": "Dann überweisen Sie mir das Geld."
+        "de": "Dann überweisen Sie mir."
        },
-       "aud": "audio/dlg/chat/en/chat-3e07d313eb.mp3"
+       "aud": "audio/dlg/chat/en/chat-1dd1eac2d3.mp3"
       },
       "end": true,
       "stars": 1,
       "label": {
-       "t": "No cash with you",
+       "t": "No cash",
        "tr": {
         "vi": "Không có tiền mặt",
         "th": "ไม่มีเงินสด",
-        "es": "No llevabas efectivo",
-        "de": "Kein Bargeld dabei"
+        "es": "No tenía efectivo",
+        "de": "Kein Bargeld"
        }
       }
      },
      "e_teuer": {
       "p": {
-       "t": "OK, goodbye!",
+       "t": "Yes, hello!",
        "tr": {
         "vi": "Vâng, chào anh!",
         "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡adiós!",
-        "de": "Gut, auf Wiedersehen!"
+        "es": "Sí, ¡hola!",
+        "de": "Ja, hallo!"
        },
-       "aud": "audio/dlg/chat/en/chat-e0b0a71785.mp3"
+       "aud": "audio/dlg/chat/en/chat-c5ce97e16d.mp3"
       },
       "end": true,
       "stars": 1,
@@ -3424,14 +3424,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_flughafen": {
       "p": {
-       "t": "Thank you and have a good trip!",
+       "t": "Thank you, I wish you a good trip!",
        "tr": {
         "vi": "Cảm ơn anh, chúc anh đi đường bình an!",
-        "th": "ขอบคุณค่ะ เดินทางปลอดภัยนะคะ",
-        "es": "¡Gracias y buen viaje!",
-        "de": "Danke und gute Reise!"
+        "th": "ขอบคุณค่ะ ขอให้เดินทางปลอดภัยนะคะ",
+        "es": "¡Gracias, le deseo un buen viaje!",
+        "de": "Danke, ich wünsche Ihnen eine gute Reise!"
        },
-       "aud": "audio/dlg/chat/en/chat-fa31180717.mp3"
+       "aud": "audio/dlg/chat/en/chat-40b99095d4.mp3"
       },
       "end": true,
       "stars": 3,
@@ -3447,14 +3447,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_warten": {
       "p": {
-       "t": "OK, I'll wait for you here.",
+       "t": "Yes, I'll wait for you here.",
        "tr": {
         "vi": "Vâng, tôi đợi anh ở đây.",
         "th": "ได้ค่ะ จะรอตรงนี้ค่ะ",
-        "es": "Vale, le espero aquí.",
-        "de": "Gut, ich warte hier auf Sie."
+        "es": "Sí, le espero aquí.",
+        "de": "Ja, ich warte hier auf Sie."
        },
-       "aud": "audio/dlg/chat/en/chat-d3dee0e818.mp3"
+       "aud": "audio/dlg/chat/en/chat-955a2dc750.mp3"
       },
       "end": true,
       "stars": 2,
@@ -3470,14 +3470,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_warten": {
       "p": {
-       "t": "OK, goodbye!",
+       "t": "Yes, hello!",
        "tr": {
         "vi": "Vâng, chào anh!",
         "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡adiós!",
-        "de": "Gut, auf Wiedersehen!"
+        "es": "Sí, ¡hola!",
+        "de": "Ja, hallo!"
        },
-       "aud": "audio/dlg/chat/en/chat-e0b0a71785.mp3"
+       "aud": "audio/dlg/chat/en/chat-c5ce97e16d.mp3"
       },
       "end": true,
       "stars": 2,
@@ -3518,7 +3518,7 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Chào anh! Anh muốn ăn gì ạ?",
        "tr": {
-        "th": "สวัสดีค่ะ รับอะไรดีคะ",
+        "th": "สวัสดีค่ะ อยากทานอะไรคะ",
         "es": "¡Hola! ¿Qué quiere comer?",
         "de": "Hallo! Was möchten Sie essen?",
         "en": "Hello! What would you like to eat?"
@@ -3556,10 +3556,10 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Anh có muốn ăn phở cay không ạ?",
        "tr": {
-        "th": "รับเฝอเผ็ดไหมคะ",
-        "es": "¿Quiere el phở picante?",
-        "de": "Möchten Sie die Phở scharf?",
-        "en": "Would you like the phở spicy?"
+        "th": "ทานเฝอเผ็ดไหมคะ",
+        "es": "¿Quiere comer el phở picante?",
+        "de": "Möchten Sie die Phở scharf essen?",
+        "en": "Would you like to eat the phở spicy?"
        },
        "aud": "audio/dlg/chat/vi/chat-f3d9822a2c.mp3"
       },
@@ -3595,9 +3595,9 @@ window.CHAT_ABZWEIG = {
        "t": "Hôm nay hết cơm rang rồi ạ. Anh dùng mì xào nhé?",
        "tr": {
         "th": "วันนี้ข้าวผัดหมดแล้วค่ะ รับผัดหมี่ไหมคะ",
-        "es": "Hoy no queda arroz frito. ¿Quiere fideos salteados?",
-        "de": "Heute ist der gebratene Reis aus. Möchten Sie gebratene Nudeln?",
-        "en": "We're out of fried rice today. Would you like fried noodles?"
+        "es": "Hoy se acabó el arroz frito. ¿Toma fideos salteados?",
+        "de": "Heute ist der gebratene Reis aus. Nehmen Sie gebratene Nudeln?",
+        "en": "Today the fried rice is finished. Do you take fried noodles?"
        },
        "aud": "audio/dlg/chat/vi/chat-9dbd6a0517.mp3"
       },
@@ -3632,10 +3632,10 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Vâng, không cay. Anh uống gì không ạ?",
        "tr": {
-        "th": "ได้ค่ะ ไม่เผ็ดนะคะ รับเครื่องดื่มไหมคะ",
-        "es": "Vale, no picante. ¿Quiere algo de beber?",
-        "de": "Gut, nicht scharf. Möchten Sie etwas trinken?",
-        "en": "OK, not spicy. Would you like something to drink?"
+        "th": "ได้ค่ะ ไม่เผ็ดนะคะ ดื่มอะไรไหมคะ",
+        "es": "Sí, no picante. ¿Bebe algo?",
+        "de": "Ja, nicht scharf. Trinken Sie etwas?",
+        "en": "Yes, not spicy. Do you drink something?"
        },
        "aud": "audio/dlg/chat/vi/chat-787f015f48.mp3"
       },
@@ -3670,10 +3670,10 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Vâng, cay. Anh uống gì không ạ?",
        "tr": {
-        "th": "ได้ค่ะ เผ็ดนะคะ รับเครื่องดื่มไหมคะ",
-        "es": "Vale, picante. ¿Quiere algo de beber?",
-        "de": "Gut, scharf. Möchten Sie etwas trinken?",
-        "en": "OK, spicy. Would you like something to drink?"
+        "th": "ได้ค่ะ เผ็ดนะคะ ดื่มอะไรไหมคะ",
+        "es": "Sí, picante. ¿Bebe algo?",
+        "de": "Ja, scharf. Trinken Sie etwas?",
+        "en": "Yes, spicy. Do you drink something?"
        },
        "aud": "audio/dlg/chat/vi/chat-a85e33c816.mp3"
       },
@@ -3708,10 +3708,10 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Vâng, mì xào. Anh uống gì không ạ?",
        "tr": {
-        "th": "ได้ค่ะ ผัดหมี่นะคะ รับเครื่องดื่มไหมคะ",
-        "es": "Vale, fideos salteados. ¿Quiere algo de beber?",
-        "de": "Gut, gebratene Nudeln. Möchten Sie etwas trinken?",
-        "en": "OK, fried noodles. Would you like something to drink?"
+        "th": "ได้ค่ะ ผัดหมี่นะคะ ดื่มอะไรไหมคะ",
+        "es": "Sí, fideos salteados. ¿Bebe algo?",
+        "de": "Ja, gebratene Nudeln. Trinken Sie etwas?",
+        "en": "Yes, fried noodles. Do you drink something?"
        },
        "aud": "audio/dlg/chat/vi/chat-8ecd516b3e.mp3"
       },
@@ -3757,10 +3757,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Cảm ơn! Cho tôi tính tiền.",
         "tr": {
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
         "aud": "audio/dlg/chat/vi/chat-94bbbacdb9.mp3",
         "next": "r13",
@@ -3795,10 +3795,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Cảm ơn! Cho tôi tính tiền.",
         "tr": {
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
         "aud": "audio/dlg/chat/vi/chat-94bbbacdb9.mp3",
         "next": "r13",
@@ -3833,10 +3833,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Cảm ơn! Cho tôi tính tiền.",
         "tr": {
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
         "aud": "audio/dlg/chat/vi/chat-94bbbacdb9.mp3",
         "next": "r13",
@@ -3846,9 +3846,9 @@ window.CHAT_ABZWEIG = {
         "t": "Món này cay quá!",
         "tr": {
          "th": "อาหารนี้เผ็ดเกินไปครับ",
-         "es": "¡Esto está demasiado picante!",
-         "de": "Das ist zu scharf!",
-         "en": "This is too spicy!"
+         "es": "¡Este plato está demasiado picante!",
+         "de": "Dieses Essen ist zu scharf!",
+         "en": "This dish is too spicy!"
         },
         "aud": "audio/dlg/chat/vi/chat-2318ea3ee5.mp3",
         "next": "r15",
@@ -3871,10 +3871,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Cảm ơn! Cho tôi tính tiền.",
         "tr": {
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
         "aud": "audio/dlg/chat/vi/chat-94bbbacdb9.mp3",
         "next": "r13",
@@ -3884,9 +3884,9 @@ window.CHAT_ABZWEIG = {
         "t": "Món này cay quá!",
         "tr": {
          "th": "อาหารนี้เผ็ดเกินไปครับ",
-         "es": "¡Esto está demasiado picante!",
-         "de": "Das ist zu scharf!",
-         "en": "This is too spicy!"
+         "es": "¡Este plato está demasiado picante!",
+         "de": "Dieses Essen ist zu scharf!",
+         "en": "This dish is too spicy!"
         },
         "aud": "audio/dlg/chat/vi/chat-2318ea3ee5.mp3",
         "next": "r15",
@@ -3909,10 +3909,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Cảm ơn! Cho tôi tính tiền.",
         "tr": {
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
         "aud": "audio/dlg/chat/vi/chat-94bbbacdb9.mp3",
         "next": "r13",
@@ -3947,10 +3947,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Cảm ơn! Cho tôi tính tiền.",
         "tr": {
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
         "aud": "audio/dlg/chat/vi/chat-94bbbacdb9.mp3",
         "next": "r13",
@@ -4014,7 +4014,7 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "th": "ขอโทษค่ะ เปลี่ยนเป็นแบบไม่เผ็ดไหมคะ",
         "es": "¡Perdone! ¿Quiere cambiarlo por un plato no picante?",
-        "de": "Entschuldigung! Möchten Sie ein Essen ohne Schärfe?",
+        "de": "Entschuldigung! Möchten Sie zu einem Essen ohne Schärfe wechseln?",
         "en": "Sorry! Would you like to change to a dish that isn't spicy?"
        },
        "aud": "audio/dlg/chat/vi/chat-5073b7589c.mp3"
@@ -4051,9 +4051,9 @@ window.CHAT_ABZWEIG = {
        "t": "Vâng, món không cay của anh đây ạ. Anh có muốn tính tiền không?",
        "tr": {
         "th": "ได้ค่ะ นี่แบบไม่เผ็ดค่ะ รับบิลไหมคะ",
-        "es": "Aquí tiene el plato no picante. ¿Quiere la cuenta?",
-        "de": "Hier ist Ihr Essen ohne Schärfe. Möchten Sie die Rechnung?",
-        "en": "Here is your dish that isn't spicy. Would you like the bill?"
+        "es": "Sí, aquí tiene el plato no picante. ¿Quiere la cuenta?",
+        "de": "Ja, hier ist Ihr Essen ohne Schärfe. Möchten Sie die Rechnung?",
+        "en": "Yes, here is your dish that isn't spicy. Would you like the bill?"
        },
        "aud": "audio/dlg/chat/vi/chat-44110cc098.mp3"
       },
@@ -4061,10 +4061,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Vâng, cho tôi tính tiền.",
         "tr": {
-         "th": "ครับ เก็บเงินด้วยครับ",
-         "es": "Sí, la cuenta.",
-         "de": "Ja, die Rechnung.",
-         "en": "Yes, the bill."
+         "th": "ครับ ขอเก็บเงินด้วยครับ",
+         "es": "Sí, deme la cuenta.",
+         "de": "Ja, geben Sie mir die Rechnung.",
+         "en": "Yes, give me the bill."
         },
         "aud": "audio/dlg/chat/vi/chat-270660a669.mp3",
         "next": "r13",
@@ -4099,10 +4099,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Vâng, cho tôi tính tiền.",
         "tr": {
-         "th": "ครับ เก็บเงินด้วยครับ",
-         "es": "Sí, la cuenta.",
-         "de": "Ja, die Rechnung.",
-         "en": "Yes, the bill."
+         "th": "ครับ ขอเก็บเงินด้วยครับ",
+         "es": "Sí, deme la cuenta.",
+         "de": "Ja, geben Sie mir die Rechnung.",
+         "en": "Yes, give me the bill."
         },
         "aud": "audio/dlg/chat/vi/chat-270660a669.mp3",
         "next": "r13",
@@ -4111,7 +4111,7 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Cảm ơn, lát nữa.",
         "tr": {
-         "th": "ขอบคุณครับ เดี๋ยวก่อนครับ",
+         "th": "ขอบคุณครับ ทีหลังครับ",
          "es": "Gracias, más tarde.",
          "de": "Danke, später.",
          "en": "Thank you, later."
@@ -4127,9 +4127,9 @@ window.CHAT_ABZWEIG = {
        "t": "Vâng, chúc anh ngon miệng! Anh gọi tôi khi cần tính tiền nhé.",
        "tr": {
         "th": "ได้ค่ะ ทานให้อร่อยนะคะ เรียกได้เลยนะคะเมื่อต้องการบิล",
-        "es": "Vale, ¡buen provecho! Llámeme cuando quiera la cuenta.",
-        "de": "Gut, guten Appetit! Rufen Sie mich, wenn Sie die Rechnung möchten.",
-        "en": "OK, enjoy your meal! Call me when you want the bill."
+        "es": "Sí, ¡buen provecho! Llámeme cuando necesite la cuenta.",
+        "de": "Ja, guten Appetit! Rufen Sie mich, wenn Sie die Rechnung brauchen.",
+        "en": "Yes, enjoy your meal! Call me when you need the bill."
        },
        "aud": "audio/dlg/chat/vi/chat-2bdbfc507d.mp3"
       },
@@ -4137,10 +4137,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Cảm ơn! Cho tôi tính tiền.",
         "tr": {
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
         "aud": "audio/dlg/chat/vi/chat-94bbbacdb9.mp3",
         "next": "r13",
@@ -4175,10 +4175,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Cảm ơn! Cho tôi tính tiền.",
         "tr": {
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
         "aud": "audio/dlg/chat/vi/chat-94bbbacdb9.mp3",
         "next": "r13",
@@ -4188,9 +4188,9 @@ window.CHAT_ABZWEIG = {
         "t": "Món ăn rất ngon.",
         "tr": {
          "th": "อาหารอร่อยมากครับ",
-         "es": "La comida estaba muy rica.",
-         "de": "Das Essen war sehr gut.",
-         "en": "The food was very good."
+         "es": "La comida está muy rica.",
+         "de": "Das Essen ist sehr lecker.",
+         "en": "The food is very delicious."
         },
         "aud": "audio/dlg/chat/vi/chat-4eb54e0e4e.mp3",
         "next": "r24",
@@ -4203,9 +4203,9 @@ window.CHAT_ABZWEIG = {
        "t": "Vâng, anh cứ gọi tôi nhé.",
        "tr": {
         "th": "ได้ค่ะ เรียกได้เลยนะคะ",
-        "es": "Vale, llámeme cuando quiera.",
-        "de": "Gut, rufen Sie mich einfach.",
-        "en": "OK, just call me."
+        "es": "Sí, llámeme cuando quiera.",
+        "de": "Ja, rufen Sie mich einfach.",
+        "en": "Yes, just call me."
        },
        "aud": "audio/dlg/chat/vi/chat-cd2a886773.mp3"
       },
@@ -4213,10 +4213,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Cho tôi tính tiền.",
         "tr": {
-         "th": "เก็บเงินด้วยครับ",
-         "es": "La cuenta.",
-         "de": "Die Rechnung.",
-         "en": "The bill."
+         "th": "ขอเก็บเงินด้วยครับ",
+         "es": "Deme la cuenta.",
+         "de": "Geben Sie mir die Rechnung.",
+         "en": "Give me the bill."
         },
         "aud": "audio/dlg/chat/vi/chat-ae2a07d848.mp3",
         "next": "r13",
@@ -4366,9 +4366,9 @@ window.CHAT_ABZWEIG = {
         "t": "Chào chị!",
         "tr": {
          "th": "สวัสดีครับ",
-         "es": "¡Adiós!",
-         "de": "Auf Wiedersehen!",
-         "en": "Goodbye!"
+         "es": "¡Hola!",
+         "de": "Hallo!",
+         "en": "Hello!"
         },
         "aud": "audio/dlg/chat/vi/chat-930c56acc8.mp3",
         "next": "e_gut",
@@ -4378,9 +4378,9 @@ window.CHAT_ABZWEIG = {
         "t": "Món ăn rất ngon.",
         "tr": {
          "th": "อาหารอร่อยมากครับ",
-         "es": "La comida estaba muy rica.",
-         "de": "Das Essen war sehr gut.",
-         "en": "The food was very good."
+         "es": "La comida está muy rica.",
+         "de": "Das Essen ist sehr lecker.",
+         "en": "The food is very delicious."
         },
         "aud": "audio/dlg/chat/vi/chat-4eb54e0e4e.mp3",
         "next": "e_lob",
@@ -4392,10 +4392,10 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Được ạ, anh quẹt thẻ ở đây.",
        "tr": {
-        "th": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ",
-        "es": "Sí, puede pasar la tarjeta aquí.",
-        "de": "Ja, Sie können die Karte hier durchziehen.",
-        "en": "Yes, you can swipe your card here."
+        "th": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ",
+        "es": "Sí, pasa la tarjeta aquí.",
+        "de": "Ja, Sie ziehen die Karte hier durch.",
+        "en": "Yes, you swipe your card here."
        },
        "aud": "audio/dlg/chat/vi/chat-bc2748c24d.mp3"
       },
@@ -4404,9 +4404,9 @@ window.CHAT_ABZWEIG = {
         "t": "Cảm ơn chị, chào chị!",
         "tr": {
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡adiós!",
-         "de": "Danke, auf Wiedersehen!",
-         "en": "Thank you, goodbye!"
+         "es": "Gracias, ¡hola!",
+         "de": "Danke, hallo!",
+         "en": "Thank you, hello!"
         },
         "aud": "audio/dlg/chat/vi/chat-6ea6899523.mp3",
         "next": "e_karte",
@@ -4430,10 +4430,10 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Vậy anh trả tiền mặt nhé.",
        "tr": {
-        "th": "ถ้าอย่างนั้นจ่ายเงินสดก็ได้ค่ะ",
+        "th": "ถ้าอย่างนั้นจ่ายเงินสดค่ะ",
         "es": "Entonces pague en efectivo.",
         "de": "Dann zahlen Sie bar.",
-        "en": "Then please pay in cash."
+        "en": "Then pay in cash."
        },
        "aud": "audio/dlg/chat/vi/chat-b7a9c9951a.mp3"
       },
@@ -4469,9 +4469,9 @@ window.CHAT_ABZWEIG = {
        "t": "Chào anh, hẹn gặp lại!",
        "tr": {
         "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "es": "¡Adiós, hasta la próxima!",
-        "de": "Auf Wiedersehen, bis zum nächsten Mal!",
-        "en": "Goodbye, see you next time!"
+        "es": "¡Hola, hasta la próxima!",
+        "de": "Hallo, bis zum nächsten Mal!",
+        "en": "Hello, see you next time!"
        },
        "aud": "audio/dlg/chat/vi/chat-1c82d0bae5.mp3"
       },
@@ -4538,9 +4538,9 @@ window.CHAT_ABZWEIG = {
        "t": "Vâng, cảm ơn anh! Chào anh!",
        "tr": {
         "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡gracias! ¡Adiós!",
-        "de": "Gut, danke! Auf Wiedersehen!",
-        "en": "OK, thank you! Goodbye!"
+        "es": "Sí, ¡gracias! ¡Hola!",
+        "de": "Ja, danke! Hallo!",
+        "en": "Yes, thank you! Hello!"
        },
        "aud": "audio/dlg/chat/vi/chat-a3bfa71670.mp3"
       },
@@ -4562,8 +4562,8 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "th": "ถ้าอย่างนั้นโอนเงินให้ก็ได้ค่ะ",
         "es": "Entonces hágame una transferencia.",
-        "de": "Dann überweisen Sie mir das Geld.",
-        "en": "Then please transfer the money to me."
+        "de": "Dann überweisen Sie mir.",
+        "en": "Then transfer to me."
        },
        "aud": "audio/dlg/chat/vi/chat-607a05f8a3.mp3"
       },
@@ -4573,9 +4573,9 @@ window.CHAT_ABZWEIG = {
        "t": "Không có tiền mặt",
        "tr": {
         "th": "ไม่มีเงินสด",
-        "es": "No llevabas efectivo",
-        "de": "Kein Bargeld dabei",
-        "en": "No cash with you"
+        "es": "No tenía efectivo",
+        "de": "Kein Bargeld",
+        "en": "No cash"
        }
       }
      },
@@ -4583,10 +4583,10 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Tôi rất tiếc ạ. Mong anh thông cảm!",
        "tr": {
-        "th": "เสียใจด้วยค่ะ ขออภัยจริง ๆ ค่ะ",
-        "es": "Lo siento mucho. ¡Disculpe!",
-        "de": "Das tut mir sehr leid. Entschuldigen Sie!",
-        "en": "I'm very sorry. Please excuse us!"
+        "th": "เสียใจมากค่ะ หวังว่าคุณจะเข้าใจนะคะ",
+        "es": "Lo siento mucho. ¡Espero su comprensión!",
+        "de": "Das tut mir sehr leid. Ich hoffe, Sie haben Verständnis!",
+        "en": "I'm very sorry. I hope you understand!"
        },
        "aud": "audio/dlg/chat/vi/chat-24c5f137ee.mp3"
       },
@@ -4606,14 +4606,14 @@ window.CHAT_ABZWEIG = {
     "th": {
      "s": {
       "p": {
-       "t": "สวัสดีค่ะ รับอะไรดีคะ",
+       "t": "สวัสดีค่ะ อยากทานอะไรคะ",
        "tr": {
         "vi": "Chào anh! Anh muốn ăn gì ạ?",
         "es": "¡Hola! ¿Qué quiere comer?",
         "de": "Hallo! Was möchten Sie essen?",
         "en": "Hello! What would you like to eat?"
        },
-       "aud": "audio/dlg/chat/th/chat-170e47bbef.mp3"
+       "aud": "audio/dlg/chat/th/chat-2bb391cf9c.mp3"
       },
       "c": [
        {
@@ -4644,14 +4644,14 @@ window.CHAT_ABZWEIG = {
      },
      "r2": {
       "p": {
-       "t": "รับเฝอเผ็ดไหมคะ",
+       "t": "ทานเฝอเผ็ดไหมคะ",
        "tr": {
         "vi": "Anh có muốn ăn phở cay không ạ?",
-        "es": "¿Quiere el phở picante?",
-        "de": "Möchten Sie die Phở scharf?",
-        "en": "Would you like the phở spicy?"
+        "es": "¿Quiere comer el phở picante?",
+        "de": "Möchten Sie die Phở scharf essen?",
+        "en": "Would you like to eat the phở spicy?"
        },
-       "aud": "audio/dlg/chat/th/chat-253855fd90.mp3"
+       "aud": "audio/dlg/chat/th/chat-5cc418f9be.mp3"
       },
       "c": [
        {
@@ -4685,9 +4685,9 @@ window.CHAT_ABZWEIG = {
        "t": "วันนี้ข้าวผัดหมดแล้วค่ะ รับผัดหมี่ไหมคะ",
        "tr": {
         "vi": "Hôm nay hết cơm rang rồi ạ. Anh dùng mì xào nhé?",
-        "es": "Hoy no queda arroz frito. ¿Quiere fideos salteados?",
-        "de": "Heute ist der gebratene Reis aus. Möchten Sie gebratene Nudeln?",
-        "en": "We're out of fried rice today. Would you like fried noodles?"
+        "es": "Hoy se acabó el arroz frito. ¿Toma fideos salteados?",
+        "de": "Heute ist der gebratene Reis aus. Nehmen Sie gebratene Nudeln?",
+        "en": "Today the fried rice is finished. Do you take fried noodles?"
        },
        "aud": "audio/dlg/chat/th/chat-e71d8a55ef.mp3"
       },
@@ -4720,14 +4720,14 @@ window.CHAT_ABZWEIG = {
      },
      "r4": {
       "p": {
-       "t": "ได้ค่ะ ไม่เผ็ดนะคะ รับเครื่องดื่มไหมคะ",
+       "t": "ได้ค่ะ ไม่เผ็ดนะคะ ดื่มอะไรไหมคะ",
        "tr": {
         "vi": "Vâng, không cay. Anh uống gì không ạ?",
-        "es": "Vale, no picante. ¿Quiere algo de beber?",
-        "de": "Gut, nicht scharf. Möchten Sie etwas trinken?",
-        "en": "OK, not spicy. Would you like something to drink?"
+        "es": "Sí, no picante. ¿Bebe algo?",
+        "de": "Ja, nicht scharf. Trinken Sie etwas?",
+        "en": "Yes, not spicy. Do you drink something?"
        },
-       "aud": "audio/dlg/chat/th/chat-2c82cae07e.mp3"
+       "aud": "audio/dlg/chat/th/chat-303ec14efa.mp3"
       },
       "c": [
        {
@@ -4758,14 +4758,14 @@ window.CHAT_ABZWEIG = {
      },
      "r5": {
       "p": {
-       "t": "ได้ค่ะ เผ็ดนะคะ รับเครื่องดื่มไหมคะ",
+       "t": "ได้ค่ะ เผ็ดนะคะ ดื่มอะไรไหมคะ",
        "tr": {
         "vi": "Vâng, cay. Anh uống gì không ạ?",
-        "es": "Vale, picante. ¿Quiere algo de beber?",
-        "de": "Gut, scharf. Möchten Sie etwas trinken?",
-        "en": "OK, spicy. Would you like something to drink?"
+        "es": "Sí, picante. ¿Bebe algo?",
+        "de": "Ja, scharf. Trinken Sie etwas?",
+        "en": "Yes, spicy. Do you drink something?"
        },
-       "aud": "audio/dlg/chat/th/chat-5ad2613c11.mp3"
+       "aud": "audio/dlg/chat/th/chat-6671268b8a.mp3"
       },
       "c": [
        {
@@ -4796,14 +4796,14 @@ window.CHAT_ABZWEIG = {
      },
      "r6": {
       "p": {
-       "t": "ได้ค่ะ ผัดหมี่นะคะ รับเครื่องดื่มไหมคะ",
+       "t": "ได้ค่ะ ผัดหมี่นะคะ ดื่มอะไรไหมคะ",
        "tr": {
         "vi": "Vâng, mì xào. Anh uống gì không ạ?",
-        "es": "Vale, fideos salteados. ¿Quiere algo de beber?",
-        "de": "Gut, gebratene Nudeln. Möchten Sie etwas trinken?",
-        "en": "OK, fried noodles. Would you like something to drink?"
+        "es": "Sí, fideos salteados. ¿Bebe algo?",
+        "de": "Ja, gebratene Nudeln. Trinken Sie etwas?",
+        "en": "Yes, fried noodles. Do you drink something?"
        },
-       "aud": "audio/dlg/chat/th/chat-1b78bfd386.mp3"
+       "aud": "audio/dlg/chat/th/chat-28c9033407.mp3"
       },
       "c": [
        {
@@ -4845,14 +4845,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "ขอบคุณครับ เก็บเงินด้วยครับ",
+        "t": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/th/chat-79b884d634.mp3",
+        "aud": "audio/dlg/chat/th/chat-579e0c5da0.mp3",
         "next": "r13",
         "k": 0
        },
@@ -4883,14 +4883,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "ขอบคุณครับ เก็บเงินด้วยครับ",
+        "t": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/th/chat-79b884d634.mp3",
+        "aud": "audio/dlg/chat/th/chat-579e0c5da0.mp3",
         "next": "r13",
         "k": 0
        },
@@ -4921,14 +4921,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "ขอบคุณครับ เก็บเงินด้วยครับ",
+        "t": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/th/chat-79b884d634.mp3",
+        "aud": "audio/dlg/chat/th/chat-579e0c5da0.mp3",
         "next": "r13",
         "k": 0
        },
@@ -4936,9 +4936,9 @@ window.CHAT_ABZWEIG = {
         "t": "อาหารนี้เผ็ดเกินไปครับ",
         "tr": {
          "vi": "Món này cay quá!",
-         "es": "¡Esto está demasiado picante!",
-         "de": "Das ist zu scharf!",
-         "en": "This is too spicy!"
+         "es": "¡Este plato está demasiado picante!",
+         "de": "Dieses Essen ist zu scharf!",
+         "en": "This dish is too spicy!"
         },
         "aud": "audio/dlg/chat/th/chat-4bd858de66.mp3",
         "next": "r15",
@@ -4959,14 +4959,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "ขอบคุณครับ เก็บเงินด้วยครับ",
+        "t": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/th/chat-79b884d634.mp3",
+        "aud": "audio/dlg/chat/th/chat-579e0c5da0.mp3",
         "next": "r13",
         "k": 0
        },
@@ -4974,9 +4974,9 @@ window.CHAT_ABZWEIG = {
         "t": "อาหารนี้เผ็ดเกินไปครับ",
         "tr": {
          "vi": "Món này cay quá!",
-         "es": "¡Esto está demasiado picante!",
-         "de": "Das ist zu scharf!",
-         "en": "This is too spicy!"
+         "es": "¡Este plato está demasiado picante!",
+         "de": "Dieses Essen ist zu scharf!",
+         "en": "This dish is too spicy!"
         },
         "aud": "audio/dlg/chat/th/chat-4bd858de66.mp3",
         "next": "r15",
@@ -4997,14 +4997,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "ขอบคุณครับ เก็บเงินด้วยครับ",
+        "t": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/th/chat-79b884d634.mp3",
+        "aud": "audio/dlg/chat/th/chat-579e0c5da0.mp3",
         "next": "r13",
         "k": 0
        },
@@ -5035,14 +5035,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "ขอบคุณครับ เก็บเงินด้วยครับ",
+        "t": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/th/chat-79b884d634.mp3",
+        "aud": "audio/dlg/chat/th/chat-579e0c5da0.mp3",
         "next": "r13",
         "k": 0
        },
@@ -5104,7 +5104,7 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "vi": "Xin lỗi anh! Anh có muốn đổi món không cay không ạ?",
         "es": "¡Perdone! ¿Quiere cambiarlo por un plato no picante?",
-        "de": "Entschuldigung! Möchten Sie ein Essen ohne Schärfe?",
+        "de": "Entschuldigung! Möchten Sie zu einem Essen ohne Schärfe wechseln?",
         "en": "Sorry! Would you like to change to a dish that isn't spicy?"
        },
        "aud": "audio/dlg/chat/th/chat-714a8bb301.mp3"
@@ -5141,22 +5141,22 @@ window.CHAT_ABZWEIG = {
        "t": "ได้ค่ะ นี่แบบไม่เผ็ดค่ะ รับบิลไหมคะ",
        "tr": {
         "vi": "Vâng, món không cay của anh đây ạ. Anh có muốn tính tiền không?",
-        "es": "Aquí tiene el plato no picante. ¿Quiere la cuenta?",
-        "de": "Hier ist Ihr Essen ohne Schärfe. Möchten Sie die Rechnung?",
-        "en": "Here is your dish that isn't spicy. Would you like the bill?"
+        "es": "Sí, aquí tiene el plato no picante. ¿Quiere la cuenta?",
+        "de": "Ja, hier ist Ihr Essen ohne Schärfe. Möchten Sie die Rechnung?",
+        "en": "Yes, here is your dish that isn't spicy. Would you like the bill?"
        },
        "aud": "audio/dlg/chat/th/chat-4c9ef4e9d6.mp3"
       },
       "c": [
        {
-        "t": "ครับ เก็บเงินด้วยครับ",
+        "t": "ครับ ขอเก็บเงินด้วยครับ",
         "tr": {
          "vi": "Vâng, cho tôi tính tiền.",
-         "es": "Sí, la cuenta.",
-         "de": "Ja, die Rechnung.",
-         "en": "Yes, the bill."
+         "es": "Sí, deme la cuenta.",
+         "de": "Ja, geben Sie mir die Rechnung.",
+         "en": "Yes, give me the bill."
         },
-        "aud": "audio/dlg/chat/th/chat-f505c081e0.mp3",
+        "aud": "audio/dlg/chat/th/chat-b41450c629.mp3",
         "next": "r13",
         "k": 0
        },
@@ -5187,26 +5187,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "ครับ เก็บเงินด้วยครับ",
+        "t": "ครับ ขอเก็บเงินด้วยครับ",
         "tr": {
          "vi": "Vâng, cho tôi tính tiền.",
-         "es": "Sí, la cuenta.",
-         "de": "Ja, die Rechnung.",
-         "en": "Yes, the bill."
+         "es": "Sí, deme la cuenta.",
+         "de": "Ja, geben Sie mir die Rechnung.",
+         "en": "Yes, give me the bill."
         },
-        "aud": "audio/dlg/chat/th/chat-f505c081e0.mp3",
+        "aud": "audio/dlg/chat/th/chat-b41450c629.mp3",
         "next": "r13",
         "k": 0
        },
        {
-        "t": "ขอบคุณครับ เดี๋ยวก่อนครับ",
+        "t": "ขอบคุณครับ ทีหลังครับ",
         "tr": {
          "vi": "Cảm ơn, lát nữa.",
          "es": "Gracias, más tarde.",
          "de": "Danke, später.",
          "en": "Thank you, later."
         },
-        "aud": "audio/dlg/chat/th/chat-9e19db57bf.mp3",
+        "aud": "audio/dlg/chat/th/chat-f61659b209.mp3",
         "next": "r23",
         "k": 1
        }
@@ -5217,22 +5217,22 @@ window.CHAT_ABZWEIG = {
        "t": "ได้ค่ะ ทานให้อร่อยนะคะ เรียกได้เลยนะคะเมื่อต้องการบิล",
        "tr": {
         "vi": "Vâng, chúc anh ngon miệng! Anh gọi tôi khi cần tính tiền nhé.",
-        "es": "Vale, ¡buen provecho! Llámeme cuando quiera la cuenta.",
-        "de": "Gut, guten Appetit! Rufen Sie mich, wenn Sie die Rechnung möchten.",
-        "en": "OK, enjoy your meal! Call me when you want the bill."
+        "es": "Sí, ¡buen provecho! Llámeme cuando necesite la cuenta.",
+        "de": "Ja, guten Appetit! Rufen Sie mich, wenn Sie die Rechnung brauchen.",
+        "en": "Yes, enjoy your meal! Call me when you need the bill."
        },
        "aud": "audio/dlg/chat/th/chat-2895d3cf9a.mp3"
       },
       "c": [
        {
-        "t": "ขอบคุณครับ เก็บเงินด้วยครับ",
+        "t": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/th/chat-79b884d634.mp3",
+        "aud": "audio/dlg/chat/th/chat-579e0c5da0.mp3",
         "next": "r13",
         "k": 0
        },
@@ -5263,14 +5263,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "ขอบคุณครับ เก็บเงินด้วยครับ",
+        "t": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/th/chat-79b884d634.mp3",
+        "aud": "audio/dlg/chat/th/chat-579e0c5da0.mp3",
         "next": "r13",
         "k": 0
        },
@@ -5278,9 +5278,9 @@ window.CHAT_ABZWEIG = {
         "t": "อาหารอร่อยมากครับ",
         "tr": {
          "vi": "Món ăn rất ngon.",
-         "es": "La comida estaba muy rica.",
-         "de": "Das Essen war sehr gut.",
-         "en": "The food was very good."
+         "es": "La comida está muy rica.",
+         "de": "Das Essen ist sehr lecker.",
+         "en": "The food is very delicious."
         },
         "aud": "audio/dlg/chat/th/chat-d8bcf73a07.mp3",
         "next": "r24",
@@ -5293,22 +5293,22 @@ window.CHAT_ABZWEIG = {
        "t": "ได้ค่ะ เรียกได้เลยนะคะ",
        "tr": {
         "vi": "Vâng, anh cứ gọi tôi nhé.",
-        "es": "Vale, llámeme cuando quiera.",
-        "de": "Gut, rufen Sie mich einfach.",
-        "en": "OK, just call me."
+        "es": "Sí, llámeme cuando quiera.",
+        "de": "Ja, rufen Sie mich einfach.",
+        "en": "Yes, just call me."
        },
        "aud": "audio/dlg/chat/th/chat-2edfbac528.mp3"
       },
       "c": [
        {
-        "t": "เก็บเงินด้วยครับ",
+        "t": "ขอเก็บเงินด้วยครับ",
         "tr": {
          "vi": "Cho tôi tính tiền.",
-         "es": "La cuenta.",
-         "de": "Die Rechnung.",
-         "en": "The bill."
+         "es": "Deme la cuenta.",
+         "de": "Geben Sie mir die Rechnung.",
+         "en": "Give me the bill."
         },
-        "aud": "audio/dlg/chat/th/chat-6ed47a998c.mp3",
+        "aud": "audio/dlg/chat/th/chat-3a68146503.mp3",
         "next": "r13",
         "k": 0
        },
@@ -5456,9 +5456,9 @@ window.CHAT_ABZWEIG = {
         "t": "สวัสดีครับ",
         "tr": {
          "vi": "Chào chị!",
-         "es": "¡Adiós!",
-         "de": "Auf Wiedersehen!",
-         "en": "Goodbye!"
+         "es": "¡Hola!",
+         "de": "Hallo!",
+         "en": "Hello!"
         },
         "aud": "audio/dlg/chat/th/chat-15a84784ce.mp3",
         "next": "e_gut",
@@ -5468,9 +5468,9 @@ window.CHAT_ABZWEIG = {
         "t": "อาหารอร่อยมากครับ",
         "tr": {
          "vi": "Món ăn rất ngon.",
-         "es": "La comida estaba muy rica.",
-         "de": "Das Essen war sehr gut.",
-         "en": "The food was very good."
+         "es": "La comida está muy rica.",
+         "de": "Das Essen ist sehr lecker.",
+         "en": "The food is very delicious."
         },
         "aud": "audio/dlg/chat/th/chat-d8bcf73a07.mp3",
         "next": "e_lob",
@@ -5480,23 +5480,23 @@ window.CHAT_ABZWEIG = {
      },
      "r17": {
       "p": {
-       "t": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ",
+       "t": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ",
        "tr": {
         "vi": "Được ạ, anh quẹt thẻ ở đây.",
-        "es": "Sí, puede pasar la tarjeta aquí.",
-        "de": "Ja, Sie können die Karte hier durchziehen.",
-        "en": "Yes, you can swipe your card here."
+        "es": "Sí, pasa la tarjeta aquí.",
+        "de": "Ja, Sie ziehen die Karte hier durch.",
+        "en": "Yes, you swipe your card here."
        },
-       "aud": "audio/dlg/chat/th/chat-56a6a0168d.mp3"
+       "aud": "audio/dlg/chat/th/chat-9842c8b3a2.mp3"
       },
       "c": [
        {
         "t": "ขอบคุณครับ สวัสดีครับ",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
-         "es": "Gracias, ¡adiós!",
-         "de": "Danke, auf Wiedersehen!",
-         "en": "Thank you, goodbye!"
+         "es": "Gracias, ¡hola!",
+         "de": "Danke, hallo!",
+         "en": "Thank you, hello!"
         },
         "aud": "audio/dlg/chat/th/chat-23ab0dcbea.mp3",
         "next": "e_karte",
@@ -5518,14 +5518,14 @@ window.CHAT_ABZWEIG = {
      },
      "r18": {
       "p": {
-       "t": "ถ้าอย่างนั้นจ่ายเงินสดก็ได้ค่ะ",
+       "t": "ถ้าอย่างนั้นจ่ายเงินสดค่ะ",
        "tr": {
         "vi": "Vậy anh trả tiền mặt nhé.",
         "es": "Entonces pague en efectivo.",
         "de": "Dann zahlen Sie bar.",
-        "en": "Then please pay in cash."
+        "en": "Then pay in cash."
        },
-       "aud": "audio/dlg/chat/th/chat-e7cc7e940a.mp3"
+       "aud": "audio/dlg/chat/th/chat-070517382c.mp3"
       },
       "c": [
        {
@@ -5559,9 +5559,9 @@ window.CHAT_ABZWEIG = {
        "t": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
        "tr": {
         "vi": "Chào anh, hẹn gặp lại!",
-        "es": "¡Adiós, hasta la próxima!",
-        "de": "Auf Wiedersehen, bis zum nächsten Mal!",
-        "en": "Goodbye, see you next time!"
+        "es": "¡Hola, hasta la próxima!",
+        "de": "Hallo, bis zum nächsten Mal!",
+        "en": "Hello, see you next time!"
        },
        "aud": "audio/dlg/chat/th/chat-7b2fed4b28.mp3"
       },
@@ -5628,9 +5628,9 @@ window.CHAT_ABZWEIG = {
        "t": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
        "tr": {
         "vi": "Vâng, cảm ơn anh! Chào anh!",
-        "es": "Vale, ¡gracias! ¡Adiós!",
-        "de": "Gut, danke! Auf Wiedersehen!",
-        "en": "OK, thank you! Goodbye!"
+        "es": "Sí, ¡gracias! ¡Hola!",
+        "de": "Ja, danke! Hallo!",
+        "en": "Yes, thank you! Hello!"
        },
        "aud": "audio/dlg/chat/th/chat-2180641f4f.mp3"
       },
@@ -5652,8 +5652,8 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "vi": "Thế thì anh chuyển khoản cho tôi nhé.",
         "es": "Entonces hágame una transferencia.",
-        "de": "Dann überweisen Sie mir das Geld.",
-        "en": "Then please transfer the money to me."
+        "de": "Dann überweisen Sie mir.",
+        "en": "Then transfer to me."
        },
        "aud": "audio/dlg/chat/th/chat-60e9c56d80.mp3"
       },
@@ -5663,22 +5663,22 @@ window.CHAT_ABZWEIG = {
        "t": "ไม่มีเงินสด",
        "tr": {
         "vi": "Không có tiền mặt",
-        "es": "No llevabas efectivo",
-        "de": "Kein Bargeld dabei",
-        "en": "No cash with you"
+        "es": "No tenía efectivo",
+        "de": "Kein Bargeld",
+        "en": "No cash"
        }
       }
      },
      "e_falsches_essen": {
       "p": {
-       "t": "เสียใจด้วยค่ะ ขออภัยจริง ๆ ค่ะ",
+       "t": "เสียใจมากค่ะ หวังว่าคุณจะเข้าใจนะคะ",
        "tr": {
         "vi": "Tôi rất tiếc ạ. Mong anh thông cảm!",
-        "es": "Lo siento mucho. ¡Disculpe!",
-        "de": "Das tut mir sehr leid. Entschuldigen Sie!",
-        "en": "I'm very sorry. Please excuse us!"
+        "es": "Lo siento mucho. ¡Espero su comprensión!",
+        "de": "Das tut mir sehr leid. Ich hoffe, Sie haben Verständnis!",
+        "en": "I'm very sorry. I hope you understand!"
        },
-       "aud": "audio/dlg/chat/th/chat-abc7852516.mp3"
+       "aud": "audio/dlg/chat/th/chat-161a8d14de.mp3"
       },
       "end": true,
       "stars": 1,
@@ -5699,7 +5699,7 @@ window.CHAT_ABZWEIG = {
        "t": "¡Hola! ¿Qué quiere comer?",
        "tr": {
         "vi": "Chào anh! Anh muốn ăn gì ạ?",
-        "th": "สวัสดีค่ะ รับอะไรดีคะ",
+        "th": "สวัสดีค่ะ อยากทานอะไรคะ",
         "de": "Hallo! Was möchten Sie essen?",
         "en": "Hello! What would you like to eat?"
        },
@@ -5734,14 +5734,14 @@ window.CHAT_ABZWEIG = {
      },
      "r2": {
       "p": {
-       "t": "¿Quiere el phở picante?",
+       "t": "¿Quiere comer el phở picante?",
        "tr": {
         "vi": "Anh có muốn ăn phở cay không ạ?",
-        "th": "รับเฝอเผ็ดไหมคะ",
-        "de": "Möchten Sie die Phở scharf?",
-        "en": "Would you like the phở spicy?"
+        "th": "ทานเฝอเผ็ดไหมคะ",
+        "de": "Möchten Sie die Phở scharf essen?",
+        "en": "Would you like to eat the phở spicy?"
        },
-       "aud": "audio/dlg/chat/es/chat-6037af485c.mp3"
+       "aud": "audio/dlg/chat/es/chat-2223b264fe.mp3"
       },
       "c": [
        {
@@ -5772,14 +5772,14 @@ window.CHAT_ABZWEIG = {
      },
      "r3": {
       "p": {
-       "t": "Hoy no queda arroz frito. ¿Quiere fideos salteados?",
+       "t": "Hoy se acabó el arroz frito. ¿Toma fideos salteados?",
        "tr": {
         "vi": "Hôm nay hết cơm rang rồi ạ. Anh dùng mì xào nhé?",
         "th": "วันนี้ข้าวผัดหมดแล้วค่ะ รับผัดหมี่ไหมคะ",
-        "de": "Heute ist der gebratene Reis aus. Möchten Sie gebratene Nudeln?",
-        "en": "We're out of fried rice today. Would you like fried noodles?"
+        "de": "Heute ist der gebratene Reis aus. Nehmen Sie gebratene Nudeln?",
+        "en": "Today the fried rice is finished. Do you take fried noodles?"
        },
-       "aud": "audio/dlg/chat/es/chat-5b255d0745.mp3"
+       "aud": "audio/dlg/chat/es/chat-3c38b11f44.mp3"
       },
       "c": [
        {
@@ -5810,14 +5810,14 @@ window.CHAT_ABZWEIG = {
      },
      "r4": {
       "p": {
-       "t": "Vale, no picante. ¿Quiere algo de beber?",
+       "t": "Sí, no picante. ¿Bebe algo?",
        "tr": {
         "vi": "Vâng, không cay. Anh uống gì không ạ?",
-        "th": "ได้ค่ะ ไม่เผ็ดนะคะ รับเครื่องดื่มไหมคะ",
-        "de": "Gut, nicht scharf. Möchten Sie etwas trinken?",
-        "en": "OK, not spicy. Would you like something to drink?"
+        "th": "ได้ค่ะ ไม่เผ็ดนะคะ ดื่มอะไรไหมคะ",
+        "de": "Ja, nicht scharf. Trinken Sie etwas?",
+        "en": "Yes, not spicy. Do you drink something?"
        },
-       "aud": "audio/dlg/chat/es/chat-5fcee0d58e.mp3"
+       "aud": "audio/dlg/chat/es/chat-2df60c9408.mp3"
       },
       "c": [
        {
@@ -5848,14 +5848,14 @@ window.CHAT_ABZWEIG = {
      },
      "r5": {
       "p": {
-       "t": "Vale, picante. ¿Quiere algo de beber?",
+       "t": "Sí, picante. ¿Bebe algo?",
        "tr": {
         "vi": "Vâng, cay. Anh uống gì không ạ?",
-        "th": "ได้ค่ะ เผ็ดนะคะ รับเครื่องดื่มไหมคะ",
-        "de": "Gut, scharf. Möchten Sie etwas trinken?",
-        "en": "OK, spicy. Would you like something to drink?"
+        "th": "ได้ค่ะ เผ็ดนะคะ ดื่มอะไรไหมคะ",
+        "de": "Ja, scharf. Trinken Sie etwas?",
+        "en": "Yes, spicy. Do you drink something?"
        },
-       "aud": "audio/dlg/chat/es/chat-1ad15e1b3f.mp3"
+       "aud": "audio/dlg/chat/es/chat-e2aaa126ea.mp3"
       },
       "c": [
        {
@@ -5886,14 +5886,14 @@ window.CHAT_ABZWEIG = {
      },
      "r6": {
       "p": {
-       "t": "Vale, fideos salteados. ¿Quiere algo de beber?",
+       "t": "Sí, fideos salteados. ¿Bebe algo?",
        "tr": {
         "vi": "Vâng, mì xào. Anh uống gì không ạ?",
-        "th": "ได้ค่ะ ผัดหมี่นะคะ รับเครื่องดื่มไหมคะ",
-        "de": "Gut, gebratene Nudeln. Möchten Sie etwas trinken?",
-        "en": "OK, fried noodles. Would you like something to drink?"
+        "th": "ได้ค่ะ ผัดหมี่นะคะ ดื่มอะไรไหมคะ",
+        "de": "Ja, gebratene Nudeln. Trinken Sie etwas?",
+        "en": "Yes, fried noodles. Do you drink something?"
        },
-       "aud": "audio/dlg/chat/es/chat-296e6668f1.mp3"
+       "aud": "audio/dlg/chat/es/chat-25aa391651.mp3"
       },
       "c": [
        {
@@ -5935,14 +5935,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "¡Gracias! La cuenta.",
+        "t": "¡Gracias! Deme la cuenta.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/es/chat-09b4dd6a7a.mp3",
+        "aud": "audio/dlg/chat/es/chat-facf06f33a.mp3",
         "next": "r13",
         "k": 0
        },
@@ -5973,14 +5973,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "¡Gracias! La cuenta.",
+        "t": "¡Gracias! Deme la cuenta.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/es/chat-09b4dd6a7a.mp3",
+        "aud": "audio/dlg/chat/es/chat-facf06f33a.mp3",
         "next": "r13",
         "k": 0
        },
@@ -6011,26 +6011,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "¡Gracias! La cuenta.",
+        "t": "¡Gracias! Deme la cuenta.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/es/chat-09b4dd6a7a.mp3",
+        "aud": "audio/dlg/chat/es/chat-facf06f33a.mp3",
         "next": "r13",
         "k": 0
        },
        {
-        "t": "¡Esto está demasiado picante!",
+        "t": "¡Este plato está demasiado picante!",
         "tr": {
          "vi": "Món này cay quá!",
          "th": "อาหารนี้เผ็ดเกินไปครับ",
-         "de": "Das ist zu scharf!",
-         "en": "This is too spicy!"
+         "de": "Dieses Essen ist zu scharf!",
+         "en": "This dish is too spicy!"
         },
-        "aud": "audio/dlg/chat/es/chat-90a3bf384d.mp3",
+        "aud": "audio/dlg/chat/es/chat-a83a9fe636.mp3",
         "next": "r15",
         "k": 1
        }
@@ -6049,26 +6049,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "¡Gracias! La cuenta.",
+        "t": "¡Gracias! Deme la cuenta.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/es/chat-09b4dd6a7a.mp3",
+        "aud": "audio/dlg/chat/es/chat-facf06f33a.mp3",
         "next": "r13",
         "k": 0
        },
        {
-        "t": "¡Esto está demasiado picante!",
+        "t": "¡Este plato está demasiado picante!",
         "tr": {
          "vi": "Món này cay quá!",
          "th": "อาหารนี้เผ็ดเกินไปครับ",
-         "de": "Das ist zu scharf!",
-         "en": "This is too spicy!"
+         "de": "Dieses Essen ist zu scharf!",
+         "en": "This dish is too spicy!"
         },
-        "aud": "audio/dlg/chat/es/chat-90a3bf384d.mp3",
+        "aud": "audio/dlg/chat/es/chat-a83a9fe636.mp3",
         "next": "r15",
         "k": 1
        }
@@ -6087,14 +6087,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "¡Gracias! La cuenta.",
+        "t": "¡Gracias! Deme la cuenta.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/es/chat-09b4dd6a7a.mp3",
+        "aud": "audio/dlg/chat/es/chat-facf06f33a.mp3",
         "next": "r13",
         "k": 0
        },
@@ -6125,14 +6125,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "¡Gracias! La cuenta.",
+        "t": "¡Gracias! Deme la cuenta.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/es/chat-09b4dd6a7a.mp3",
+        "aud": "audio/dlg/chat/es/chat-facf06f33a.mp3",
         "next": "r13",
         "k": 0
        },
@@ -6194,7 +6194,7 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "vi": "Xin lỗi anh! Anh có muốn đổi món không cay không ạ?",
         "th": "ขอโทษค่ะ เปลี่ยนเป็นแบบไม่เผ็ดไหมคะ",
-        "de": "Entschuldigung! Möchten Sie ein Essen ohne Schärfe?",
+        "de": "Entschuldigung! Möchten Sie zu einem Essen ohne Schärfe wechseln?",
         "en": "Sorry! Would you like to change to a dish that isn't spicy?"
        },
        "aud": "audio/dlg/chat/es/chat-e94a069589.mp3"
@@ -6228,25 +6228,25 @@ window.CHAT_ABZWEIG = {
      },
      "r19": {
       "p": {
-       "t": "Aquí tiene el plato no picante. ¿Quiere la cuenta?",
+       "t": "Sí, aquí tiene el plato no picante. ¿Quiere la cuenta?",
        "tr": {
         "vi": "Vâng, món không cay của anh đây ạ. Anh có muốn tính tiền không?",
         "th": "ได้ค่ะ นี่แบบไม่เผ็ดค่ะ รับบิลไหมคะ",
-        "de": "Hier ist Ihr Essen ohne Schärfe. Möchten Sie die Rechnung?",
-        "en": "Here is your dish that isn't spicy. Would you like the bill?"
+        "de": "Ja, hier ist Ihr Essen ohne Schärfe. Möchten Sie die Rechnung?",
+        "en": "Yes, here is your dish that isn't spicy. Would you like the bill?"
        },
-       "aud": "audio/dlg/chat/es/chat-5f2d7969dc.mp3"
+       "aud": "audio/dlg/chat/es/chat-551e1a95b9.mp3"
       },
       "c": [
        {
-        "t": "Sí, la cuenta.",
+        "t": "Sí, deme la cuenta.",
         "tr": {
          "vi": "Vâng, cho tôi tính tiền.",
-         "th": "ครับ เก็บเงินด้วยครับ",
-         "de": "Ja, die Rechnung.",
-         "en": "Yes, the bill."
+         "th": "ครับ ขอเก็บเงินด้วยครับ",
+         "de": "Ja, geben Sie mir die Rechnung.",
+         "en": "Yes, give me the bill."
         },
-        "aud": "audio/dlg/chat/es/chat-d157f2af8c.mp3",
+        "aud": "audio/dlg/chat/es/chat-2db9abd018.mp3",
         "next": "r13",
         "k": 0
        },
@@ -6277,14 +6277,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Sí, la cuenta.",
+        "t": "Sí, deme la cuenta.",
         "tr": {
          "vi": "Vâng, cho tôi tính tiền.",
-         "th": "ครับ เก็บเงินด้วยครับ",
-         "de": "Ja, die Rechnung.",
-         "en": "Yes, the bill."
+         "th": "ครับ ขอเก็บเงินด้วยครับ",
+         "de": "Ja, geben Sie mir die Rechnung.",
+         "en": "Yes, give me the bill."
         },
-        "aud": "audio/dlg/chat/es/chat-d157f2af8c.mp3",
+        "aud": "audio/dlg/chat/es/chat-2db9abd018.mp3",
         "next": "r13",
         "k": 0
        },
@@ -6292,7 +6292,7 @@ window.CHAT_ABZWEIG = {
         "t": "Gracias, más tarde.",
         "tr": {
          "vi": "Cảm ơn, lát nữa.",
-         "th": "ขอบคุณครับ เดี๋ยวก่อนครับ",
+         "th": "ขอบคุณครับ ทีหลังครับ",
          "de": "Danke, später.",
          "en": "Thank you, later."
         },
@@ -6304,25 +6304,25 @@ window.CHAT_ABZWEIG = {
      },
      "r20": {
       "p": {
-       "t": "Vale, ¡buen provecho! Llámeme cuando quiera la cuenta.",
+       "t": "Sí, ¡buen provecho! Llámeme cuando necesite la cuenta.",
        "tr": {
         "vi": "Vâng, chúc anh ngon miệng! Anh gọi tôi khi cần tính tiền nhé.",
         "th": "ได้ค่ะ ทานให้อร่อยนะคะ เรียกได้เลยนะคะเมื่อต้องการบิล",
-        "de": "Gut, guten Appetit! Rufen Sie mich, wenn Sie die Rechnung möchten.",
-        "en": "OK, enjoy your meal! Call me when you want the bill."
+        "de": "Ja, guten Appetit! Rufen Sie mich, wenn Sie die Rechnung brauchen.",
+        "en": "Yes, enjoy your meal! Call me when you need the bill."
        },
-       "aud": "audio/dlg/chat/es/chat-bd2d885e4e.mp3"
+       "aud": "audio/dlg/chat/es/chat-f211308fe8.mp3"
       },
       "c": [
        {
-        "t": "¡Gracias! La cuenta.",
+        "t": "¡Gracias! Deme la cuenta.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/es/chat-09b4dd6a7a.mp3",
+        "aud": "audio/dlg/chat/es/chat-facf06f33a.mp3",
         "next": "r13",
         "k": 0
        },
@@ -6353,26 +6353,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "¡Gracias! La cuenta.",
+        "t": "¡Gracias! Deme la cuenta.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "de": "Danke! Die Rechnung.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "de": "Danke! Geben Sie mir die Rechnung.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/es/chat-09b4dd6a7a.mp3",
+        "aud": "audio/dlg/chat/es/chat-facf06f33a.mp3",
         "next": "r13",
         "k": 0
        },
        {
-        "t": "La comida estaba muy rica.",
+        "t": "La comida está muy rica.",
         "tr": {
          "vi": "Món ăn rất ngon.",
          "th": "อาหารอร่อยมากครับ",
-         "de": "Das Essen war sehr gut.",
-         "en": "The food was very good."
+         "de": "Das Essen ist sehr lecker.",
+         "en": "The food is very delicious."
         },
-        "aud": "audio/dlg/chat/es/chat-388dedc26b.mp3",
+        "aud": "audio/dlg/chat/es/chat-392569cc0b.mp3",
         "next": "r24",
         "k": 1
        }
@@ -6380,25 +6380,25 @@ window.CHAT_ABZWEIG = {
      },
      "r23": {
       "p": {
-       "t": "Vale, llámeme cuando quiera.",
+       "t": "Sí, llámeme cuando quiera.",
        "tr": {
         "vi": "Vâng, anh cứ gọi tôi nhé.",
         "th": "ได้ค่ะ เรียกได้เลยนะคะ",
-        "de": "Gut, rufen Sie mich einfach.",
-        "en": "OK, just call me."
+        "de": "Ja, rufen Sie mich einfach.",
+        "en": "Yes, just call me."
        },
-       "aud": "audio/dlg/chat/es/chat-0a976c8b28.mp3"
+       "aud": "audio/dlg/chat/es/chat-8980d5d949.mp3"
       },
       "c": [
        {
-        "t": "La cuenta.",
+        "t": "Deme la cuenta.",
         "tr": {
          "vi": "Cho tôi tính tiền.",
-         "th": "เก็บเงินด้วยครับ",
-         "de": "Die Rechnung.",
-         "en": "The bill."
+         "th": "ขอเก็บเงินด้วยครับ",
+         "de": "Geben Sie mir die Rechnung.",
+         "en": "Give me the bill."
         },
-        "aud": "audio/dlg/chat/es/chat-0b107dc4a4.mp3",
+        "aud": "audio/dlg/chat/es/chat-ba66d3de2e.mp3",
         "next": "r13",
         "k": 0
        },
@@ -6543,26 +6543,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "¡Adiós!",
+        "t": "¡Hola!",
         "tr": {
          "vi": "Chào chị!",
          "th": "สวัสดีครับ",
-         "de": "Auf Wiedersehen!",
-         "en": "Goodbye!"
+         "de": "Hallo!",
+         "en": "Hello!"
         },
-        "aud": "audio/dlg/chat/es/chat-0312d7cc4e.mp3",
+        "aud": "audio/dlg/chat/es/chat-1261e384dd.mp3",
         "next": "e_gut",
         "k": 0
        },
        {
-        "t": "La comida estaba muy rica.",
+        "t": "La comida está muy rica.",
         "tr": {
          "vi": "Món ăn rất ngon.",
          "th": "อาหารอร่อยมากครับ",
-         "de": "Das Essen war sehr gut.",
-         "en": "The food was very good."
+         "de": "Das Essen ist sehr lecker.",
+         "en": "The food is very delicious."
         },
-        "aud": "audio/dlg/chat/es/chat-388dedc26b.mp3",
+        "aud": "audio/dlg/chat/es/chat-392569cc0b.mp3",
         "next": "e_lob",
         "k": 1
        }
@@ -6570,25 +6570,25 @@ window.CHAT_ABZWEIG = {
      },
      "r17": {
       "p": {
-       "t": "Sí, puede pasar la tarjeta aquí.",
+       "t": "Sí, pasa la tarjeta aquí.",
        "tr": {
         "vi": "Được ạ, anh quẹt thẻ ở đây.",
-        "th": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ",
-        "de": "Ja, Sie können die Karte hier durchziehen.",
-        "en": "Yes, you can swipe your card here."
+        "th": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ",
+        "de": "Ja, Sie ziehen die Karte hier durch.",
+        "en": "Yes, you swipe your card here."
        },
-       "aud": "audio/dlg/chat/es/chat-cf3b01f23c.mp3"
+       "aud": "audio/dlg/chat/es/chat-20919ce0ae.mp3"
       },
       "c": [
        {
-        "t": "Gracias, ¡adiós!",
+        "t": "Gracias, ¡hola!",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "de": "Danke, auf Wiedersehen!",
-         "en": "Thank you, goodbye!"
+         "de": "Danke, hallo!",
+         "en": "Thank you, hello!"
         },
-        "aud": "audio/dlg/chat/es/chat-3c6a7a9f92.mp3",
+        "aud": "audio/dlg/chat/es/chat-8d0ce8d86e.mp3",
         "next": "e_karte",
         "k": 0
        },
@@ -6611,9 +6611,9 @@ window.CHAT_ABZWEIG = {
        "t": "Entonces pague en efectivo.",
        "tr": {
         "vi": "Vậy anh trả tiền mặt nhé.",
-        "th": "ถ้าอย่างนั้นจ่ายเงินสดก็ได้ค่ะ",
+        "th": "ถ้าอย่างนั้นจ่ายเงินสดค่ะ",
         "de": "Dann zahlen Sie bar.",
-        "en": "Then please pay in cash."
+        "en": "Then pay in cash."
        },
        "aud": "audio/dlg/chat/es/chat-46e0b5d6c2.mp3"
       },
@@ -6646,14 +6646,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_gut": {
       "p": {
-       "t": "¡Adiós, hasta la próxima!",
+       "t": "¡Hola, hasta la próxima!",
        "tr": {
         "vi": "Chào anh, hẹn gặp lại!",
         "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "de": "Auf Wiedersehen, bis zum nächsten Mal!",
-        "en": "Goodbye, see you next time!"
+        "de": "Hallo, bis zum nächsten Mal!",
+        "en": "Hello, see you next time!"
        },
-       "aud": "audio/dlg/chat/es/chat-e38ae9ce72.mp3"
+       "aud": "audio/dlg/chat/es/chat-3fcd23133f.mp3"
       },
       "end": true,
       "stars": 3,
@@ -6715,14 +6715,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "Vale, ¡gracias! ¡Adiós!",
+       "t": "Sí, ¡gracias! ¡Hola!",
        "tr": {
         "vi": "Vâng, cảm ơn anh! Chào anh!",
         "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "de": "Gut, danke! Auf Wiedersehen!",
-        "en": "OK, thank you! Goodbye!"
+        "de": "Ja, danke! Hallo!",
+        "en": "Yes, thank you! Hello!"
        },
-       "aud": "audio/dlg/chat/es/chat-4a9c8fbe42.mp3"
+       "aud": "audio/dlg/chat/es/chat-90e9578619.mp3"
       },
       "end": true,
       "stars": 2,
@@ -6742,33 +6742,33 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "vi": "Thế thì anh chuyển khoản cho tôi nhé.",
         "th": "ถ้าอย่างนั้นโอนเงินให้ก็ได้ค่ะ",
-        "de": "Dann überweisen Sie mir das Geld.",
-        "en": "Then please transfer the money to me."
+        "de": "Dann überweisen Sie mir.",
+        "en": "Then transfer to me."
        },
        "aud": "audio/dlg/chat/es/chat-c8696fa103.mp3"
       },
       "end": true,
       "stars": 1,
       "label": {
-       "t": "No llevabas efectivo",
+       "t": "No tenía efectivo",
        "tr": {
         "vi": "Không có tiền mặt",
         "th": "ไม่มีเงินสด",
-        "de": "Kein Bargeld dabei",
-        "en": "No cash with you"
+        "de": "Kein Bargeld",
+        "en": "No cash"
        }
       }
      },
      "e_falsches_essen": {
       "p": {
-       "t": "Lo siento mucho. ¡Disculpe!",
+       "t": "Lo siento mucho. ¡Espero su comprensión!",
        "tr": {
         "vi": "Tôi rất tiếc ạ. Mong anh thông cảm!",
-        "th": "เสียใจด้วยค่ะ ขออภัยจริง ๆ ค่ะ",
-        "de": "Das tut mir sehr leid. Entschuldigen Sie!",
-        "en": "I'm very sorry. Please excuse us!"
+        "th": "เสียใจมากค่ะ หวังว่าคุณจะเข้าใจนะคะ",
+        "de": "Das tut mir sehr leid. Ich hoffe, Sie haben Verständnis!",
+        "en": "I'm very sorry. I hope you understand!"
        },
-       "aud": "audio/dlg/chat/es/chat-b0731ba824.mp3"
+       "aud": "audio/dlg/chat/es/chat-057e1dea17.mp3"
       },
       "end": true,
       "stars": 1,
@@ -6789,7 +6789,7 @@ window.CHAT_ABZWEIG = {
        "t": "Hallo! Was möchten Sie essen?",
        "tr": {
         "vi": "Chào anh! Anh muốn ăn gì ạ?",
-        "th": "สวัสดีค่ะ รับอะไรดีคะ",
+        "th": "สวัสดีค่ะ อยากทานอะไรคะ",
         "es": "¡Hola! ¿Qué quiere comer?",
         "en": "Hello! What would you like to eat?"
        },
@@ -6824,14 +6824,14 @@ window.CHAT_ABZWEIG = {
      },
      "r2": {
       "p": {
-       "t": "Möchten Sie die Phở scharf?",
+       "t": "Möchten Sie die Phở scharf essen?",
        "tr": {
         "vi": "Anh có muốn ăn phở cay không ạ?",
-        "th": "รับเฝอเผ็ดไหมคะ",
-        "es": "¿Quiere el phở picante?",
-        "en": "Would you like the phở spicy?"
+        "th": "ทานเฝอเผ็ดไหมคะ",
+        "es": "¿Quiere comer el phở picante?",
+        "en": "Would you like to eat the phở spicy?"
        },
-       "aud": "audio/dlg/chat/de/chat-cb7cf2a551.mp3"
+       "aud": "audio/dlg/chat/de/chat-6a557fbc80.mp3"
       },
       "c": [
        {
@@ -6862,14 +6862,14 @@ window.CHAT_ABZWEIG = {
      },
      "r3": {
       "p": {
-       "t": "Heute ist der gebratene Reis aus. Möchten Sie gebratene Nudeln?",
+       "t": "Heute ist der gebratene Reis aus. Nehmen Sie gebratene Nudeln?",
        "tr": {
         "vi": "Hôm nay hết cơm rang rồi ạ. Anh dùng mì xào nhé?",
         "th": "วันนี้ข้าวผัดหมดแล้วค่ะ รับผัดหมี่ไหมคะ",
-        "es": "Hoy no queda arroz frito. ¿Quiere fideos salteados?",
-        "en": "We're out of fried rice today. Would you like fried noodles?"
+        "es": "Hoy se acabó el arroz frito. ¿Toma fideos salteados?",
+        "en": "Today the fried rice is finished. Do you take fried noodles?"
        },
-       "aud": "audio/dlg/chat/de/chat-44651e6109.mp3"
+       "aud": "audio/dlg/chat/de/chat-5230884f67.mp3"
       },
       "c": [
        {
@@ -6900,14 +6900,14 @@ window.CHAT_ABZWEIG = {
      },
      "r4": {
       "p": {
-       "t": "Gut, nicht scharf. Möchten Sie etwas trinken?",
+       "t": "Ja, nicht scharf. Trinken Sie etwas?",
        "tr": {
         "vi": "Vâng, không cay. Anh uống gì không ạ?",
-        "th": "ได้ค่ะ ไม่เผ็ดนะคะ รับเครื่องดื่มไหมคะ",
-        "es": "Vale, no picante. ¿Quiere algo de beber?",
-        "en": "OK, not spicy. Would you like something to drink?"
+        "th": "ได้ค่ะ ไม่เผ็ดนะคะ ดื่มอะไรไหมคะ",
+        "es": "Sí, no picante. ¿Bebe algo?",
+        "en": "Yes, not spicy. Do you drink something?"
        },
-       "aud": "audio/dlg/chat/de/chat-74f7072527.mp3"
+       "aud": "audio/dlg/chat/de/chat-c730600c55.mp3"
       },
       "c": [
        {
@@ -6938,14 +6938,14 @@ window.CHAT_ABZWEIG = {
      },
      "r5": {
       "p": {
-       "t": "Gut, scharf. Möchten Sie etwas trinken?",
+       "t": "Ja, scharf. Trinken Sie etwas?",
        "tr": {
         "vi": "Vâng, cay. Anh uống gì không ạ?",
-        "th": "ได้ค่ะ เผ็ดนะคะ รับเครื่องดื่มไหมคะ",
-        "es": "Vale, picante. ¿Quiere algo de beber?",
-        "en": "OK, spicy. Would you like something to drink?"
+        "th": "ได้ค่ะ เผ็ดนะคะ ดื่มอะไรไหมคะ",
+        "es": "Sí, picante. ¿Bebe algo?",
+        "en": "Yes, spicy. Do you drink something?"
        },
-       "aud": "audio/dlg/chat/de/chat-dc09ede369.mp3"
+       "aud": "audio/dlg/chat/de/chat-fd760c4db3.mp3"
       },
       "c": [
        {
@@ -6976,14 +6976,14 @@ window.CHAT_ABZWEIG = {
      },
      "r6": {
       "p": {
-       "t": "Gut, gebratene Nudeln. Möchten Sie etwas trinken?",
+       "t": "Ja, gebratene Nudeln. Trinken Sie etwas?",
        "tr": {
         "vi": "Vâng, mì xào. Anh uống gì không ạ?",
-        "th": "ได้ค่ะ ผัดหมี่นะคะ รับเครื่องดื่มไหมคะ",
-        "es": "Vale, fideos salteados. ¿Quiere algo de beber?",
-        "en": "OK, fried noodles. Would you like something to drink?"
+        "th": "ได้ค่ะ ผัดหมี่นะคะ ดื่มอะไรไหมคะ",
+        "es": "Sí, fideos salteados. ¿Bebe algo?",
+        "en": "Yes, fried noodles. Do you drink something?"
        },
-       "aud": "audio/dlg/chat/de/chat-65f3dcf382.mp3"
+       "aud": "audio/dlg/chat/de/chat-ce3bc4c42a.mp3"
       },
       "c": [
        {
@@ -7025,14 +7025,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Danke! Die Rechnung.",
+        "t": "Danke! Geben Sie mir die Rechnung.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/de/chat-f2521da521.mp3",
+        "aud": "audio/dlg/chat/de/chat-8bf4431cfe.mp3",
         "next": "r13",
         "k": 0
        },
@@ -7063,14 +7063,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Danke! Die Rechnung.",
+        "t": "Danke! Geben Sie mir die Rechnung.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/de/chat-f2521da521.mp3",
+        "aud": "audio/dlg/chat/de/chat-8bf4431cfe.mp3",
         "next": "r13",
         "k": 0
        },
@@ -7101,26 +7101,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Danke! Die Rechnung.",
+        "t": "Danke! Geben Sie mir die Rechnung.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/de/chat-f2521da521.mp3",
+        "aud": "audio/dlg/chat/de/chat-8bf4431cfe.mp3",
         "next": "r13",
         "k": 0
        },
        {
-        "t": "Das ist zu scharf!",
+        "t": "Dieses Essen ist zu scharf!",
         "tr": {
          "vi": "Món này cay quá!",
          "th": "อาหารนี้เผ็ดเกินไปครับ",
-         "es": "¡Esto está demasiado picante!",
-         "en": "This is too spicy!"
+         "es": "¡Este plato está demasiado picante!",
+         "en": "This dish is too spicy!"
         },
-        "aud": "audio/dlg/chat/de/chat-9a73e1d78e.mp3",
+        "aud": "audio/dlg/chat/de/chat-4c4125597e.mp3",
         "next": "r15",
         "k": 1
        }
@@ -7139,26 +7139,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Danke! Die Rechnung.",
+        "t": "Danke! Geben Sie mir die Rechnung.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/de/chat-f2521da521.mp3",
+        "aud": "audio/dlg/chat/de/chat-8bf4431cfe.mp3",
         "next": "r13",
         "k": 0
        },
        {
-        "t": "Das ist zu scharf!",
+        "t": "Dieses Essen ist zu scharf!",
         "tr": {
          "vi": "Món này cay quá!",
          "th": "อาหารนี้เผ็ดเกินไปครับ",
-         "es": "¡Esto está demasiado picante!",
-         "en": "This is too spicy!"
+         "es": "¡Este plato está demasiado picante!",
+         "en": "This dish is too spicy!"
         },
-        "aud": "audio/dlg/chat/de/chat-9a73e1d78e.mp3",
+        "aud": "audio/dlg/chat/de/chat-4c4125597e.mp3",
         "next": "r15",
         "k": 1
        }
@@ -7177,14 +7177,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Danke! Die Rechnung.",
+        "t": "Danke! Geben Sie mir die Rechnung.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/de/chat-f2521da521.mp3",
+        "aud": "audio/dlg/chat/de/chat-8bf4431cfe.mp3",
         "next": "r13",
         "k": 0
        },
@@ -7215,14 +7215,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Danke! Die Rechnung.",
+        "t": "Danke! Geben Sie mir die Rechnung.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/de/chat-f2521da521.mp3",
+        "aud": "audio/dlg/chat/de/chat-8bf4431cfe.mp3",
         "next": "r13",
         "k": 0
        },
@@ -7280,14 +7280,14 @@ window.CHAT_ABZWEIG = {
      },
      "r15": {
       "p": {
-       "t": "Entschuldigung! Möchten Sie ein Essen ohne Schärfe?",
+       "t": "Entschuldigung! Möchten Sie zu einem Essen ohne Schärfe wechseln?",
        "tr": {
         "vi": "Xin lỗi anh! Anh có muốn đổi món không cay không ạ?",
         "th": "ขอโทษค่ะ เปลี่ยนเป็นแบบไม่เผ็ดไหมคะ",
         "es": "¡Perdone! ¿Quiere cambiarlo por un plato no picante?",
         "en": "Sorry! Would you like to change to a dish that isn't spicy?"
        },
-       "aud": "audio/dlg/chat/de/chat-984c5378c0.mp3"
+       "aud": "audio/dlg/chat/de/chat-db76ca6b8e.mp3"
       },
       "c": [
        {
@@ -7318,25 +7318,25 @@ window.CHAT_ABZWEIG = {
      },
      "r19": {
       "p": {
-       "t": "Hier ist Ihr Essen ohne Schärfe. Möchten Sie die Rechnung?",
+       "t": "Ja, hier ist Ihr Essen ohne Schärfe. Möchten Sie die Rechnung?",
        "tr": {
         "vi": "Vâng, món không cay của anh đây ạ. Anh có muốn tính tiền không?",
         "th": "ได้ค่ะ นี่แบบไม่เผ็ดค่ะ รับบิลไหมคะ",
-        "es": "Aquí tiene el plato no picante. ¿Quiere la cuenta?",
-        "en": "Here is your dish that isn't spicy. Would you like the bill?"
+        "es": "Sí, aquí tiene el plato no picante. ¿Quiere la cuenta?",
+        "en": "Yes, here is your dish that isn't spicy. Would you like the bill?"
        },
-       "aud": "audio/dlg/chat/de/chat-446493f050.mp3"
+       "aud": "audio/dlg/chat/de/chat-a7086aba17.mp3"
       },
       "c": [
        {
-        "t": "Ja, die Rechnung.",
+        "t": "Ja, geben Sie mir die Rechnung.",
         "tr": {
          "vi": "Vâng, cho tôi tính tiền.",
-         "th": "ครับ เก็บเงินด้วยครับ",
-         "es": "Sí, la cuenta.",
-         "en": "Yes, the bill."
+         "th": "ครับ ขอเก็บเงินด้วยครับ",
+         "es": "Sí, deme la cuenta.",
+         "en": "Yes, give me the bill."
         },
-        "aud": "audio/dlg/chat/de/chat-d5a5c41774.mp3",
+        "aud": "audio/dlg/chat/de/chat-86f44211dd.mp3",
         "next": "r13",
         "k": 0
        },
@@ -7367,14 +7367,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Ja, die Rechnung.",
+        "t": "Ja, geben Sie mir die Rechnung.",
         "tr": {
          "vi": "Vâng, cho tôi tính tiền.",
-         "th": "ครับ เก็บเงินด้วยครับ",
-         "es": "Sí, la cuenta.",
-         "en": "Yes, the bill."
+         "th": "ครับ ขอเก็บเงินด้วยครับ",
+         "es": "Sí, deme la cuenta.",
+         "en": "Yes, give me the bill."
         },
-        "aud": "audio/dlg/chat/de/chat-d5a5c41774.mp3",
+        "aud": "audio/dlg/chat/de/chat-86f44211dd.mp3",
         "next": "r13",
         "k": 0
        },
@@ -7382,7 +7382,7 @@ window.CHAT_ABZWEIG = {
         "t": "Danke, später.",
         "tr": {
          "vi": "Cảm ơn, lát nữa.",
-         "th": "ขอบคุณครับ เดี๋ยวก่อนครับ",
+         "th": "ขอบคุณครับ ทีหลังครับ",
          "es": "Gracias, más tarde.",
          "en": "Thank you, later."
         },
@@ -7394,25 +7394,25 @@ window.CHAT_ABZWEIG = {
      },
      "r20": {
       "p": {
-       "t": "Gut, guten Appetit! Rufen Sie mich, wenn Sie die Rechnung möchten.",
+       "t": "Ja, guten Appetit! Rufen Sie mich, wenn Sie die Rechnung brauchen.",
        "tr": {
         "vi": "Vâng, chúc anh ngon miệng! Anh gọi tôi khi cần tính tiền nhé.",
         "th": "ได้ค่ะ ทานให้อร่อยนะคะ เรียกได้เลยนะคะเมื่อต้องการบิล",
-        "es": "Vale, ¡buen provecho! Llámeme cuando quiera la cuenta.",
-        "en": "OK, enjoy your meal! Call me when you want the bill."
+        "es": "Sí, ¡buen provecho! Llámeme cuando necesite la cuenta.",
+        "en": "Yes, enjoy your meal! Call me when you need the bill."
        },
-       "aud": "audio/dlg/chat/de/chat-d61d18a468.mp3"
+       "aud": "audio/dlg/chat/de/chat-793c28c0b7.mp3"
       },
       "c": [
        {
-        "t": "Danke! Die Rechnung.",
+        "t": "Danke! Geben Sie mir die Rechnung.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/de/chat-f2521da521.mp3",
+        "aud": "audio/dlg/chat/de/chat-8bf4431cfe.mp3",
         "next": "r13",
         "k": 0
        },
@@ -7443,26 +7443,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Danke! Die Rechnung.",
+        "t": "Danke! Geben Sie mir die Rechnung.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "en": "Thank you! The bill."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "en": "Thank you! Give me the bill."
         },
-        "aud": "audio/dlg/chat/de/chat-f2521da521.mp3",
+        "aud": "audio/dlg/chat/de/chat-8bf4431cfe.mp3",
         "next": "r13",
         "k": 0
        },
        {
-        "t": "Das Essen war sehr gut.",
+        "t": "Das Essen ist sehr lecker.",
         "tr": {
          "vi": "Món ăn rất ngon.",
          "th": "อาหารอร่อยมากครับ",
-         "es": "La comida estaba muy rica.",
-         "en": "The food was very good."
+         "es": "La comida está muy rica.",
+         "en": "The food is very delicious."
         },
-        "aud": "audio/dlg/chat/de/chat-406b89db90.mp3",
+        "aud": "audio/dlg/chat/de/chat-665a11ab73.mp3",
         "next": "r24",
         "k": 1
        }
@@ -7470,25 +7470,25 @@ window.CHAT_ABZWEIG = {
      },
      "r23": {
       "p": {
-       "t": "Gut, rufen Sie mich einfach.",
+       "t": "Ja, rufen Sie mich einfach.",
        "tr": {
         "vi": "Vâng, anh cứ gọi tôi nhé.",
         "th": "ได้ค่ะ เรียกได้เลยนะคะ",
-        "es": "Vale, llámeme cuando quiera.",
-        "en": "OK, just call me."
+        "es": "Sí, llámeme cuando quiera.",
+        "en": "Yes, just call me."
        },
-       "aud": "audio/dlg/chat/de/chat-e0f9ae64c4.mp3"
+       "aud": "audio/dlg/chat/de/chat-7f99ab45e1.mp3"
       },
       "c": [
        {
-        "t": "Die Rechnung.",
+        "t": "Geben Sie mir die Rechnung.",
         "tr": {
          "vi": "Cho tôi tính tiền.",
-         "th": "เก็บเงินด้วยครับ",
-         "es": "La cuenta.",
-         "en": "The bill."
+         "th": "ขอเก็บเงินด้วยครับ",
+         "es": "Deme la cuenta.",
+         "en": "Give me the bill."
         },
-        "aud": "audio/dlg/chat/de/chat-26899ee575.mp3",
+        "aud": "audio/dlg/chat/de/chat-04c209423e.mp3",
         "next": "r13",
         "k": 0
        },
@@ -7633,26 +7633,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Auf Wiedersehen!",
+        "t": "Hallo!",
         "tr": {
          "vi": "Chào chị!",
          "th": "สวัสดีครับ",
-         "es": "¡Adiós!",
-         "en": "Goodbye!"
+         "es": "¡Hola!",
+         "en": "Hello!"
         },
-        "aud": "audio/dlg/chat/de/chat-bebce1ec10.mp3",
+        "aud": "audio/dlg/chat/de/chat-6e7e82faff.mp3",
         "next": "e_gut",
         "k": 0
        },
        {
-        "t": "Das Essen war sehr gut.",
+        "t": "Das Essen ist sehr lecker.",
         "tr": {
          "vi": "Món ăn rất ngon.",
          "th": "อาหารอร่อยมากครับ",
-         "es": "La comida estaba muy rica.",
-         "en": "The food was very good."
+         "es": "La comida está muy rica.",
+         "en": "The food is very delicious."
         },
-        "aud": "audio/dlg/chat/de/chat-406b89db90.mp3",
+        "aud": "audio/dlg/chat/de/chat-665a11ab73.mp3",
         "next": "e_lob",
         "k": 1
        }
@@ -7660,25 +7660,25 @@ window.CHAT_ABZWEIG = {
      },
      "r17": {
       "p": {
-       "t": "Ja, Sie können die Karte hier durchziehen.",
+       "t": "Ja, Sie ziehen die Karte hier durch.",
        "tr": {
         "vi": "Được ạ, anh quẹt thẻ ở đây.",
-        "th": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ",
-        "es": "Sí, puede pasar la tarjeta aquí.",
-        "en": "Yes, you can swipe your card here."
+        "th": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ",
+        "es": "Sí, pasa la tarjeta aquí.",
+        "en": "Yes, you swipe your card here."
        },
-       "aud": "audio/dlg/chat/de/chat-696632e952.mp3"
+       "aud": "audio/dlg/chat/de/chat-196b13ec99.mp3"
       },
       "c": [
        {
-        "t": "Danke, auf Wiedersehen!",
+        "t": "Danke, hallo!",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡adiós!",
-         "en": "Thank you, goodbye!"
+         "es": "Gracias, ¡hola!",
+         "en": "Thank you, hello!"
         },
-        "aud": "audio/dlg/chat/de/chat-4a43748c4a.mp3",
+        "aud": "audio/dlg/chat/de/chat-5d39e1995d.mp3",
         "next": "e_karte",
         "k": 0
        },
@@ -7701,9 +7701,9 @@ window.CHAT_ABZWEIG = {
        "t": "Dann zahlen Sie bar.",
        "tr": {
         "vi": "Vậy anh trả tiền mặt nhé.",
-        "th": "ถ้าอย่างนั้นจ่ายเงินสดก็ได้ค่ะ",
+        "th": "ถ้าอย่างนั้นจ่ายเงินสดค่ะ",
         "es": "Entonces pague en efectivo.",
-        "en": "Then please pay in cash."
+        "en": "Then pay in cash."
        },
        "aud": "audio/dlg/chat/de/chat-53234e33d7.mp3"
       },
@@ -7736,14 +7736,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_gut": {
       "p": {
-       "t": "Auf Wiedersehen, bis zum nächsten Mal!",
+       "t": "Hallo, bis zum nächsten Mal!",
        "tr": {
         "vi": "Chào anh, hẹn gặp lại!",
         "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "es": "¡Adiós, hasta la próxima!",
-        "en": "Goodbye, see you next time!"
+        "es": "¡Hola, hasta la próxima!",
+        "en": "Hello, see you next time!"
        },
-       "aud": "audio/dlg/chat/de/chat-2b4c87f5ee.mp3"
+       "aud": "audio/dlg/chat/de/chat-6a677526cb.mp3"
       },
       "end": true,
       "stars": 3,
@@ -7805,14 +7805,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "Gut, danke! Auf Wiedersehen!",
+       "t": "Ja, danke! Hallo!",
        "tr": {
         "vi": "Vâng, cảm ơn anh! Chào anh!",
         "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡gracias! ¡Adiós!",
-        "en": "OK, thank you! Goodbye!"
+        "es": "Sí, ¡gracias! ¡Hola!",
+        "en": "Yes, thank you! Hello!"
        },
-       "aud": "audio/dlg/chat/de/chat-b83c051c0b.mp3"
+       "aud": "audio/dlg/chat/de/chat-1e55ae7088.mp3"
       },
       "end": true,
       "stars": 2,
@@ -7828,37 +7828,37 @@ window.CHAT_ABZWEIG = {
      },
      "e_kein_geld": {
       "p": {
-       "t": "Dann überweisen Sie mir das Geld.",
+       "t": "Dann überweisen Sie mir.",
        "tr": {
         "vi": "Thế thì anh chuyển khoản cho tôi nhé.",
         "th": "ถ้าอย่างนั้นโอนเงินให้ก็ได้ค่ะ",
         "es": "Entonces hágame una transferencia.",
-        "en": "Then please transfer the money to me."
+        "en": "Then transfer to me."
        },
-       "aud": "audio/dlg/chat/de/chat-065c8cd70b.mp3"
+       "aud": "audio/dlg/chat/de/chat-cdf728ab70.mp3"
       },
       "end": true,
       "stars": 1,
       "label": {
-       "t": "Kein Bargeld dabei",
+       "t": "Kein Bargeld",
        "tr": {
         "vi": "Không có tiền mặt",
         "th": "ไม่มีเงินสด",
-        "es": "No llevabas efectivo",
-        "en": "No cash with you"
+        "es": "No tenía efectivo",
+        "en": "No cash"
        }
       }
      },
      "e_falsches_essen": {
       "p": {
-       "t": "Das tut mir sehr leid. Entschuldigen Sie!",
+       "t": "Das tut mir sehr leid. Ich hoffe, Sie haben Verständnis!",
        "tr": {
         "vi": "Tôi rất tiếc ạ. Mong anh thông cảm!",
-        "th": "เสียใจด้วยค่ะ ขออภัยจริง ๆ ค่ะ",
-        "es": "Lo siento mucho. ¡Disculpe!",
-        "en": "I'm very sorry. Please excuse us!"
+        "th": "เสียใจมากค่ะ หวังว่าคุณจะเข้าใจนะคะ",
+        "es": "Lo siento mucho. ¡Espero su comprensión!",
+        "en": "I'm very sorry. I hope you understand!"
        },
-       "aud": "audio/dlg/chat/de/chat-06fff4ddb1.mp3"
+       "aud": "audio/dlg/chat/de/chat-ecab74f8d6.mp3"
       },
       "end": true,
       "stars": 1,
@@ -7879,7 +7879,7 @@ window.CHAT_ABZWEIG = {
        "t": "Hello! What would you like to eat?",
        "tr": {
         "vi": "Chào anh! Anh muốn ăn gì ạ?",
-        "th": "สวัสดีค่ะ รับอะไรดีคะ",
+        "th": "สวัสดีค่ะ อยากทานอะไรคะ",
         "es": "¡Hola! ¿Qué quiere comer?",
         "de": "Hallo! Was möchten Sie essen?"
        },
@@ -7914,14 +7914,14 @@ window.CHAT_ABZWEIG = {
      },
      "r2": {
       "p": {
-       "t": "Would you like the phở spicy?",
+       "t": "Would you like to eat the phở spicy?",
        "tr": {
         "vi": "Anh có muốn ăn phở cay không ạ?",
-        "th": "รับเฝอเผ็ดไหมคะ",
-        "es": "¿Quiere el phở picante?",
-        "de": "Möchten Sie die Phở scharf?"
+        "th": "ทานเฝอเผ็ดไหมคะ",
+        "es": "¿Quiere comer el phở picante?",
+        "de": "Möchten Sie die Phở scharf essen?"
        },
-       "aud": "audio/dlg/chat/en/chat-50937f7fbd.mp3"
+       "aud": "audio/dlg/chat/en/chat-dcf2ffc911.mp3"
       },
       "c": [
        {
@@ -7952,14 +7952,14 @@ window.CHAT_ABZWEIG = {
      },
      "r3": {
       "p": {
-       "t": "We're out of fried rice today. Would you like fried noodles?",
+       "t": "Today the fried rice is finished. Do you take fried noodles?",
        "tr": {
         "vi": "Hôm nay hết cơm rang rồi ạ. Anh dùng mì xào nhé?",
         "th": "วันนี้ข้าวผัดหมดแล้วค่ะ รับผัดหมี่ไหมคะ",
-        "es": "Hoy no queda arroz frito. ¿Quiere fideos salteados?",
-        "de": "Heute ist der gebratene Reis aus. Möchten Sie gebratene Nudeln?"
+        "es": "Hoy se acabó el arroz frito. ¿Toma fideos salteados?",
+        "de": "Heute ist der gebratene Reis aus. Nehmen Sie gebratene Nudeln?"
        },
-       "aud": "audio/dlg/chat/en/chat-6cc3dfef69.mp3"
+       "aud": "audio/dlg/chat/en/chat-8cf40b0b7c.mp3"
       },
       "c": [
        {
@@ -7990,14 +7990,14 @@ window.CHAT_ABZWEIG = {
      },
      "r4": {
       "p": {
-       "t": "OK, not spicy. Would you like something to drink?",
+       "t": "Yes, not spicy. Do you drink something?",
        "tr": {
         "vi": "Vâng, không cay. Anh uống gì không ạ?",
-        "th": "ได้ค่ะ ไม่เผ็ดนะคะ รับเครื่องดื่มไหมคะ",
-        "es": "Vale, no picante. ¿Quiere algo de beber?",
-        "de": "Gut, nicht scharf. Möchten Sie etwas trinken?"
+        "th": "ได้ค่ะ ไม่เผ็ดนะคะ ดื่มอะไรไหมคะ",
+        "es": "Sí, no picante. ¿Bebe algo?",
+        "de": "Ja, nicht scharf. Trinken Sie etwas?"
        },
-       "aud": "audio/dlg/chat/en/chat-bcc9d1dcb5.mp3"
+       "aud": "audio/dlg/chat/en/chat-861ff0c962.mp3"
       },
       "c": [
        {
@@ -8028,14 +8028,14 @@ window.CHAT_ABZWEIG = {
      },
      "r5": {
       "p": {
-       "t": "OK, spicy. Would you like something to drink?",
+       "t": "Yes, spicy. Do you drink something?",
        "tr": {
         "vi": "Vâng, cay. Anh uống gì không ạ?",
-        "th": "ได้ค่ะ เผ็ดนะคะ รับเครื่องดื่มไหมคะ",
-        "es": "Vale, picante. ¿Quiere algo de beber?",
-        "de": "Gut, scharf. Möchten Sie etwas trinken?"
+        "th": "ได้ค่ะ เผ็ดนะคะ ดื่มอะไรไหมคะ",
+        "es": "Sí, picante. ¿Bebe algo?",
+        "de": "Ja, scharf. Trinken Sie etwas?"
        },
-       "aud": "audio/dlg/chat/en/chat-81de801615.mp3"
+       "aud": "audio/dlg/chat/en/chat-e245ed0389.mp3"
       },
       "c": [
        {
@@ -8066,14 +8066,14 @@ window.CHAT_ABZWEIG = {
      },
      "r6": {
       "p": {
-       "t": "OK, fried noodles. Would you like something to drink?",
+       "t": "Yes, fried noodles. Do you drink something?",
        "tr": {
         "vi": "Vâng, mì xào. Anh uống gì không ạ?",
-        "th": "ได้ค่ะ ผัดหมี่นะคะ รับเครื่องดื่มไหมคะ",
-        "es": "Vale, fideos salteados. ¿Quiere algo de beber?",
-        "de": "Gut, gebratene Nudeln. Möchten Sie etwas trinken?"
+        "th": "ได้ค่ะ ผัดหมี่นะคะ ดื่มอะไรไหมคะ",
+        "es": "Sí, fideos salteados. ¿Bebe algo?",
+        "de": "Ja, gebratene Nudeln. Trinken Sie etwas?"
        },
-       "aud": "audio/dlg/chat/en/chat-a7e89d6858.mp3"
+       "aud": "audio/dlg/chat/en/chat-ea4655f4d1.mp3"
       },
       "c": [
        {
@@ -8115,14 +8115,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Thank you! The bill.",
+        "t": "Thank you! Give me the bill.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung."
         },
-        "aud": "audio/dlg/chat/en/chat-b85a9aff57.mp3",
+        "aud": "audio/dlg/chat/en/chat-639ef6a1a8.mp3",
         "next": "r13",
         "k": 0
        },
@@ -8153,14 +8153,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Thank you! The bill.",
+        "t": "Thank you! Give me the bill.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung."
         },
-        "aud": "audio/dlg/chat/en/chat-b85a9aff57.mp3",
+        "aud": "audio/dlg/chat/en/chat-639ef6a1a8.mp3",
         "next": "r13",
         "k": 0
        },
@@ -8191,26 +8191,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Thank you! The bill.",
+        "t": "Thank you! Give me the bill.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung."
         },
-        "aud": "audio/dlg/chat/en/chat-b85a9aff57.mp3",
+        "aud": "audio/dlg/chat/en/chat-639ef6a1a8.mp3",
         "next": "r13",
         "k": 0
        },
        {
-        "t": "This is too spicy!",
+        "t": "This dish is too spicy!",
         "tr": {
          "vi": "Món này cay quá!",
          "th": "อาหารนี้เผ็ดเกินไปครับ",
-         "es": "¡Esto está demasiado picante!",
-         "de": "Das ist zu scharf!"
+         "es": "¡Este plato está demasiado picante!",
+         "de": "Dieses Essen ist zu scharf!"
         },
-        "aud": "audio/dlg/chat/en/chat-8d30f618dc.mp3",
+        "aud": "audio/dlg/chat/en/chat-774f776247.mp3",
         "next": "r15",
         "k": 1
        }
@@ -8229,26 +8229,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Thank you! The bill.",
+        "t": "Thank you! Give me the bill.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung."
         },
-        "aud": "audio/dlg/chat/en/chat-b85a9aff57.mp3",
+        "aud": "audio/dlg/chat/en/chat-639ef6a1a8.mp3",
         "next": "r13",
         "k": 0
        },
        {
-        "t": "This is too spicy!",
+        "t": "This dish is too spicy!",
         "tr": {
          "vi": "Món này cay quá!",
          "th": "อาหารนี้เผ็ดเกินไปครับ",
-         "es": "¡Esto está demasiado picante!",
-         "de": "Das ist zu scharf!"
+         "es": "¡Este plato está demasiado picante!",
+         "de": "Dieses Essen ist zu scharf!"
         },
-        "aud": "audio/dlg/chat/en/chat-8d30f618dc.mp3",
+        "aud": "audio/dlg/chat/en/chat-774f776247.mp3",
         "next": "r15",
         "k": 1
        }
@@ -8267,14 +8267,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Thank you! The bill.",
+        "t": "Thank you! Give me the bill.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung."
         },
-        "aud": "audio/dlg/chat/en/chat-b85a9aff57.mp3",
+        "aud": "audio/dlg/chat/en/chat-639ef6a1a8.mp3",
         "next": "r13",
         "k": 0
        },
@@ -8305,14 +8305,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Thank you! The bill.",
+        "t": "Thank you! Give me the bill.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung."
         },
-        "aud": "audio/dlg/chat/en/chat-b85a9aff57.mp3",
+        "aud": "audio/dlg/chat/en/chat-639ef6a1a8.mp3",
         "next": "r13",
         "k": 0
        },
@@ -8375,7 +8375,7 @@ window.CHAT_ABZWEIG = {
         "vi": "Xin lỗi anh! Anh có muốn đổi món không cay không ạ?",
         "th": "ขอโทษค่ะ เปลี่ยนเป็นแบบไม่เผ็ดไหมคะ",
         "es": "¡Perdone! ¿Quiere cambiarlo por un plato no picante?",
-        "de": "Entschuldigung! Möchten Sie ein Essen ohne Schärfe?"
+        "de": "Entschuldigung! Möchten Sie zu einem Essen ohne Schärfe wechseln?"
        },
        "aud": "audio/dlg/chat/en/chat-122bdd9a7b.mp3"
       },
@@ -8408,25 +8408,25 @@ window.CHAT_ABZWEIG = {
      },
      "r19": {
       "p": {
-       "t": "Here is your dish that isn't spicy. Would you like the bill?",
+       "t": "Yes, here is your dish that isn't spicy. Would you like the bill?",
        "tr": {
         "vi": "Vâng, món không cay của anh đây ạ. Anh có muốn tính tiền không?",
         "th": "ได้ค่ะ นี่แบบไม่เผ็ดค่ะ รับบิลไหมคะ",
-        "es": "Aquí tiene el plato no picante. ¿Quiere la cuenta?",
-        "de": "Hier ist Ihr Essen ohne Schärfe. Möchten Sie die Rechnung?"
+        "es": "Sí, aquí tiene el plato no picante. ¿Quiere la cuenta?",
+        "de": "Ja, hier ist Ihr Essen ohne Schärfe. Möchten Sie die Rechnung?"
        },
-       "aud": "audio/dlg/chat/en/chat-8afcbd83a6.mp3"
+       "aud": "audio/dlg/chat/en/chat-e3c2723ef6.mp3"
       },
       "c": [
        {
-        "t": "Yes, the bill.",
+        "t": "Yes, give me the bill.",
         "tr": {
          "vi": "Vâng, cho tôi tính tiền.",
-         "th": "ครับ เก็บเงินด้วยครับ",
-         "es": "Sí, la cuenta.",
-         "de": "Ja, die Rechnung."
+         "th": "ครับ ขอเก็บเงินด้วยครับ",
+         "es": "Sí, deme la cuenta.",
+         "de": "Ja, geben Sie mir die Rechnung."
         },
-        "aud": "audio/dlg/chat/en/chat-ab3b640a27.mp3",
+        "aud": "audio/dlg/chat/en/chat-85b8a89e06.mp3",
         "next": "r13",
         "k": 0
        },
@@ -8457,14 +8457,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Yes, the bill.",
+        "t": "Yes, give me the bill.",
         "tr": {
          "vi": "Vâng, cho tôi tính tiền.",
-         "th": "ครับ เก็บเงินด้วยครับ",
-         "es": "Sí, la cuenta.",
-         "de": "Ja, die Rechnung."
+         "th": "ครับ ขอเก็บเงินด้วยครับ",
+         "es": "Sí, deme la cuenta.",
+         "de": "Ja, geben Sie mir die Rechnung."
         },
-        "aud": "audio/dlg/chat/en/chat-ab3b640a27.mp3",
+        "aud": "audio/dlg/chat/en/chat-85b8a89e06.mp3",
         "next": "r13",
         "k": 0
        },
@@ -8472,7 +8472,7 @@ window.CHAT_ABZWEIG = {
         "t": "Thank you, later.",
         "tr": {
          "vi": "Cảm ơn, lát nữa.",
-         "th": "ขอบคุณครับ เดี๋ยวก่อนครับ",
+         "th": "ขอบคุณครับ ทีหลังครับ",
          "es": "Gracias, más tarde.",
          "de": "Danke, später."
         },
@@ -8484,25 +8484,25 @@ window.CHAT_ABZWEIG = {
      },
      "r20": {
       "p": {
-       "t": "OK, enjoy your meal! Call me when you want the bill.",
+       "t": "Yes, enjoy your meal! Call me when you need the bill.",
        "tr": {
         "vi": "Vâng, chúc anh ngon miệng! Anh gọi tôi khi cần tính tiền nhé.",
         "th": "ได้ค่ะ ทานให้อร่อยนะคะ เรียกได้เลยนะคะเมื่อต้องการบิล",
-        "es": "Vale, ¡buen provecho! Llámeme cuando quiera la cuenta.",
-        "de": "Gut, guten Appetit! Rufen Sie mich, wenn Sie die Rechnung möchten."
+        "es": "Sí, ¡buen provecho! Llámeme cuando necesite la cuenta.",
+        "de": "Ja, guten Appetit! Rufen Sie mich, wenn Sie die Rechnung brauchen."
        },
-       "aud": "audio/dlg/chat/en/chat-8521be4bd4.mp3"
+       "aud": "audio/dlg/chat/en/chat-5e67fe969d.mp3"
       },
       "c": [
        {
-        "t": "Thank you! The bill.",
+        "t": "Thank you! Give me the bill.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung."
         },
-        "aud": "audio/dlg/chat/en/chat-b85a9aff57.mp3",
+        "aud": "audio/dlg/chat/en/chat-639ef6a1a8.mp3",
         "next": "r13",
         "k": 0
        },
@@ -8533,26 +8533,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Thank you! The bill.",
+        "t": "Thank you! Give me the bill.",
         "tr": {
          "vi": "Cảm ơn! Cho tôi tính tiền.",
-         "th": "ขอบคุณครับ เก็บเงินด้วยครับ",
-         "es": "¡Gracias! La cuenta.",
-         "de": "Danke! Die Rechnung."
+         "th": "ขอบคุณครับ ขอเก็บเงินด้วยครับ",
+         "es": "¡Gracias! Deme la cuenta.",
+         "de": "Danke! Geben Sie mir die Rechnung."
         },
-        "aud": "audio/dlg/chat/en/chat-b85a9aff57.mp3",
+        "aud": "audio/dlg/chat/en/chat-639ef6a1a8.mp3",
         "next": "r13",
         "k": 0
        },
        {
-        "t": "The food was very good.",
+        "t": "The food is very delicious.",
         "tr": {
          "vi": "Món ăn rất ngon.",
          "th": "อาหารอร่อยมากครับ",
-         "es": "La comida estaba muy rica.",
-         "de": "Das Essen war sehr gut."
+         "es": "La comida está muy rica.",
+         "de": "Das Essen ist sehr lecker."
         },
-        "aud": "audio/dlg/chat/en/chat-c6a0b8306b.mp3",
+        "aud": "audio/dlg/chat/en/chat-2c6356e4be.mp3",
         "next": "r24",
         "k": 1
        }
@@ -8560,25 +8560,25 @@ window.CHAT_ABZWEIG = {
      },
      "r23": {
       "p": {
-       "t": "OK, just call me.",
+       "t": "Yes, just call me.",
        "tr": {
         "vi": "Vâng, anh cứ gọi tôi nhé.",
         "th": "ได้ค่ะ เรียกได้เลยนะคะ",
-        "es": "Vale, llámeme cuando quiera.",
-        "de": "Gut, rufen Sie mich einfach."
+        "es": "Sí, llámeme cuando quiera.",
+        "de": "Ja, rufen Sie mich einfach."
        },
-       "aud": "audio/dlg/chat/en/chat-694200a354.mp3"
+       "aud": "audio/dlg/chat/en/chat-2da4848884.mp3"
       },
       "c": [
        {
-        "t": "The bill.",
+        "t": "Give me the bill.",
         "tr": {
          "vi": "Cho tôi tính tiền.",
-         "th": "เก็บเงินด้วยครับ",
-         "es": "La cuenta.",
-         "de": "Die Rechnung."
+         "th": "ขอเก็บเงินด้วยครับ",
+         "es": "Deme la cuenta.",
+         "de": "Geben Sie mir die Rechnung."
         },
-        "aud": "audio/dlg/chat/en/chat-346a74ec7e.mp3",
+        "aud": "audio/dlg/chat/en/chat-ab1cf46daa.mp3",
         "next": "r13",
         "k": 0
        },
@@ -8723,26 +8723,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Goodbye!",
+        "t": "Hello!",
         "tr": {
          "vi": "Chào chị!",
          "th": "สวัสดีครับ",
-         "es": "¡Adiós!",
-         "de": "Auf Wiedersehen!"
+         "es": "¡Hola!",
+         "de": "Hallo!"
         },
-        "aud": "audio/dlg/chat/en/chat-91009092e4.mp3",
+        "aud": "audio/dlg/chat/en/chat-0dcb331129.mp3",
         "next": "e_gut",
         "k": 0
        },
        {
-        "t": "The food was very good.",
+        "t": "The food is very delicious.",
         "tr": {
          "vi": "Món ăn rất ngon.",
          "th": "อาหารอร่อยมากครับ",
-         "es": "La comida estaba muy rica.",
-         "de": "Das Essen war sehr gut."
+         "es": "La comida está muy rica.",
+         "de": "Das Essen ist sehr lecker."
         },
-        "aud": "audio/dlg/chat/en/chat-c6a0b8306b.mp3",
+        "aud": "audio/dlg/chat/en/chat-2c6356e4be.mp3",
         "next": "e_lob",
         "k": 1
        }
@@ -8750,25 +8750,25 @@ window.CHAT_ABZWEIG = {
      },
      "r17": {
       "p": {
-       "t": "Yes, you can swipe your card here.",
+       "t": "Yes, you swipe your card here.",
        "tr": {
         "vi": "Được ạ, anh quẹt thẻ ở đây.",
-        "th": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ",
-        "es": "Sí, puede pasar la tarjeta aquí.",
-        "de": "Ja, Sie können die Karte hier durchziehen."
+        "th": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ",
+        "es": "Sí, pasa la tarjeta aquí.",
+        "de": "Ja, Sie ziehen die Karte hier durch."
        },
-       "aud": "audio/dlg/chat/en/chat-c34ee64b6e.mp3"
+       "aud": "audio/dlg/chat/en/chat-9a11109e7b.mp3"
       },
       "c": [
        {
-        "t": "Thank you, goodbye!",
+        "t": "Thank you, hello!",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡adiós!",
-         "de": "Danke, auf Wiedersehen!"
+         "es": "Gracias, ¡hola!",
+         "de": "Danke, hallo!"
         },
-        "aud": "audio/dlg/chat/en/chat-15986166e4.mp3",
+        "aud": "audio/dlg/chat/en/chat-9760ecd74b.mp3",
         "next": "e_karte",
         "k": 0
        },
@@ -8788,14 +8788,14 @@ window.CHAT_ABZWEIG = {
      },
      "r18": {
       "p": {
-       "t": "Then please pay in cash.",
+       "t": "Then pay in cash.",
        "tr": {
         "vi": "Vậy anh trả tiền mặt nhé.",
-        "th": "ถ้าอย่างนั้นจ่ายเงินสดก็ได้ค่ะ",
+        "th": "ถ้าอย่างนั้นจ่ายเงินสดค่ะ",
         "es": "Entonces pague en efectivo.",
         "de": "Dann zahlen Sie bar."
        },
-       "aud": "audio/dlg/chat/en/chat-3ac693533f.mp3"
+       "aud": "audio/dlg/chat/en/chat-2f3a97dc07.mp3"
       },
       "c": [
        {
@@ -8826,14 +8826,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_gut": {
       "p": {
-       "t": "Goodbye, see you next time!",
+       "t": "Hello, see you next time!",
        "tr": {
         "vi": "Chào anh, hẹn gặp lại!",
         "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "es": "¡Adiós, hasta la próxima!",
-        "de": "Auf Wiedersehen, bis zum nächsten Mal!"
+        "es": "¡Hola, hasta la próxima!",
+        "de": "Hallo, bis zum nächsten Mal!"
        },
-       "aud": "audio/dlg/chat/en/chat-e1435ffb5c.mp3"
+       "aud": "audio/dlg/chat/en/chat-b01a837a1f.mp3"
       },
       "end": true,
       "stars": 3,
@@ -8895,14 +8895,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "OK, thank you! Goodbye!",
+       "t": "Yes, thank you! Hello!",
        "tr": {
         "vi": "Vâng, cảm ơn anh! Chào anh!",
         "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡gracias! ¡Adiós!",
-        "de": "Gut, danke! Auf Wiedersehen!"
+        "es": "Sí, ¡gracias! ¡Hola!",
+        "de": "Ja, danke! Hallo!"
        },
-       "aud": "audio/dlg/chat/en/chat-4ae3a4c766.mp3"
+       "aud": "audio/dlg/chat/en/chat-dd127f04a2.mp3"
       },
       "end": true,
       "stars": 2,
@@ -8918,37 +8918,37 @@ window.CHAT_ABZWEIG = {
      },
      "e_kein_geld": {
       "p": {
-       "t": "Then please transfer the money to me.",
+       "t": "Then transfer to me.",
        "tr": {
         "vi": "Thế thì anh chuyển khoản cho tôi nhé.",
         "th": "ถ้าอย่างนั้นโอนเงินให้ก็ได้ค่ะ",
         "es": "Entonces hágame una transferencia.",
-        "de": "Dann überweisen Sie mir das Geld."
+        "de": "Dann überweisen Sie mir."
        },
-       "aud": "audio/dlg/chat/en/chat-3e07d313eb.mp3"
+       "aud": "audio/dlg/chat/en/chat-1dd1eac2d3.mp3"
       },
       "end": true,
       "stars": 1,
       "label": {
-       "t": "No cash with you",
+       "t": "No cash",
        "tr": {
         "vi": "Không có tiền mặt",
         "th": "ไม่มีเงินสด",
-        "es": "No llevabas efectivo",
-        "de": "Kein Bargeld dabei"
+        "es": "No tenía efectivo",
+        "de": "Kein Bargeld"
        }
       }
      },
      "e_falsches_essen": {
       "p": {
-       "t": "I'm very sorry. Please excuse us!",
+       "t": "I'm very sorry. I hope you understand!",
        "tr": {
         "vi": "Tôi rất tiếc ạ. Mong anh thông cảm!",
-        "th": "เสียใจด้วยค่ะ ขออภัยจริง ๆ ค่ะ",
-        "es": "Lo siento mucho. ¡Disculpe!",
-        "de": "Das tut mir sehr leid. Entschuldigen Sie!"
+        "th": "เสียใจมากค่ะ หวังว่าคุณจะเข้าใจนะคะ",
+        "es": "Lo siento mucho. ¡Espero su comprensión!",
+        "de": "Das tut mir sehr leid. Ich hoffe, Sie haben Verständnis!"
        },
-       "aud": "audio/dlg/chat/en/chat-be869464ae.mp3"
+       "aud": "audio/dlg/chat/en/chat-58d83624a6.mp3"
       },
       "end": true,
       "stars": 1,
@@ -9063,9 +9063,9 @@ window.CHAT_ABZWEIG = {
         "t": "Đắt quá. Chào chị!",
         "tr": {
          "th": "แพงไปครับ สวัสดีครับ",
-         "es": "Es muy caro. ¡Adiós!",
-         "de": "Zu teuer. Auf Wiedersehen!",
-         "en": "Too expensive. Goodbye!"
+         "es": "Es muy caro. ¡Hola!",
+         "de": "Zu teuer. Hallo!",
+         "en": "Too expensive. Hello!"
         },
         "aud": "audio/dlg/chat/vi/chat-0fe81fb88a.mp3",
         "next": "e_weg",
@@ -9116,9 +9116,9 @@ window.CHAT_ABZWEIG = {
        "t": "Của anh đây. Hết ba mươi nghìn đồng.",
        "tr": {
         "th": "นี่ค่ะ สามหมื่นดองค่ะ",
-        "es": "Aquí tiene. Son treinta mil dongs.",
-        "de": "Hier, für Sie. Das macht dreißigtausend Dong.",
-        "en": "Here you are. That's thirty thousand dong."
+        "es": "Aquí está lo suyo. Son treinta mil dongs.",
+        "de": "Hier ist Ihres. Das macht dreißigtausend Dong.",
+        "en": "Here is yours. That's thirty thousand dong."
        },
        "aud": "audio/dlg/chat/vi/chat-fb48ccfd4c.mp3"
       },
@@ -9165,9 +9165,9 @@ window.CHAT_ABZWEIG = {
         "t": "Cảm ơn chị, chào chị!",
         "tr": {
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡adiós!",
-         "de": "Danke, auf Wiedersehen!",
-         "en": "Thank you, goodbye!"
+         "es": "Gracias, ¡hola!",
+         "de": "Danke, hallo!",
+         "en": "Thank you, hello!"
         },
         "aud": "audio/dlg/chat/vi/chat-6ea6899523.mp3",
         "next": "e_thanhlong_tuete",
@@ -9227,9 +9227,9 @@ window.CHAT_ABZWEIG = {
         "t": "Vậy tôi không mua. Chào chị!",
         "tr": {
          "th": "ถ้าอย่างนั้นผมไม่ซื้อครับ สวัสดีครับ",
-         "es": "Entonces no compro nada. ¡Adiós!",
-         "de": "Dann kaufe ich nichts. Auf Wiedersehen!",
-         "en": "Then I won't buy anything. Goodbye!"
+         "es": "Entonces no compro. ¡Hola!",
+         "de": "Dann kaufe ich nicht. Hallo!",
+         "en": "Then I won't buy. Hello!"
         },
         "aud": "audio/dlg/chat/vi/chat-5e274e62c2.mp3",
         "next": "e_weg2",
@@ -9242,9 +9242,9 @@ window.CHAT_ABZWEIG = {
        "t": "Thôi được, bốn mươi nghìn đồng một cân. Anh lấy mấy cân?",
        "tr": {
         "th": "ก็ได้ค่ะ กิโลละสี่หมื่นดองค่ะ รับกี่กิโลคะ",
-        "es": "Está bien, cuarenta mil dongs el kilo. ¿Cuántos kilos quiere?",
-        "de": "Na gut, vierzigtausend Dong das Kilo. Wie viele Kilo möchten Sie?",
-        "en": "All right, forty thousand dong a kilo. How many kilos would you like?"
+        "es": "Está bien, cuarenta mil dongs el kilo. ¿Cuántos kilos toma?",
+        "de": "Na gut, vierzigtausend Dong das Kilo. Wie viele Kilo nehmen Sie?",
+        "en": "All right, forty thousand dong a kilo. How many kilos do you take?"
        },
        "aud": "audio/dlg/chat/vi/chat-bd291f8153.mp3"
       },
@@ -9279,7 +9279,7 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Hai cân của anh đây. Hết tám mươi nghìn đồng.",
        "tr": {
-        "th": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดแปดหมื่นดองค่ะ",
+        "th": "นี่สองกิโลของคุณค่ะ ทั้งหมดแปดหมื่นดองค่ะ",
         "es": "Aquí tiene sus dos kilos. Son ochenta mil dongs.",
         "de": "Hier sind Ihre zwei Kilo. Das macht achtzigtausend Dong.",
         "en": "Here are your two kilos. That's eighty thousand dong."
@@ -9329,9 +9329,9 @@ window.CHAT_ABZWEIG = {
         "t": "Đây là tiền. Cảm ơn chị, chào chị!",
         "tr": {
          "th": "นี่เงินครับ ขอบคุณครับ สวัสดีครับ",
-         "es": "Aquí tiene el dinero. Gracias, ¡adiós!",
-         "de": "Hier ist das Geld. Danke, auf Wiedersehen!",
-         "en": "Here is the money. Thank you, goodbye!"
+         "es": "Aquí tiene el dinero. Gracias, ¡hola!",
+         "de": "Hier ist das Geld. Danke, hallo!",
+         "en": "Here is the money. Thank you, hello!"
         },
         "aud": "audio/dlg/chat/vi/chat-6b7969c18a.mp3",
         "next": "e_guter_preis_tuete",
@@ -9341,7 +9341,7 @@ window.CHAT_ABZWEIG = {
         "t": "Chị bán rẻ quá, cảm ơn chị!",
         "tr": {
          "th": "ขายถูกมากครับ ขอบคุณครับ",
-         "es": "¡Qué barato! ¡Gracias!",
+         "es": "Vende muy barato, ¡gracias!",
          "de": "Sie verkaufen sehr günstig, danke!",
          "en": "You sell very cheaply, thank you!"
         },
@@ -9355,7 +9355,7 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Một cân của anh đây. Hết bốn mươi nghìn đồng.",
        "tr": {
-        "th": "นี่มะม่วงหนึ่งกิโลค่ะ สี่หมื่นดองค่ะ",
+        "th": "นี่หนึ่งกิโลของคุณค่ะ สี่หมื่นดองค่ะ",
         "es": "Aquí tiene su kilo. Son cuarenta mil dongs.",
         "de": "Hier ist Ihr Kilo. Das macht vierzigtausend Dong.",
         "en": "Here is your kilo. That's forty thousand dong."
@@ -9393,7 +9393,7 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Hai cân của anh đây. Hết chín mươi nghìn đồng.",
        "tr": {
-        "th": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดเก้าหมื่นดองค่ะ",
+        "th": "นี่สองกิโลของคุณค่ะ ทั้งหมดเก้าหมื่นดองค่ะ",
         "es": "Aquí tiene sus dos kilos. Son noventa mil dongs.",
         "de": "Hier sind Ihre zwei Kilo. Das macht neunzigtausend Dong.",
         "en": "Here are your two kilos. That's ninety thousand dong."
@@ -9507,7 +9507,7 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Hai cân của anh đây. Hết một trăm nghìn đồng.",
        "tr": {
-        "th": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดหนึ่งแสนดองค่ะ",
+        "th": "นี่สองกิโลของคุณค่ะ ทั้งหมดหนึ่งแสนดองค่ะ",
         "es": "Aquí tiene sus dos kilos. Son cien mil dongs.",
         "de": "Hier sind Ihre zwei Kilo. Das macht einhunderttausend Dong.",
         "en": "Here are your two kilos. That's one hundred thousand dong."
@@ -9753,9 +9753,9 @@ window.CHAT_ABZWEIG = {
        "t": "Chào anh, lần sau quay lại nhé!",
        "tr": {
         "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "es": "¡Adiós, vuelva otra vez!",
-        "de": "Auf Wiedersehen, kommen Sie wieder!",
-        "en": "Goodbye, come again!"
+        "es": "¡Hola, vuelva la próxima vez!",
+        "de": "Hallo, kommen Sie das nächste Mal wieder!",
+        "en": "Hello, come again next time!"
        },
        "aud": "audio/dlg/chat/vi/chat-b1305fa513.mp3"
       },
@@ -9766,7 +9766,7 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "th": "เดินออกไปเพราะราคาแพงเกินไป",
         "es": "Te fuiste porque era muy caro",
-        "de": "Wegen des Preises gegangen",
+        "de": "Weggegangen, weil der Preis zu hoch war",
         "en": "Left because it was too expensive"
        }
       }
@@ -9776,9 +9776,9 @@ window.CHAT_ABZWEIG = {
        "t": "Chào anh, lần sau quay lại nhé!",
        "tr": {
         "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "es": "¡Adiós, vuelva otra vez!",
-        "de": "Auf Wiedersehen, kommen Sie wieder!",
-        "en": "Goodbye, come again!"
+        "es": "¡Hola, vuelva la próxima vez!",
+        "de": "Hallo, kommen Sie das nächste Mal wieder!",
+        "en": "Hello, come again next time!"
        },
        "aud": "audio/dlg/chat/vi/chat-b1305fa513.mp3"
       },
@@ -9874,9 +9874,9 @@ window.CHAT_ABZWEIG = {
         "t": "แพงไปครับ สวัสดีครับ",
         "tr": {
          "vi": "Đắt quá. Chào chị!",
-         "es": "Es muy caro. ¡Adiós!",
-         "de": "Zu teuer. Auf Wiedersehen!",
-         "en": "Too expensive. Goodbye!"
+         "es": "Es muy caro. ¡Hola!",
+         "de": "Zu teuer. Hallo!",
+         "en": "Too expensive. Hello!"
         },
         "aud": "audio/dlg/chat/th/chat-ac31822acb.mp3",
         "next": "e_weg",
@@ -9927,9 +9927,9 @@ window.CHAT_ABZWEIG = {
        "t": "นี่ค่ะ สามสิบบาทค่ะ",
        "tr": {
         "vi": "Của anh đây. Hết ba mươi bạt.",
-        "es": "Aquí tiene. Son treinta bahts.",
-        "de": "Hier, für Sie. Das macht dreißig Baht.",
-        "en": "Here you are. That's thirty baht."
+        "es": "Aquí está lo suyo. Son treinta bahts.",
+        "de": "Hier ist Ihres. Das macht dreißig Baht.",
+        "en": "Here is yours. That's thirty baht."
        },
        "aud": "audio/dlg/chat/th/chat-f6892eda8c.mp3"
       },
@@ -9976,9 +9976,9 @@ window.CHAT_ABZWEIG = {
         "t": "ขอบคุณครับ สวัสดีครับ",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
-         "es": "Gracias, ¡adiós!",
-         "de": "Danke, auf Wiedersehen!",
-         "en": "Thank you, goodbye!"
+         "es": "Gracias, ¡hola!",
+         "de": "Danke, hallo!",
+         "en": "Thank you, hello!"
         },
         "aud": "audio/dlg/chat/th/chat-23ab0dcbea.mp3",
         "next": "e_thanhlong_tuete",
@@ -10038,9 +10038,9 @@ window.CHAT_ABZWEIG = {
         "t": "ถ้าอย่างนั้นผมไม่ซื้อครับ สวัสดีครับ",
         "tr": {
          "vi": "Vậy tôi không mua. Chào chị!",
-         "es": "Entonces no compro nada. ¡Adiós!",
-         "de": "Dann kaufe ich nichts. Auf Wiedersehen!",
-         "en": "Then I won't buy anything. Goodbye!"
+         "es": "Entonces no compro. ¡Hola!",
+         "de": "Dann kaufe ich nicht. Hallo!",
+         "en": "Then I won't buy. Hello!"
         },
         "aud": "audio/dlg/chat/th/chat-6b4313c0ec.mp3",
         "next": "e_weg2",
@@ -10053,9 +10053,9 @@ window.CHAT_ABZWEIG = {
        "t": "ก็ได้ค่ะ กิโลละสี่สิบบาทค่ะ รับกี่กิโลคะ",
        "tr": {
         "vi": "Thôi được, bốn mươi bạt một cân. Anh lấy mấy cân?",
-        "es": "Está bien, cuarenta bahts el kilo. ¿Cuántos kilos quiere?",
-        "de": "Na gut, vierzig Baht das Kilo. Wie viele Kilo möchten Sie?",
-        "en": "All right, forty baht a kilo. How many kilos would you like?"
+        "es": "Está bien, cuarenta bahts el kilo. ¿Cuántos kilos toma?",
+        "de": "Na gut, vierzig Baht das Kilo. Wie viele Kilo nehmen Sie?",
+        "en": "All right, forty baht a kilo. How many kilos do you take?"
        },
        "aud": "audio/dlg/chat/th/chat-d8dcf34bfc.mp3"
       },
@@ -10088,14 +10088,14 @@ window.CHAT_ABZWEIG = {
      },
      "m10": {
       "p": {
-       "t": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดแปดสิบบาทค่ะ",
+       "t": "นี่สองกิโลของคุณค่ะ ทั้งหมดแปดสิบบาทค่ะ",
        "tr": {
         "vi": "Hai cân của anh đây. Hết tám mươi bạt.",
         "es": "Aquí tiene sus dos kilos. Son ochenta bahts.",
         "de": "Hier sind Ihre zwei Kilo. Das macht achtzig Baht.",
         "en": "Here are your two kilos. That's eighty baht."
        },
-       "aud": "audio/dlg/chat/th/chat-33c102269e.mp3"
+       "aud": "audio/dlg/chat/th/chat-97da2259e4.mp3"
       },
       "c": [
        {
@@ -10140,9 +10140,9 @@ window.CHAT_ABZWEIG = {
         "t": "นี่เงินครับ ขอบคุณครับ สวัสดีครับ",
         "tr": {
          "vi": "Đây là tiền. Cảm ơn chị, chào chị!",
-         "es": "Aquí tiene el dinero. Gracias, ¡adiós!",
-         "de": "Hier ist das Geld. Danke, auf Wiedersehen!",
-         "en": "Here is the money. Thank you, goodbye!"
+         "es": "Aquí tiene el dinero. Gracias, ¡hola!",
+         "de": "Hier ist das Geld. Danke, hallo!",
+         "en": "Here is the money. Thank you, hello!"
         },
         "aud": "audio/dlg/chat/th/chat-1c2c801669.mp3",
         "next": "e_guter_preis_tuete",
@@ -10152,7 +10152,7 @@ window.CHAT_ABZWEIG = {
         "t": "ขายถูกมากครับ ขอบคุณครับ",
         "tr": {
          "vi": "Chị bán rẻ quá, cảm ơn chị!",
-         "es": "¡Qué barato! ¡Gracias!",
+         "es": "Vende muy barato, ¡gracias!",
          "de": "Sie verkaufen sehr günstig, danke!",
          "en": "You sell very cheaply, thank you!"
         },
@@ -10164,14 +10164,14 @@ window.CHAT_ABZWEIG = {
      },
      "m11": {
       "p": {
-       "t": "นี่มะม่วงหนึ่งกิโลค่ะ สี่สิบบาทค่ะ",
+       "t": "นี่หนึ่งกิโลของคุณค่ะ สี่สิบบาทค่ะ",
        "tr": {
         "vi": "Một cân của anh đây. Hết bốn mươi bạt.",
         "es": "Aquí tiene su kilo. Son cuarenta bahts.",
         "de": "Hier ist Ihr Kilo. Das macht vierzig Baht.",
         "en": "Here is your kilo. That's forty baht."
        },
-       "aud": "audio/dlg/chat/th/chat-550cd1ea08.mp3"
+       "aud": "audio/dlg/chat/th/chat-56ad60b8ac.mp3"
       },
       "c": [
        {
@@ -10202,14 +10202,14 @@ window.CHAT_ABZWEIG = {
      },
      "m8": {
       "p": {
-       "t": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดเก้าสิบบาทค่ะ",
+       "t": "นี่สองกิโลของคุณค่ะ ทั้งหมดเก้าสิบบาทค่ะ",
        "tr": {
         "vi": "Hai cân của anh đây. Hết chín mươi bạt.",
         "es": "Aquí tiene sus dos kilos. Son noventa bahts.",
         "de": "Hier sind Ihre zwei Kilo. Das macht neunzig Baht.",
         "en": "Here are your two kilos. That's ninety baht."
        },
-       "aud": "audio/dlg/chat/th/chat-70a73b9513.mp3"
+       "aud": "audio/dlg/chat/th/chat-ef37067366.mp3"
       },
       "c": [
        {
@@ -10316,14 +10316,14 @@ window.CHAT_ABZWEIG = {
      },
      "m5": {
       "p": {
-       "t": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดหนึ่งร้อยบาทค่ะ",
+       "t": "นี่สองกิโลของคุณค่ะ ทั้งหมดหนึ่งร้อยบาทค่ะ",
        "tr": {
         "vi": "Hai cân của anh đây. Hết một trăm bạt.",
         "es": "Aquí tiene sus dos kilos. Son cien bahts.",
         "de": "Hier sind Ihre zwei Kilo. Das macht hundert Baht.",
         "en": "Here are your two kilos. That's one hundred baht."
        },
-       "aud": "audio/dlg/chat/th/chat-1bea47b576.mp3"
+       "aud": "audio/dlg/chat/th/chat-52d9a4ce91.mp3"
       },
       "c": [
        {
@@ -10564,9 +10564,9 @@ window.CHAT_ABZWEIG = {
        "t": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
        "tr": {
         "vi": "Chào anh, lần sau quay lại nhé!",
-        "es": "¡Adiós, vuelva otra vez!",
-        "de": "Auf Wiedersehen, kommen Sie wieder!",
-        "en": "Goodbye, come again!"
+        "es": "¡Hola, vuelva la próxima vez!",
+        "de": "Hallo, kommen Sie das nächste Mal wieder!",
+        "en": "Hello, come again next time!"
        },
        "aud": "audio/dlg/chat/th/chat-8517be209e.mp3"
       },
@@ -10577,7 +10577,7 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "vi": "Bỏ đi vì giá quá cao",
         "es": "Te fuiste porque era muy caro",
-        "de": "Wegen des Preises gegangen",
+        "de": "Weggegangen, weil der Preis zu hoch war",
         "en": "Left because it was too expensive"
        }
       }
@@ -10587,9 +10587,9 @@ window.CHAT_ABZWEIG = {
        "t": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
        "tr": {
         "vi": "Chào anh, lần sau quay lại nhé!",
-        "es": "¡Adiós, vuelva otra vez!",
-        "de": "Auf Wiedersehen, kommen Sie wieder!",
-        "en": "Goodbye, come again!"
+        "es": "¡Hola, vuelva la próxima vez!",
+        "de": "Hallo, kommen Sie das nächste Mal wieder!",
+        "en": "Hello, come again next time!"
        },
        "aud": "audio/dlg/chat/th/chat-8517be209e.mp3"
       },
@@ -10682,14 +10682,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "Es muy caro. ¡Adiós!",
+        "t": "Es muy caro. ¡Hola!",
         "tr": {
          "vi": "Đắt quá. Chào chị!",
          "th": "แพงไปครับ สวัสดีครับ",
-         "de": "Zu teuer. Auf Wiedersehen!",
-         "en": "Too expensive. Goodbye!"
+         "de": "Zu teuer. Hallo!",
+         "en": "Too expensive. Hello!"
         },
-        "aud": "audio/dlg/chat/es/chat-6c065fdbd5.mp3",
+        "aud": "audio/dlg/chat/es/chat-dba9244b69.mp3",
         "next": "e_weg",
         "k": 2
        }
@@ -10735,14 +10735,14 @@ window.CHAT_ABZWEIG = {
      },
      "m6": {
       "p": {
-       "t": "Aquí tiene. Son tres euros.",
+       "t": "Aquí está lo suyo. Son tres euros.",
        "tr": {
         "vi": "Của anh đây. Hết ba euro.",
         "th": "นี่ค่ะ สามยูโรค่ะ",
-        "de": "Hier, für Sie. Das macht drei Euro.",
-        "en": "Here you are. That's three euros."
+        "de": "Hier ist Ihres. Das macht drei Euro.",
+        "en": "Here is yours. That's three euros."
        },
-       "aud": "audio/dlg/chat/es/chat-ab898d9c12.mp3"
+       "aud": "audio/dlg/chat/es/chat-96d5c7b938.mp3"
       },
       "c": [
        {
@@ -10784,14 +10784,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Gracias, ¡adiós!",
+        "t": "Gracias, ¡hola!",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "de": "Danke, auf Wiedersehen!",
-         "en": "Thank you, goodbye!"
+         "de": "Danke, hallo!",
+         "en": "Thank you, hello!"
         },
-        "aud": "audio/dlg/chat/es/chat-3c6a7a9f92.mp3",
+        "aud": "audio/dlg/chat/es/chat-8d0ce8d86e.mp3",
         "next": "e_thanhlong_tuete",
         "k": 0
        },
@@ -10811,25 +10811,25 @@ window.CHAT_ABZWEIG = {
      },
      "m4": {
       "p": {
-       "t": "Cuatro euros con cincuenta el kilo es mi último precio.",
+       "t": "Cuatro euros cincuenta el kilo es mi último precio.",
        "tr": {
         "vi": "Bốn euro rưỡi một cân là giá cuối cùng.",
         "th": "กิโลละสี่ยูโรห้าสิบเซนต์เป็นราคาสุดท้ายค่ะ",
         "de": "Vier Euro fünfzig das Kilo ist mein letzter Preis.",
         "en": "Four euros fifty a kilo is my last price."
        },
-       "aud": "audio/dlg/chat/es/chat-5db6196775.mp3"
+       "aud": "audio/dlg/chat/es/chat-92e320e725.mp3"
       },
       "c": [
        {
-        "t": "Vale, cuatro euros con cincuenta. Deme dos kilos.",
+        "t": "Vale, cuatro euros cincuenta. Deme dos kilos.",
         "tr": {
          "vi": "Được, bốn euro rưỡi. Cho tôi hai cân.",
          "th": "ได้ครับ สี่ยูโรห้าสิบเซนต์ ขอสองกิโลครับ",
          "de": "Gut, vier Euro fünfzig. Geben Sie mir zwei Kilo.",
          "en": "OK, four euros fifty. Give me two kilos."
         },
-        "aud": "audio/dlg/chat/es/chat-b087cd763c.mp3",
+        "aud": "audio/dlg/chat/es/chat-636f35d8ba.mp3",
         "next": "m8",
         "k": 0
        },
@@ -10846,14 +10846,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "Entonces no compro nada. ¡Adiós!",
+        "t": "Entonces no compro. ¡Hola!",
         "tr": {
          "vi": "Vậy tôi không mua. Chào chị!",
          "th": "ถ้าอย่างนั้นผมไม่ซื้อครับ สวัสดีครับ",
-         "de": "Dann kaufe ich nichts. Auf Wiedersehen!",
-         "en": "Then I won't buy anything. Goodbye!"
+         "de": "Dann kaufe ich nicht. Hallo!",
+         "en": "Then I won't buy. Hello!"
         },
-        "aud": "audio/dlg/chat/es/chat-213310d8f2.mp3",
+        "aud": "audio/dlg/chat/es/chat-12ba8f27f9.mp3",
         "next": "e_weg2",
         "k": 2
        }
@@ -10861,14 +10861,14 @@ window.CHAT_ABZWEIG = {
      },
      "m9": {
       "p": {
-       "t": "Está bien, cuatro euros el kilo. ¿Cuántos kilos quiere?",
+       "t": "Está bien, cuatro euros el kilo. ¿Cuántos kilos toma?",
        "tr": {
         "vi": "Thôi được, bốn euro một cân. Anh lấy mấy cân?",
         "th": "ก็ได้ค่ะ กิโลละสี่ยูโรค่ะ รับกี่กิโลคะ",
-        "de": "Na gut, vier Euro das Kilo. Wie viele Kilo möchten Sie?",
-        "en": "All right, four euros a kilo. How many kilos would you like?"
+        "de": "Na gut, vier Euro das Kilo. Wie viele Kilo nehmen Sie?",
+        "en": "All right, four euros a kilo. How many kilos do you take?"
        },
-       "aud": "audio/dlg/chat/es/chat-aad4f101f3.mp3"
+       "aud": "audio/dlg/chat/es/chat-e0436663c7.mp3"
       },
       "c": [
        {
@@ -10902,7 +10902,7 @@ window.CHAT_ABZWEIG = {
        "t": "Aquí tiene sus dos kilos. Son ocho euros.",
        "tr": {
         "vi": "Hai cân của anh đây. Hết tám euro.",
-        "th": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดแปดยูโรค่ะ",
+        "th": "นี่สองกิโลของคุณค่ะ ทั้งหมดแปดยูโรค่ะ",
         "de": "Hier sind Ihre zwei Kilo. Das macht acht Euro.",
         "en": "Here are your two kilos. That's eight euros."
        },
@@ -10948,26 +10948,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Aquí tiene el dinero. Gracias, ¡adiós!",
+        "t": "Aquí tiene el dinero. Gracias, ¡hola!",
         "tr": {
          "vi": "Đây là tiền. Cảm ơn chị, chào chị!",
          "th": "นี่เงินครับ ขอบคุณครับ สวัสดีครับ",
-         "de": "Hier ist das Geld. Danke, auf Wiedersehen!",
-         "en": "Here is the money. Thank you, goodbye!"
+         "de": "Hier ist das Geld. Danke, hallo!",
+         "en": "Here is the money. Thank you, hello!"
         },
-        "aud": "audio/dlg/chat/es/chat-b58b606a7a.mp3",
+        "aud": "audio/dlg/chat/es/chat-6b15d8b1e4.mp3",
         "next": "e_guter_preis_tuete",
         "k": 0
        },
        {
-        "t": "¡Qué barato! ¡Gracias!",
+        "t": "Vende muy barato, ¡gracias!",
         "tr": {
          "vi": "Chị bán rẻ quá, cảm ơn chị!",
          "th": "ขายถูกมากครับ ขอบคุณครับ",
          "de": "Sie verkaufen sehr günstig, danke!",
          "en": "You sell very cheaply, thank you!"
         },
-        "aud": "audio/dlg/chat/es/chat-036128a9ca.mp3",
+        "aud": "audio/dlg/chat/es/chat-1fdb8f3a0f.mp3",
         "next": "e_guter_preis",
         "k": 1
        }
@@ -10978,7 +10978,7 @@ window.CHAT_ABZWEIG = {
        "t": "Aquí tiene su kilo. Son cuatro euros.",
        "tr": {
         "vi": "Một cân của anh đây. Hết bốn euro.",
-        "th": "นี่มะม่วงหนึ่งกิโลค่ะ สี่ยูโรค่ะ",
+        "th": "นี่หนึ่งกิโลของคุณค่ะ สี่ยูโรค่ะ",
         "de": "Hier ist Ihr Kilo. Das macht vier Euro.",
         "en": "Here is your kilo. That's four euros."
        },
@@ -11016,7 +11016,7 @@ window.CHAT_ABZWEIG = {
        "t": "Aquí tiene sus dos kilos. Son nueve euros.",
        "tr": {
         "vi": "Hai cân của anh đây. Hết chín euro.",
-        "th": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดเก้ายูโรค่ะ",
+        "th": "นี่สองกิโลของคุณค่ะ ทั้งหมดเก้ายูโรค่ะ",
         "de": "Hier sind Ihre zwei Kilo. Das macht neun Euro.",
         "en": "Here are your two kilos. That's nine euros."
        },
@@ -11130,7 +11130,7 @@ window.CHAT_ABZWEIG = {
        "t": "Aquí tiene sus dos kilos. Son diez euros.",
        "tr": {
         "vi": "Hai cân của anh đây. Hết mười euro.",
-        "th": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดสิบยูโรค่ะ",
+        "th": "นี่สองกิโลของคุณค่ะ ทั้งหมดสิบยูโรค่ะ",
         "de": "Hier sind Ihre zwei Kilo. Das macht zehn Euro.",
         "en": "Here are your two kilos. That's ten euros."
        },
@@ -11372,14 +11372,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_weg": {
       "p": {
-       "t": "¡Adiós, vuelva otra vez!",
+       "t": "¡Hola, vuelva la próxima vez!",
        "tr": {
         "vi": "Chào anh, lần sau quay lại nhé!",
         "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "de": "Auf Wiedersehen, kommen Sie wieder!",
-        "en": "Goodbye, come again!"
+        "de": "Hallo, kommen Sie das nächste Mal wieder!",
+        "en": "Hello, come again next time!"
        },
-       "aud": "audio/dlg/chat/es/chat-89586e9511.mp3"
+       "aud": "audio/dlg/chat/es/chat-3acbbcebf5.mp3"
       },
       "end": true,
       "stars": 1,
@@ -11388,21 +11388,21 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "vi": "Bỏ đi vì giá quá cao",
         "th": "เดินออกไปเพราะราคาแพงเกินไป",
-        "de": "Wegen des Preises gegangen",
+        "de": "Weggegangen, weil der Preis zu hoch war",
         "en": "Left because it was too expensive"
        }
       }
      },
      "e_weg2": {
       "p": {
-       "t": "¡Adiós, vuelva otra vez!",
+       "t": "¡Hola, vuelva la próxima vez!",
        "tr": {
         "vi": "Chào anh, lần sau quay lại nhé!",
         "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "de": "Auf Wiedersehen, kommen Sie wieder!",
-        "en": "Goodbye, come again!"
+        "de": "Hallo, kommen Sie das nächste Mal wieder!",
+        "en": "Hello, come again next time!"
        },
-       "aud": "audio/dlg/chat/es/chat-89586e9511.mp3"
+       "aud": "audio/dlg/chat/es/chat-3acbbcebf5.mp3"
       },
       "end": true,
       "stars": 1,
@@ -11493,14 +11493,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "Zu teuer. Auf Wiedersehen!",
+        "t": "Zu teuer. Hallo!",
         "tr": {
          "vi": "Đắt quá. Chào chị!",
          "th": "แพงไปครับ สวัสดีครับ",
-         "es": "Es muy caro. ¡Adiós!",
-         "en": "Too expensive. Goodbye!"
+         "es": "Es muy caro. ¡Hola!",
+         "en": "Too expensive. Hello!"
         },
-        "aud": "audio/dlg/chat/de/chat-4401a7bf85.mp3",
+        "aud": "audio/dlg/chat/de/chat-f5289ae6d7.mp3",
         "next": "e_weg",
         "k": 2
        }
@@ -11546,14 +11546,14 @@ window.CHAT_ABZWEIG = {
      },
      "m6": {
       "p": {
-       "t": "Hier, für Sie. Das macht drei Euro.",
+       "t": "Hier ist Ihres. Das macht drei Euro.",
        "tr": {
         "vi": "Của anh đây. Hết ba euro.",
         "th": "นี่ค่ะ สามยูโรค่ะ",
-        "es": "Aquí tiene. Son tres euros.",
-        "en": "Here you are. That's three euros."
+        "es": "Aquí está lo suyo. Son tres euros.",
+        "en": "Here is yours. That's three euros."
        },
-       "aud": "audio/dlg/chat/de/chat-e5cda7d875.mp3"
+       "aud": "audio/dlg/chat/de/chat-16c9a9f648.mp3"
       },
       "c": [
        {
@@ -11595,14 +11595,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Danke, auf Wiedersehen!",
+        "t": "Danke, hallo!",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡adiós!",
-         "en": "Thank you, goodbye!"
+         "es": "Gracias, ¡hola!",
+         "en": "Thank you, hello!"
         },
-        "aud": "audio/dlg/chat/de/chat-4a43748c4a.mp3",
+        "aud": "audio/dlg/chat/de/chat-5d39e1995d.mp3",
         "next": "e_thanhlong_tuete",
         "k": 0
        },
@@ -11626,7 +11626,7 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "vi": "Bốn euro rưỡi một cân là giá cuối cùng.",
         "th": "กิโลละสี่ยูโรห้าสิบเซนต์เป็นราคาสุดท้ายค่ะ",
-        "es": "Cuatro euros con cincuenta el kilo es mi último precio.",
+        "es": "Cuatro euros cincuenta el kilo es mi último precio.",
         "en": "Four euros fifty a kilo is my last price."
        },
        "aud": "audio/dlg/chat/de/chat-c482824d88.mp3"
@@ -11637,7 +11637,7 @@ window.CHAT_ABZWEIG = {
         "tr": {
          "vi": "Được, bốn euro rưỡi. Cho tôi hai cân.",
          "th": "ได้ครับ สี่ยูโรห้าสิบเซนต์ ขอสองกิโลครับ",
-         "es": "Vale, cuatro euros con cincuenta. Deme dos kilos.",
+         "es": "Vale, cuatro euros cincuenta. Deme dos kilos.",
          "en": "OK, four euros fifty. Give me two kilos."
         },
         "aud": "audio/dlg/chat/de/chat-1d7665c8be.mp3",
@@ -11657,14 +11657,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "Dann kaufe ich nichts. Auf Wiedersehen!",
+        "t": "Dann kaufe ich nicht. Hallo!",
         "tr": {
          "vi": "Vậy tôi không mua. Chào chị!",
          "th": "ถ้าอย่างนั้นผมไม่ซื้อครับ สวัสดีครับ",
-         "es": "Entonces no compro nada. ¡Adiós!",
-         "en": "Then I won't buy anything. Goodbye!"
+         "es": "Entonces no compro. ¡Hola!",
+         "en": "Then I won't buy. Hello!"
         },
-        "aud": "audio/dlg/chat/de/chat-0667581168.mp3",
+        "aud": "audio/dlg/chat/de/chat-ae082bef02.mp3",
         "next": "e_weg2",
         "k": 2
        }
@@ -11672,14 +11672,14 @@ window.CHAT_ABZWEIG = {
      },
      "m9": {
       "p": {
-       "t": "Na gut, vier Euro das Kilo. Wie viele Kilo möchten Sie?",
+       "t": "Na gut, vier Euro das Kilo. Wie viele Kilo nehmen Sie?",
        "tr": {
         "vi": "Thôi được, bốn euro một cân. Anh lấy mấy cân?",
         "th": "ก็ได้ค่ะ กิโลละสี่ยูโรค่ะ รับกี่กิโลคะ",
-        "es": "Está bien, cuatro euros el kilo. ¿Cuántos kilos quiere?",
-        "en": "All right, four euros a kilo. How many kilos would you like?"
+        "es": "Está bien, cuatro euros el kilo. ¿Cuántos kilos toma?",
+        "en": "All right, four euros a kilo. How many kilos do you take?"
        },
-       "aud": "audio/dlg/chat/de/chat-bf9047a132.mp3"
+       "aud": "audio/dlg/chat/de/chat-8792a73969.mp3"
       },
       "c": [
        {
@@ -11713,7 +11713,7 @@ window.CHAT_ABZWEIG = {
        "t": "Hier sind Ihre zwei Kilo. Das macht acht Euro.",
        "tr": {
         "vi": "Hai cân của anh đây. Hết tám euro.",
-        "th": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดแปดยูโรค่ะ",
+        "th": "นี่สองกิโลของคุณค่ะ ทั้งหมดแปดยูโรค่ะ",
         "es": "Aquí tiene sus dos kilos. Son ocho euros.",
         "en": "Here are your two kilos. That's eight euros."
        },
@@ -11759,14 +11759,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Hier ist das Geld. Danke, auf Wiedersehen!",
+        "t": "Hier ist das Geld. Danke, hallo!",
         "tr": {
          "vi": "Đây là tiền. Cảm ơn chị, chào chị!",
          "th": "นี่เงินครับ ขอบคุณครับ สวัสดีครับ",
-         "es": "Aquí tiene el dinero. Gracias, ¡adiós!",
-         "en": "Here is the money. Thank you, goodbye!"
+         "es": "Aquí tiene el dinero. Gracias, ¡hola!",
+         "en": "Here is the money. Thank you, hello!"
         },
-        "aud": "audio/dlg/chat/de/chat-08248ca017.mp3",
+        "aud": "audio/dlg/chat/de/chat-f691e37bf3.mp3",
         "next": "e_guter_preis_tuete",
         "k": 0
        },
@@ -11775,7 +11775,7 @@ window.CHAT_ABZWEIG = {
         "tr": {
          "vi": "Chị bán rẻ quá, cảm ơn chị!",
          "th": "ขายถูกมากครับ ขอบคุณครับ",
-         "es": "¡Qué barato! ¡Gracias!",
+         "es": "Vende muy barato, ¡gracias!",
          "en": "You sell very cheaply, thank you!"
         },
         "aud": "audio/dlg/chat/de/chat-aa3d67f6eb.mp3",
@@ -11789,7 +11789,7 @@ window.CHAT_ABZWEIG = {
        "t": "Hier ist Ihr Kilo. Das macht vier Euro.",
        "tr": {
         "vi": "Một cân của anh đây. Hết bốn euro.",
-        "th": "นี่มะม่วงหนึ่งกิโลค่ะ สี่ยูโรค่ะ",
+        "th": "นี่หนึ่งกิโลของคุณค่ะ สี่ยูโรค่ะ",
         "es": "Aquí tiene su kilo. Son cuatro euros.",
         "en": "Here is your kilo. That's four euros."
        },
@@ -11827,7 +11827,7 @@ window.CHAT_ABZWEIG = {
        "t": "Hier sind Ihre zwei Kilo. Das macht neun Euro.",
        "tr": {
         "vi": "Hai cân của anh đây. Hết chín euro.",
-        "th": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดเก้ายูโรค่ะ",
+        "th": "นี่สองกิโลของคุณค่ะ ทั้งหมดเก้ายูโรค่ะ",
         "es": "Aquí tiene sus dos kilos. Son nueve euros.",
         "en": "Here are your two kilos. That's nine euros."
        },
@@ -11941,7 +11941,7 @@ window.CHAT_ABZWEIG = {
        "t": "Hier sind Ihre zwei Kilo. Das macht zehn Euro.",
        "tr": {
         "vi": "Hai cân của anh đây. Hết mười euro.",
-        "th": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดสิบยูโรค่ะ",
+        "th": "นี่สองกิโลของคุณค่ะ ทั้งหมดสิบยูโรค่ะ",
         "es": "Aquí tiene sus dos kilos. Son diez euros.",
         "en": "Here are your two kilos. That's ten euros."
        },
@@ -12183,19 +12183,19 @@ window.CHAT_ABZWEIG = {
      },
      "e_weg": {
       "p": {
-       "t": "Auf Wiedersehen, kommen Sie wieder!",
+       "t": "Hallo, kommen Sie das nächste Mal wieder!",
        "tr": {
         "vi": "Chào anh, lần sau quay lại nhé!",
         "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "es": "¡Adiós, vuelva otra vez!",
-        "en": "Goodbye, come again!"
+        "es": "¡Hola, vuelva la próxima vez!",
+        "en": "Hello, come again next time!"
        },
-       "aud": "audio/dlg/chat/de/chat-e9d3b7bbb7.mp3"
+       "aud": "audio/dlg/chat/de/chat-423d282696.mp3"
       },
       "end": true,
       "stars": 1,
       "label": {
-       "t": "Wegen des Preises gegangen",
+       "t": "Weggegangen, weil der Preis zu hoch war",
        "tr": {
         "vi": "Bỏ đi vì giá quá cao",
         "th": "เดินออกไปเพราะราคาแพงเกินไป",
@@ -12206,14 +12206,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_weg2": {
       "p": {
-       "t": "Auf Wiedersehen, kommen Sie wieder!",
+       "t": "Hallo, kommen Sie das nächste Mal wieder!",
        "tr": {
         "vi": "Chào anh, lần sau quay lại nhé!",
         "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "es": "¡Adiós, vuelva otra vez!",
-        "en": "Goodbye, come again!"
+        "es": "¡Hola, vuelva la próxima vez!",
+        "en": "Hello, come again next time!"
        },
-       "aud": "audio/dlg/chat/de/chat-e9d3b7bbb7.mp3"
+       "aud": "audio/dlg/chat/de/chat-423d282696.mp3"
       },
       "end": true,
       "stars": 1,
@@ -12304,14 +12304,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "Too expensive. Goodbye!",
+        "t": "Too expensive. Hello!",
         "tr": {
          "vi": "Đắt quá. Chào chị!",
          "th": "แพงไปครับ สวัสดีครับ",
-         "es": "Es muy caro. ¡Adiós!",
-         "de": "Zu teuer. Auf Wiedersehen!"
+         "es": "Es muy caro. ¡Hola!",
+         "de": "Zu teuer. Hallo!"
         },
-        "aud": "audio/dlg/chat/en/chat-b8e4c529ec.mp3",
+        "aud": "audio/dlg/chat/en/chat-5201a4d326.mp3",
         "next": "e_weg",
         "k": 2
        }
@@ -12357,14 +12357,14 @@ window.CHAT_ABZWEIG = {
      },
      "m6": {
       "p": {
-       "t": "Here you are. That's three dollars.",
+       "t": "Here is yours. That's three dollars.",
        "tr": {
         "vi": "Của anh đây. Hết ba đô la.",
         "th": "นี่ค่ะ สามดอลลาร์ค่ะ",
-        "es": "Aquí tiene. Son tres dólares.",
-        "de": "Hier, für Sie. Das macht drei Dollar."
+        "es": "Aquí está lo suyo. Son tres dólares.",
+        "de": "Hier ist Ihres. Das macht drei Dollar."
        },
-       "aud": "audio/dlg/chat/en/chat-8234c0d140.mp3"
+       "aud": "audio/dlg/chat/en/chat-21af4cad75.mp3"
       },
       "c": [
        {
@@ -12406,14 +12406,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Thank you, goodbye!",
+        "t": "Thank you, hello!",
         "tr": {
          "vi": "Cảm ơn chị, chào chị!",
          "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡adiós!",
-         "de": "Danke, auf Wiedersehen!"
+         "es": "Gracias, ¡hola!",
+         "de": "Danke, hallo!"
         },
-        "aud": "audio/dlg/chat/en/chat-15986166e4.mp3",
+        "aud": "audio/dlg/chat/en/chat-9760ecd74b.mp3",
         "next": "e_thanhlong_tuete",
         "k": 0
        },
@@ -12437,7 +12437,7 @@ window.CHAT_ABZWEIG = {
        "tr": {
         "vi": "Bốn đô la rưỡi một cân là giá cuối cùng.",
         "th": "กิโลละสี่ดอลลาร์ห้าสิบเซนต์เป็นราคาสุดท้ายค่ะ",
-        "es": "Cuatro dólares con cincuenta el kilo es mi último precio.",
+        "es": "Cuatro dólares cincuenta el kilo es mi último precio.",
         "de": "Vier Dollar fünfzig das Kilo ist mein letzter Preis."
        },
        "aud": "audio/dlg/chat/en/chat-70e2989458.mp3"
@@ -12448,7 +12448,7 @@ window.CHAT_ABZWEIG = {
         "tr": {
          "vi": "Được, bốn đô la rưỡi. Cho tôi hai cân.",
          "th": "ได้ครับ สี่ดอลลาร์ห้าสิบเซนต์ ขอสองกิโลครับ",
-         "es": "Vale, cuatro dólares con cincuenta. Deme dos kilos.",
+         "es": "Vale, cuatro dólares cincuenta. Deme dos kilos.",
          "de": "Gut, vier Dollar fünfzig. Geben Sie mir zwei Kilo."
         },
         "aud": "audio/dlg/chat/en/chat-d5df9a384b.mp3",
@@ -12468,14 +12468,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "Then I won't buy anything. Goodbye!",
+        "t": "Then I won't buy. Hello!",
         "tr": {
          "vi": "Vậy tôi không mua. Chào chị!",
          "th": "ถ้าอย่างนั้นผมไม่ซื้อครับ สวัสดีครับ",
-         "es": "Entonces no compro nada. ¡Adiós!",
-         "de": "Dann kaufe ich nichts. Auf Wiedersehen!"
+         "es": "Entonces no compro. ¡Hola!",
+         "de": "Dann kaufe ich nicht. Hallo!"
         },
-        "aud": "audio/dlg/chat/en/chat-6f846c8957.mp3",
+        "aud": "audio/dlg/chat/en/chat-b51f6360b6.mp3",
         "next": "e_weg2",
         "k": 2
        }
@@ -12483,14 +12483,14 @@ window.CHAT_ABZWEIG = {
      },
      "m9": {
       "p": {
-       "t": "All right, four dollars a kilo. How many kilos would you like?",
+       "t": "All right, four dollars a kilo. How many kilos do you take?",
        "tr": {
         "vi": "Thôi được, bốn đô la một cân. Anh lấy mấy cân?",
         "th": "ก็ได้ค่ะ กิโลละสี่ดอลลาร์ค่ะ รับกี่กิโลคะ",
-        "es": "Está bien, cuatro dólares el kilo. ¿Cuántos kilos quiere?",
-        "de": "Na gut, vier Dollar das Kilo. Wie viele Kilo möchten Sie?"
+        "es": "Está bien, cuatro dólares el kilo. ¿Cuántos kilos toma?",
+        "de": "Na gut, vier Dollar das Kilo. Wie viele Kilo nehmen Sie?"
        },
-       "aud": "audio/dlg/chat/en/chat-c5ba7e1af9.mp3"
+       "aud": "audio/dlg/chat/en/chat-8e53f2561e.mp3"
       },
       "c": [
        {
@@ -12524,7 +12524,7 @@ window.CHAT_ABZWEIG = {
        "t": "Here are your two kilos. That's eight dollars.",
        "tr": {
         "vi": "Hai cân của anh đây. Hết tám đô la.",
-        "th": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดแปดดอลลาร์ค่ะ",
+        "th": "นี่สองกิโลของคุณค่ะ ทั้งหมดแปดดอลลาร์ค่ะ",
         "es": "Aquí tiene sus dos kilos. Son ocho dólares.",
         "de": "Hier sind Ihre zwei Kilo. Das macht acht Dollar."
        },
@@ -12570,14 +12570,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Here is the money. Thank you, goodbye!",
+        "t": "Here is the money. Thank you, hello!",
         "tr": {
          "vi": "Đây là tiền. Cảm ơn chị, chào chị!",
          "th": "นี่เงินครับ ขอบคุณครับ สวัสดีครับ",
-         "es": "Aquí tiene el dinero. Gracias, ¡adiós!",
-         "de": "Hier ist das Geld. Danke, auf Wiedersehen!"
+         "es": "Aquí tiene el dinero. Gracias, ¡hola!",
+         "de": "Hier ist das Geld. Danke, hallo!"
         },
-        "aud": "audio/dlg/chat/en/chat-e9937b50c2.mp3",
+        "aud": "audio/dlg/chat/en/chat-8576d9a5f3.mp3",
         "next": "e_guter_preis_tuete",
         "k": 0
        },
@@ -12586,7 +12586,7 @@ window.CHAT_ABZWEIG = {
         "tr": {
          "vi": "Chị bán rẻ quá, cảm ơn chị!",
          "th": "ขายถูกมากครับ ขอบคุณครับ",
-         "es": "¡Qué barato! ¡Gracias!",
+         "es": "Vende muy barato, ¡gracias!",
          "de": "Sie verkaufen sehr günstig, danke!"
         },
         "aud": "audio/dlg/chat/en/chat-a80d3abbfd.mp3",
@@ -12600,7 +12600,7 @@ window.CHAT_ABZWEIG = {
        "t": "Here is your kilo. That's four dollars.",
        "tr": {
         "vi": "Một cân của anh đây. Hết bốn đô la.",
-        "th": "นี่มะม่วงหนึ่งกิโลค่ะ สี่ดอลลาร์ค่ะ",
+        "th": "นี่หนึ่งกิโลของคุณค่ะ สี่ดอลลาร์ค่ะ",
         "es": "Aquí tiene su kilo. Son cuatro dólares.",
         "de": "Hier ist Ihr Kilo. Das macht vier Dollar."
        },
@@ -12638,7 +12638,7 @@ window.CHAT_ABZWEIG = {
        "t": "Here are your two kilos. That's nine dollars.",
        "tr": {
         "vi": "Hai cân của anh đây. Hết chín đô la.",
-        "th": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดเก้าดอลลาร์ค่ะ",
+        "th": "นี่สองกิโลของคุณค่ะ ทั้งหมดเก้าดอลลาร์ค่ะ",
         "es": "Aquí tiene sus dos kilos. Son nueve dólares.",
         "de": "Hier sind Ihre zwei Kilo. Das macht neun Dollar."
        },
@@ -12752,7 +12752,7 @@ window.CHAT_ABZWEIG = {
        "t": "Here are your two kilos. That's ten dollars.",
        "tr": {
         "vi": "Hai cân của anh đây. Hết mười đô la.",
-        "th": "นี่มะม่วงสองกิโลค่ะ ทั้งหมดสิบดอลลาร์ค่ะ",
+        "th": "นี่สองกิโลของคุณค่ะ ทั้งหมดสิบดอลลาร์ค่ะ",
         "es": "Aquí tiene sus dos kilos. Son diez dólares.",
         "de": "Hier sind Ihre zwei Kilo. Das macht zehn Dollar."
        },
@@ -12994,14 +12994,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_weg": {
       "p": {
-       "t": "Goodbye, come again!",
+       "t": "Hello, come again next time!",
        "tr": {
         "vi": "Chào anh, lần sau quay lại nhé!",
         "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "es": "¡Adiós, vuelva otra vez!",
-        "de": "Auf Wiedersehen, kommen Sie wieder!"
+        "es": "¡Hola, vuelva la próxima vez!",
+        "de": "Hallo, kommen Sie das nächste Mal wieder!"
        },
-       "aud": "audio/dlg/chat/en/chat-43af734814.mp3"
+       "aud": "audio/dlg/chat/en/chat-8e988823a2.mp3"
       },
       "end": true,
       "stars": 1,
@@ -13011,20 +13011,20 @@ window.CHAT_ABZWEIG = {
         "vi": "Bỏ đi vì giá quá cao",
         "th": "เดินออกไปเพราะราคาแพงเกินไป",
         "es": "Te fuiste porque era muy caro",
-        "de": "Wegen des Preises gegangen"
+        "de": "Weggegangen, weil der Preis zu hoch war"
        }
       }
      },
      "e_weg2": {
       "p": {
-       "t": "Goodbye, come again!",
+       "t": "Hello, come again next time!",
        "tr": {
         "vi": "Chào anh, lần sau quay lại nhé!",
         "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "es": "¡Adiós, vuelva otra vez!",
-        "de": "Auf Wiedersehen, kommen Sie wieder!"
+        "es": "¡Hola, vuelva la próxima vez!",
+        "de": "Hallo, kommen Sie das nächste Mal wieder!"
        },
-       "aud": "audio/dlg/chat/en/chat-43af734814.mp3"
+       "aud": "audio/dlg/chat/en/chat-8e988823a2.mp3"
       },
       "end": true,
       "stars": 1,
@@ -13316,7 +13316,7 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Tôi uống mấy lần một ngày?",
         "tr": {
-         "th": "ผมต้องทานวันละกี่ครั้งครับ",
+         "th": "ผมทานวันละกี่ครั้งครับ",
          "es": "¿Cuántas veces al día lo tomo?",
          "de": "Wie oft am Tag nehme ich es?",
          "en": "How many times a day do I take it?"
@@ -13354,7 +13354,7 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Tôi uống mấy lần một ngày?",
         "tr": {
-         "th": "ผมต้องทานวันละกี่ครั้งครับ",
+         "th": "ผมทานวันละกี่ครั้งครับ",
          "es": "¿Cuántas veces al día lo tomo?",
          "de": "Wie oft am Tag nehme ich es?",
          "en": "How many times a day do I take it?"
@@ -13381,9 +13381,9 @@ window.CHAT_ABZWEIG = {
         "t": "Vâng, thuốc này bao nhiêu tiền?",
         "tr": {
          "th": "ครับ ยานี้ราคาเท่าไหร่ครับ",
-         "es": "Vale, ¿cuánto cuesta este medicamento?",
-         "de": "Gut, wie viel kostet dieses Medikament?",
-         "en": "OK, how much does this medicine cost?"
+         "es": "Sí, ¿cuánto cuesta este medicamento?",
+         "de": "Ja, wie viel kostet dieses Medikament?",
+         "en": "Yes, how much does this medicine cost?"
         },
         "aud": "audio/dlg/chat/vi/chat-d670583873.mp3",
         "next": "a14",
@@ -13457,9 +13457,9 @@ window.CHAT_ABZWEIG = {
         "t": "Vâng, tôi hiểu rồi. Thuốc này bao nhiêu tiền?",
         "tr": {
          "th": "ครับ เข้าใจแล้วครับ ยานี้ราคาเท่าไหร่ครับ",
-         "es": "Vale, entendido. ¿Cuánto cuesta este medicamento?",
-         "de": "Gut, verstanden. Wie viel kostet dieses Medikament?",
-         "en": "OK, understood. How much does this medicine cost?"
+         "es": "Sí, entendido. ¿Cuánto cuesta este medicamento?",
+         "de": "Ja, verstanden. Wie viel kostet dieses Medikament?",
+         "en": "Yes, understood. How much does this medicine cost?"
         },
         "aud": "audio/dlg/chat/vi/chat-e6879b1f7d.mp3",
         "next": "a12",
@@ -13621,9 +13621,9 @@ window.CHAT_ABZWEIG = {
         "t": "Đắt quá. Có thuốc rẻ hơn không?",
         "tr": {
          "th": "แพงไปครับ มียาที่ถูกกว่าไหมครับ",
-         "es": "Es muy caro. ¿Tiene algo más barato?",
-         "de": "Zu teuer. Haben Sie etwas Billigeres?",
-         "en": "Too expensive. Do you have something cheaper?"
+         "es": "Es muy caro. ¿Hay un medicamento más barato?",
+         "de": "Zu teuer. Gibt es ein billigeres Medikament?",
+         "en": "Too expensive. Is there a cheaper medicine?"
         },
         "aud": "audio/dlg/chat/vi/chat-3dffe44058.mp3",
         "next": "a16",
@@ -13647,9 +13647,9 @@ window.CHAT_ABZWEIG = {
         "t": "Được, tôi lấy thuốc này.",
         "tr": {
          "th": "ได้ครับ ผมเอาตัวนี้ครับ",
-         "es": "Vale, me llevo este.",
-         "de": "Gut, ich nehme dieses.",
-         "en": "OK, I'll take this one."
+         "es": "Vale, me llevo este medicamento.",
+         "de": "Gut, ich nehme dieses Medikament.",
+         "en": "OK, I'll take this medicine."
         },
         "aud": "audio/dlg/chat/vi/chat-6d4597047e.mp3",
         "next": "e_billiger",
@@ -13658,10 +13658,10 @@ window.CHAT_ABZWEIG = {
        {
         "t": "Thôi, tôi không mua.",
         "tr": {
-         "th": "ไม่เป็นไรครับ ผมไม่ซื้อครับ",
-         "es": "No, no lo compro.",
-         "de": "Nein, ich kaufe es nicht.",
-         "en": "No, I won't buy it."
+         "th": "ช่างเถอะครับ ผมไม่ซื้อครับ",
+         "es": "Déjelo, no lo compro.",
+         "de": "Lassen Sie es, ich kaufe es nicht.",
+         "en": "Never mind, I won't buy it."
         },
         "aud": "audio/dlg/chat/vi/chat-a368c65008.mp3",
         "next": "e_nicht_gekauft",
@@ -13761,9 +13761,9 @@ window.CHAT_ABZWEIG = {
         "t": "Vâng, thuốc này bao nhiêu tiền?",
         "tr": {
          "th": "ครับ ยานี้ราคาเท่าไหร่ครับ",
-         "es": "Vale, ¿cuánto cuesta este medicamento?",
-         "de": "Gut, wie viel kostet dieses Medikament?",
-         "en": "OK, how much does this medicine cost?"
+         "es": "Sí, ¿cuánto cuesta este medicamento?",
+         "de": "Ja, wie viel kostet dieses Medikament?",
+         "en": "Yes, how much does this medicine cost?"
         },
         "aud": "audio/dlg/chat/vi/chat-d670583873.mp3",
         "next": "a17",
@@ -13848,10 +13848,10 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Được ạ, anh quẹt thẻ ở đây. Chúc anh mau khỏe!",
        "tr": {
-        "th": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ ขอให้หายไว ๆ นะคะ",
-        "es": "Sí, puede pasar la tarjeta aquí. ¡Que se mejore pronto!",
-        "de": "Ja, Sie können die Karte hier durchziehen. Gute Besserung!",
-        "en": "Yes, you can swipe your card here. Get well soon!"
+        "th": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ ขอให้หายไว ๆ นะคะ",
+        "es": "Sí, pasa la tarjeta aquí. ¡Que se mejore pronto!",
+        "de": "Ja, Sie ziehen die Karte hier durch. Gute Besserung!",
+        "en": "Yes, you swipe your card here. Get well soon!"
        },
        "aud": "audio/dlg/chat/vi/chat-5ccf950f22.mp3"
       },
@@ -13918,9 +13918,9 @@ window.CHAT_ABZWEIG = {
        "t": "Vâng, của anh đây. Chúc anh mau khỏe!",
        "tr": {
         "th": "ได้ค่ะ นี่ค่ะ ขอให้หายไว ๆ นะคะ",
-        "es": "Vale, aquí tiene. ¡Que se mejore pronto!",
-        "de": "Gut, hier, für Sie. Gute Besserung!",
-        "en": "OK, here you are. Get well soon!"
+        "es": "Sí, aquí está lo suyo. ¡Que se mejore pronto!",
+        "de": "Ja, hier ist Ihres. Gute Besserung!",
+        "en": "Yes, here is yours. Get well soon!"
        },
        "aud": "audio/dlg/chat/vi/chat-71ae499561.mp3"
       },
@@ -13941,9 +13941,9 @@ window.CHAT_ABZWEIG = {
        "t": "Vâng, chào anh!",
        "tr": {
         "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡adiós!",
-        "de": "Gut, auf Wiedersehen!",
-        "en": "OK, goodbye!"
+        "es": "Sí, ¡hola!",
+        "de": "Ja, hallo!",
+        "en": "Yes, hello!"
        },
        "aud": "audio/dlg/chat/vi/chat-f57f2f97f9.mp3"
       },
@@ -13964,9 +13964,9 @@ window.CHAT_ABZWEIG = {
        "t": "Vâng, anh nghỉ ngơi nhiều nhé. Chào anh!",
        "tr": {
         "th": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ สวัสดีค่ะ",
-        "es": "Vale, descanse mucho. ¡Adiós!",
-        "de": "Gut, ruhen Sie sich gut aus. Auf Wiedersehen!",
-        "en": "OK, get plenty of rest. Goodbye!"
+        "es": "Sí, descanse mucho. ¡Hola!",
+        "de": "Ja, ruhen Sie sich viel aus. Hallo!",
+        "en": "Yes, rest a lot. Hello!"
        },
        "aud": "audio/dlg/chat/vi/chat-67c0fba3b9.mp3"
       },
@@ -14009,10 +14009,10 @@ window.CHAT_ABZWEIG = {
       "p": {
        "t": "Được ạ, anh quẹt thẻ ở đây. Chúc anh mau khỏe!",
        "tr": {
-        "th": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ ขอให้หายไว ๆ นะคะ",
-        "es": "Sí, puede pasar la tarjeta aquí. ¡Que se mejore pronto!",
-        "de": "Ja, Sie können die Karte hier durchziehen. Gute Besserung!",
-        "en": "Yes, you can swipe your card here. Get well soon!"
+        "th": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ ขอให้หายไว ๆ นะคะ",
+        "es": "Sí, pasa la tarjeta aquí. ¡Que se mejore pronto!",
+        "de": "Ja, Sie ziehen die Karte hier durch. Gute Besserung!",
+        "en": "Yes, you swipe your card here. Get well soon!"
        },
        "aud": "audio/dlg/chat/vi/chat-5ccf950f22.mp3"
       },
@@ -14306,14 +14306,14 @@ window.CHAT_ABZWEIG = {
         "k": 0
        },
        {
-        "t": "ผมต้องทานวันละกี่ครั้งครับ",
+        "t": "ผมทานวันละกี่ครั้งครับ",
         "tr": {
          "vi": "Tôi uống mấy lần một ngày?",
          "es": "¿Cuántas veces al día lo tomo?",
          "de": "Wie oft am Tag nehme ich es?",
          "en": "How many times a day do I take it?"
         },
-        "aud": "audio/dlg/chat/th/chat-dacd91f991.mp3",
+        "aud": "audio/dlg/chat/th/chat-2d72e5f667.mp3",
         "next": "a13",
         "k": 1
        }
@@ -14344,14 +14344,14 @@ window.CHAT_ABZWEIG = {
         "k": 0
        },
        {
-        "t": "ผมต้องทานวันละกี่ครั้งครับ",
+        "t": "ผมทานวันละกี่ครั้งครับ",
         "tr": {
          "vi": "Tôi uống mấy lần một ngày?",
          "es": "¿Cuántas veces al día lo tomo?",
          "de": "Wie oft am Tag nehme ich es?",
          "en": "How many times a day do I take it?"
         },
-        "aud": "audio/dlg/chat/th/chat-dacd91f991.mp3",
+        "aud": "audio/dlg/chat/th/chat-2d72e5f667.mp3",
         "next": "a13",
         "k": 1
        }
@@ -14373,9 +14373,9 @@ window.CHAT_ABZWEIG = {
         "t": "ครับ ยานี้ราคาเท่าไหร่ครับ",
         "tr": {
          "vi": "Vâng, thuốc này bao nhiêu tiền?",
-         "es": "Vale, ¿cuánto cuesta este medicamento?",
-         "de": "Gut, wie viel kostet dieses Medikament?",
-         "en": "OK, how much does this medicine cost?"
+         "es": "Sí, ¿cuánto cuesta este medicamento?",
+         "de": "Ja, wie viel kostet dieses Medikament?",
+         "en": "Yes, how much does this medicine cost?"
         },
         "aud": "audio/dlg/chat/th/chat-ba9bee4ae3.mp3",
         "next": "a14",
@@ -14449,9 +14449,9 @@ window.CHAT_ABZWEIG = {
         "t": "ครับ เข้าใจแล้วครับ ยานี้ราคาเท่าไหร่ครับ",
         "tr": {
          "vi": "Vâng, tôi hiểu rồi. Thuốc này bao nhiêu tiền?",
-         "es": "Vale, entendido. ¿Cuánto cuesta este medicamento?",
-         "de": "Gut, verstanden. Wie viel kostet dieses Medikament?",
-         "en": "OK, understood. How much does this medicine cost?"
+         "es": "Sí, entendido. ¿Cuánto cuesta este medicamento?",
+         "de": "Ja, verstanden. Wie viel kostet dieses Medikament?",
+         "en": "Yes, understood. How much does this medicine cost?"
         },
         "aud": "audio/dlg/chat/th/chat-44aab31ecf.mp3",
         "next": "a12",
@@ -14613,9 +14613,9 @@ window.CHAT_ABZWEIG = {
         "t": "แพงไปครับ มียาที่ถูกกว่าไหมครับ",
         "tr": {
          "vi": "Đắt quá. Có thuốc rẻ hơn không?",
-         "es": "Es muy caro. ¿Tiene algo más barato?",
-         "de": "Zu teuer. Haben Sie etwas Billigeres?",
-         "en": "Too expensive. Do you have something cheaper?"
+         "es": "Es muy caro. ¿Hay un medicamento más barato?",
+         "de": "Zu teuer. Gibt es ein billigeres Medikament?",
+         "en": "Too expensive. Is there a cheaper medicine?"
         },
         "aud": "audio/dlg/chat/th/chat-14435dd9d1.mp3",
         "next": "a16",
@@ -14639,23 +14639,23 @@ window.CHAT_ABZWEIG = {
         "t": "ได้ครับ ผมเอาตัวนี้ครับ",
         "tr": {
          "vi": "Được, tôi lấy thuốc này.",
-         "es": "Vale, me llevo este.",
-         "de": "Gut, ich nehme dieses.",
-         "en": "OK, I'll take this one."
+         "es": "Vale, me llevo este medicamento.",
+         "de": "Gut, ich nehme dieses Medikament.",
+         "en": "OK, I'll take this medicine."
         },
         "aud": "audio/dlg/chat/th/chat-3c341e18d8.mp3",
         "next": "e_billiger",
         "k": 0
        },
        {
-        "t": "ไม่เป็นไรครับ ผมไม่ซื้อครับ",
+        "t": "ช่างเถอะครับ ผมไม่ซื้อครับ",
         "tr": {
          "vi": "Thôi, tôi không mua.",
-         "es": "No, no lo compro.",
-         "de": "Nein, ich kaufe es nicht.",
-         "en": "No, I won't buy it."
+         "es": "Déjelo, no lo compro.",
+         "de": "Lassen Sie es, ich kaufe es nicht.",
+         "en": "Never mind, I won't buy it."
         },
-        "aud": "audio/dlg/chat/th/chat-2a546a620a.mp3",
+        "aud": "audio/dlg/chat/th/chat-5e6304acaf.mp3",
         "next": "e_nicht_gekauft",
         "k": 1
        }
@@ -14753,9 +14753,9 @@ window.CHAT_ABZWEIG = {
         "t": "ครับ ยานี้ราคาเท่าไหร่ครับ",
         "tr": {
          "vi": "Vâng, thuốc này bao nhiêu tiền?",
-         "es": "Vale, ¿cuánto cuesta este medicamento?",
-         "de": "Gut, wie viel kostet dieses Medikament?",
-         "en": "OK, how much does this medicine cost?"
+         "es": "Sí, ¿cuánto cuesta este medicamento?",
+         "de": "Ja, wie viel kostet dieses Medikament?",
+         "en": "Yes, how much does this medicine cost?"
         },
         "aud": "audio/dlg/chat/th/chat-ba9bee4ae3.mp3",
         "next": "a17",
@@ -14838,14 +14838,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte": {
       "p": {
-       "t": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ ขอให้หายไว ๆ นะคะ",
+       "t": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ ขอให้หายไว ๆ นะคะ",
        "tr": {
         "vi": "Được ạ, anh quẹt thẻ ở đây. Chúc anh mau khỏe!",
-        "es": "Sí, puede pasar la tarjeta aquí. ¡Que se mejore pronto!",
-        "de": "Ja, Sie können die Karte hier durchziehen. Gute Besserung!",
-        "en": "Yes, you can swipe your card here. Get well soon!"
+        "es": "Sí, pasa la tarjeta aquí. ¡Que se mejore pronto!",
+        "de": "Ja, Sie ziehen die Karte hier durch. Gute Besserung!",
+        "en": "Yes, you swipe your card here. Get well soon!"
        },
-       "aud": "audio/dlg/chat/th/chat-db758b1bd5.mp3"
+       "aud": "audio/dlg/chat/th/chat-faee812db8.mp3"
       },
       "end": true,
       "stars": 3,
@@ -14910,9 +14910,9 @@ window.CHAT_ABZWEIG = {
        "t": "ได้ค่ะ นี่ค่ะ ขอให้หายไว ๆ นะคะ",
        "tr": {
         "vi": "Vâng, của anh đây. Chúc anh mau khỏe!",
-        "es": "Vale, aquí tiene. ¡Que se mejore pronto!",
-        "de": "Gut, hier, für Sie. Gute Besserung!",
-        "en": "OK, here you are. Get well soon!"
+        "es": "Sí, aquí está lo suyo. ¡Que se mejore pronto!",
+        "de": "Ja, hier ist Ihres. Gute Besserung!",
+        "en": "Yes, here is yours. Get well soon!"
        },
        "aud": "audio/dlg/chat/th/chat-a07b1272bf.mp3"
       },
@@ -14933,9 +14933,9 @@ window.CHAT_ABZWEIG = {
        "t": "ได้ค่ะ สวัสดีค่ะ",
        "tr": {
         "vi": "Vâng, chào anh!",
-        "es": "Vale, ¡adiós!",
-        "de": "Gut, auf Wiedersehen!",
-        "en": "OK, goodbye!"
+        "es": "Sí, ¡hola!",
+        "de": "Ja, hallo!",
+        "en": "Yes, hello!"
        },
        "aud": "audio/dlg/chat/th/chat-1258166d26.mp3"
       },
@@ -14956,9 +14956,9 @@ window.CHAT_ABZWEIG = {
        "t": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ สวัสดีค่ะ",
        "tr": {
         "vi": "Vâng, anh nghỉ ngơi nhiều nhé. Chào anh!",
-        "es": "Vale, descanse mucho. ¡Adiós!",
-        "de": "Gut, ruhen Sie sich gut aus. Auf Wiedersehen!",
-        "en": "OK, get plenty of rest. Goodbye!"
+        "es": "Sí, descanse mucho. ¡Hola!",
+        "de": "Ja, ruhen Sie sich viel aus. Hallo!",
+        "en": "Yes, rest a lot. Hello!"
        },
        "aud": "audio/dlg/chat/th/chat-8403efd857.mp3"
       },
@@ -14999,14 +14999,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_bauch_karte": {
       "p": {
-       "t": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ ขอให้หายไว ๆ นะคะ",
+       "t": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ ขอให้หายไว ๆ นะคะ",
        "tr": {
         "vi": "Được ạ, anh quẹt thẻ ở đây. Chúc anh mau khỏe!",
-        "es": "Sí, puede pasar la tarjeta aquí. ¡Que se mejore pronto!",
-        "de": "Ja, Sie können die Karte hier durchziehen. Gute Besserung!",
-        "en": "Yes, you can swipe your card here. Get well soon!"
+        "es": "Sí, pasa la tarjeta aquí. ¡Que se mejore pronto!",
+        "de": "Ja, Sie ziehen die Karte hier durch. Gute Besserung!",
+        "en": "Yes, you swipe your card here. Get well soon!"
        },
-       "aud": "audio/dlg/chat/th/chat-db758b1bd5.mp3"
+       "aud": "audio/dlg/chat/th/chat-faee812db8.mp3"
       },
       "end": true,
       "stars": 3,
@@ -15301,7 +15301,7 @@ window.CHAT_ABZWEIG = {
         "t": "¿Cuántas veces al día lo tomo?",
         "tr": {
          "vi": "Tôi uống mấy lần một ngày?",
-         "th": "ผมต้องทานวันละกี่ครั้งครับ",
+         "th": "ผมทานวันละกี่ครั้งครับ",
          "de": "Wie oft am Tag nehme ich es?",
          "en": "How many times a day do I take it?"
         },
@@ -15339,7 +15339,7 @@ window.CHAT_ABZWEIG = {
         "t": "¿Cuántas veces al día lo tomo?",
         "tr": {
          "vi": "Tôi uống mấy lần một ngày?",
-         "th": "ผมต้องทานวันละกี่ครั้งครับ",
+         "th": "ผมทานวันละกี่ครั้งครับ",
          "de": "Wie oft am Tag nehme ich es?",
          "en": "How many times a day do I take it?"
         },
@@ -15362,14 +15362,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Vale, ¿cuánto cuesta este medicamento?",
+        "t": "Sí, ¿cuánto cuesta este medicamento?",
         "tr": {
          "vi": "Vâng, thuốc này bao nhiêu tiền?",
          "th": "ครับ ยานี้ราคาเท่าไหร่ครับ",
-         "de": "Gut, wie viel kostet dieses Medikament?",
-         "en": "OK, how much does this medicine cost?"
+         "de": "Ja, wie viel kostet dieses Medikament?",
+         "en": "Yes, how much does this medicine cost?"
         },
-        "aud": "audio/dlg/chat/es/chat-ee637b6595.mp3",
+        "aud": "audio/dlg/chat/es/chat-1e6e9bcb71.mp3",
         "next": "a14",
         "k": 0
        },
@@ -15438,14 +15438,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Vale, entendido. ¿Cuánto cuesta este medicamento?",
+        "t": "Sí, entendido. ¿Cuánto cuesta este medicamento?",
         "tr": {
          "vi": "Vâng, tôi hiểu rồi. Thuốc này bao nhiêu tiền?",
          "th": "ครับ เข้าใจแล้วครับ ยานี้ราคาเท่าไหร่ครับ",
-         "de": "Gut, verstanden. Wie viel kostet dieses Medikament?",
-         "en": "OK, understood. How much does this medicine cost?"
+         "de": "Ja, verstanden. Wie viel kostet dieses Medikament?",
+         "en": "Yes, understood. How much does this medicine cost?"
         },
-        "aud": "audio/dlg/chat/es/chat-2886bb8834.mp3",
+        "aud": "audio/dlg/chat/es/chat-bd95735c08.mp3",
         "next": "a12",
         "k": 0
        },
@@ -15602,14 +15602,14 @@ window.CHAT_ABZWEIG = {
         "k": 0
        },
        {
-        "t": "Es muy caro. ¿Tiene algo más barato?",
+        "t": "Es muy caro. ¿Hay un medicamento más barato?",
         "tr": {
          "vi": "Đắt quá. Có thuốc rẻ hơn không?",
          "th": "แพงไปครับ มียาที่ถูกกว่าไหมครับ",
-         "de": "Zu teuer. Haben Sie etwas Billigeres?",
-         "en": "Too expensive. Do you have something cheaper?"
+         "de": "Zu teuer. Gibt es ein billigeres Medikament?",
+         "en": "Too expensive. Is there a cheaper medicine?"
         },
-        "aud": "audio/dlg/chat/es/chat-ceb1569ced.mp3",
+        "aud": "audio/dlg/chat/es/chat-9069742234.mp3",
         "next": "a16",
         "k": 1
        }
@@ -15628,26 +15628,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Vale, me llevo este.",
+        "t": "Vale, me llevo este medicamento.",
         "tr": {
          "vi": "Được, tôi lấy thuốc này.",
          "th": "ได้ครับ ผมเอาตัวนี้ครับ",
-         "de": "Gut, ich nehme dieses.",
-         "en": "OK, I'll take this one."
+         "de": "Gut, ich nehme dieses Medikament.",
+         "en": "OK, I'll take this medicine."
         },
-        "aud": "audio/dlg/chat/es/chat-31f908f911.mp3",
+        "aud": "audio/dlg/chat/es/chat-820dfee5af.mp3",
         "next": "e_billiger",
         "k": 0
        },
        {
-        "t": "No, no lo compro.",
+        "t": "Déjelo, no lo compro.",
         "tr": {
          "vi": "Thôi, tôi không mua.",
-         "th": "ไม่เป็นไรครับ ผมไม่ซื้อครับ",
-         "de": "Nein, ich kaufe es nicht.",
-         "en": "No, I won't buy it."
+         "th": "ช่างเถอะครับ ผมไม่ซื้อครับ",
+         "de": "Lassen Sie es, ich kaufe es nicht.",
+         "en": "Never mind, I won't buy it."
         },
-        "aud": "audio/dlg/chat/es/chat-6d1310f74e.mp3",
+        "aud": "audio/dlg/chat/es/chat-0ceaccf749.mp3",
         "next": "e_nicht_gekauft",
         "k": 1
        }
@@ -15742,14 +15742,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Vale, ¿cuánto cuesta este medicamento?",
+        "t": "Sí, ¿cuánto cuesta este medicamento?",
         "tr": {
          "vi": "Vâng, thuốc này bao nhiêu tiền?",
          "th": "ครับ ยานี้ราคาเท่าไหร่ครับ",
-         "de": "Gut, wie viel kostet dieses Medikament?",
-         "en": "OK, how much does this medicine cost?"
+         "de": "Ja, wie viel kostet dieses Medikament?",
+         "en": "Yes, how much does this medicine cost?"
         },
-        "aud": "audio/dlg/chat/es/chat-ee637b6595.mp3",
+        "aud": "audio/dlg/chat/es/chat-1e6e9bcb71.mp3",
         "next": "a17",
         "k": 0
        },
@@ -15830,14 +15830,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte": {
       "p": {
-       "t": "Sí, puede pasar la tarjeta aquí. ¡Que se mejore pronto!",
+       "t": "Sí, pasa la tarjeta aquí. ¡Que se mejore pronto!",
        "tr": {
         "vi": "Được ạ, anh quẹt thẻ ở đây. Chúc anh mau khỏe!",
-        "th": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ ขอให้หายไว ๆ นะคะ",
-        "de": "Ja, Sie können die Karte hier durchziehen. Gute Besserung!",
-        "en": "Yes, you can swipe your card here. Get well soon!"
+        "th": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ ขอให้หายไว ๆ นะคะ",
+        "de": "Ja, Sie ziehen die Karte hier durch. Gute Besserung!",
+        "en": "Yes, you swipe your card here. Get well soon!"
        },
-       "aud": "audio/dlg/chat/es/chat-9504d7738f.mp3"
+       "aud": "audio/dlg/chat/es/chat-75ce7dd6be.mp3"
       },
       "end": true,
       "stars": 3,
@@ -15899,14 +15899,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_billiger": {
       "p": {
-       "t": "Vale, aquí tiene. ¡Que se mejore pronto!",
+       "t": "Sí, aquí está lo suyo. ¡Que se mejore pronto!",
        "tr": {
         "vi": "Vâng, của anh đây. Chúc anh mau khỏe!",
         "th": "ได้ค่ะ นี่ค่ะ ขอให้หายไว ๆ นะคะ",
-        "de": "Gut, hier, für Sie. Gute Besserung!",
-        "en": "OK, here you are. Get well soon!"
+        "de": "Ja, hier ist Ihres. Gute Besserung!",
+        "en": "Yes, here is yours. Get well soon!"
        },
-       "aud": "audio/dlg/chat/es/chat-58f3215349.mp3"
+       "aud": "audio/dlg/chat/es/chat-efcdb5c05b.mp3"
       },
       "end": true,
       "stars": 2,
@@ -15922,14 +15922,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_gekauft": {
       "p": {
-       "t": "Vale, ¡adiós!",
+       "t": "Sí, ¡hola!",
        "tr": {
         "vi": "Vâng, chào anh!",
         "th": "ได้ค่ะ สวัสดีค่ะ",
-        "de": "Gut, auf Wiedersehen!",
-        "en": "OK, goodbye!"
+        "de": "Ja, hallo!",
+        "en": "Yes, hello!"
        },
-       "aud": "audio/dlg/chat/es/chat-1b35bdb615.mp3"
+       "aud": "audio/dlg/chat/es/chat-9c5094a5ff.mp3"
       },
       "end": true,
       "stars": 1,
@@ -15945,14 +15945,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_kein_medikament": {
       "p": {
-       "t": "Vale, descanse mucho. ¡Adiós!",
+       "t": "Sí, descanse mucho. ¡Hola!",
        "tr": {
         "vi": "Vâng, anh nghỉ ngơi nhiều nhé. Chào anh!",
         "th": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ สวัสดีค่ะ",
-        "de": "Gut, ruhen Sie sich gut aus. Auf Wiedersehen!",
-        "en": "OK, get plenty of rest. Goodbye!"
+        "de": "Ja, ruhen Sie sich viel aus. Hallo!",
+        "en": "Yes, rest a lot. Hello!"
        },
-       "aud": "audio/dlg/chat/es/chat-9b0bbc5396.mp3"
+       "aud": "audio/dlg/chat/es/chat-c15777daf3.mp3"
       },
       "end": true,
       "stars": 1,
@@ -15991,14 +15991,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_bauch_karte": {
       "p": {
-       "t": "Sí, puede pasar la tarjeta aquí. ¡Que se mejore pronto!",
+       "t": "Sí, pasa la tarjeta aquí. ¡Que se mejore pronto!",
        "tr": {
         "vi": "Được ạ, anh quẹt thẻ ở đây. Chúc anh mau khỏe!",
-        "th": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ ขอให้หายไว ๆ นะคะ",
-        "de": "Ja, Sie können die Karte hier durchziehen. Gute Besserung!",
-        "en": "Yes, you can swipe your card here. Get well soon!"
+        "th": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ ขอให้หายไว ๆ นะคะ",
+        "de": "Ja, Sie ziehen die Karte hier durch. Gute Besserung!",
+        "en": "Yes, you swipe your card here. Get well soon!"
        },
-       "aud": "audio/dlg/chat/es/chat-9504d7738f.mp3"
+       "aud": "audio/dlg/chat/es/chat-75ce7dd6be.mp3"
       },
       "end": true,
       "stars": 3,
@@ -16293,7 +16293,7 @@ window.CHAT_ABZWEIG = {
         "t": "Wie oft am Tag nehme ich es?",
         "tr": {
          "vi": "Tôi uống mấy lần một ngày?",
-         "th": "ผมต้องทานวันละกี่ครั้งครับ",
+         "th": "ผมทานวันละกี่ครั้งครับ",
          "es": "¿Cuántas veces al día lo tomo?",
          "en": "How many times a day do I take it?"
         },
@@ -16331,7 +16331,7 @@ window.CHAT_ABZWEIG = {
         "t": "Wie oft am Tag nehme ich es?",
         "tr": {
          "vi": "Tôi uống mấy lần một ngày?",
-         "th": "ผมต้องทานวันละกี่ครั้งครับ",
+         "th": "ผมทานวันละกี่ครั้งครับ",
          "es": "¿Cuántas veces al día lo tomo?",
          "en": "How many times a day do I take it?"
         },
@@ -16354,14 +16354,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Gut, wie viel kostet dieses Medikament?",
+        "t": "Ja, wie viel kostet dieses Medikament?",
         "tr": {
          "vi": "Vâng, thuốc này bao nhiêu tiền?",
          "th": "ครับ ยานี้ราคาเท่าไหร่ครับ",
-         "es": "Vale, ¿cuánto cuesta este medicamento?",
-         "en": "OK, how much does this medicine cost?"
+         "es": "Sí, ¿cuánto cuesta este medicamento?",
+         "en": "Yes, how much does this medicine cost?"
         },
-        "aud": "audio/dlg/chat/de/chat-22ecaa25f9.mp3",
+        "aud": "audio/dlg/chat/de/chat-1b6446624c.mp3",
         "next": "a14",
         "k": 0
        },
@@ -16430,14 +16430,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Gut, verstanden. Wie viel kostet dieses Medikament?",
+        "t": "Ja, verstanden. Wie viel kostet dieses Medikament?",
         "tr": {
          "vi": "Vâng, tôi hiểu rồi. Thuốc này bao nhiêu tiền?",
          "th": "ครับ เข้าใจแล้วครับ ยานี้ราคาเท่าไหร่ครับ",
-         "es": "Vale, entendido. ¿Cuánto cuesta este medicamento?",
-         "en": "OK, understood. How much does this medicine cost?"
+         "es": "Sí, entendido. ¿Cuánto cuesta este medicamento?",
+         "en": "Yes, understood. How much does this medicine cost?"
         },
-        "aud": "audio/dlg/chat/de/chat-dcb0b9b814.mp3",
+        "aud": "audio/dlg/chat/de/chat-9cb1fea411.mp3",
         "next": "a12",
         "k": 0
        },
@@ -16594,14 +16594,14 @@ window.CHAT_ABZWEIG = {
         "k": 0
        },
        {
-        "t": "Zu teuer. Haben Sie etwas Billigeres?",
+        "t": "Zu teuer. Gibt es ein billigeres Medikament?",
         "tr": {
          "vi": "Đắt quá. Có thuốc rẻ hơn không?",
          "th": "แพงไปครับ มียาที่ถูกกว่าไหมครับ",
-         "es": "Es muy caro. ¿Tiene algo más barato?",
-         "en": "Too expensive. Do you have something cheaper?"
+         "es": "Es muy caro. ¿Hay un medicamento más barato?",
+         "en": "Too expensive. Is there a cheaper medicine?"
         },
-        "aud": "audio/dlg/chat/de/chat-b93f75c75b.mp3",
+        "aud": "audio/dlg/chat/de/chat-caf139e1d9.mp3",
         "next": "a16",
         "k": 1
        }
@@ -16620,26 +16620,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Gut, ich nehme dieses.",
+        "t": "Gut, ich nehme dieses Medikament.",
         "tr": {
          "vi": "Được, tôi lấy thuốc này.",
          "th": "ได้ครับ ผมเอาตัวนี้ครับ",
-         "es": "Vale, me llevo este.",
-         "en": "OK, I'll take this one."
+         "es": "Vale, me llevo este medicamento.",
+         "en": "OK, I'll take this medicine."
         },
-        "aud": "audio/dlg/chat/de/chat-523354423a.mp3",
+        "aud": "audio/dlg/chat/de/chat-23eeb20569.mp3",
         "next": "e_billiger",
         "k": 0
        },
        {
-        "t": "Nein, ich kaufe es nicht.",
+        "t": "Lassen Sie es, ich kaufe es nicht.",
         "tr": {
          "vi": "Thôi, tôi không mua.",
-         "th": "ไม่เป็นไรครับ ผมไม่ซื้อครับ",
-         "es": "No, no lo compro.",
-         "en": "No, I won't buy it."
+         "th": "ช่างเถอะครับ ผมไม่ซื้อครับ",
+         "es": "Déjelo, no lo compro.",
+         "en": "Never mind, I won't buy it."
         },
-        "aud": "audio/dlg/chat/de/chat-7c568da5be.mp3",
+        "aud": "audio/dlg/chat/de/chat-629de66e88.mp3",
         "next": "e_nicht_gekauft",
         "k": 1
        }
@@ -16734,14 +16734,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Gut, wie viel kostet dieses Medikament?",
+        "t": "Ja, wie viel kostet dieses Medikament?",
         "tr": {
          "vi": "Vâng, thuốc này bao nhiêu tiền?",
          "th": "ครับ ยานี้ราคาเท่าไหร่ครับ",
-         "es": "Vale, ¿cuánto cuesta este medicamento?",
-         "en": "OK, how much does this medicine cost?"
+         "es": "Sí, ¿cuánto cuesta este medicamento?",
+         "en": "Yes, how much does this medicine cost?"
         },
-        "aud": "audio/dlg/chat/de/chat-22ecaa25f9.mp3",
+        "aud": "audio/dlg/chat/de/chat-1b6446624c.mp3",
         "next": "a17",
         "k": 0
        },
@@ -16822,14 +16822,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte": {
       "p": {
-       "t": "Ja, Sie können die Karte hier durchziehen. Gute Besserung!",
+       "t": "Ja, Sie ziehen die Karte hier durch. Gute Besserung!",
        "tr": {
         "vi": "Được ạ, anh quẹt thẻ ở đây. Chúc anh mau khỏe!",
-        "th": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ ขอให้หายไว ๆ นะคะ",
-        "es": "Sí, puede pasar la tarjeta aquí. ¡Que se mejore pronto!",
-        "en": "Yes, you can swipe your card here. Get well soon!"
+        "th": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ ขอให้หายไว ๆ นะคะ",
+        "es": "Sí, pasa la tarjeta aquí. ¡Que se mejore pronto!",
+        "en": "Yes, you swipe your card here. Get well soon!"
        },
-       "aud": "audio/dlg/chat/de/chat-e8afdb9d76.mp3"
+       "aud": "audio/dlg/chat/de/chat-d399655b45.mp3"
       },
       "end": true,
       "stars": 3,
@@ -16891,14 +16891,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_billiger": {
       "p": {
-       "t": "Gut, hier, für Sie. Gute Besserung!",
+       "t": "Ja, hier ist Ihres. Gute Besserung!",
        "tr": {
         "vi": "Vâng, của anh đây. Chúc anh mau khỏe!",
         "th": "ได้ค่ะ นี่ค่ะ ขอให้หายไว ๆ นะคะ",
-        "es": "Vale, aquí tiene. ¡Que se mejore pronto!",
-        "en": "OK, here you are. Get well soon!"
+        "es": "Sí, aquí está lo suyo. ¡Que se mejore pronto!",
+        "en": "Yes, here is yours. Get well soon!"
        },
-       "aud": "audio/dlg/chat/de/chat-c1c5d86d3f.mp3"
+       "aud": "audio/dlg/chat/de/chat-2afa1a9c82.mp3"
       },
       "end": true,
       "stars": 2,
@@ -16914,14 +16914,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_gekauft": {
       "p": {
-       "t": "Gut, auf Wiedersehen!",
+       "t": "Ja, hallo!",
        "tr": {
         "vi": "Vâng, chào anh!",
         "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡adiós!",
-        "en": "OK, goodbye!"
+        "es": "Sí, ¡hola!",
+        "en": "Yes, hello!"
        },
-       "aud": "audio/dlg/chat/de/chat-33a3806f1e.mp3"
+       "aud": "audio/dlg/chat/de/chat-60303d5fb4.mp3"
       },
       "end": true,
       "stars": 1,
@@ -16937,14 +16937,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_kein_medikament": {
       "p": {
-       "t": "Gut, ruhen Sie sich gut aus. Auf Wiedersehen!",
+       "t": "Ja, ruhen Sie sich viel aus. Hallo!",
        "tr": {
         "vi": "Vâng, anh nghỉ ngơi nhiều nhé. Chào anh!",
         "th": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ สวัสดีค่ะ",
-        "es": "Vale, descanse mucho. ¡Adiós!",
-        "en": "OK, get plenty of rest. Goodbye!"
+        "es": "Sí, descanse mucho. ¡Hola!",
+        "en": "Yes, rest a lot. Hello!"
        },
-       "aud": "audio/dlg/chat/de/chat-71a4f3e87b.mp3"
+       "aud": "audio/dlg/chat/de/chat-ad5989172a.mp3"
       },
       "end": true,
       "stars": 1,
@@ -16983,14 +16983,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_bauch_karte": {
       "p": {
-       "t": "Ja, Sie können die Karte hier durchziehen. Gute Besserung!",
+       "t": "Ja, Sie ziehen die Karte hier durch. Gute Besserung!",
        "tr": {
         "vi": "Được ạ, anh quẹt thẻ ở đây. Chúc anh mau khỏe!",
-        "th": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ ขอให้หายไว ๆ นะคะ",
-        "es": "Sí, puede pasar la tarjeta aquí. ¡Que se mejore pronto!",
-        "en": "Yes, you can swipe your card here. Get well soon!"
+        "th": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ ขอให้หายไว ๆ นะคะ",
+        "es": "Sí, pasa la tarjeta aquí. ¡Que se mejore pronto!",
+        "en": "Yes, you swipe your card here. Get well soon!"
        },
-       "aud": "audio/dlg/chat/de/chat-e8afdb9d76.mp3"
+       "aud": "audio/dlg/chat/de/chat-d399655b45.mp3"
       },
       "end": true,
       "stars": 3,
@@ -17285,7 +17285,7 @@ window.CHAT_ABZWEIG = {
         "t": "How many times a day do I take it?",
         "tr": {
          "vi": "Tôi uống mấy lần một ngày?",
-         "th": "ผมต้องทานวันละกี่ครั้งครับ",
+         "th": "ผมทานวันละกี่ครั้งครับ",
          "es": "¿Cuántas veces al día lo tomo?",
          "de": "Wie oft am Tag nehme ich es?"
         },
@@ -17323,7 +17323,7 @@ window.CHAT_ABZWEIG = {
         "t": "How many times a day do I take it?",
         "tr": {
          "vi": "Tôi uống mấy lần một ngày?",
-         "th": "ผมต้องทานวันละกี่ครั้งครับ",
+         "th": "ผมทานวันละกี่ครั้งครับ",
          "es": "¿Cuántas veces al día lo tomo?",
          "de": "Wie oft am Tag nehme ich es?"
         },
@@ -17346,14 +17346,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "OK, how much does this medicine cost?",
+        "t": "Yes, how much does this medicine cost?",
         "tr": {
          "vi": "Vâng, thuốc này bao nhiêu tiền?",
          "th": "ครับ ยานี้ราคาเท่าไหร่ครับ",
-         "es": "Vale, ¿cuánto cuesta este medicamento?",
-         "de": "Gut, wie viel kostet dieses Medikament?"
+         "es": "Sí, ¿cuánto cuesta este medicamento?",
+         "de": "Ja, wie viel kostet dieses Medikament?"
         },
-        "aud": "audio/dlg/chat/en/chat-48674cc7f2.mp3",
+        "aud": "audio/dlg/chat/en/chat-bdc59e2a89.mp3",
         "next": "a14",
         "k": 0
        },
@@ -17422,14 +17422,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "OK, understood. How much does this medicine cost?",
+        "t": "Yes, understood. How much does this medicine cost?",
         "tr": {
          "vi": "Vâng, tôi hiểu rồi. Thuốc này bao nhiêu tiền?",
          "th": "ครับ เข้าใจแล้วครับ ยานี้ราคาเท่าไหร่ครับ",
-         "es": "Vale, entendido. ¿Cuánto cuesta este medicamento?",
-         "de": "Gut, verstanden. Wie viel kostet dieses Medikament?"
+         "es": "Sí, entendido. ¿Cuánto cuesta este medicamento?",
+         "de": "Ja, verstanden. Wie viel kostet dieses Medikament?"
         },
-        "aud": "audio/dlg/chat/en/chat-9c52162403.mp3",
+        "aud": "audio/dlg/chat/en/chat-ce861396a3.mp3",
         "next": "a12",
         "k": 0
        },
@@ -17586,14 +17586,14 @@ window.CHAT_ABZWEIG = {
         "k": 0
        },
        {
-        "t": "Too expensive. Do you have something cheaper?",
+        "t": "Too expensive. Is there a cheaper medicine?",
         "tr": {
          "vi": "Đắt quá. Có thuốc rẻ hơn không?",
          "th": "แพงไปครับ มียาที่ถูกกว่าไหมครับ",
-         "es": "Es muy caro. ¿Tiene algo más barato?",
-         "de": "Zu teuer. Haben Sie etwas Billigeres?"
+         "es": "Es muy caro. ¿Hay un medicamento más barato?",
+         "de": "Zu teuer. Gibt es ein billigeres Medikament?"
         },
-        "aud": "audio/dlg/chat/en/chat-9c1c3c8f50.mp3",
+        "aud": "audio/dlg/chat/en/chat-1dbfc4b370.mp3",
         "next": "a16",
         "k": 1
        }
@@ -17612,26 +17612,26 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "OK, I'll take this one.",
+        "t": "OK, I'll take this medicine.",
         "tr": {
          "vi": "Được, tôi lấy thuốc này.",
          "th": "ได้ครับ ผมเอาตัวนี้ครับ",
-         "es": "Vale, me llevo este.",
-         "de": "Gut, ich nehme dieses."
+         "es": "Vale, me llevo este medicamento.",
+         "de": "Gut, ich nehme dieses Medikament."
         },
-        "aud": "audio/dlg/chat/en/chat-cd230fa359.mp3",
+        "aud": "audio/dlg/chat/en/chat-39085b33a3.mp3",
         "next": "e_billiger",
         "k": 0
        },
        {
-        "t": "No, I won't buy it.",
+        "t": "Never mind, I won't buy it.",
         "tr": {
          "vi": "Thôi, tôi không mua.",
-         "th": "ไม่เป็นไรครับ ผมไม่ซื้อครับ",
-         "es": "No, no lo compro.",
-         "de": "Nein, ich kaufe es nicht."
+         "th": "ช่างเถอะครับ ผมไม่ซื้อครับ",
+         "es": "Déjelo, no lo compro.",
+         "de": "Lassen Sie es, ich kaufe es nicht."
         },
-        "aud": "audio/dlg/chat/en/chat-ccf053c7d7.mp3",
+        "aud": "audio/dlg/chat/en/chat-ce18c5668d.mp3",
         "next": "e_nicht_gekauft",
         "k": 1
        }
@@ -17726,14 +17726,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "OK, how much does this medicine cost?",
+        "t": "Yes, how much does this medicine cost?",
         "tr": {
          "vi": "Vâng, thuốc này bao nhiêu tiền?",
          "th": "ครับ ยานี้ราคาเท่าไหร่ครับ",
-         "es": "Vale, ¿cuánto cuesta este medicamento?",
-         "de": "Gut, wie viel kostet dieses Medikament?"
+         "es": "Sí, ¿cuánto cuesta este medicamento?",
+         "de": "Ja, wie viel kostet dieses Medikament?"
         },
-        "aud": "audio/dlg/chat/en/chat-48674cc7f2.mp3",
+        "aud": "audio/dlg/chat/en/chat-bdc59e2a89.mp3",
         "next": "a17",
         "k": 0
        },
@@ -17814,14 +17814,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte": {
       "p": {
-       "t": "Yes, you can swipe your card here. Get well soon!",
+       "t": "Yes, you swipe your card here. Get well soon!",
        "tr": {
         "vi": "Được ạ, anh quẹt thẻ ở đây. Chúc anh mau khỏe!",
-        "th": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ ขอให้หายไว ๆ นะคะ",
-        "es": "Sí, puede pasar la tarjeta aquí. ¡Que se mejore pronto!",
-        "de": "Ja, Sie können die Karte hier durchziehen. Gute Besserung!"
+        "th": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ ขอให้หายไว ๆ นะคะ",
+        "es": "Sí, pasa la tarjeta aquí. ¡Que se mejore pronto!",
+        "de": "Ja, Sie ziehen die Karte hier durch. Gute Besserung!"
        },
-       "aud": "audio/dlg/chat/en/chat-6587dfb995.mp3"
+       "aud": "audio/dlg/chat/en/chat-f5375312fc.mp3"
       },
       "end": true,
       "stars": 3,
@@ -17883,14 +17883,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_billiger": {
       "p": {
-       "t": "OK, here you are. Get well soon!",
+       "t": "Yes, here is yours. Get well soon!",
        "tr": {
         "vi": "Vâng, của anh đây. Chúc anh mau khỏe!",
         "th": "ได้ค่ะ นี่ค่ะ ขอให้หายไว ๆ นะคะ",
-        "es": "Vale, aquí tiene. ¡Que se mejore pronto!",
-        "de": "Gut, hier, für Sie. Gute Besserung!"
+        "es": "Sí, aquí está lo suyo. ¡Que se mejore pronto!",
+        "de": "Ja, hier ist Ihres. Gute Besserung!"
        },
-       "aud": "audio/dlg/chat/en/chat-b7f7666004.mp3"
+       "aud": "audio/dlg/chat/en/chat-33cfe88a03.mp3"
       },
       "end": true,
       "stars": 2,
@@ -17906,14 +17906,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_gekauft": {
       "p": {
-       "t": "OK, goodbye!",
+       "t": "Yes, hello!",
        "tr": {
         "vi": "Vâng, chào anh!",
         "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Vale, ¡adiós!",
-        "de": "Gut, auf Wiedersehen!"
+        "es": "Sí, ¡hola!",
+        "de": "Ja, hallo!"
        },
-       "aud": "audio/dlg/chat/en/chat-e0b0a71785.mp3"
+       "aud": "audio/dlg/chat/en/chat-c5ce97e16d.mp3"
       },
       "end": true,
       "stars": 1,
@@ -17929,14 +17929,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_kein_medikament": {
       "p": {
-       "t": "OK, get plenty of rest. Goodbye!",
+       "t": "Yes, rest a lot. Hello!",
        "tr": {
         "vi": "Vâng, anh nghỉ ngơi nhiều nhé. Chào anh!",
         "th": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ สวัสดีค่ะ",
-        "es": "Vale, descanse mucho. ¡Adiós!",
-        "de": "Gut, ruhen Sie sich gut aus. Auf Wiedersehen!"
+        "es": "Sí, descanse mucho. ¡Hola!",
+        "de": "Ja, ruhen Sie sich viel aus. Hallo!"
        },
-       "aud": "audio/dlg/chat/en/chat-ce82271bba.mp3"
+       "aud": "audio/dlg/chat/en/chat-1d96357aab.mp3"
       },
       "end": true,
       "stars": 1,
@@ -17975,14 +17975,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_bauch_karte": {
       "p": {
-       "t": "Yes, you can swipe your card here. Get well soon!",
+       "t": "Yes, you swipe your card here. Get well soon!",
        "tr": {
         "vi": "Được ạ, anh quẹt thẻ ở đây. Chúc anh mau khỏe!",
-        "th": "ได้ค่ะ รูดบัตรตรงนี้ได้เลยค่ะ ขอให้หายไว ๆ นะคะ",
-        "es": "Sí, puede pasar la tarjeta aquí. ¡Que se mejore pronto!",
-        "de": "Ja, Sie können die Karte hier durchziehen. Gute Besserung!"
+        "th": "ได้ค่ะ รูดบัตรตรงนี้ค่ะ ขอให้หายไว ๆ นะคะ",
+        "es": "Sí, pasa la tarjeta aquí. ¡Que se mejore pronto!",
+        "de": "Ja, Sie ziehen die Karte hier durch. Gute Besserung!"
        },
-       "aud": "audio/dlg/chat/en/chat-6587dfb995.mp3"
+       "aud": "audio/dlg/chat/en/chat-f5375312fc.mp3"
       },
       "end": true,
       "stars": 3,
