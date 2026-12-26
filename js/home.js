@@ -198,6 +198,56 @@
     requestAnimationFrame(() => { fit(); requestAnimationFrame(fit); });
   }
 
+  /* ---------- v73: Startseite mit Bereichen + „Weitermachen“ ---------- */
+  const LAST_KEY = "easytalk_last_exercise_v1";
+  const SEC_KEY = "easytalk_home_secs_v1";
+  function rememberLast(id, kind) {
+    try { localStorage.setItem(LAST_KEY, JSON.stringify({ id: id, kind: kind || "", at: Date.now() })); } catch (e) {}
+  }
+  function readLast() {
+    try { const o = JSON.parse(localStorage.getItem(LAST_KEY) || "null"); return o && o.id ? o : null; } catch (e) { return null; }
+  }
+  function loadSecs() {
+    try { const o = JSON.parse(localStorage.getItem(SEC_KEY) || "null"); if (o && typeof o === "object") return o; } catch (e) {}
+    return {};
+  }
+  function saveSecs(o) { try { localStorage.setItem(SEC_KEY, JSON.stringify(o)); } catch (e) {} }
+  // Kacheln, die ein Modul für bestimmte Sprachpaare ausblendet, bleiben ausgeblendet.
+  function tileAvailable(id) {
+    const base = id.indexOf("hear-") === 0 ? "hoeren" : id;
+    const el = document.querySelector('#hm-grid [data-go="' + base + '"]' + (id.indexOf("hear-") === 0 ? '[data-kind="' + id.slice(5) + '"]' : ":not([data-kind])"));
+    if (!el) return true;
+    return !(el.hidden || el.classList.contains("hidden") || getComputedStyle(el).display === "none");
+  }
+  function dialogCount() {
+    const D = window.DIALOG_ROLLENSPIEL;
+    let n = 12;
+    try {
+      if (D && D.dialogsFor) {
+        const t = (window.ML && window.ML.tgt) || "vi";
+        n = D.dialogsFor(["vi", "th", "es", "de", "en"].indexOf(t) >= 0 ? t : "vi").length;
+      }
+    } catch (e) {}
+    const ch = window.CHAT_ABZWEIG;
+    if (window.CHAT_ABZWEIG_UI && ch && ch.scenes && ch.scenes.length) n += 1;
+    return n;
+  }
+  function resumeBar(T, mfDue, mfAct) {
+    const last = readLast();
+    const lt = last && T[last.id] ? T[last.id] : null;
+    const cont = lt
+      ? `<button type="button" class="hm-rs hm-rs-go" data-go="${last.id.indexOf("hear-") === 0 ? "hoeren" : last.id}"${last.id.indexOf("hear-") === 0 ? ` data-kind="${last.id.slice(5)}"` : ""} data-tile="${last.id}">
+          <span class="ico" aria-hidden="true">${lt.ico}</span>
+          <span class="tx"><span class="k">Weitermachen</span><span class="n">${esc(lt.title)}</span></span>
+          <span class="arr" aria-hidden="true">▶</span></button>`
+      : "";
+    const cnt = mfDue ? mfDue + " fällig" : (mfAct ? mfAct + " offen" : "Alles sitzt");
+    const err = `<button type="button" class="hm-rs hm-rs-err${mfDue ? " due" : ""}" data-go="fehler" data-tile="fehler">
+        <span class="ico" aria-hidden="true">🔁</span>
+        <span class="tx"><span class="n">Meine Fehler</span><span class="k">${esc(cnt)}</span></span></button>`;
+    return `<div class="hm-resume${cont ? "" : " solo"}" id="hm-resume">${cont}${err}</div>`;
+  }
+
   /* ---------- Startseite ---------- */
   function planText() {
     const P = FW().todayPlan(H.packs);
@@ -220,38 +270,69 @@
     const hearN = fw.state.sel.reduce((n, id) => n + fw.hearWordItems(id).length + fw.hearMeanItems(id).length, 0);
     const es = false;
     const vnOnly = {};
-    const tiles = [
-      tile({ attr: 'data-go="satz"', ico: "🧩", title: "Sätze", sub: "Sätze bauen & prüfen", st: H.satz.label ? "zuletzt: " + H.satz.label : "5 Spielarten" }),
-      tile(Object.assign({ attr: 'data-go="fragen"', ico: "❓", title: "Fragen", sub: "Fragewörter üben" },
-        es ? vnOnly : { st: due ? due + " fällig" : (c.sitzt ? c.sitzt + " von " + total + " sitzen" : total + " Wörter") })),
-      tile(Object.assign({ attr: 'data-go="hoeren"', ico: "👂", title: "Hören", sub: "Fragen hören und erkennen" },
-        es ? vnOnly : { badge: "neu", st: hearN ? hearN + " Hör-Sätze" : "Wörter wählen" })),
-      tile(Object.assign({ attr: 'data-go="szenen"', ico: "🎬", title: "Szenen", sub: "Alltag in kurzen Packs" },
-        es ? vnOnly : { badge: "neu", st: fw.packs.length + " Pakete" + (szDue ? " · " + szDue + " fällig" : "") })),
-      tile({ attr: 'data-go="wort"', ico: "📚", title: "Wortgruppen", sub: "Vokabeln nach Thema", st: H.wort.label ? "zuletzt: " + H.wort.label : "Zuordnen · Memory" }),
-      tile({ attr: 'data-go="sprechen"', ico: "🎤", title: "Sprechen", sub: "Selbst laut sprechen", badge: "neu", st: (window.SPRECHEN && window.SPRECHEN.lastLabel()) ? "zuletzt: " + window.SPRECHEN.lastLabel() : "Selbst aufnehmen & vergleichen" }),
-      tile({ attr: 'data-go="tonhoer"', ico: "🎶", title: "Ton-Hörtest", sub: "Töne heraushören", badge: "neu", st: "10 Gruppen" }),
-      tile({ attr: 'data-go="diktat"', ico: "✍️", title: "Hördiktat", sub: "Satz hören & tippen", badge: "neu", st: "Wort-Diff" }),
-      tile({ attr: 'data-go="dialog"', ico: "💬", title: "Dialog", sub: "Alltags-Rollenspiel", badge: "neu", st: "12 Gespräche" }),
-      (() => {
-        const mf = window.MEINE_FEHLER;
-        const dueN = mf ? mf.dueCount() : 0;
-        const actN = mf ? mf.activeCount() : 0;
-        return tile({
-          attr: 'data-go="fehler"', ico: "🔁", title: "Meine Fehler", sub: "Leitner-Wiederholung",
-          cls: dueN ? "hm-err" : "",
-          badge: dueN ? dueN + " fällig" : (actN ? actN + " offen" : ""),
-          badgeCls: dueN ? "err-cnt" : "muted",
-          st: dueN ? dueN + " fällig" : (actN ? actN + " offen" : "Alles sitzt"),
-        });
-      })(),
-      tile({ attr: 'data-go="gram"', ico: "📖", title: "Grammatik", sub: "Regeln verstehen & üben", badge: "neu", cls: "hm-wide", st: (window.GRAMMATIK_UI && window.GRAMMATIK_UI.homeStatus) ? window.GRAMMATIK_UI.homeStatus() : "12 Themen" }),
-      tile({ attr: 'data-go="schmiede"', ico: "⌨️", title: "Satz-Schmiede", sub: "Ganze Sätze tippen", badge: "neu", cls: "hm-wide", st: (window.SCHMIEDE && window.SCHMIEDE.homeStatus) ? window.SCHMIEDE.homeStatus() : "2 Stufen" }),
-      tile({ attr: 'data-go="lesen"', ico: "📰", title: "Lesen & Verstehen", sub: "Texte lesen, Fragen beantworten", badge: "neu", cls: "hm-wide", st: (window.LESEN_UI && window.LESEN_UI.homeStatus) ? window.LESEN_UI.homeStatus() : "20 Texte · 3 Stufen" }),
-      tile({ attr: 'data-go="zahlen"', ico: "🔢", title: "Zahlen", sub: "Hören, Preise, Zeit & Sprint", badge: "neu", cls: "hm-wide", st: "6 Übungen" }),
-      tile({ attr: 'data-go="tz"', ico: "🎵", title: "Töne & Zahlen", cls: "hm-wide", st: (window.TOENE_ZAHLEN && window.TOENE_ZAHLEN.homeStatus) ? window.TOENE_ZAHLEN.homeStatus() : ((window.TOENE_ZAHLEN && window.TOENE_ZAHLEN.lastLabel()) ? "zuletzt: " + window.TOENE_ZAHLEN.lastLabel() : "Töne · Bezahlen (Sprechen, Lesen & Schreiben)") }),
-      tile({ attr: 'data-go="unterwegs"', ico: "🎧", title: "Unterwegs hören", cls: "hm-wide", st: "MP3 · Pausen zum Nachsprechen" }),
-    ].join("");
+    const mf = window.MEINE_FEHLER;
+    const mfDue = mf ? mf.dueCount() : 0;
+    const mfAct = mf ? mf.activeCount() : 0;
+    const T = {
+      satz: { attr: 'data-go="satz"', ico: "🧩", title: "Sätze", sub: "Sätze bauen & prüfen", st: H.satz.label ? "zuletzt: " + H.satz.label : "5 Spielarten" },
+      fragen: Object.assign({ attr: 'data-go="fragen"', ico: "❓", title: "Fragen", sub: "Fragewörter üben" },
+        es ? vnOnly : { st: due ? due + " fällig" : (c.sitzt ? c.sitzt + " von " + total + " sitzen" : total + " Wörter") }),
+      hoeren: Object.assign({ attr: 'data-go="hoeren"', ico: "👂", title: "Hören", sub: "Fragen hören und erkennen" },
+        es ? vnOnly : { badge: "neu", st: hearN ? hearN + " Hör-Sätze" : "Wörter wählen" }),
+      szenen: Object.assign({ attr: 'data-go="szenen"', ico: "🎬", title: "Szenen", sub: "Alltag in kurzen Packs" },
+        es ? vnOnly : { badge: "neu", st: fw.packs.length + " Pakete" + (szDue ? " · " + szDue + " fällig" : "") }),
+      wort: { attr: 'data-go="wort"', ico: "📚", title: "Wortgruppen", sub: "Vokabeln nach Thema", st: H.wort.label ? "zuletzt: " + H.wort.label : "Zuordnen · Memory" },
+      sprechen: { attr: 'data-go="sprechen"', ico: "🎤", title: "Sprechen", sub: "Selbst laut sprechen", badge: "neu", st: (window.SPRECHEN && window.SPRECHEN.lastLabel()) ? "zuletzt: " + window.SPRECHEN.lastLabel() : "Selbst aufnehmen & vergleichen" },
+      tonhoer: { attr: 'data-go="tonhoer"', ico: "🎶", title: "Ton-Hörtest", sub: "Töne heraushören", badge: "neu", st: "10 Gruppen" },
+      diktat: { attr: 'data-go="diktat"', ico: "✍️", title: "Hördiktat", sub: "Satz hören & tippen", badge: "neu", st: "Wort-Diff" },
+      dialog: { attr: 'data-go="dialog"', ico: "💬", title: "Dialog", sub: "Alltags-Rollenspiel", badge: "neu", st: dialogCount() + " Gespräche" },
+      fehler: {
+        attr: 'data-go="fehler"', ico: "🔁", title: "Meine Fehler", sub: "Leitner-Wiederholung",
+        cls: mfDue ? "hm-err" : "",
+        badge: mfDue ? mfDue + " fällig" : (mfAct ? mfAct + " offen" : ""),
+        badgeCls: mfDue ? "err-cnt" : "muted",
+        st: mfDue ? mfDue + " fällig" : (mfAct ? mfAct + " offen" : "Alles sitzt"),
+      },
+      gram: { attr: 'data-go="gram"', ico: "📖", title: "Grammatik", sub: "Regeln verstehen & üben", badge: "neu", cls: "hm-wide", st: (window.GRAMMATIK_UI && window.GRAMMATIK_UI.homeStatus) ? window.GRAMMATIK_UI.homeStatus() : "12 Themen" },
+      schmiede: { attr: 'data-go="schmiede"', ico: "⌨️", title: "Satz-Schmiede", sub: "Ganze Sätze tippen", badge: "neu", cls: "hm-wide", st: (window.SCHMIEDE && window.SCHMIEDE.homeStatus) ? window.SCHMIEDE.homeStatus() : "2 Stufen" },
+      lesen: { attr: 'data-go="lesen"', ico: "📰", title: "Lesen & Verstehen", sub: "Texte lesen, Fragen beantworten", badge: "neu", cls: "hm-wide", st: (window.LESEN_UI && window.LESEN_UI.homeStatus) ? window.LESEN_UI.homeStatus() : "20 Texte · 3 Stufen" },
+      zahlen: { attr: 'data-go="zahlen"', ico: "🔢", title: "Zahlen", sub: "Hören, Preise, Zeit & Sprint", badge: "neu", cls: "hm-wide", st: "6 Übungen" },
+      tz: { attr: 'data-go="tz"', ico: "🎵", title: "Töne & Zahlen", cls: "hm-wide", st: (window.TOENE_ZAHLEN && window.TOENE_ZAHLEN.homeStatus) ? window.TOENE_ZAHLEN.homeStatus() : ((window.TOENE_ZAHLEN && window.TOENE_ZAHLEN.lastLabel()) ? "zuletzt: " + window.TOENE_ZAHLEN.lastLabel() : "Töne · Bezahlen (Sprechen, Lesen & Schreiben)") },
+      unterwegs: { attr: 'data-go="unterwegs"', ico: "🎧", title: "Unterwegs hören", cls: "hm-wide", st: "MP3 · Pausen zum Nachsprechen" },
+      "hear-word": { attr: 'data-go="hoeren" data-kind="word"', ico: "🔎", title: "Fragewort erkennen", sub: "Satz hören, Fragewort antippen" },
+      "hear-mean": { attr: 'data-go="hoeren" data-kind="mean"', ico: "💡", title: "Bedeutung erkennen", sub: "Satz hören, deutsche Bedeutung wählen" },
+      "hear-scene": { attr: 'data-go="hoeren" data-kind="scene"', ico: "🎬", title: "Szenen hören", sub: "Alltagsfragen aus deinen Paketen" },
+    };
+    // v73: 4 aufklappbare Bereiche. „Töne & Zahlen“ und „Unterwegs hören“ gab es schon auf der Startseite,
+    // sie bleiben erreichbar (Hören bzw. Wörter & Zahlen).
+    const SECTIONS = [
+      { id: "hoeren", ico: "🎧", title: "Hören", items: ["hoeren", "diktat", "tonhoer", "hear-word", "hear-mean", "hear-scene", "unterwegs"] },
+      { id: "sprechen", ico: "🗣️", title: "Sprechen & Dialog", items: ["dialog", "sprechen", "szenen"] },
+      { id: "saetze", ico: "🧩", title: "Sätze & Grammatik", items: ["satz", "schmiede", "fragen", "gram", "lesen"] },
+      { id: "woerter", ico: "📚", title: "Wörter & Zahlen", items: ["wort", "zahlen", "tz"] },
+    ];
+    const openSecs = loadSecs();
+    const sections = SECTIONS.map((sec) => {
+      const ids = sec.items.filter((id) => tileAvailable(id));
+      if (!ids.length) return "";
+      const open = openSecs[sec.id] !== false;
+      const tilesHtml = ids.map((id, i) => {
+        const o = Object.assign({}, T[id]);
+        // ungerade Anzahl: letzte Kachel über beide Spalten, damit keine halbe Lücke bleibt
+        if (ids.length % 2 === 1 && i === ids.length - 1) o.cls = ((o.cls || "") + " hm-wide").trim();
+        else o.cls = (o.cls || "").replace(/\bhm-wide\b/, "").trim();
+        o.attr = (o.attr || "") + ` data-tile="${id}"`;
+        return tile(o);
+      }).join("");
+      return `<section class="hm-sec${open ? " open" : ""}" data-sec="${sec.id}">
+        <button type="button" class="hm-sec-h" data-sec-toggle="${sec.id}" aria-expanded="${open}" aria-controls="hm-sec-${sec.id}">
+          <span class="hm-sec-ico" aria-hidden="true">${sec.ico}</span><span class="hm-sec-t">${esc(sec.title)}</span>
+          <span class="hm-sec-n">${ids.length}</span><span class="hm-sec-c" aria-hidden="true">▾</span>
+        </button>
+        <div class="hm-grid hm-twelve hm-sec-grid" id="hm-sec-${sec.id}"${open ? "" : " hidden"}>${tilesHtml}</div>
+      </section>`;
+    }).join("");
+    const tiles = sections;
     const pct = es ? 0 : (total ? Math.round((c.sitzt / total) * 100) : 0);
     root.innerHTML = `
       <div class="hm-top">
@@ -271,7 +352,8 @@
           <span class="sub">${esc(planText())}</span>
         </button>
       </div>
-      <div class="hm-grid hm-twelve" id="hm-grid">${tiles}</div>`;
+      ${resumeBar(T, mfDue, mfAct)}
+      <div class="hm-secs" id="hm-grid">${tiles}</div>`;
     if ($("#hm-pair")) { $("#hm-pair").addEventListener("click", openPairSheet); pairHint(); }
     else $("#hm-lang").addEventListener("click", (e) => {
       const b = e.target.closest("[data-lang]");
@@ -279,10 +361,38 @@
       A().setLang(b.dataset.lang);
     });
     $("#hm-today").addEventListener("click", startToday);
+    const toggle = (e) => {
+      const h = e.target.closest("[data-sec-toggle]");
+      if (!h) return false;
+      const id = h.dataset.secToggle;
+      const sec = h.closest(".hm-sec");
+      const grid = $("#hm-sec-" + id);
+      const open = !sec.classList.contains("open");
+      sec.classList.toggle("open", open);
+      h.setAttribute("aria-expanded", String(open));
+      if (grid) grid.hidden = !open;
+      const st = loadSecs(); st[id] = open; saveSecs(st);
+      return true;
+    };
     $("#hm-grid").addEventListener("click", (e) => {
+      if (toggle(e)) return;
       const b = e.target.closest("[data-go]");
       if (!b) return;
+      openTile(b);
+    });
+    const rb = $("#hm-resume");
+    if (rb) rb.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-go]");
+      if (!b) return;
+      openTile(b);
+    });
+    finish("hm-start");
+  }
+  function openTile(b) {
       const t = b.dataset.go;
+      const kind = b.dataset.kind || "";
+      rememberLast(b.dataset.tile || t, kind);
+      if (t === "hoeren" && kind) { H.hear.kind = kind; save(); }
       if (t === "unterwegs") { if (window.HOEREN) window.HOEREN.open(); return; }
       if (t === "sprechen") { if (window.SPRECHEN) return window.SPRECHEN.open(); return A().toast("„Sprechen“ kommt in einem der nächsten Updates."); }
       if (t === "zahlen") { if (window.ZAHLEN) return window.ZAHLEN.open(); return; }
@@ -296,8 +406,6 @@
       if (t === "fehler") { if (window.MEINE_FEHLER) return window.MEINE_FEHLER.open(); return; }
       if (t === "fragen") { _wgFrom = false; A().pick.group = "frage"; A().pick.mode = "frage"; }
       go(t);
-    });
-    finish("hm-start");
   }
   function startToday() {
     FW().startToday(H.packs);

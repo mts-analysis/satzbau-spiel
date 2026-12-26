@@ -7,6 +7,14 @@
   const IX = { vi: 0, th: 1, es: 2, en: 3 };
   const D = {
     // v72 Chat mit Abzweig
+    // v73 Startseite mit Bereichen
+    "Weitermachen": ["Tiếp tục","ทำต่อ","Continuar","Continue"],
+    "Sprechen & Dialog": ["Nói & hội thoại","พูดและสนทนา","Hablar y diálogo","Speaking & dialogue"],
+    "Sätze & Grammatik": ["Câu & ngữ pháp","ประโยคและไวยากรณ์","Frases y gramática","Sentences & grammar"],
+    "Wörter & Zahlen": ["Từ vựng & số","คำศัพท์และตัวเลข","Palabras y números","Words & numbers"],
+    "Meine Fehler": ["Lỗi của tôi","ข้อผิดพลาดของฉัน","Mis errores","My mistakes"],
+    "Alles sitzt": ["Tất cả đã thuộc","จำได้ทั้งหมดแล้ว","Todo dominado","All mastered"],
+    "# offen": ["# còn mở","ค้างอยู่ #","# pendientes","# open"],
     "Chat mit Abzweig": ["Trò chuyện có nhánh rẽ","แชทแบบมีทางแยก","Chat con ramificaciones","Branching chat"],
     "# Szenen": ["# tình huống","# ฉาก","# escenas","# scenes"],
     "Jede Antwort führt das Gespräch anders weiter.": ["Mỗi câu trả lời sẽ dẫn cuộc trò chuyện theo một hướng khác.","คำตอบแต่ละแบบจะทำให้บทสนทนาดำเนินไปต่างกัน","Cada respuesta lleva la conversación por un camino distinto.","Each answer takes the conversation in a different direction."],
