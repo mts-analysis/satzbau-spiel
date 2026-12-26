@@ -221,25 +221,25 @@ window.CHAT_ABZWEIG = {
      },
      "g6": {
       "p": {
-       "t": "Cảm ơn anh! Chào anh!",
+       "t": "Cảm ơn anh! Tạm biệt anh!",
        "tr": {
-        "th": "ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "¡Gracias! ¡Hola!",
-        "de": "Danke! Hallo!",
-        "en": "Thank you! Hello!"
+        "th": "ขอบคุณค่ะ ลาก่อนค่ะ",
+        "es": "¡Gracias! ¡Adiós!",
+        "de": "Danke! Auf Wiedersehen!",
+        "en": "Thank you! Goodbye!"
        },
-       "aud": "audio/dlg/chat/vi/chat-af699acd77.mp3"
+       "aud": "audio/dlg/chat/vi/chat-775c46e122.mp3"
       },
       "c": [
        {
-        "t": "Chào chị!",
+        "t": "Tạm biệt chị!",
         "tr": {
-         "th": "สวัสดีครับ",
-         "es": "¡Hola!",
-         "de": "Hallo!",
-         "en": "Hello!"
+         "th": "ลาก่อนครับ",
+         "es": "¡Adiós!",
+         "de": "Auf Wiedersehen!",
+         "en": "Goodbye!"
         },
-        "aud": "audio/dlg/chat/vi/chat-930c56acc8.mp3",
+        "aud": "audio/dlg/chat/vi/chat-99603c78e7.mp3",
         "next": "e_gut",
         "k": 0
        },
@@ -270,14 +270,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Cảm ơn chị, chào chị!",
+        "t": "Cảm ơn chị, tạm biệt chị!",
         "tr": {
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡hola!",
-         "de": "Danke, hallo!",
-         "en": "Thank you, hello!"
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "es": "Gracias, ¡adiós!",
+         "de": "Danke, auf Wiedersehen!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/vi/chat-6ea6899523.mp3",
+        "aud": "audio/dlg/chat/vi/chat-2cab22ce33.mp3",
         "next": "e_quittung",
         "k": 0
        },
@@ -460,14 +460,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Cảm ơn chị, chào chị!",
+        "t": "Cảm ơn chị, tạm biệt chị!",
         "tr": {
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡hola!",
-         "de": "Danke, hallo!",
-         "en": "Thank you, hello!"
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "es": "Gracias, ¡adiós!",
+         "de": "Danke, auf Wiedersehen!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/vi/chat-6ea6899523.mp3",
+        "aud": "audio/dlg/chat/vi/chat-2cab22ce33.mp3",
         "next": "e_warten",
         "k": 0
        },
@@ -510,14 +510,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_quittung": {
       "p": {
-       "t": "Chào anh, hẹn gặp lại!",
+       "t": "Tạm biệt anh, hẹn gặp lại!",
        "tr": {
-        "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "es": "¡Hola, hasta la próxima!",
-        "de": "Hallo, bis zum nächsten Mal!",
-        "en": "Hello, see you next time!"
+        "th": "ลาก่อนค่ะ แล้วพบกันใหม่นะคะ",
+        "es": "¡Adiós, hasta la próxima!",
+        "de": "Auf Wiedersehen, bis zum nächsten Mal!",
+        "en": "Goodbye, see you next time!"
        },
-       "aud": "audio/dlg/chat/vi/chat-1c82d0bae5.mp3"
+       "aud": "audio/dlg/chat/vi/chat-6ab1efa184.mp3"
       },
       "end": true,
       "stars": 3,
@@ -579,14 +579,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "Vâng, cảm ơn anh! Chào anh!",
+       "t": "Vâng, cảm ơn anh! Tạm biệt anh!",
        "tr": {
-        "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡gracias! ¡Hola!",
-        "de": "Ja, danke! Hallo!",
-        "en": "Yes, thank you! Hello!"
+        "th": "ได้ค่ะ ขอบคุณค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡gracias! ¡Adiós!",
+        "de": "Ja, danke! Auf Wiedersehen!",
+        "en": "Yes, thank you! Goodbye!"
        },
-       "aud": "audio/dlg/chat/vi/chat-a3bfa71670.mp3"
+       "aud": "audio/dlg/chat/vi/chat-19edb233b9.mp3"
       },
       "end": true,
       "stars": 2,
@@ -625,14 +625,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_teuer": {
       "p": {
-       "t": "Vâng, chào anh!",
+       "t": "Vâng, tạm biệt anh!",
        "tr": {
-        "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡hola!",
-        "de": "Ja, hallo!",
-        "en": "Yes, hello!"
+        "th": "ได้ค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡adiós!",
+        "de": "Ja, auf Wiedersehen!",
+        "en": "Yes, goodbye!"
        },
-       "aud": "audio/dlg/chat/vi/chat-f57f2f97f9.mp3"
+       "aud": "audio/dlg/chat/vi/chat-ccf59ce14d.mp3"
       },
       "end": true,
       "stars": 1,
@@ -694,14 +694,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_warten": {
       "p": {
-       "t": "Vâng, chào anh!",
+       "t": "Vâng, tạm biệt anh!",
        "tr": {
-        "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡hola!",
-        "de": "Ja, hallo!",
-        "en": "Yes, hello!"
+        "th": "ได้ค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡adiós!",
+        "de": "Ja, auf Wiedersehen!",
+        "en": "Yes, goodbye!"
        },
-       "aud": "audio/dlg/chat/vi/chat-f57f2f97f9.mp3"
+       "aud": "audio/dlg/chat/vi/chat-ccf59ce14d.mp3"
       },
       "end": true,
       "stars": 2,
@@ -915,25 +915,25 @@ window.CHAT_ABZWEIG = {
      },
      "g6": {
       "p": {
-       "t": "ขอบคุณค่ะ สวัสดีค่ะ",
+       "t": "ขอบคุณค่ะ ลาก่อนค่ะ",
        "tr": {
-        "vi": "Cảm ơn anh! Chào anh!",
-        "es": "¡Gracias! ¡Hola!",
-        "de": "Danke! Hallo!",
-        "en": "Thank you! Hello!"
+        "vi": "Cảm ơn anh! Tạm biệt anh!",
+        "es": "¡Gracias! ¡Adiós!",
+        "de": "Danke! Auf Wiedersehen!",
+        "en": "Thank you! Goodbye!"
        },
-       "aud": "audio/dlg/chat/th/chat-73c0020be2.mp3"
+       "aud": "audio/dlg/chat/th/chat-a6d69fd52b.mp3"
       },
       "c": [
        {
-        "t": "สวัสดีครับ",
+        "t": "ลาก่อนครับ",
         "tr": {
-         "vi": "Chào chị!",
-         "es": "¡Hola!",
-         "de": "Hallo!",
-         "en": "Hello!"
+         "vi": "Tạm biệt chị!",
+         "es": "¡Adiós!",
+         "de": "Auf Wiedersehen!",
+         "en": "Goodbye!"
         },
-        "aud": "audio/dlg/chat/th/chat-15a84784ce.mp3",
+        "aud": "audio/dlg/chat/th/chat-165edb1eed.mp3",
         "next": "e_gut",
         "k": 0
        },
@@ -964,14 +964,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "ขอบคุณครับ สวัสดีครับ",
+        "t": "ขอบคุณครับ ลาก่อนครับ",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "es": "Gracias, ¡hola!",
-         "de": "Danke, hallo!",
-         "en": "Thank you, hello!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "es": "Gracias, ¡adiós!",
+         "de": "Danke, auf Wiedersehen!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/th/chat-23ab0dcbea.mp3",
+        "aud": "audio/dlg/chat/th/chat-e5660e25a1.mp3",
         "next": "e_quittung",
         "k": 0
        },
@@ -1154,14 +1154,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "ขอบคุณครับ สวัสดีครับ",
+        "t": "ขอบคุณครับ ลาก่อนครับ",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "es": "Gracias, ¡hola!",
-         "de": "Danke, hallo!",
-         "en": "Thank you, hello!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "es": "Gracias, ¡adiós!",
+         "de": "Danke, auf Wiedersehen!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/th/chat-23ab0dcbea.mp3",
+        "aud": "audio/dlg/chat/th/chat-e5660e25a1.mp3",
         "next": "e_warten",
         "k": 0
        },
@@ -1204,14 +1204,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_quittung": {
       "p": {
-       "t": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
+       "t": "ลาก่อนค่ะ แล้วพบกันใหม่นะคะ",
        "tr": {
-        "vi": "Chào anh, hẹn gặp lại!",
-        "es": "¡Hola, hasta la próxima!",
-        "de": "Hallo, bis zum nächsten Mal!",
-        "en": "Hello, see you next time!"
+        "vi": "Tạm biệt anh, hẹn gặp lại!",
+        "es": "¡Adiós, hasta la próxima!",
+        "de": "Auf Wiedersehen, bis zum nächsten Mal!",
+        "en": "Goodbye, see you next time!"
        },
-       "aud": "audio/dlg/chat/th/chat-7b2fed4b28.mp3"
+       "aud": "audio/dlg/chat/th/chat-1d091ddb8e.mp3"
       },
       "end": true,
       "stars": 3,
@@ -1273,14 +1273,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
+       "t": "ได้ค่ะ ขอบคุณค่ะ ลาก่อนค่ะ",
        "tr": {
-        "vi": "Vâng, cảm ơn anh! Chào anh!",
-        "es": "Sí, ¡gracias! ¡Hola!",
-        "de": "Ja, danke! Hallo!",
-        "en": "Yes, thank you! Hello!"
+        "vi": "Vâng, cảm ơn anh! Tạm biệt anh!",
+        "es": "Sí, ¡gracias! ¡Adiós!",
+        "de": "Ja, danke! Auf Wiedersehen!",
+        "en": "Yes, thank you! Goodbye!"
        },
-       "aud": "audio/dlg/chat/th/chat-2180641f4f.mp3"
+       "aud": "audio/dlg/chat/th/chat-199cd48a8a.mp3"
       },
       "end": true,
       "stars": 2,
@@ -1319,14 +1319,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_teuer": {
       "p": {
-       "t": "ได้ค่ะ สวัสดีค่ะ",
+       "t": "ได้ค่ะ ลาก่อนค่ะ",
        "tr": {
-        "vi": "Vâng, chào anh!",
-        "es": "Sí, ¡hola!",
-        "de": "Ja, hallo!",
-        "en": "Yes, hello!"
+        "vi": "Vâng, tạm biệt anh!",
+        "es": "Sí, ¡adiós!",
+        "de": "Ja, auf Wiedersehen!",
+        "en": "Yes, goodbye!"
        },
-       "aud": "audio/dlg/chat/th/chat-1258166d26.mp3"
+       "aud": "audio/dlg/chat/th/chat-0ca0ca9a8d.mp3"
       },
       "end": true,
       "stars": 1,
@@ -1388,14 +1388,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_warten": {
       "p": {
-       "t": "ได้ค่ะ สวัสดีค่ะ",
+       "t": "ได้ค่ะ ลาก่อนค่ะ",
        "tr": {
-        "vi": "Vâng, chào anh!",
-        "es": "Sí, ¡hola!",
-        "de": "Ja, hallo!",
-        "en": "Yes, hello!"
+        "vi": "Vâng, tạm biệt anh!",
+        "es": "Sí, ¡adiós!",
+        "de": "Ja, auf Wiedersehen!",
+        "en": "Yes, goodbye!"
        },
-       "aud": "audio/dlg/chat/th/chat-1258166d26.mp3"
+       "aud": "audio/dlg/chat/th/chat-0ca0ca9a8d.mp3"
       },
       "end": true,
       "stars": 2,
@@ -1609,25 +1609,25 @@ window.CHAT_ABZWEIG = {
      },
      "g6": {
       "p": {
-       "t": "¡Gracias! ¡Hola!",
+       "t": "¡Gracias! ¡Adiós!",
        "tr": {
-        "vi": "Cảm ơn anh! Chào anh!",
-        "th": "ขอบคุณค่ะ สวัสดีค่ะ",
-        "de": "Danke! Hallo!",
-        "en": "Thank you! Hello!"
+        "vi": "Cảm ơn anh! Tạm biệt anh!",
+        "th": "ขอบคุณค่ะ ลาก่อนค่ะ",
+        "de": "Danke! Auf Wiedersehen!",
+        "en": "Thank you! Goodbye!"
        },
-       "aud": "audio/dlg/chat/es/chat-7196cd2f94.mp3"
+       "aud": "audio/dlg/chat/es/chat-1c16130820.mp3"
       },
       "c": [
        {
-        "t": "¡Hola!",
+        "t": "¡Adiós!",
         "tr": {
-         "vi": "Chào chị!",
-         "th": "สวัสดีครับ",
-         "de": "Hallo!",
-         "en": "Hello!"
+         "vi": "Tạm biệt chị!",
+         "th": "ลาก่อนครับ",
+         "de": "Auf Wiedersehen!",
+         "en": "Goodbye!"
         },
-        "aud": "audio/dlg/chat/es/chat-1261e384dd.mp3",
+        "aud": "audio/dlg/chat/es/chat-0312d7cc4e.mp3",
         "next": "e_gut",
         "k": 0
        },
@@ -1658,14 +1658,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Gracias, ¡hola!",
+        "t": "Gracias, ¡adiós!",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "de": "Danke, hallo!",
-         "en": "Thank you, hello!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "de": "Danke, auf Wiedersehen!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/es/chat-8d0ce8d86e.mp3",
+        "aud": "audio/dlg/chat/es/chat-3c6a7a9f92.mp3",
         "next": "e_quittung",
         "k": 0
        },
@@ -1848,14 +1848,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Gracias, ¡hola!",
+        "t": "Gracias, ¡adiós!",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "de": "Danke, hallo!",
-         "en": "Thank you, hello!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "de": "Danke, auf Wiedersehen!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/es/chat-8d0ce8d86e.mp3",
+        "aud": "audio/dlg/chat/es/chat-3c6a7a9f92.mp3",
         "next": "e_warten",
         "k": 0
        },
@@ -1898,14 +1898,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_quittung": {
       "p": {
-       "t": "¡Hola, hasta la próxima!",
+       "t": "¡Adiós, hasta la próxima!",
        "tr": {
-        "vi": "Chào anh, hẹn gặp lại!",
-        "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "de": "Hallo, bis zum nächsten Mal!",
-        "en": "Hello, see you next time!"
+        "vi": "Tạm biệt anh, hẹn gặp lại!",
+        "th": "ลาก่อนค่ะ แล้วพบกันใหม่นะคะ",
+        "de": "Auf Wiedersehen, bis zum nächsten Mal!",
+        "en": "Goodbye, see you next time!"
        },
-       "aud": "audio/dlg/chat/es/chat-3fcd23133f.mp3"
+       "aud": "audio/dlg/chat/es/chat-e38ae9ce72.mp3"
       },
       "end": true,
       "stars": 3,
@@ -1967,14 +1967,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "Sí, ¡gracias! ¡Hola!",
+       "t": "Sí, ¡gracias! ¡Adiós!",
        "tr": {
-        "vi": "Vâng, cảm ơn anh! Chào anh!",
-        "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "de": "Ja, danke! Hallo!",
-        "en": "Yes, thank you! Hello!"
+        "vi": "Vâng, cảm ơn anh! Tạm biệt anh!",
+        "th": "ได้ค่ะ ขอบคุณค่ะ ลาก่อนค่ะ",
+        "de": "Ja, danke! Auf Wiedersehen!",
+        "en": "Yes, thank you! Goodbye!"
        },
-       "aud": "audio/dlg/chat/es/chat-90e9578619.mp3"
+       "aud": "audio/dlg/chat/es/chat-30a4aaf5ea.mp3"
       },
       "end": true,
       "stars": 2,
@@ -2013,14 +2013,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_teuer": {
       "p": {
-       "t": "Sí, ¡hola!",
+       "t": "Sí, ¡adiós!",
        "tr": {
-        "vi": "Vâng, chào anh!",
-        "th": "ได้ค่ะ สวัสดีค่ะ",
-        "de": "Ja, hallo!",
-        "en": "Yes, hello!"
+        "vi": "Vâng, tạm biệt anh!",
+        "th": "ได้ค่ะ ลาก่อนค่ะ",
+        "de": "Ja, auf Wiedersehen!",
+        "en": "Yes, goodbye!"
        },
-       "aud": "audio/dlg/chat/es/chat-9c5094a5ff.mp3"
+       "aud": "audio/dlg/chat/es/chat-0e07f982fe.mp3"
       },
       "end": true,
       "stars": 1,
@@ -2082,14 +2082,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_warten": {
       "p": {
-       "t": "Sí, ¡hola!",
+       "t": "Sí, ¡adiós!",
        "tr": {
-        "vi": "Vâng, chào anh!",
-        "th": "ได้ค่ะ สวัสดีค่ะ",
-        "de": "Ja, hallo!",
-        "en": "Yes, hello!"
+        "vi": "Vâng, tạm biệt anh!",
+        "th": "ได้ค่ะ ลาก่อนค่ะ",
+        "de": "Ja, auf Wiedersehen!",
+        "en": "Yes, goodbye!"
        },
-       "aud": "audio/dlg/chat/es/chat-9c5094a5ff.mp3"
+       "aud": "audio/dlg/chat/es/chat-0e07f982fe.mp3"
       },
       "end": true,
       "stars": 2,
@@ -2303,25 +2303,25 @@ window.CHAT_ABZWEIG = {
      },
      "g6": {
       "p": {
-       "t": "Danke! Hallo!",
+       "t": "Danke! Auf Wiedersehen!",
        "tr": {
-        "vi": "Cảm ơn anh! Chào anh!",
-        "th": "ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "¡Gracias! ¡Hola!",
-        "en": "Thank you! Hello!"
+        "vi": "Cảm ơn anh! Tạm biệt anh!",
+        "th": "ขอบคุณค่ะ ลาก่อนค่ะ",
+        "es": "¡Gracias! ¡Adiós!",
+        "en": "Thank you! Goodbye!"
        },
-       "aud": "audio/dlg/chat/de/chat-adba7ec66f.mp3"
+       "aud": "audio/dlg/chat/de/chat-002c016226.mp3"
       },
       "c": [
        {
-        "t": "Hallo!",
+        "t": "Auf Wiedersehen!",
         "tr": {
-         "vi": "Chào chị!",
-         "th": "สวัสดีครับ",
-         "es": "¡Hola!",
-         "en": "Hello!"
+         "vi": "Tạm biệt chị!",
+         "th": "ลาก่อนครับ",
+         "es": "¡Adiós!",
+         "en": "Goodbye!"
         },
-        "aud": "audio/dlg/chat/de/chat-6e7e82faff.mp3",
+        "aud": "audio/dlg/chat/de/chat-bebce1ec10.mp3",
         "next": "e_gut",
         "k": 0
        },
@@ -2352,14 +2352,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Danke, hallo!",
+        "t": "Danke, auf Wiedersehen!",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡hola!",
-         "en": "Thank you, hello!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "es": "Gracias, ¡adiós!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/de/chat-5d39e1995d.mp3",
+        "aud": "audio/dlg/chat/de/chat-4a43748c4a.mp3",
         "next": "e_quittung",
         "k": 0
        },
@@ -2542,14 +2542,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Danke, hallo!",
+        "t": "Danke, auf Wiedersehen!",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡hola!",
-         "en": "Thank you, hello!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "es": "Gracias, ¡adiós!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/de/chat-5d39e1995d.mp3",
+        "aud": "audio/dlg/chat/de/chat-4a43748c4a.mp3",
         "next": "e_warten",
         "k": 0
        },
@@ -2592,14 +2592,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_quittung": {
       "p": {
-       "t": "Hallo, bis zum nächsten Mal!",
+       "t": "Auf Wiedersehen, bis zum nächsten Mal!",
        "tr": {
-        "vi": "Chào anh, hẹn gặp lại!",
-        "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "es": "¡Hola, hasta la próxima!",
-        "en": "Hello, see you next time!"
+        "vi": "Tạm biệt anh, hẹn gặp lại!",
+        "th": "ลาก่อนค่ะ แล้วพบกันใหม่นะคะ",
+        "es": "¡Adiós, hasta la próxima!",
+        "en": "Goodbye, see you next time!"
        },
-       "aud": "audio/dlg/chat/de/chat-6a677526cb.mp3"
+       "aud": "audio/dlg/chat/de/chat-2b4c87f5ee.mp3"
       },
       "end": true,
       "stars": 3,
@@ -2661,14 +2661,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "Ja, danke! Hallo!",
+       "t": "Ja, danke! Auf Wiedersehen!",
        "tr": {
-        "vi": "Vâng, cảm ơn anh! Chào anh!",
-        "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡gracias! ¡Hola!",
-        "en": "Yes, thank you! Hello!"
+        "vi": "Vâng, cảm ơn anh! Tạm biệt anh!",
+        "th": "ได้ค่ะ ขอบคุณค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡gracias! ¡Adiós!",
+        "en": "Yes, thank you! Goodbye!"
        },
-       "aud": "audio/dlg/chat/de/chat-1e55ae7088.mp3"
+       "aud": "audio/dlg/chat/de/chat-49e731630d.mp3"
       },
       "end": true,
       "stars": 2,
@@ -2707,14 +2707,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_teuer": {
       "p": {
-       "t": "Ja, hallo!",
+       "t": "Ja, auf Wiedersehen!",
        "tr": {
-        "vi": "Vâng, chào anh!",
-        "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡hola!",
-        "en": "Yes, hello!"
+        "vi": "Vâng, tạm biệt anh!",
+        "th": "ได้ค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡adiós!",
+        "en": "Yes, goodbye!"
        },
-       "aud": "audio/dlg/chat/de/chat-60303d5fb4.mp3"
+       "aud": "audio/dlg/chat/de/chat-ce068a1037.mp3"
       },
       "end": true,
       "stars": 1,
@@ -2776,14 +2776,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_warten": {
       "p": {
-       "t": "Ja, hallo!",
+       "t": "Ja, auf Wiedersehen!",
        "tr": {
-        "vi": "Vâng, chào anh!",
-        "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡hola!",
-        "en": "Yes, hello!"
+        "vi": "Vâng, tạm biệt anh!",
+        "th": "ได้ค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡adiós!",
+        "en": "Yes, goodbye!"
        },
-       "aud": "audio/dlg/chat/de/chat-60303d5fb4.mp3"
+       "aud": "audio/dlg/chat/de/chat-ce068a1037.mp3"
       },
       "end": true,
       "stars": 2,
@@ -2997,25 +2997,25 @@ window.CHAT_ABZWEIG = {
      },
      "g6": {
       "p": {
-       "t": "Thank you! Hello!",
+       "t": "Thank you! Goodbye!",
        "tr": {
-        "vi": "Cảm ơn anh! Chào anh!",
-        "th": "ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "¡Gracias! ¡Hola!",
-        "de": "Danke! Hallo!"
+        "vi": "Cảm ơn anh! Tạm biệt anh!",
+        "th": "ขอบคุณค่ะ ลาก่อนค่ะ",
+        "es": "¡Gracias! ¡Adiós!",
+        "de": "Danke! Auf Wiedersehen!"
        },
-       "aud": "audio/dlg/chat/en/chat-288312d92c.mp3"
+       "aud": "audio/dlg/chat/en/chat-fb7aecc857.mp3"
       },
       "c": [
        {
-        "t": "Hello!",
+        "t": "Goodbye!",
         "tr": {
-         "vi": "Chào chị!",
-         "th": "สวัสดีครับ",
-         "es": "¡Hola!",
-         "de": "Hallo!"
+         "vi": "Tạm biệt chị!",
+         "th": "ลาก่อนครับ",
+         "es": "¡Adiós!",
+         "de": "Auf Wiedersehen!"
         },
-        "aud": "audio/dlg/chat/en/chat-0dcb331129.mp3",
+        "aud": "audio/dlg/chat/en/chat-91009092e4.mp3",
         "next": "e_gut",
         "k": 0
        },
@@ -3046,14 +3046,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Thank you, hello!",
+        "t": "Thank you, goodbye!",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡hola!",
-         "de": "Danke, hallo!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "es": "Gracias, ¡adiós!",
+         "de": "Danke, auf Wiedersehen!"
         },
-        "aud": "audio/dlg/chat/en/chat-9760ecd74b.mp3",
+        "aud": "audio/dlg/chat/en/chat-15986166e4.mp3",
         "next": "e_quittung",
         "k": 0
        },
@@ -3236,14 +3236,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Thank you, hello!",
+        "t": "Thank you, goodbye!",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡hola!",
-         "de": "Danke, hallo!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "es": "Gracias, ¡adiós!",
+         "de": "Danke, auf Wiedersehen!"
         },
-        "aud": "audio/dlg/chat/en/chat-9760ecd74b.mp3",
+        "aud": "audio/dlg/chat/en/chat-15986166e4.mp3",
         "next": "e_warten",
         "k": 0
        },
@@ -3286,14 +3286,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_quittung": {
       "p": {
-       "t": "Hello, see you next time!",
+       "t": "Goodbye, see you next time!",
        "tr": {
-        "vi": "Chào anh, hẹn gặp lại!",
-        "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "es": "¡Hola, hasta la próxima!",
-        "de": "Hallo, bis zum nächsten Mal!"
+        "vi": "Tạm biệt anh, hẹn gặp lại!",
+        "th": "ลาก่อนค่ะ แล้วพบกันใหม่นะคะ",
+        "es": "¡Adiós, hasta la próxima!",
+        "de": "Auf Wiedersehen, bis zum nächsten Mal!"
        },
-       "aud": "audio/dlg/chat/en/chat-b01a837a1f.mp3"
+       "aud": "audio/dlg/chat/en/chat-e1435ffb5c.mp3"
       },
       "end": true,
       "stars": 3,
@@ -3355,14 +3355,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "Yes, thank you! Hello!",
+       "t": "Yes, thank you! Goodbye!",
        "tr": {
-        "vi": "Vâng, cảm ơn anh! Chào anh!",
-        "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡gracias! ¡Hola!",
-        "de": "Ja, danke! Hallo!"
+        "vi": "Vâng, cảm ơn anh! Tạm biệt anh!",
+        "th": "ได้ค่ะ ขอบคุณค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡gracias! ¡Adiós!",
+        "de": "Ja, danke! Auf Wiedersehen!"
        },
-       "aud": "audio/dlg/chat/en/chat-dd127f04a2.mp3"
+       "aud": "audio/dlg/chat/en/chat-5156f86ae8.mp3"
       },
       "end": true,
       "stars": 2,
@@ -3401,14 +3401,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_teuer": {
       "p": {
-       "t": "Yes, hello!",
+       "t": "Yes, goodbye!",
        "tr": {
-        "vi": "Vâng, chào anh!",
-        "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡hola!",
-        "de": "Ja, hallo!"
+        "vi": "Vâng, tạm biệt anh!",
+        "th": "ได้ค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡adiós!",
+        "de": "Ja, auf Wiedersehen!"
        },
-       "aud": "audio/dlg/chat/en/chat-c5ce97e16d.mp3"
+       "aud": "audio/dlg/chat/en/chat-3060c6ebba.mp3"
       },
       "end": true,
       "stars": 1,
@@ -3470,14 +3470,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_warten": {
       "p": {
-       "t": "Yes, hello!",
+       "t": "Yes, goodbye!",
        "tr": {
-        "vi": "Vâng, chào anh!",
-        "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡hola!",
-        "de": "Ja, hallo!"
+        "vi": "Vâng, tạm biệt anh!",
+        "th": "ได้ค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡adiós!",
+        "de": "Ja, auf Wiedersehen!"
        },
-       "aud": "audio/dlg/chat/en/chat-c5ce97e16d.mp3"
+       "aud": "audio/dlg/chat/en/chat-3060c6ebba.mp3"
       },
       "end": true,
       "stars": 2,
@@ -4363,14 +4363,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Chào chị!",
+        "t": "Tạm biệt chị!",
         "tr": {
-         "th": "สวัสดีครับ",
-         "es": "¡Hola!",
-         "de": "Hallo!",
-         "en": "Hello!"
+         "th": "ลาก่อนครับ",
+         "es": "¡Adiós!",
+         "de": "Auf Wiedersehen!",
+         "en": "Goodbye!"
         },
-        "aud": "audio/dlg/chat/vi/chat-930c56acc8.mp3",
+        "aud": "audio/dlg/chat/vi/chat-99603c78e7.mp3",
         "next": "e_gut",
         "k": 0
        },
@@ -4401,14 +4401,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Cảm ơn chị, chào chị!",
+        "t": "Cảm ơn chị, tạm biệt chị!",
         "tr": {
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡hola!",
-         "de": "Danke, hallo!",
-         "en": "Thank you, hello!"
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "es": "Gracias, ¡adiós!",
+         "de": "Danke, auf Wiedersehen!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/vi/chat-6ea6899523.mp3",
+        "aud": "audio/dlg/chat/vi/chat-2cab22ce33.mp3",
         "next": "e_karte",
         "k": 0
        },
@@ -4466,14 +4466,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_gut": {
       "p": {
-       "t": "Chào anh, hẹn gặp lại!",
+       "t": "Tạm biệt anh, hẹn gặp lại!",
        "tr": {
-        "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "es": "¡Hola, hasta la próxima!",
-        "de": "Hallo, bis zum nächsten Mal!",
-        "en": "Hello, see you next time!"
+        "th": "ลาก่อนค่ะ แล้วพบกันใหม่นะคะ",
+        "es": "¡Adiós, hasta la próxima!",
+        "de": "Auf Wiedersehen, bis zum nächsten Mal!",
+        "en": "Goodbye, see you next time!"
        },
-       "aud": "audio/dlg/chat/vi/chat-1c82d0bae5.mp3"
+       "aud": "audio/dlg/chat/vi/chat-6ab1efa184.mp3"
       },
       "end": true,
       "stars": 3,
@@ -4535,14 +4535,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "Vâng, cảm ơn anh! Chào anh!",
+       "t": "Vâng, cảm ơn anh! Tạm biệt anh!",
        "tr": {
-        "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡gracias! ¡Hola!",
-        "de": "Ja, danke! Hallo!",
-        "en": "Yes, thank you! Hello!"
+        "th": "ได้ค่ะ ขอบคุณค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡gracias! ¡Adiós!",
+        "de": "Ja, danke! Auf Wiedersehen!",
+        "en": "Yes, thank you! Goodbye!"
        },
-       "aud": "audio/dlg/chat/vi/chat-a3bfa71670.mp3"
+       "aud": "audio/dlg/chat/vi/chat-19edb233b9.mp3"
       },
       "end": true,
       "stars": 2,
@@ -5453,14 +5453,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "สวัสดีครับ",
+        "t": "ลาก่อนครับ",
         "tr": {
-         "vi": "Chào chị!",
-         "es": "¡Hola!",
-         "de": "Hallo!",
-         "en": "Hello!"
+         "vi": "Tạm biệt chị!",
+         "es": "¡Adiós!",
+         "de": "Auf Wiedersehen!",
+         "en": "Goodbye!"
         },
-        "aud": "audio/dlg/chat/th/chat-15a84784ce.mp3",
+        "aud": "audio/dlg/chat/th/chat-165edb1eed.mp3",
         "next": "e_gut",
         "k": 0
        },
@@ -5491,14 +5491,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "ขอบคุณครับ สวัสดีครับ",
+        "t": "ขอบคุณครับ ลาก่อนครับ",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "es": "Gracias, ¡hola!",
-         "de": "Danke, hallo!",
-         "en": "Thank you, hello!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "es": "Gracias, ¡adiós!",
+         "de": "Danke, auf Wiedersehen!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/th/chat-23ab0dcbea.mp3",
+        "aud": "audio/dlg/chat/th/chat-e5660e25a1.mp3",
         "next": "e_karte",
         "k": 0
        },
@@ -5556,14 +5556,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_gut": {
       "p": {
-       "t": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
+       "t": "ลาก่อนค่ะ แล้วพบกันใหม่นะคะ",
        "tr": {
-        "vi": "Chào anh, hẹn gặp lại!",
-        "es": "¡Hola, hasta la próxima!",
-        "de": "Hallo, bis zum nächsten Mal!",
-        "en": "Hello, see you next time!"
+        "vi": "Tạm biệt anh, hẹn gặp lại!",
+        "es": "¡Adiós, hasta la próxima!",
+        "de": "Auf Wiedersehen, bis zum nächsten Mal!",
+        "en": "Goodbye, see you next time!"
        },
-       "aud": "audio/dlg/chat/th/chat-7b2fed4b28.mp3"
+       "aud": "audio/dlg/chat/th/chat-1d091ddb8e.mp3"
       },
       "end": true,
       "stars": 3,
@@ -5625,14 +5625,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
+       "t": "ได้ค่ะ ขอบคุณค่ะ ลาก่อนค่ะ",
        "tr": {
-        "vi": "Vâng, cảm ơn anh! Chào anh!",
-        "es": "Sí, ¡gracias! ¡Hola!",
-        "de": "Ja, danke! Hallo!",
-        "en": "Yes, thank you! Hello!"
+        "vi": "Vâng, cảm ơn anh! Tạm biệt anh!",
+        "es": "Sí, ¡gracias! ¡Adiós!",
+        "de": "Ja, danke! Auf Wiedersehen!",
+        "en": "Yes, thank you! Goodbye!"
        },
-       "aud": "audio/dlg/chat/th/chat-2180641f4f.mp3"
+       "aud": "audio/dlg/chat/th/chat-199cd48a8a.mp3"
       },
       "end": true,
       "stars": 2,
@@ -6543,14 +6543,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "¡Hola!",
+        "t": "¡Adiós!",
         "tr": {
-         "vi": "Chào chị!",
-         "th": "สวัสดีครับ",
-         "de": "Hallo!",
-         "en": "Hello!"
+         "vi": "Tạm biệt chị!",
+         "th": "ลาก่อนครับ",
+         "de": "Auf Wiedersehen!",
+         "en": "Goodbye!"
         },
-        "aud": "audio/dlg/chat/es/chat-1261e384dd.mp3",
+        "aud": "audio/dlg/chat/es/chat-0312d7cc4e.mp3",
         "next": "e_gut",
         "k": 0
        },
@@ -6581,14 +6581,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Gracias, ¡hola!",
+        "t": "Gracias, ¡adiós!",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "de": "Danke, hallo!",
-         "en": "Thank you, hello!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "de": "Danke, auf Wiedersehen!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/es/chat-8d0ce8d86e.mp3",
+        "aud": "audio/dlg/chat/es/chat-3c6a7a9f92.mp3",
         "next": "e_karte",
         "k": 0
        },
@@ -6646,14 +6646,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_gut": {
       "p": {
-       "t": "¡Hola, hasta la próxima!",
+       "t": "¡Adiós, hasta la próxima!",
        "tr": {
-        "vi": "Chào anh, hẹn gặp lại!",
-        "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "de": "Hallo, bis zum nächsten Mal!",
-        "en": "Hello, see you next time!"
+        "vi": "Tạm biệt anh, hẹn gặp lại!",
+        "th": "ลาก่อนค่ะ แล้วพบกันใหม่นะคะ",
+        "de": "Auf Wiedersehen, bis zum nächsten Mal!",
+        "en": "Goodbye, see you next time!"
        },
-       "aud": "audio/dlg/chat/es/chat-3fcd23133f.mp3"
+       "aud": "audio/dlg/chat/es/chat-e38ae9ce72.mp3"
       },
       "end": true,
       "stars": 3,
@@ -6715,14 +6715,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "Sí, ¡gracias! ¡Hola!",
+       "t": "Sí, ¡gracias! ¡Adiós!",
        "tr": {
-        "vi": "Vâng, cảm ơn anh! Chào anh!",
-        "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "de": "Ja, danke! Hallo!",
-        "en": "Yes, thank you! Hello!"
+        "vi": "Vâng, cảm ơn anh! Tạm biệt anh!",
+        "th": "ได้ค่ะ ขอบคุณค่ะ ลาก่อนค่ะ",
+        "de": "Ja, danke! Auf Wiedersehen!",
+        "en": "Yes, thank you! Goodbye!"
        },
-       "aud": "audio/dlg/chat/es/chat-90e9578619.mp3"
+       "aud": "audio/dlg/chat/es/chat-30a4aaf5ea.mp3"
       },
       "end": true,
       "stars": 2,
@@ -7633,14 +7633,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Hallo!",
+        "t": "Auf Wiedersehen!",
         "tr": {
-         "vi": "Chào chị!",
-         "th": "สวัสดีครับ",
-         "es": "¡Hola!",
-         "en": "Hello!"
+         "vi": "Tạm biệt chị!",
+         "th": "ลาก่อนครับ",
+         "es": "¡Adiós!",
+         "en": "Goodbye!"
         },
-        "aud": "audio/dlg/chat/de/chat-6e7e82faff.mp3",
+        "aud": "audio/dlg/chat/de/chat-bebce1ec10.mp3",
         "next": "e_gut",
         "k": 0
        },
@@ -7671,14 +7671,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Danke, hallo!",
+        "t": "Danke, auf Wiedersehen!",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡hola!",
-         "en": "Thank you, hello!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "es": "Gracias, ¡adiós!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/de/chat-5d39e1995d.mp3",
+        "aud": "audio/dlg/chat/de/chat-4a43748c4a.mp3",
         "next": "e_karte",
         "k": 0
        },
@@ -7736,14 +7736,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_gut": {
       "p": {
-       "t": "Hallo, bis zum nächsten Mal!",
+       "t": "Auf Wiedersehen, bis zum nächsten Mal!",
        "tr": {
-        "vi": "Chào anh, hẹn gặp lại!",
-        "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "es": "¡Hola, hasta la próxima!",
-        "en": "Hello, see you next time!"
+        "vi": "Tạm biệt anh, hẹn gặp lại!",
+        "th": "ลาก่อนค่ะ แล้วพบกันใหม่นะคะ",
+        "es": "¡Adiós, hasta la próxima!",
+        "en": "Goodbye, see you next time!"
        },
-       "aud": "audio/dlg/chat/de/chat-6a677526cb.mp3"
+       "aud": "audio/dlg/chat/de/chat-2b4c87f5ee.mp3"
       },
       "end": true,
       "stars": 3,
@@ -7805,14 +7805,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "Ja, danke! Hallo!",
+       "t": "Ja, danke! Auf Wiedersehen!",
        "tr": {
-        "vi": "Vâng, cảm ơn anh! Chào anh!",
-        "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡gracias! ¡Hola!",
-        "en": "Yes, thank you! Hello!"
+        "vi": "Vâng, cảm ơn anh! Tạm biệt anh!",
+        "th": "ได้ค่ะ ขอบคุณค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡gracias! ¡Adiós!",
+        "en": "Yes, thank you! Goodbye!"
        },
-       "aud": "audio/dlg/chat/de/chat-1e55ae7088.mp3"
+       "aud": "audio/dlg/chat/de/chat-49e731630d.mp3"
       },
       "end": true,
       "stars": 2,
@@ -8723,14 +8723,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Hello!",
+        "t": "Goodbye!",
         "tr": {
-         "vi": "Chào chị!",
-         "th": "สวัสดีครับ",
-         "es": "¡Hola!",
-         "de": "Hallo!"
+         "vi": "Tạm biệt chị!",
+         "th": "ลาก่อนครับ",
+         "es": "¡Adiós!",
+         "de": "Auf Wiedersehen!"
         },
-        "aud": "audio/dlg/chat/en/chat-0dcb331129.mp3",
+        "aud": "audio/dlg/chat/en/chat-91009092e4.mp3",
         "next": "e_gut",
         "k": 0
        },
@@ -8761,14 +8761,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Thank you, hello!",
+        "t": "Thank you, goodbye!",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡hola!",
-         "de": "Danke, hallo!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "es": "Gracias, ¡adiós!",
+         "de": "Danke, auf Wiedersehen!"
         },
-        "aud": "audio/dlg/chat/en/chat-9760ecd74b.mp3",
+        "aud": "audio/dlg/chat/en/chat-15986166e4.mp3",
         "next": "e_karte",
         "k": 0
        },
@@ -8826,14 +8826,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_gut": {
       "p": {
-       "t": "Hello, see you next time!",
+       "t": "Goodbye, see you next time!",
        "tr": {
-        "vi": "Chào anh, hẹn gặp lại!",
-        "th": "สวัสดีค่ะ แล้วพบกันใหม่นะคะ",
-        "es": "¡Hola, hasta la próxima!",
-        "de": "Hallo, bis zum nächsten Mal!"
+        "vi": "Tạm biệt anh, hẹn gặp lại!",
+        "th": "ลาก่อนค่ะ แล้วพบกันใหม่นะคะ",
+        "es": "¡Adiós, hasta la próxima!",
+        "de": "Auf Wiedersehen, bis zum nächsten Mal!"
        },
-       "aud": "audio/dlg/chat/en/chat-b01a837a1f.mp3"
+       "aud": "audio/dlg/chat/en/chat-e1435ffb5c.mp3"
       },
       "end": true,
       "stars": 3,
@@ -8895,14 +8895,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_karte_bar": {
       "p": {
-       "t": "Yes, thank you! Hello!",
+       "t": "Yes, thank you! Goodbye!",
        "tr": {
-        "vi": "Vâng, cảm ơn anh! Chào anh!",
-        "th": "ได้ค่ะ ขอบคุณค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡gracias! ¡Hola!",
-        "de": "Ja, danke! Hallo!"
+        "vi": "Vâng, cảm ơn anh! Tạm biệt anh!",
+        "th": "ได้ค่ะ ขอบคุณค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡gracias! ¡Adiós!",
+        "de": "Ja, danke! Auf Wiedersehen!"
        },
-       "aud": "audio/dlg/chat/en/chat-dd127f04a2.mp3"
+       "aud": "audio/dlg/chat/en/chat-5156f86ae8.mp3"
       },
       "end": true,
       "stars": 2,
@@ -9060,14 +9060,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "Đắt quá. Chào chị!",
+        "t": "Đắt quá. Tạm biệt chị!",
         "tr": {
-         "th": "แพงไปครับ สวัสดีครับ",
-         "es": "Es muy caro. ¡Hola!",
-         "de": "Zu teuer. Hallo!",
-         "en": "Too expensive. Hello!"
+         "th": "แพงไปครับ ลาก่อนครับ",
+         "es": "Es muy caro. ¡Adiós!",
+         "de": "Zu teuer. Auf Wiedersehen!",
+         "en": "Too expensive. Goodbye!"
         },
-        "aud": "audio/dlg/chat/vi/chat-0fe81fb88a.mp3",
+        "aud": "audio/dlg/chat/vi/chat-f569371d2a.mp3",
         "next": "e_weg",
         "k": 2
        }
@@ -9162,14 +9162,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Cảm ơn chị, chào chị!",
+        "t": "Cảm ơn chị, tạm biệt chị!",
         "tr": {
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡hola!",
-         "de": "Danke, hallo!",
-         "en": "Thank you, hello!"
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "es": "Gracias, ¡adiós!",
+         "de": "Danke, auf Wiedersehen!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/vi/chat-6ea6899523.mp3",
+        "aud": "audio/dlg/chat/vi/chat-2cab22ce33.mp3",
         "next": "e_thanhlong_tuete",
         "k": 0
        },
@@ -9224,14 +9224,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "Vậy tôi không mua. Chào chị!",
+        "t": "Vậy tôi không mua. Tạm biệt chị!",
         "tr": {
-         "th": "ถ้าอย่างนั้นผมไม่ซื้อครับ สวัสดีครับ",
-         "es": "Entonces no compro. ¡Hola!",
-         "de": "Dann kaufe ich nicht. Hallo!",
-         "en": "Then I won't buy. Hello!"
+         "th": "ถ้าอย่างนั้นผมไม่ซื้อครับ ลาก่อนครับ",
+         "es": "Entonces no compro. ¡Adiós!",
+         "de": "Dann kaufe ich nicht. Auf Wiedersehen!",
+         "en": "Then I won't buy. Goodbye!"
         },
-        "aud": "audio/dlg/chat/vi/chat-5e274e62c2.mp3",
+        "aud": "audio/dlg/chat/vi/chat-c900b425d6.mp3",
         "next": "e_weg2",
         "k": 2
        }
@@ -9326,14 +9326,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Đây là tiền. Cảm ơn chị, chào chị!",
+        "t": "Đây là tiền. Cảm ơn chị, tạm biệt chị!",
         "tr": {
-         "th": "นี่เงินครับ ขอบคุณครับ สวัสดีครับ",
-         "es": "Aquí tiene el dinero. Gracias, ¡hola!",
-         "de": "Hier ist das Geld. Danke, hallo!",
-         "en": "Here is the money. Thank you, hello!"
+         "th": "นี่เงินครับ ขอบคุณครับ ลาก่อนครับ",
+         "es": "Aquí tiene el dinero. Gracias, ¡adiós!",
+         "de": "Hier ist das Geld. Danke, auf Wiedersehen!",
+         "en": "Here is the money. Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/vi/chat-6b7969c18a.mp3",
+        "aud": "audio/dlg/chat/vi/chat-5be6c7b7d3.mp3",
         "next": "e_guter_preis_tuete",
         "k": 0
        },
@@ -9750,14 +9750,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_weg": {
       "p": {
-       "t": "Chào anh, lần sau quay lại nhé!",
+       "t": "Tạm biệt anh, lần sau quay lại nhé!",
        "tr": {
-        "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "es": "¡Hola, vuelva la próxima vez!",
-        "de": "Hallo, kommen Sie das nächste Mal wieder!",
-        "en": "Hello, come again next time!"
+        "th": "ลาก่อนค่ะ คราวหน้าแวะมาใหม่นะคะ",
+        "es": "¡Adiós, vuelva la próxima vez!",
+        "de": "Auf Wiedersehen, kommen Sie das nächste Mal wieder!",
+        "en": "Goodbye, come again next time!"
        },
-       "aud": "audio/dlg/chat/vi/chat-b1305fa513.mp3"
+       "aud": "audio/dlg/chat/vi/chat-01da2f5614.mp3"
       },
       "end": true,
       "stars": 1,
@@ -9773,14 +9773,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_weg2": {
       "p": {
-       "t": "Chào anh, lần sau quay lại nhé!",
+       "t": "Tạm biệt anh, lần sau quay lại nhé!",
        "tr": {
-        "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "es": "¡Hola, vuelva la próxima vez!",
-        "de": "Hallo, kommen Sie das nächste Mal wieder!",
-        "en": "Hello, come again next time!"
+        "th": "ลาก่อนค่ะ คราวหน้าแวะมาใหม่นะคะ",
+        "es": "¡Adiós, vuelva la próxima vez!",
+        "de": "Auf Wiedersehen, kommen Sie das nächste Mal wieder!",
+        "en": "Goodbye, come again next time!"
        },
-       "aud": "audio/dlg/chat/vi/chat-b1305fa513.mp3"
+       "aud": "audio/dlg/chat/vi/chat-01da2f5614.mp3"
       },
       "end": true,
       "stars": 1,
@@ -9871,14 +9871,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "แพงไปครับ สวัสดีครับ",
+        "t": "แพงไปครับ ลาก่อนครับ",
         "tr": {
-         "vi": "Đắt quá. Chào chị!",
-         "es": "Es muy caro. ¡Hola!",
-         "de": "Zu teuer. Hallo!",
-         "en": "Too expensive. Hello!"
+         "vi": "Đắt quá. Tạm biệt chị!",
+         "es": "Es muy caro. ¡Adiós!",
+         "de": "Zu teuer. Auf Wiedersehen!",
+         "en": "Too expensive. Goodbye!"
         },
-        "aud": "audio/dlg/chat/th/chat-ac31822acb.mp3",
+        "aud": "audio/dlg/chat/th/chat-6011ce95e2.mp3",
         "next": "e_weg",
         "k": 2
        }
@@ -9973,14 +9973,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "ขอบคุณครับ สวัสดีครับ",
+        "t": "ขอบคุณครับ ลาก่อนครับ",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "es": "Gracias, ¡hola!",
-         "de": "Danke, hallo!",
-         "en": "Thank you, hello!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "es": "Gracias, ¡adiós!",
+         "de": "Danke, auf Wiedersehen!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/th/chat-23ab0dcbea.mp3",
+        "aud": "audio/dlg/chat/th/chat-e5660e25a1.mp3",
         "next": "e_thanhlong_tuete",
         "k": 0
        },
@@ -10035,14 +10035,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "ถ้าอย่างนั้นผมไม่ซื้อครับ สวัสดีครับ",
+        "t": "ถ้าอย่างนั้นผมไม่ซื้อครับ ลาก่อนครับ",
         "tr": {
-         "vi": "Vậy tôi không mua. Chào chị!",
-         "es": "Entonces no compro. ¡Hola!",
-         "de": "Dann kaufe ich nicht. Hallo!",
-         "en": "Then I won't buy. Hello!"
+         "vi": "Vậy tôi không mua. Tạm biệt chị!",
+         "es": "Entonces no compro. ¡Adiós!",
+         "de": "Dann kaufe ich nicht. Auf Wiedersehen!",
+         "en": "Then I won't buy. Goodbye!"
         },
-        "aud": "audio/dlg/chat/th/chat-6b4313c0ec.mp3",
+        "aud": "audio/dlg/chat/th/chat-d82b3f0645.mp3",
         "next": "e_weg2",
         "k": 2
        }
@@ -10137,14 +10137,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "นี่เงินครับ ขอบคุณครับ สวัสดีครับ",
+        "t": "นี่เงินครับ ขอบคุณครับ ลาก่อนครับ",
         "tr": {
-         "vi": "Đây là tiền. Cảm ơn chị, chào chị!",
-         "es": "Aquí tiene el dinero. Gracias, ¡hola!",
-         "de": "Hier ist das Geld. Danke, hallo!",
-         "en": "Here is the money. Thank you, hello!"
+         "vi": "Đây là tiền. Cảm ơn chị, tạm biệt chị!",
+         "es": "Aquí tiene el dinero. Gracias, ¡adiós!",
+         "de": "Hier ist das Geld. Danke, auf Wiedersehen!",
+         "en": "Here is the money. Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/th/chat-1c2c801669.mp3",
+        "aud": "audio/dlg/chat/th/chat-c0a59a710b.mp3",
         "next": "e_guter_preis_tuete",
         "k": 0
        },
@@ -10561,14 +10561,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_weg": {
       "p": {
-       "t": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
+       "t": "ลาก่อนค่ะ คราวหน้าแวะมาใหม่นะคะ",
        "tr": {
-        "vi": "Chào anh, lần sau quay lại nhé!",
-        "es": "¡Hola, vuelva la próxima vez!",
-        "de": "Hallo, kommen Sie das nächste Mal wieder!",
-        "en": "Hello, come again next time!"
+        "vi": "Tạm biệt anh, lần sau quay lại nhé!",
+        "es": "¡Adiós, vuelva la próxima vez!",
+        "de": "Auf Wiedersehen, kommen Sie das nächste Mal wieder!",
+        "en": "Goodbye, come again next time!"
        },
-       "aud": "audio/dlg/chat/th/chat-8517be209e.mp3"
+       "aud": "audio/dlg/chat/th/chat-4b44c7fb8f.mp3"
       },
       "end": true,
       "stars": 1,
@@ -10584,14 +10584,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_weg2": {
       "p": {
-       "t": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
+       "t": "ลาก่อนค่ะ คราวหน้าแวะมาใหม่นะคะ",
        "tr": {
-        "vi": "Chào anh, lần sau quay lại nhé!",
-        "es": "¡Hola, vuelva la próxima vez!",
-        "de": "Hallo, kommen Sie das nächste Mal wieder!",
-        "en": "Hello, come again next time!"
+        "vi": "Tạm biệt anh, lần sau quay lại nhé!",
+        "es": "¡Adiós, vuelva la próxima vez!",
+        "de": "Auf Wiedersehen, kommen Sie das nächste Mal wieder!",
+        "en": "Goodbye, come again next time!"
        },
-       "aud": "audio/dlg/chat/th/chat-8517be209e.mp3"
+       "aud": "audio/dlg/chat/th/chat-4b44c7fb8f.mp3"
       },
       "end": true,
       "stars": 1,
@@ -10682,14 +10682,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "Es muy caro. ¡Hola!",
+        "t": "Es muy caro. ¡Adiós!",
         "tr": {
-         "vi": "Đắt quá. Chào chị!",
-         "th": "แพงไปครับ สวัสดีครับ",
-         "de": "Zu teuer. Hallo!",
-         "en": "Too expensive. Hello!"
+         "vi": "Đắt quá. Tạm biệt chị!",
+         "th": "แพงไปครับ ลาก่อนครับ",
+         "de": "Zu teuer. Auf Wiedersehen!",
+         "en": "Too expensive. Goodbye!"
         },
-        "aud": "audio/dlg/chat/es/chat-dba9244b69.mp3",
+        "aud": "audio/dlg/chat/es/chat-6c065fdbd5.mp3",
         "next": "e_weg",
         "k": 2
        }
@@ -10784,14 +10784,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Gracias, ¡hola!",
+        "t": "Gracias, ¡adiós!",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "de": "Danke, hallo!",
-         "en": "Thank you, hello!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "de": "Danke, auf Wiedersehen!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/es/chat-8d0ce8d86e.mp3",
+        "aud": "audio/dlg/chat/es/chat-3c6a7a9f92.mp3",
         "next": "e_thanhlong_tuete",
         "k": 0
        },
@@ -10846,14 +10846,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "Entonces no compro. ¡Hola!",
+        "t": "Entonces no compro. ¡Adiós!",
         "tr": {
-         "vi": "Vậy tôi không mua. Chào chị!",
-         "th": "ถ้าอย่างนั้นผมไม่ซื้อครับ สวัสดีครับ",
-         "de": "Dann kaufe ich nicht. Hallo!",
-         "en": "Then I won't buy. Hello!"
+         "vi": "Vậy tôi không mua. Tạm biệt chị!",
+         "th": "ถ้าอย่างนั้นผมไม่ซื้อครับ ลาก่อนครับ",
+         "de": "Dann kaufe ich nicht. Auf Wiedersehen!",
+         "en": "Then I won't buy. Goodbye!"
         },
-        "aud": "audio/dlg/chat/es/chat-12ba8f27f9.mp3",
+        "aud": "audio/dlg/chat/es/chat-ff49cef17a.mp3",
         "next": "e_weg2",
         "k": 2
        }
@@ -10948,14 +10948,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Aquí tiene el dinero. Gracias, ¡hola!",
+        "t": "Aquí tiene el dinero. Gracias, ¡adiós!",
         "tr": {
-         "vi": "Đây là tiền. Cảm ơn chị, chào chị!",
-         "th": "นี่เงินครับ ขอบคุณครับ สวัสดีครับ",
-         "de": "Hier ist das Geld. Danke, hallo!",
-         "en": "Here is the money. Thank you, hello!"
+         "vi": "Đây là tiền. Cảm ơn chị, tạm biệt chị!",
+         "th": "นี่เงินครับ ขอบคุณครับ ลาก่อนครับ",
+         "de": "Hier ist das Geld. Danke, auf Wiedersehen!",
+         "en": "Here is the money. Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/es/chat-6b15d8b1e4.mp3",
+        "aud": "audio/dlg/chat/es/chat-b58b606a7a.mp3",
         "next": "e_guter_preis_tuete",
         "k": 0
        },
@@ -11372,14 +11372,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_weg": {
       "p": {
-       "t": "¡Hola, vuelva la próxima vez!",
+       "t": "¡Adiós, vuelva la próxima vez!",
        "tr": {
-        "vi": "Chào anh, lần sau quay lại nhé!",
-        "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "de": "Hallo, kommen Sie das nächste Mal wieder!",
-        "en": "Hello, come again next time!"
+        "vi": "Tạm biệt anh, lần sau quay lại nhé!",
+        "th": "ลาก่อนค่ะ คราวหน้าแวะมาใหม่นะคะ",
+        "de": "Auf Wiedersehen, kommen Sie das nächste Mal wieder!",
+        "en": "Goodbye, come again next time!"
        },
-       "aud": "audio/dlg/chat/es/chat-3acbbcebf5.mp3"
+       "aud": "audio/dlg/chat/es/chat-e0fcda4c89.mp3"
       },
       "end": true,
       "stars": 1,
@@ -11395,14 +11395,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_weg2": {
       "p": {
-       "t": "¡Hola, vuelva la próxima vez!",
+       "t": "¡Adiós, vuelva la próxima vez!",
        "tr": {
-        "vi": "Chào anh, lần sau quay lại nhé!",
-        "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "de": "Hallo, kommen Sie das nächste Mal wieder!",
-        "en": "Hello, come again next time!"
+        "vi": "Tạm biệt anh, lần sau quay lại nhé!",
+        "th": "ลาก่อนค่ะ คราวหน้าแวะมาใหม่นะคะ",
+        "de": "Auf Wiedersehen, kommen Sie das nächste Mal wieder!",
+        "en": "Goodbye, come again next time!"
        },
-       "aud": "audio/dlg/chat/es/chat-3acbbcebf5.mp3"
+       "aud": "audio/dlg/chat/es/chat-e0fcda4c89.mp3"
       },
       "end": true,
       "stars": 1,
@@ -11493,14 +11493,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "Zu teuer. Hallo!",
+        "t": "Zu teuer. Auf Wiedersehen!",
         "tr": {
-         "vi": "Đắt quá. Chào chị!",
-         "th": "แพงไปครับ สวัสดีครับ",
-         "es": "Es muy caro. ¡Hola!",
-         "en": "Too expensive. Hello!"
+         "vi": "Đắt quá. Tạm biệt chị!",
+         "th": "แพงไปครับ ลาก่อนครับ",
+         "es": "Es muy caro. ¡Adiós!",
+         "en": "Too expensive. Goodbye!"
         },
-        "aud": "audio/dlg/chat/de/chat-f5289ae6d7.mp3",
+        "aud": "audio/dlg/chat/de/chat-4401a7bf85.mp3",
         "next": "e_weg",
         "k": 2
        }
@@ -11595,14 +11595,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Danke, hallo!",
+        "t": "Danke, auf Wiedersehen!",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡hola!",
-         "en": "Thank you, hello!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "es": "Gracias, ¡adiós!",
+         "en": "Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/de/chat-5d39e1995d.mp3",
+        "aud": "audio/dlg/chat/de/chat-4a43748c4a.mp3",
         "next": "e_thanhlong_tuete",
         "k": 0
        },
@@ -11657,14 +11657,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "Dann kaufe ich nicht. Hallo!",
+        "t": "Dann kaufe ich nicht. Auf Wiedersehen!",
         "tr": {
-         "vi": "Vậy tôi không mua. Chào chị!",
-         "th": "ถ้าอย่างนั้นผมไม่ซื้อครับ สวัสดีครับ",
-         "es": "Entonces no compro. ¡Hola!",
-         "en": "Then I won't buy. Hello!"
+         "vi": "Vậy tôi không mua. Tạm biệt chị!",
+         "th": "ถ้าอย่างนั้นผมไม่ซื้อครับ ลาก่อนครับ",
+         "es": "Entonces no compro. ¡Adiós!",
+         "en": "Then I won't buy. Goodbye!"
         },
-        "aud": "audio/dlg/chat/de/chat-ae082bef02.mp3",
+        "aud": "audio/dlg/chat/de/chat-1e44f3249b.mp3",
         "next": "e_weg2",
         "k": 2
        }
@@ -11759,14 +11759,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Hier ist das Geld. Danke, hallo!",
+        "t": "Hier ist das Geld. Danke, auf Wiedersehen!",
         "tr": {
-         "vi": "Đây là tiền. Cảm ơn chị, chào chị!",
-         "th": "นี่เงินครับ ขอบคุณครับ สวัสดีครับ",
-         "es": "Aquí tiene el dinero. Gracias, ¡hola!",
-         "en": "Here is the money. Thank you, hello!"
+         "vi": "Đây là tiền. Cảm ơn chị, tạm biệt chị!",
+         "th": "นี่เงินครับ ขอบคุณครับ ลาก่อนครับ",
+         "es": "Aquí tiene el dinero. Gracias, ¡adiós!",
+         "en": "Here is the money. Thank you, goodbye!"
         },
-        "aud": "audio/dlg/chat/de/chat-f691e37bf3.mp3",
+        "aud": "audio/dlg/chat/de/chat-08248ca017.mp3",
         "next": "e_guter_preis_tuete",
         "k": 0
        },
@@ -12183,14 +12183,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_weg": {
       "p": {
-       "t": "Hallo, kommen Sie das nächste Mal wieder!",
+       "t": "Auf Wiedersehen, kommen Sie das nächste Mal wieder!",
        "tr": {
-        "vi": "Chào anh, lần sau quay lại nhé!",
-        "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "es": "¡Hola, vuelva la próxima vez!",
-        "en": "Hello, come again next time!"
+        "vi": "Tạm biệt anh, lần sau quay lại nhé!",
+        "th": "ลาก่อนค่ะ คราวหน้าแวะมาใหม่นะคะ",
+        "es": "¡Adiós, vuelva la próxima vez!",
+        "en": "Goodbye, come again next time!"
        },
-       "aud": "audio/dlg/chat/de/chat-423d282696.mp3"
+       "aud": "audio/dlg/chat/de/chat-498a5da8ba.mp3"
       },
       "end": true,
       "stars": 1,
@@ -12206,14 +12206,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_weg2": {
       "p": {
-       "t": "Hallo, kommen Sie das nächste Mal wieder!",
+       "t": "Auf Wiedersehen, kommen Sie das nächste Mal wieder!",
        "tr": {
-        "vi": "Chào anh, lần sau quay lại nhé!",
-        "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "es": "¡Hola, vuelva la próxima vez!",
-        "en": "Hello, come again next time!"
+        "vi": "Tạm biệt anh, lần sau quay lại nhé!",
+        "th": "ลาก่อนค่ะ คราวหน้าแวะมาใหม่นะคะ",
+        "es": "¡Adiós, vuelva la próxima vez!",
+        "en": "Goodbye, come again next time!"
        },
-       "aud": "audio/dlg/chat/de/chat-423d282696.mp3"
+       "aud": "audio/dlg/chat/de/chat-498a5da8ba.mp3"
       },
       "end": true,
       "stars": 1,
@@ -12304,14 +12304,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "Too expensive. Hello!",
+        "t": "Too expensive. Goodbye!",
         "tr": {
-         "vi": "Đắt quá. Chào chị!",
-         "th": "แพงไปครับ สวัสดีครับ",
-         "es": "Es muy caro. ¡Hola!",
-         "de": "Zu teuer. Hallo!"
+         "vi": "Đắt quá. Tạm biệt chị!",
+         "th": "แพงไปครับ ลาก่อนครับ",
+         "es": "Es muy caro. ¡Adiós!",
+         "de": "Zu teuer. Auf Wiedersehen!"
         },
-        "aud": "audio/dlg/chat/en/chat-5201a4d326.mp3",
+        "aud": "audio/dlg/chat/en/chat-b8e4c529ec.mp3",
         "next": "e_weg",
         "k": 2
        }
@@ -12406,14 +12406,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Thank you, hello!",
+        "t": "Thank you, goodbye!",
         "tr": {
-         "vi": "Cảm ơn chị, chào chị!",
-         "th": "ขอบคุณครับ สวัสดีครับ",
-         "es": "Gracias, ¡hola!",
-         "de": "Danke, hallo!"
+         "vi": "Cảm ơn chị, tạm biệt chị!",
+         "th": "ขอบคุณครับ ลาก่อนครับ",
+         "es": "Gracias, ¡adiós!",
+         "de": "Danke, auf Wiedersehen!"
         },
-        "aud": "audio/dlg/chat/en/chat-9760ecd74b.mp3",
+        "aud": "audio/dlg/chat/en/chat-15986166e4.mp3",
         "next": "e_thanhlong_tuete",
         "k": 0
        },
@@ -12468,14 +12468,14 @@ window.CHAT_ABZWEIG = {
         "k": 1
        },
        {
-        "t": "Then I won't buy. Hello!",
+        "t": "Then I won't buy. Goodbye!",
         "tr": {
-         "vi": "Vậy tôi không mua. Chào chị!",
-         "th": "ถ้าอย่างนั้นผมไม่ซื้อครับ สวัสดีครับ",
-         "es": "Entonces no compro. ¡Hola!",
-         "de": "Dann kaufe ich nicht. Hallo!"
+         "vi": "Vậy tôi không mua. Tạm biệt chị!",
+         "th": "ถ้าอย่างนั้นผมไม่ซื้อครับ ลาก่อนครับ",
+         "es": "Entonces no compro. ¡Adiós!",
+         "de": "Dann kaufe ich nicht. Auf Wiedersehen!"
         },
-        "aud": "audio/dlg/chat/en/chat-b51f6360b6.mp3",
+        "aud": "audio/dlg/chat/en/chat-9232326482.mp3",
         "next": "e_weg2",
         "k": 2
        }
@@ -12570,14 +12570,14 @@ window.CHAT_ABZWEIG = {
       },
       "c": [
        {
-        "t": "Here is the money. Thank you, hello!",
+        "t": "Here is the money. Thank you, goodbye!",
         "tr": {
-         "vi": "Đây là tiền. Cảm ơn chị, chào chị!",
-         "th": "นี่เงินครับ ขอบคุณครับ สวัสดีครับ",
-         "es": "Aquí tiene el dinero. Gracias, ¡hola!",
-         "de": "Hier ist das Geld. Danke, hallo!"
+         "vi": "Đây là tiền. Cảm ơn chị, tạm biệt chị!",
+         "th": "นี่เงินครับ ขอบคุณครับ ลาก่อนครับ",
+         "es": "Aquí tiene el dinero. Gracias, ¡adiós!",
+         "de": "Hier ist das Geld. Danke, auf Wiedersehen!"
         },
-        "aud": "audio/dlg/chat/en/chat-8576d9a5f3.mp3",
+        "aud": "audio/dlg/chat/en/chat-e9937b50c2.mp3",
         "next": "e_guter_preis_tuete",
         "k": 0
        },
@@ -12994,14 +12994,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_weg": {
       "p": {
-       "t": "Hello, come again next time!",
+       "t": "Goodbye, come again next time!",
        "tr": {
-        "vi": "Chào anh, lần sau quay lại nhé!",
-        "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "es": "¡Hola, vuelva la próxima vez!",
-        "de": "Hallo, kommen Sie das nächste Mal wieder!"
+        "vi": "Tạm biệt anh, lần sau quay lại nhé!",
+        "th": "ลาก่อนค่ะ คราวหน้าแวะมาใหม่นะคะ",
+        "es": "¡Adiós, vuelva la próxima vez!",
+        "de": "Auf Wiedersehen, kommen Sie das nächste Mal wieder!"
        },
-       "aud": "audio/dlg/chat/en/chat-8e988823a2.mp3"
+       "aud": "audio/dlg/chat/en/chat-772fe8b9b3.mp3"
       },
       "end": true,
       "stars": 1,
@@ -13017,14 +13017,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_weg2": {
       "p": {
-       "t": "Hello, come again next time!",
+       "t": "Goodbye, come again next time!",
        "tr": {
-        "vi": "Chào anh, lần sau quay lại nhé!",
-        "th": "สวัสดีค่ะ คราวหน้าแวะมาใหม่นะคะ",
-        "es": "¡Hola, vuelva la próxima vez!",
-        "de": "Hallo, kommen Sie das nächste Mal wieder!"
+        "vi": "Tạm biệt anh, lần sau quay lại nhé!",
+        "th": "ลาก่อนค่ะ คราวหน้าแวะมาใหม่นะคะ",
+        "es": "¡Adiós, vuelva la próxima vez!",
+        "de": "Auf Wiedersehen, kommen Sie das nächste Mal wieder!"
        },
-       "aud": "audio/dlg/chat/en/chat-8e988823a2.mp3"
+       "aud": "audio/dlg/chat/en/chat-772fe8b9b3.mp3"
       },
       "end": true,
       "stars": 1,
@@ -13938,14 +13938,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_gekauft": {
       "p": {
-       "t": "Vâng, chào anh!",
+       "t": "Vâng, tạm biệt anh!",
        "tr": {
-        "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡hola!",
-        "de": "Ja, hallo!",
-        "en": "Yes, hello!"
+        "th": "ได้ค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡adiós!",
+        "de": "Ja, auf Wiedersehen!",
+        "en": "Yes, goodbye!"
        },
-       "aud": "audio/dlg/chat/vi/chat-f57f2f97f9.mp3"
+       "aud": "audio/dlg/chat/vi/chat-ccf59ce14d.mp3"
       },
       "end": true,
       "stars": 1,
@@ -13961,14 +13961,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_kein_medikament": {
       "p": {
-       "t": "Vâng, anh nghỉ ngơi nhiều nhé. Chào anh!",
+       "t": "Vâng, anh nghỉ ngơi nhiều nhé. Tạm biệt anh!",
        "tr": {
-        "th": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ สวัสดีค่ะ",
-        "es": "Sí, descanse mucho. ¡Hola!",
-        "de": "Ja, ruhen Sie sich viel aus. Hallo!",
-        "en": "Yes, rest a lot. Hello!"
+        "th": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ ลาก่อนค่ะ",
+        "es": "Sí, descanse mucho. ¡Adiós!",
+        "de": "Ja, ruhen Sie sich viel aus. Auf Wiedersehen!",
+        "en": "Yes, rest a lot. Goodbye!"
        },
-       "aud": "audio/dlg/chat/vi/chat-67c0fba3b9.mp3"
+       "aud": "audio/dlg/chat/vi/chat-4ee06f318d.mp3"
       },
       "end": true,
       "stars": 1,
@@ -14930,14 +14930,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_gekauft": {
       "p": {
-       "t": "ได้ค่ะ สวัสดีค่ะ",
+       "t": "ได้ค่ะ ลาก่อนค่ะ",
        "tr": {
-        "vi": "Vâng, chào anh!",
-        "es": "Sí, ¡hola!",
-        "de": "Ja, hallo!",
-        "en": "Yes, hello!"
+        "vi": "Vâng, tạm biệt anh!",
+        "es": "Sí, ¡adiós!",
+        "de": "Ja, auf Wiedersehen!",
+        "en": "Yes, goodbye!"
        },
-       "aud": "audio/dlg/chat/th/chat-1258166d26.mp3"
+       "aud": "audio/dlg/chat/th/chat-0ca0ca9a8d.mp3"
       },
       "end": true,
       "stars": 1,
@@ -14953,14 +14953,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_kein_medikament": {
       "p": {
-       "t": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ สวัสดีค่ะ",
+       "t": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ ลาก่อนค่ะ",
        "tr": {
-        "vi": "Vâng, anh nghỉ ngơi nhiều nhé. Chào anh!",
-        "es": "Sí, descanse mucho. ¡Hola!",
-        "de": "Ja, ruhen Sie sich viel aus. Hallo!",
-        "en": "Yes, rest a lot. Hello!"
+        "vi": "Vâng, anh nghỉ ngơi nhiều nhé. Tạm biệt anh!",
+        "es": "Sí, descanse mucho. ¡Adiós!",
+        "de": "Ja, ruhen Sie sich viel aus. Auf Wiedersehen!",
+        "en": "Yes, rest a lot. Goodbye!"
        },
-       "aud": "audio/dlg/chat/th/chat-8403efd857.mp3"
+       "aud": "audio/dlg/chat/th/chat-f87a49daf3.mp3"
       },
       "end": true,
       "stars": 1,
@@ -15922,14 +15922,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_gekauft": {
       "p": {
-       "t": "Sí, ¡hola!",
+       "t": "Sí, ¡adiós!",
        "tr": {
-        "vi": "Vâng, chào anh!",
-        "th": "ได้ค่ะ สวัสดีค่ะ",
-        "de": "Ja, hallo!",
-        "en": "Yes, hello!"
+        "vi": "Vâng, tạm biệt anh!",
+        "th": "ได้ค่ะ ลาก่อนค่ะ",
+        "de": "Ja, auf Wiedersehen!",
+        "en": "Yes, goodbye!"
        },
-       "aud": "audio/dlg/chat/es/chat-9c5094a5ff.mp3"
+       "aud": "audio/dlg/chat/es/chat-0e07f982fe.mp3"
       },
       "end": true,
       "stars": 1,
@@ -15945,14 +15945,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_kein_medikament": {
       "p": {
-       "t": "Sí, descanse mucho. ¡Hola!",
+       "t": "Sí, descanse mucho. ¡Adiós!",
        "tr": {
-        "vi": "Vâng, anh nghỉ ngơi nhiều nhé. Chào anh!",
-        "th": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ สวัสดีค่ะ",
-        "de": "Ja, ruhen Sie sich viel aus. Hallo!",
-        "en": "Yes, rest a lot. Hello!"
+        "vi": "Vâng, anh nghỉ ngơi nhiều nhé. Tạm biệt anh!",
+        "th": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ ลาก่อนค่ะ",
+        "de": "Ja, ruhen Sie sich viel aus. Auf Wiedersehen!",
+        "en": "Yes, rest a lot. Goodbye!"
        },
-       "aud": "audio/dlg/chat/es/chat-c15777daf3.mp3"
+       "aud": "audio/dlg/chat/es/chat-fd79638c03.mp3"
       },
       "end": true,
       "stars": 1,
@@ -16914,14 +16914,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_gekauft": {
       "p": {
-       "t": "Ja, hallo!",
+       "t": "Ja, auf Wiedersehen!",
        "tr": {
-        "vi": "Vâng, chào anh!",
-        "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡hola!",
-        "en": "Yes, hello!"
+        "vi": "Vâng, tạm biệt anh!",
+        "th": "ได้ค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡adiós!",
+        "en": "Yes, goodbye!"
        },
-       "aud": "audio/dlg/chat/de/chat-60303d5fb4.mp3"
+       "aud": "audio/dlg/chat/de/chat-ce068a1037.mp3"
       },
       "end": true,
       "stars": 1,
@@ -16937,14 +16937,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_kein_medikament": {
       "p": {
-       "t": "Ja, ruhen Sie sich viel aus. Hallo!",
+       "t": "Ja, ruhen Sie sich viel aus. Auf Wiedersehen!",
        "tr": {
-        "vi": "Vâng, anh nghỉ ngơi nhiều nhé. Chào anh!",
-        "th": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ สวัสดีค่ะ",
-        "es": "Sí, descanse mucho. ¡Hola!",
-        "en": "Yes, rest a lot. Hello!"
+        "vi": "Vâng, anh nghỉ ngơi nhiều nhé. Tạm biệt anh!",
+        "th": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ ลาก่อนค่ะ",
+        "es": "Sí, descanse mucho. ¡Adiós!",
+        "en": "Yes, rest a lot. Goodbye!"
        },
-       "aud": "audio/dlg/chat/de/chat-ad5989172a.mp3"
+       "aud": "audio/dlg/chat/de/chat-bdab1dfaa9.mp3"
       },
       "end": true,
       "stars": 1,
@@ -17906,14 +17906,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_nicht_gekauft": {
       "p": {
-       "t": "Yes, hello!",
+       "t": "Yes, goodbye!",
        "tr": {
-        "vi": "Vâng, chào anh!",
-        "th": "ได้ค่ะ สวัสดีค่ะ",
-        "es": "Sí, ¡hola!",
-        "de": "Ja, hallo!"
+        "vi": "Vâng, tạm biệt anh!",
+        "th": "ได้ค่ะ ลาก่อนค่ะ",
+        "es": "Sí, ¡adiós!",
+        "de": "Ja, auf Wiedersehen!"
        },
-       "aud": "audio/dlg/chat/en/chat-c5ce97e16d.mp3"
+       "aud": "audio/dlg/chat/en/chat-3060c6ebba.mp3"
       },
       "end": true,
       "stars": 1,
@@ -17929,14 +17929,14 @@ window.CHAT_ABZWEIG = {
      },
      "e_kein_medikament": {
       "p": {
-       "t": "Yes, rest a lot. Hello!",
+       "t": "Yes, rest a lot. Goodbye!",
        "tr": {
-        "vi": "Vâng, anh nghỉ ngơi nhiều nhé. Chào anh!",
-        "th": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ สวัสดีค่ะ",
-        "es": "Sí, descanse mucho. ¡Hola!",
-        "de": "Ja, ruhen Sie sich viel aus. Hallo!"
+        "vi": "Vâng, anh nghỉ ngơi nhiều nhé. Tạm biệt anh!",
+        "th": "ได้ค่ะ พักผ่อนเยอะ ๆ นะคะ ลาก่อนค่ะ",
+        "es": "Sí, descanse mucho. ¡Adiós!",
+        "de": "Ja, ruhen Sie sich viel aus. Auf Wiedersehen!"
        },
-       "aud": "audio/dlg/chat/en/chat-1d96357aab.mp3"
+       "aud": "audio/dlg/chat/en/chat-9e35c4cdcd.mp3"
       },
       "end": true,
       "stars": 1,
